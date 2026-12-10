@@ -13,6 +13,8 @@ Rules:
 - Business rules (roster cover, 48-hour, weekly-off, flags) never live in the frontend; render
   what the API returns.
 - Never show or request phone numbers on buddy or feed screens (the API never returns them).
+- Sign-in is email + password; no sign-up screen. Staff create users on the Users screen and hand over
+  the one-time temporary password (never store it); users must change it at first sign-in.
 - Every task has acceptance criteria in `../docs`; write tests for them.
 - Delegate design and planning to architect, coding to implementer, bugs to debugger
   (`.claude/agents/`).
@@ -25,4 +27,4 @@ Rules:
 - `npm run dev` Vite on :5173, proxies `/api` and `/media` to http://localhost:4000
 - `npm run sync-contract` copy the contract from the backend repo (or `$CONTRACT_SRC`)
 - `npm run lint`, `format:check`, `typecheck`, `test`, `build` are the CI gates
-- `npm run test:e2e` Playwright smoke test; needs the seeded backend running on :4000
+- `npm run test:e2e` Playwright smoke test; needs the seeded backend running on :4000 (logins like owner@boss.local, password `SEED_PASSWORD`)

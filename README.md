@@ -5,7 +5,7 @@ built with Vite and TypeScript. It talks to the API in the sibling repo
 [`boss-erp-backend`](../boss-erp-backend). Requirements and design documents are in the plain
 folder `../docs` (not under version control).
 
-Status: Sprint 0. Login (phone OTP), role guards, sidebar and tab layouts, i18n (en, hi) and the
+Status: Sprint 0. Login (email + password), role guards, sidebar and tab layouts, i18n (en, hi) and the
 PWA shell are in place; feature screens are placeholders.
 
 ## Prerequisites
@@ -33,8 +33,10 @@ npm run dev               # API on :4000
 npm run dev               # http://localhost:5173, proxies /api and /media to :4000
 ```
 
-Sign in with a seeded phone (for example 9000000001 = owner) and the dev OTP `123456`. Test
-accounts are listed in the backend README.
+Sign in with a seeded email and the seed password, for example `owner@boss.local` /
+`BossFitness#2026` (`SEED_PASSWORD` in the backend `.env`). Test accounts are listed in the backend
+README. Users created from the Users screen get a one-time temporary password and must change it at
+first sign-in.
 
 ## Scripts
 
@@ -74,8 +76,9 @@ generated copy in `src/contract`, imported as `@contract`. After the backend con
 
 `npm run test:e2e` starts Vite (port 5173) and runs `e2e/smoke.spec.ts` against the live API on
 `localhost:4000`: each seed role signs in through the UI, gets the right layout (sidebar for owner
-and admin, bottom tabs for trainer and member), and a trainer is blocked from owner routes.
-Set `OTP_DEV_CODE` if the API uses a code other than `123456`. First run: `npx playwright install chromium`.
+and admin, bottom tabs for trainer and member), a trainer is blocked from owner routes, and an
+owner creates a member who logs in with the temporary password and is forced to change it.
+Set `SEED_PASSWORD` if the API was seeded with a password other than the default. First run: `npx playwright install chromium`.
 
 ## CI
 

@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// Needs the API on http://localhost:4000 (seeded, OTP_DEV_CODE set). Vite's dev proxy forwards
+// Needs the API on http://localhost:4000 (seeded; SEED_PASSWORD if it is not the default). Vite's dev proxy forwards
 // /api and /media to it, so the browser sees one origin and cookies work.
 const PORT = 5173;
 

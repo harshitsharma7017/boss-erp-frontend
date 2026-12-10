@@ -49,7 +49,7 @@ jobs:
     timeout-minutes: 20
     env:
       MONGOMS_VERSION: '8.0.17'
-      OTP_DEV_CODE: '123456'
+      SEED_PASSWORD: 'BossFitness#2026'
     steps:
       - uses: actions/checkout@v4
       - uses: actions/checkout@v4
@@ -88,7 +88,7 @@ jobs:
           PORT=4000
           MONGODB_URI=mongodb://127.0.0.1:27017/boss?directConnection=true
           JWT_SECRET=ci-only-secret-0123456789abcdef0123456789
-          OTP_DEV_CODE=${OTP_DEV_CODE}
+          SEED_PASSWORD="${SEED_PASSWORD}"
           WEB_ORIGINS=http://localhost:5173
           EOF
           npm run seed
