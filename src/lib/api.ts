@@ -9,6 +9,9 @@ export class ApiError extends Error {
   }
 }
 
+/** Base URL of the API. "/api" works with the dev proxy or a reverse proxy; set a full URL for a sibling subdomain. */
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/+$/, '');
+
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
 export function readCookie(name: string): string | undefined {
@@ -19,7 +22,7 @@ export function readCookie(name: string): string | undefined {
 async function csrfToken(): Promise<string> {
   const existing = readCookie('csrf');
   if (existing) return existing;
-  const res = await fetch('/api/auth/csrf', { credentials: 'include' });
+  const res = await fetch(`${API_BASE}/auth/csrf`, { credentials: 'include' });
   const body = (await res.json()) as { csrfToken: string };
   return body.csrfToken;
 }
@@ -29,13 +32,13 @@ export interface ApiOptions {
   body?: unknown;
 }
 
-/** Fetch wrapper: JSON in and out, cookies included, X-CSRF-Token from the csrf cookie on writes. */
+/** Fetch wrapper: JSON in and out, cookies included, X-CSRF-Token from the csrf cookie on writes. `path` is relative to the API base (e.g. "/auth/me"). */
 export async function api<T>(path: string, { method = 'GET', body }: ApiOptions = {}): Promise<T> {
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
   if (!SAFE_METHODS.has(method.toUpperCase())) headers['X-CSRF-Token'] = await csrfToken();
 
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
     credentials: 'include',

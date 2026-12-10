@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import type { PublicUser } from '@boss/shared';
+import type { PublicUser } from '@contract';
 import { ApiError, api } from './api';
 
 interface AuthContextValue {
@@ -21,7 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: Infinity,
     queryFn: async () => {
       try {
-        return (await api<{ user: PublicUser }>('/api/auth/me')).user;
+        return (await api<{ user: PublicUser }>('/auth/me')).user;
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) return null;
         throw err;
@@ -33,10 +33,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     user: data ?? null,
     loading: isPending,
     requestCode: async (phone) => {
-      await api('/api/auth/otp/request', { method: 'POST', body: { phone } });
+      await api('/auth/otp/request', { method: 'POST', body: { phone } });
     },
     login: async (phone, code) => {
-      const { user } = await api<{ user: PublicUser }>('/api/auth/otp/verify', {
+      const { user } = await api<{ user: PublicUser }>('/auth/otp/verify', {
         method: 'POST',
         body: { phone, code },
       });
@@ -44,7 +44,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return user;
     },
     logout: async () => {
-      await api('/api/auth/logout', { method: 'POST' });
+      await api('/auth/logout', { method: 'POST' });
       queryClient.clear();
       queryClient.setQueryData(['me'], null);
     },

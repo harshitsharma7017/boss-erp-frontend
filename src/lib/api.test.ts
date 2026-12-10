@@ -14,7 +14,7 @@ describe('api()', () => {
     document.cookie = 'csrf=abc123';
     const fetchMock = vi.fn(async () => ok({ ok: true }));
     vi.stubGlobal('fetch', fetchMock);
-    await api('/api/things', { method: 'POST', body: { a: 1 } });
+    await api('/things', { method: 'POST', body: { a: 1 } });
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect(init.credentials).toBe('include');
     expect((init.headers as Record<string, string>)['X-CSRF-Token']).toBe('abc123');
@@ -24,7 +24,7 @@ describe('api()', () => {
     document.cookie = 'csrf=abc123';
     const fetchMock = vi.fn(async () => ok({}));
     vi.stubGlobal('fetch', fetchMock);
-    await api('/api/things');
+    await api('/things');
     const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
     expect((init.headers as Record<string, string>)['X-CSRF-Token']).toBeUndefined();
   });
@@ -34,7 +34,7 @@ describe('api()', () => {
       url === '/api/auth/csrf' ? ok({ csrfToken: 'fresh' }) : ok({}),
     );
     vi.stubGlobal('fetch', fetchMock);
-    await api('/api/things', { method: 'DELETE' });
+    await api('/things', { method: 'DELETE' });
     const [, init] = fetchMock.mock.calls[1] as unknown as [string, RequestInit];
     expect((init.headers as Record<string, string>)['X-CSRF-Token']).toBe('fresh');
   });
@@ -44,7 +44,7 @@ describe('api()', () => {
       'fetch',
       vi.fn(async () => ok({ error: { message: 'Nope', code: 'x' } }, 403)),
     );
-    await expect(api('/api/things')).rejects.toMatchObject({ status: 403, message: 'Nope' });
-    await expect(api('/api/things')).rejects.toBeInstanceOf(ApiError);
+    await expect(api('/things')).rejects.toMatchObject({ status: 403, message: 'Nope' });
+    await expect(api('/things')).rejects.toBeInstanceOf(ApiError);
   });
 });
