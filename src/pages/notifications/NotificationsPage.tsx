@@ -1,39 +1,29 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import type { NotificationDto, NotificationsResponse } from '@contract';
-import { Loading } from '../../components/Loading';
+import type { NotificationsResponse } from '@contract';
+import { Bell, CheckCheck } from 'lucide-react';
+import type { NotificationDto } from '@contract';
+import { CountBadge } from '../../components/ui/Badge';
+import { Button } from '../../components/ui/Button';
+import { Card, CardHeader } from '../../components/ui/Card';
+import { EmptyState } from '../../components/ui/EmptyState';
+import { ErrorState } from '../../components/ui/ErrorState';
+import { PageBody, PageHeader } from '../../components/ui/PageHeader';
+import { Skeleton } from '../../components/ui/Skeleton';
 import { api } from '../../lib/api';
-import { formatDay, formatSegments } from '../../lib/dates';
 import { UNREAD_KEY } from '../../lib/notifications';
+import { renderNotificationText as renderText } from '../../lib/notificationText';
 import styles from './Notifications.module.css';
 import { PushOptIn } from './PushOptIn';
 
+const CATEGORIES: { key: string; types: NotificationDto['type'][] }[] = [
+  { key: 'shifts', types: ['shift_changed'] },
+  { key: 'requests', types: ['request_approved', 'request_declined'] },
+  { key: 'matching', types: ['buddy_invite', 'buddy_match'] },
+  { key: 'community', types: ['booking_reminder', 'comment_on_post'] },
+];
+
 const LIST_KEY = ['notifications', 'list'] as const;
-
-type Translate = ReturnType<typeof useTranslation>['t'];
-
-/** The in-app text is rendered from i18n by event type; the server only sends the data. */
-function renderText(n: NotificationDto, t: Translate, lang: string): string {
-  if (n.type === 'shift_changed') {
-    const p = n.payload;
-    const day = formatDay(p.date, lang, 'long');
-    if (p.cause === 'shift_type') {
-      return t('notifications.shift_type', { shift: t(`shift.${p.shiftCode ?? 'CUSTOM'}`), day });
-    }
-    if (p.shiftCode === null) return t('notifications.shift_cleared', { day });
-    const times = p.segments.length > 0 ? ` ${formatSegments(p.segments)}` : '';
-    return t('notifications.shift_changed', { day, shift: `${t(`shift.${p.shiftCode}`)}${times}` });
-  }
-  if (n.type === 'request_approved' || n.type === 'request_declined') {
-    const p = n.payload;
-    const base = t(`notifications.${n.type}`, {
-      type: t(`requests.types.${p.requestType}`).toLowerCase(),
-      day: formatDay(p.date, lang, 'long'),
-    });
-    return p.note ? `${base} ${t('notifications.withNote', { note: p.note })}` : base;
-  }
-  return t('notifications.other');
-}
 
 /** T5: notifications for trainers and members. Tapping an item marks it read. */
 export function NotificationsPage() {
@@ -64,52 +54,79 @@ export function NotificationsPage() {
 
   const items = query.data?.pages.flatMap((p) => p.items) ?? [];
   const unread = query.data?.pages[0]?.unreadCount ?? 0;
+  // Groups appear only when they have items; future categories join this map as their events ship.
+  const groups = CATEGORIES.map((c) => ({
+    ...c,
+    items: items.filter((n) => c.types.includes(n.type)),
+  })).filter((g) => g.items.length > 0);
+  const other = items.filter((n) => !CATEGORIES.some((c) => c.types.includes(n.type)));
+  if (other.length > 0) groups.push({ key: 'other', types: [], items: other });
 
   return (
-    <div className={styles.page}>
-      <h1>{t('notifications.title')}</h1>
-      <PushOptIn />
-      {query.isPending && <Loading />}
-      {query.isError && <p role="alert">{t('notifications.loadError')}</p>}
-      {query.data && (
-        <>
-          {unread > 0 && (
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={() => markAll.mutate()}
-              disabled={markAll.isPending}
-            >
+    <>
+      <PageHeader
+        title={t('notifications.title')}
+        subtitle={t('notifications.subtitle')}
+        actions={
+          unread > 0 && (
+            <Button icon={CheckCheck} onClick={() => markAll.mutate()} disabled={markAll.isPending}>
               {t('notifications.markAllRead')}
-            </button>
-          )}
-          {items.length === 0 && <p>{t('notifications.empty')}</p>}
-          <ul className={styles.list}>
-            {items.map((n) => (
-              <li key={n.id}>
-                <button
-                  type="button"
-                  className={`${styles.item} ${n.readAt ? '' : styles.unread}`}
-                  onClick={() => !n.readAt && markRead.mutate(n.id)}
-                >
-                  <span>{renderText(n, t, i18n.language)}</span>
-                  {!n.readAt && <span className={styles.dot}>{t('notifications.unread')}</span>}
-                </button>
-              </li>
-            ))}
-          </ul>
-          {query.hasNextPage && (
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={() => void query.fetchNextPage()}
-              disabled={query.isFetchingNextPage}
-            >
+            </Button>
+          )
+        }
+      />
+      <PageBody>
+        <PushOptIn />
+        {query.isPending && <Skeleton rows={3} height={80} />}
+        {query.isError && (
+          <ErrorState message={t('notifications.loadError')} onRetry={() => void query.refetch()} />
+        )}
+        {query.data && items.length === 0 && (
+          <EmptyState icon={Bell} title={t('notifications.empty')} />
+        )}
+        <div className={styles.groups}>
+          {groups.map((g) => {
+            const groupUnread = g.items.filter((n) => !n.readAt).length;
+            return (
+              <Card key={g.key} aria-labelledby={`group-${g.key}`}>
+                <CardHeader
+                  headingId={`group-${g.key}`}
+                  title={t(`notifications.groups.${g.key}`)}
+                  action={
+                    <CountBadge
+                      count={groupUnread}
+                      label={t('notifications.groupUnread', { count: groupUnread })}
+                    />
+                  }
+                />
+                <ul className={styles.list}>
+                  {g.items.map((n) => (
+                    <li key={n.id}>
+                      <button
+                        type="button"
+                        className={`${styles.item} ${n.readAt ? '' : styles.unread}`}
+                        onClick={() => !n.readAt && markRead.mutate(n.id)}
+                      >
+                        <span>{renderText(n, t, i18n.language)}</span>
+                        {!n.readAt && (
+                          <span className={styles.dot}>{t('notifications.unread')}</span>
+                        )}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            );
+          })}
+        </div>
+        {query.hasNextPage && (
+          <div>
+            <Button onClick={() => void query.fetchNextPage()} disabled={query.isFetchingNextPage}>
               {t('notifications.loadMore')}
-            </button>
-          )}
-        </>
-      )}
-    </div>
+            </Button>
+          </div>
+        )}
+      </PageBody>
+    </>
   );
 }

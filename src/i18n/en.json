@@ -402,7 +402,17 @@
     "request_declined": "Your {{type}} request for {{day}} was declined.",
     "withNote": "Note: {{note}}",
     "other": "You have a new notification.",
-    "tabUnread": "{{label}}, {{count}} unread"
+    "tabUnread": "{{label}}, {{count}} unread",
+    "subtitle": "Updates about your shifts and requests",
+    "groupUnread_one": "{{count}} unread",
+    "groupUnread_other": "{{count}} unread",
+    "groups": {
+      "shifts": "Shift changes",
+      "requests": "Requests",
+      "matching": "Partner matching",
+      "community": "Community",
+      "other": "Other"
+    }
   },
   "push": {
     "title": "Notifications on this phone",
@@ -506,6 +516,30 @@
       },
       "showAll": "Show all ({{count}})",
       "showLess": "Show fewer"
+    }
+  },
+  "trainerHome": {
+    "welcome": "Welcome back, {{name}}",
+    "request": "Request swap / off",
+    "loadError": "Could not load your overview.",
+    "noShift": "No shift",
+    "checkedIn": "Checked in at {{time}}",
+    "notCheckedIn": "Not checked in yet",
+    "shiftsThisWeek_one": "{{count}} shift this week",
+    "shiftsThisWeek_other": "{{count}} shifts this week",
+    "shifts_one": "{{count}} shift",
+    "shifts_other": "{{count}} shifts",
+    "afterToday": "Remaining shifts after today",
+    "today": "Today",
+    "week": "My weekly schedule",
+    "history": "My request history",
+    "notifications": "Notifications",
+    "viewAll": "View all",
+    "kpi": {
+      "today": "Today's shift",
+      "hours": "Total weekly hours",
+      "remaining": "Remaining shifts",
+      "attendance": "Attendance status"
     }
   }
 }

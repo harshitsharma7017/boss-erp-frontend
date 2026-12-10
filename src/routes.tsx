@@ -8,6 +8,7 @@ import { Login } from './pages/Login';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { NewRequest } from './pages/trainer/requests/NewRequest';
 import { RequestsTab } from './pages/trainer/requests/RequestsTab';
+import { TrainerOverview } from './pages/trainer/overview/TrainerOverview';
 import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
 
@@ -37,7 +38,7 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
-      { path: 'overview', element: <Placeholder titleKey="nav.overview" /> },
+      { path: 'overview', element: <TrainerOverview /> },
       { path: 'roster', element: <MyRoster /> },
       { path: 'requests', element: <RequestsTab /> },
       { path: 'requests/new', element: <NewRequest /> },

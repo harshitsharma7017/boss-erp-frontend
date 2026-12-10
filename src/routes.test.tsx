@@ -9,7 +9,7 @@ describe('role landing pages', () => {
   it.each([
     ['owner', '/admin/overview', 'Operations overview'],
     ['admin', '/admin/overview', 'Operations overview'],
-    ['trainer', '/trainer/overview', 'Overview'],
+    ['trainer', '/trainer/overview', 'Welcome back, Test'],
     ['member', '/member/feed', 'Feed'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));

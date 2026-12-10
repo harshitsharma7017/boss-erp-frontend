@@ -1,17 +1,14 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
-}
-
-.page p {
-  margin: 0;
+  gap: var(--gutter-md);
+  max-width: 520px;
 }
 
 .viewport {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--gutter-sm);
 }
 
 .viewport[hidden] {
@@ -22,7 +19,7 @@
   width: 100%;
   max-height: 60dvh;
   background: #000;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-md);
   object-fit: cover;
 }
 
@@ -35,58 +32,57 @@
 .problem {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
+  gap: var(--gutter-xs);
+  padding: var(--gutter-md) var(--gutter-lg);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
   border-left: 4px solid currentColor;
-  border-radius: var(--radius-card);
+  border-radius: var(--radius-md);
 }
 
 .ok {
-  color: var(--color-success);
+  color: var(--success);
 }
 
 .late {
-  color: var(--color-warning);
+  color: var(--warning);
 }
 
 .ok span,
-.late span {
-  color: var(--color-text);
+.late span,
+.problem p {
+  color: var(--on-surface);
 }
 
 .problem {
-  color: var(--color-danger);
-}
-
-.problem p {
-  color: var(--color-text);
+  color: var(--error);
 }
 
 .error {
-  color: var(--color-danger);
+  color: var(--error);
 }
 
 .primary,
 .secondary {
   align-self: flex-start;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
+  min-height: 44px;
+  padding: 0 var(--gutter-lg);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
   font: inherit;
+  font-weight: 600;
   cursor: pointer;
 }
 
 .primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .secondary {
-  background: var(--color-surface-2);
-  color: var(--color-text);
+  background: var(--surface-container-high);
+  border-color: var(--outline-variant);
+  color: var(--on-surface);
 }
 
 .primary:disabled {

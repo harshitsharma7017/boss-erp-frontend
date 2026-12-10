@@ -402,7 +402,17 @@
     "request_declined": "{{day}} के लिए आपका {{type}} अनुरोध अस्वीकार हुआ।",
     "withNote": "नोट: {{note}}",
     "other": "आपके लिए एक नई सूचना है।",
-    "tabUnread": "{{label}}, {{count}} अपठित"
+    "tabUnread": "{{label}}, {{count}} अपठित",
+    "subtitle": "आपकी शिफ्ट और अनुरोधों की जानकारी",
+    "groupUnread_one": "{{count}} अपठित",
+    "groupUnread_other": "{{count}} अपठित",
+    "groups": {
+      "shifts": "शिफ्ट में बदलाव",
+      "requests": "अनुरोध",
+      "matching": "पार्टनर मैचिंग",
+      "community": "कम्युनिटी",
+      "other": "अन्य"
+    }
   },
   "push": {
     "title": "इस फ़ोन पर सूचनाएं",
@@ -506,6 +516,30 @@
       },
       "showAll": "सभी दिखाएँ ({{count}})",
       "showLess": "कम दिखाएँ"
+    }
+  },
+  "trainerHome": {
+    "welcome": "वापसी पर स्वागत, {{name}}",
+    "request": "अदला-बदली / छुट्टी माँगें",
+    "loadError": "आपका ओवरव्यू लोड नहीं हो सका।",
+    "noShift": "शिफ्ट नहीं",
+    "checkedIn": "{{time}} बजे चेक-इन",
+    "notCheckedIn": "अभी चेक-इन नहीं",
+    "shiftsThisWeek_one": "इस सप्ताह {{count}} शिफ्ट",
+    "shiftsThisWeek_other": "इस सप्ताह {{count}} शिफ्ट",
+    "shifts_one": "{{count}} शिफ्ट",
+    "shifts_other": "{{count}} शिफ्ट",
+    "afterToday": "आज के बाद बची शिफ्ट",
+    "today": "आज",
+    "week": "मेरा साप्ताहिक शेड्यूल",
+    "history": "मेरे अनुरोधों का इतिहास",
+    "notifications": "सूचनाएँ",
+    "viewAll": "सभी देखें",
+    "kpi": {
+      "today": "आज की शिफ्ट",
+      "hours": "कुल साप्ताहिक घंटे",
+      "remaining": "बची हुई शिफ्ट",
+      "attendance": "उपस्थिति की स्थिति"
     }
   }
 }

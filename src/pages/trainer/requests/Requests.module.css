@@ -1,13 +1,15 @@
-.page {
+.form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--gutter-lg);
+  max-width: 520px;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--gutter-md);
+  max-width: 720px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16,84 +18,80 @@
 .card {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
-  padding: var(--space-3);
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
+  align-items: flex-start;
+  gap: var(--gutter-xs);
+  padding: var(--gutter-md) var(--gutter-lg);
+  background: var(--surface-container-low);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-lg);
 }
 
 .row {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-2);
+  gap: var(--gutter-sm);
+  width: 100%;
+}
+
+.badges {
+  display: inline-flex;
+  gap: var(--gutter-xs);
 }
 
 .muted {
-  color: var(--color-text-muted);
-  font-size: var(--text-14);
-}
-
-.primary,
-.secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  align-self: flex-start;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
-}
-
-.secondary {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-.primary:disabled,
-.secondary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  color: var(--on-surface-variant);
+  font-size: var(--fs-body-md);
 }
 
 .fieldset {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
+  flex-wrap: wrap;
+  gap: var(--gutter-sm);
   margin: 0;
   padding: 0;
   border: 0;
 }
 
+.fieldset legend {
+  margin-bottom: var(--gutter-sm);
+  font-size: var(--fs-label-lg);
+  font-weight: 600;
+}
+
 .choice {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
-  min-height: var(--touch-target);
+  gap: var(--gutter-sm);
+  min-height: 44px;
+  padding: 0 var(--gutter-md);
+  background: var(--surface-container);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  accent-color: var(--primary);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--gutter-xs);
+  font-size: var(--fs-label-lg);
+  font-weight: 600;
 }
 
 .input {
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-surface-2);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
+  min-height: 44px;
+  padding: var(--gutter-sm) var(--gutter-md);
+  background: var(--surface-container);
+  color: var(--on-surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
   font: inherit;
+  font-weight: 400;
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
 }
