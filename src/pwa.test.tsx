@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import './i18n';
 import { InstallBanner } from './components/InstallBanner';
 import { OfflineBanner } from './components/OfflineBanner';
+import { focusExisting, parsePush } from './sw-handlers';
 
 afterEach(() => {
   localStorage.clear();
@@ -54,5 +55,34 @@ describe('OfflineBanner', () => {
     expect(screen.getByRole('status')).toHaveTextContent('You are offline');
     act(() => void window.dispatchEvent(new Event('online')));
     expect(screen.queryByRole('status')).not.toBeInTheDocument();
+  });
+});
+
+describe('service worker helpers', () => {
+  it('parses a push payload and falls back for bad data', () => {
+    expect(
+      parsePush(
+        JSON.stringify({
+          title: 'Your shift changed',
+          body: 'x',
+          url: '/trainer/roster',
+          tag: 't',
+        }),
+      ),
+    ).toEqual({ title: 'Your shift changed', body: 'x', url: '/trainer/roster', tag: 't' });
+    expect(parsePush('not json').title).toBe('BOSS Fitness');
+    expect(parsePush(undefined).url).toBe('/');
+    // A push can never send the user to another site.
+    expect(parsePush(JSON.stringify({ url: 'https://evil.example' })).url).toBe('/');
+  });
+
+  it('focuses an open window and navigates it, or reports none open', async () => {
+    const focus = vi.fn(async () => {});
+    const navigate = vi.fn(async () => {});
+    const win = { url: 'https://app.example/trainer/scan', focus, navigate };
+    expect(await focusExisting([win], '/trainer/roster')).toBe(true);
+    expect(navigate).toHaveBeenCalledWith('/trainer/roster');
+    expect(focus).toHaveBeenCalled();
+    expect(await focusExisting([], '/trainer/roster')).toBe(false);
   });
 });

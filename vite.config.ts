@@ -10,6 +10,10 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
+      // The service worker is our own (src/sw.ts) so it can handle push.
+      strategies: 'injectManifest',
+      srcDir: 'src',
+      filename: 'sw.ts',
       registerType: 'autoUpdate',
       includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
       manifest: {
@@ -32,13 +36,8 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
-        // App shell and static files are precached. Navigations fall back to the precached
-        // shell (index.html), which renders the offline state; API and media are never intercepted.
+      injectManifest: {
         globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
-        navigateFallback: 'index.html',
-        navigateFallbackDenylist: [/^\/api\//, /^\/media\//],
-        cleanupOutdatedCaches: true,
       },
     }),
   ],
