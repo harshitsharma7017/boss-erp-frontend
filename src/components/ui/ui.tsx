@@ -173,9 +173,12 @@ export function Badge({
 }
 
 /** Initials avatar; there is no photo API. Decorative: the name is always next to it. */
-export function Avatar({ name, large }: { name: string; large?: boolean }) {
+export function Avatar({ name, large, xl }: { name: string; large?: boolean; xl?: boolean }) {
   return (
-    <span className={cx(styles.avatar, large && styles.avatarLg)} aria-hidden="true">
+    <span
+      className={cx(styles.avatar, large && styles.avatarLg, xl && styles.avatarXl)}
+      aria-hidden="true"
+    >
       {initials(name)}
     </span>
   );

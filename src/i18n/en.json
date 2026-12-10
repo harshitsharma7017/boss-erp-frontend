@@ -62,7 +62,8 @@
     "alertsShort": "Alerts",
     "feedShort": "Feed",
     "partnersShort": "Partners",
-    "bookShort": "Book"
+    "bookShort": "Book",
+    "profileOf": "{{name}}, open profile"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -463,5 +464,15 @@
     "noUpcoming": "No more days this week.",
     "shiftsScheduled_one": "{{count}} shift scheduled",
     "shiftsScheduled_other": "{{count}} shifts scheduled"
+  },
+  "profile": {
+    "account": "Account",
+    "current": "Current password",
+    "currentHint": "Your current or temporary password",
+    "wrongCurrent": "Current password is incorrect",
+    "show": "Show {{field}}",
+    "hide": "Hide {{field}}",
+    "signOutOthers": "After you change it, you stay signed in here and every other device is signed out.",
+    "success": "Password changed. Other devices have been signed out."
   }
 }

@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { NavLink, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Dumbbell, Ellipsis, LogOut } from 'lucide-react';
+import { Dumbbell, Ellipsis, LogOut, UserRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
+import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
 import { usePendingCount } from '../lib/pendingCount';
 import { Sheet } from '../components/Sheet';
@@ -40,7 +41,13 @@ export function AppShell() {
           count: countFor(item),
         })
       : undefined;
-  const moreItems = sections.flatMap((s) => s.items).filter((i) => !tabs.includes(i));
+  const profile: NavItem = {
+    to: profilePathFor(user.role),
+    labelKey: 'nav.profile',
+    shortKey: 'nav.profile',
+    icon: UserRound,
+  };
+  const moreItems = [...sections.flatMap((s) => s.items).filter((i) => !tabs.includes(i)), profile];
   const moreCount = moreItems.reduce((n, i) => n + countFor(i), 0);
   const moreActive = moreItems.some((i) => location.pathname.startsWith(i.to));
 
@@ -87,11 +94,17 @@ export function AppShell() {
         <div className={styles.footer}>
           <ThemeToggle withLabel />
           <div className={styles.user}>
-            <Avatar name={user.firstName} large />
-            <span className={styles.userText}>
-              <span className={styles.userName}>{user.firstName}</span>
-              <span className={styles.userRole}>{t(`users.roles.${user.role}`)}</span>
-            </span>
+            <NavLink
+              to={profile.to}
+              className={styles.userLink}
+              aria-label={t('nav.profileOf', { name: user.firstName })}
+            >
+              <Avatar name={user.firstName} large />
+              <span className={styles.userText}>
+                <span className={styles.userName}>{user.firstName}</span>
+                <span className={styles.userRole}>{t(`users.roles.${user.role}`)}</span>
+              </span>
+            </NavLink>
             <button
               type="button"
               className={styles.signOut}

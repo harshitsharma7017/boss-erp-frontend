@@ -5,6 +5,7 @@ import { RootRedirect } from './components/RootRedirect';
 import { AppShell } from './shell/AppShell';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
+import { Profile } from './pages/Profile';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { NewRequest } from './pages/trainer/requests/NewRequest';
 import { RequestsTab } from './pages/trainer/requests/RequestsTab';
@@ -44,7 +45,7 @@ export const routes: RouteObject[] = [
       { path: 'requests/new', element: <NewRequest /> },
       { path: 'scan', element: <Scan /> },
       { path: 'notifications', element: <NotificationsPage /> },
-      page('profile', 'nav.profile'),
+      { path: 'profile', element: <Profile /> },
     ],
   },
   {
@@ -59,7 +60,7 @@ export const routes: RouteObject[] = [
       page('buddy', 'nav.partnerMatching'),
       page('book', 'nav.jointBooking'),
       page('saved', 'nav.saved'),
-      page('profile', 'nav.profile'),
+      { path: 'profile', element: <Profile /> },
       { path: 'notifications', element: <NotificationsPage /> },
     ],
   },

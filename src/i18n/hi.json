@@ -62,7 +62,8 @@
     "alertsShort": "सूचनाएं",
     "feedShort": "फ़ीड",
     "partnersShort": "पार्टनर",
-    "bookShort": "बुक"
+    "bookShort": "बुक",
+    "profileOf": "{{name}}, प्रोफ़ाइल खोलें"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -463,5 +464,15 @@
     "noUpcoming": "इस सप्ताह कोई और दिन नहीं।",
     "shiftsScheduled_one": "{{count}} शिफ्ट निर्धारित",
     "shiftsScheduled_other": "{{count}} शिफ्ट निर्धारित"
+  },
+  "profile": {
+    "account": "खाता",
+    "current": "मौजूदा पासवर्ड",
+    "currentHint": "आपका मौजूदा या अस्थायी पासवर्ड",
+    "wrongCurrent": "मौजूदा पासवर्ड गलत है",
+    "show": "{{field}} दिखाएं",
+    "hide": "{{field}} छिपाएं",
+    "signOutOthers": "बदलने के बाद आप यहां साइन इन रहेंगे और बाकी सभी डिवाइस साइन आउट हो जाएंगे।",
+    "success": "पासवर्ड बदल गया। बाकी डिवाइस साइन आउट हो गए हैं।"
   }
 }

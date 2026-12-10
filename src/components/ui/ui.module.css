@@ -263,6 +263,12 @@
   font-size: var(--text-14);
 }
 
+.avatarXl {
+  width: 64px;
+  height: 64px;
+  font-size: var(--text-24);
+}
+
 /* Segmented tabs */
 .tabs {
   display: flex;

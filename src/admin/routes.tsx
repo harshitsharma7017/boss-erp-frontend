@@ -8,6 +8,7 @@ import { RosterPage } from './roster/RosterPage';
 import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
 import { AppShell } from '../shell/AppShell';
 import { Users } from './Users';
+import { Profile } from '../pages/Profile';
 
 /**
  * All owner/admin screens live behind this module, which the router loads with `lazy`,
@@ -22,6 +23,7 @@ export function Component() {
         <Route path="attendance" element={<AttendanceBoard />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
         <Route path="users" element={<Users />} />
+        <Route path="profile" element={<Profile />} />
         {/* Owner only (decision 5) */}
         <Route
           element={

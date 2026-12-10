@@ -1,11 +1,11 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import type { AuthSession, PublicUser } from '@contract';
+import type { AuthSession } from '@contract';
 import { ApiError, api } from './api';
 import { unsubscribePush } from './push';
 
 interface AuthContextValue {
-  user: PublicUser | null;
+  user: AuthSession['user'] | null;
   /** True right after a staff-issued temporary password: only change-password is allowed. */
   mustChangePassword: boolean;
   loading: boolean;

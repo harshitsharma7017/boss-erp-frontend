@@ -110,11 +110,36 @@ describe('navigation', () => {
     expect(within(dialog).getByRole('link', { name: 'Swap & Day-off' })).toBeInTheDocument();
     expect(within(dialog).getByRole('button', { name: /Switch to dark mode/ })).toBeInTheDocument();
   });
+
+  it.each([
+    ['owner', '/admin/roster', '/admin/profile'],
+    ['admin', '/admin/roster', '/admin/profile'],
+    ['trainer', '/trainer/roster', '/trainer/profile'],
+    ['member', '/member/feed', '/member/profile'],
+  ] as const)(
+    '%s reaches Profile from the sidebar footer and the More sheet',
+    async (role, from, to) => {
+      mockFetch(asRole(role));
+      const user = userEvent.setup();
+      const router = renderApp(from);
+      const footer = await screen.findByRole('link', { name: 'Test, open profile' });
+      expect(footer).toHaveAttribute('href', to);
+      await user.click(await screen.findByRole('button', { name: 'More' }));
+      const dialog = await screen.findByRole('dialog', { name: 'More' });
+      await user.click(within(dialog).getByRole('link', { name: 'Profile' }));
+      await waitFor(() => expect(router.state.location.pathname).toBe(to));
+      expect(await screen.findByRole('heading', { name: 'Profile' })).toBeInTheDocument();
+      expect(screen.getByText('test@boss.local')).toBeInTheDocument();
+    },
+  );
 });
 
 describe('login', () => {
   const session = (role: string, mustChangePassword = false) => ({
-    body: { user: { id: '9', firstName: 'Rahul', role }, mustChangePassword },
+    body: {
+      user: { id: '9', firstName: 'Rahul', email: 'rahul@boss.local', role },
+      mustChangePassword,
+    },
   });
 
   it('posts email and password and lands on the role home', async () => {
