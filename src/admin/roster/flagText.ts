@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import type { RosterFlag } from '@contract';
+import type { RosterFlag, RosterWeek } from '@contract';
 import { formatDay, formatHours } from '../../lib/dates';
 
 /** Plain-language text for a roster flag; `nameOf` resolves trainer ids to first names. */
@@ -27,3 +27,7 @@ export function useFlagText(nameOf: (trainerId: string) => string): (flag: Roste
     }
   };
 }
+
+/** The day a flag is about, so the phone day view can show it before focusing. */
+export const flagDate = (flag: RosterFlag, week: RosterWeek): string =>
+  'date' in flag ? flag.date : week.dates[0]!;

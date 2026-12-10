@@ -130,7 +130,7 @@ describe('A4 flags panel', () => {
     renderApp(`/admin/roster?week=${WEEK}`);
     const panel = await screen.findByRole('region', { name: 'Flags' });
     const buttons = within(panel).getAllByRole('button');
-    expect(buttons.map((b) => b.textContent?.replace(/^\S\s/, ''))).toEqual([
+    expect(buttons.map((b) => b.textContent?.trim())).toEqual([
       '8 Tue Morning: 3 needed / 2 on floor',
       'Amit is over 48 h (56 h)',
       'Amit has no weekly off',
@@ -151,5 +151,44 @@ describe('A4 flags panel', () => {
     });
     renderApp(`/admin/roster?week=${WEEK}`);
     expect(await screen.findByText('No flags this week.')).toBeInTheDocument();
+  });
+});
+
+describe('G3 summary and phone view', () => {
+  it('summarises the week from API fields only', async () => {
+    mockFetch({ ...asRole('owner'), ...roster });
+    renderApp(`/admin/roster?week=${WEEK}`);
+    const kpis = await screen.findByRole('region', { name: 'Week summary' });
+    expect(within(kpis).getByText('107 h')).toBeInTheDocument(); // 6420 min
+    expect(within(kpis).getByText('92.9%')).toBeInTheDocument(); // 13 of 14 cover cells not short
+    expect(within(kpis).getByText('3 needed / 2 on floor')).toBeInTheDocument();
+    expect(within(kpis).getByText('1 over 48 h')).toBeInTheDocument();
+  });
+
+  it('on a phone shows one day at a time with that day cover and trainers', async () => {
+    vi.stubGlobal('matchMedia', (q: string) => ({
+      matches: q.includes('max-width: 767px'),
+      addEventListener: () => {},
+      removeEventListener: () => {},
+    }));
+    mockFetch({ ...asRole('owner'), ...roster });
+    const user = userEvent.setup();
+    renderApp(`/admin/roster?week=${WEEK}`);
+    const grid = await screen.findByRole('group', { name: 'Pick a day' });
+    expect(document.querySelector('table')).toBeNull();
+    await user.click(within(grid).getByRole('button', { name: /Mon/ }));
+    expect(document.getElementById('cell-rahul-2026-12-07')).toHaveTextContent('Morning');
+    await user.click(within(grid).getByRole('button', { name: /Tue/ }));
+    expect(document.getElementById('cell-rahul-2026-12-08')).toHaveTextContent('Unassigned');
+    expect(document.getElementById('cover-2026-12-08-MORNING')).toHaveTextContent(
+      '3 needed / 2 on floor',
+    );
+    // A flag for another day selects that day before focusing the cell.
+    await user.click(within(grid).getByRole('button', { name: /Mon/ }));
+    await user.click(screen.getByRole('button', { name: /Rahul has no shift/ }));
+    await vi.waitFor(() => expect(document.getElementById('cell-rahul-2026-12-08')).toHaveFocus());
+    // Phone rows open the picker for the owner.
+    await user.click(screen.getByRole('button', { name: /Rahul, .*Unassigned/ }));
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
   });
 });

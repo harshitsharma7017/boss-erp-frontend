@@ -1,5 +1,8 @@
+import { CalendarCheck, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
-import { addDays, formatDay } from '../../lib/dates';
+import { Button, IconButton } from '../../components/ui/ui';
+import { addDays } from '../../lib/dates';
+import { weekRange } from './weekRange';
 import styles from './Roster.module.css';
 
 export function WeekSwitcher({
@@ -12,26 +15,24 @@ export function WeekSwitcher({
   const { t, i18n } = useTranslation();
   return (
     <div className={styles.switcher} role="group" aria-label={t('roster.title')}>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={() => onChange(addDays(weekStart, -7))}
-      >
-        {t('roster.prev')}
-      </button>
-      <button type="button" className={styles.button} onClick={() => onChange(null)}>
+      <div className={styles.range}>
+        <IconButton
+          icon={ChevronLeft}
+          label={t('roster.prev')}
+          onClick={() => onChange(addDays(weekStart, -7))}
+        />
+        <span className={`${styles.weekLabel} mono`} aria-live="polite">
+          {weekRange(weekStart, i18n.language)}
+        </span>
+        <IconButton
+          icon={ChevronRight}
+          label={t('roster.next')}
+          onClick={() => onChange(addDays(weekStart, 7))}
+        />
+      </div>
+      <Button icon={CalendarCheck} compact onClick={() => onChange(null)}>
         {t('roster.thisWeek')}
-      </button>
-      <button
-        type="button"
-        className={styles.button}
-        onClick={() => onChange(addDays(weekStart, 7))}
-      >
-        {t('roster.next')}
-      </button>
-      <span className={styles.weekLabel}>
-        {t('roster.week', { date: formatDay(weekStart, i18n.language, 'long') })}
-      </span>
+      </Button>
     </div>
   );
 }

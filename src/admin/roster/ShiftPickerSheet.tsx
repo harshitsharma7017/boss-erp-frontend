@@ -8,6 +8,7 @@ import {
   type UpsertRosterEntryRequest,
 } from '@contract';
 import { Sheet } from '../../components/Sheet';
+import { Button } from '../../components/ui/ui';
 import { TIME_OPTIONS, formatDay } from '../../lib/dates';
 import styles from './Roster.module.css';
 
@@ -113,21 +114,13 @@ function PickerForm({ target, onClose, onSave, onClear }: Props & { target: Pick
         ))}
       {code === 'CUSTOM' &&
         (segments.length < 2 ? (
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => setSegments((l) => [...l, { start: '17:00', end: '21:00' }])}
-          >
+          <Button onClick={() => setSegments((l) => [...l, { start: '17:00', end: '21:00' }])}>
             {t('roster.picker.addSegment')}
-          </button>
+          </Button>
         ) : (
-          <button
-            type="button"
-            className={styles.button}
-            onClick={() => setSegments((l) => l.slice(0, 1))}
-          >
+          <Button onClick={() => setSegments((l) => l.slice(0, 1))}>
             {t('roster.picker.removeSegment')}
-          </button>
+          </Button>
         ))}
 
       <label className={styles.noteField}>
@@ -142,17 +135,11 @@ function PickerForm({ target, onClose, onSave, onClear }: Props & { target: Pick
       </label>
 
       <div className={styles.actions}>
-        <button type="submit" className={styles.primary}>
+        <Button type="submit" variant="primary">
           {t('roster.picker.save')}
-        </button>
-        {entry && (
-          <button type="button" className={styles.button} onClick={() => onClear(target)}>
-            {t('roster.picker.clear')}
-          </button>
-        )}
-        <button type="button" className={styles.button} onClick={onClose}>
-          {t('roster.picker.cancel')}
-        </button>
+        </Button>
+        {entry && <Button onClick={() => onClear(target)}>{t('roster.picker.clear')}</Button>}
+        <Button onClick={onClose}>{t('roster.picker.cancel')}</Button>
       </div>
     </form>
   );

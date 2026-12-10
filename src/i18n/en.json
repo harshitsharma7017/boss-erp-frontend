@@ -119,7 +119,7 @@
     "CUSTOM": "Custom"
   },
   "roster": {
-    "title": "Roster",
+    "title": "Weekly Roster",
     "week": "Week of {{date}}",
     "prev": "Previous week",
     "thisWeek": "This week",
@@ -161,6 +161,24 @@
       "clear": "Clear day",
       "cancel": "Cancel",
       "error": "Could not save. Try again."
+    },
+    "subtitle": "Seven-day trainer schedule, shift cover and flags.",
+    "today": "Today",
+    "summary": "Week summary",
+    "legend": "Shift colours",
+    "clickToEdit": "Click any cell to edit the shift",
+    "pickDay": "Pick a day",
+    "hoursThisWeek": "{{hours}} h this week",
+    "kpi": {
+      "hours": "Total scheduled hours",
+      "trainers": "{{count}} trainers",
+      "coverage": "Cover this week",
+      "short": "{{count}} short",
+      "covered": "All covered",
+      "shortCover": "Short cover",
+      "noShort": "No short cover",
+      "flags": "Hours, rest and gap flags",
+      "over": "{{count}} over 48 h"
     }
   },
   "shiftSettings": {

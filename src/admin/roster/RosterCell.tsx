@@ -10,6 +10,7 @@ export interface RosterCellProps {
   date: string;
   entry: RosterEntryDto | undefined;
   busy?: boolean;
+  today?: boolean;
   /** Present only for the owner; admins get read-only cells. */
   onSelect?: (opener: HTMLButtonElement) => void;
 }
@@ -20,14 +21,15 @@ export function RosterCell({
   date,
   entry,
   busy,
+  today,
   onSelect,
 }: RosterCellProps) {
   const { i18n, t } = useTranslation();
   const label = <ShiftLabel code={entry?.shiftCode ?? null} segments={entry?.segments} />;
-  const className = `${styles.cell} ${entry ? '' : styles.gap}`;
+  const className = styles.cell;
   const id = `cell-${trainerId}-${date}`;
   return (
-    <td className={styles.td}>
+    <td className={`${styles.td} ${today ? styles.todayCol : ''}`}>
       {onSelect ? (
         <button
           type="button"

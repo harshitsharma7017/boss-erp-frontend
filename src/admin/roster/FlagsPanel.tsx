@@ -1,7 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import type { RosterFlag, RosterWeek } from '@contract';
+import { Card } from '../../components/ui/ui';
 import { FlagIcon } from './FlagIcon';
-import { useFlagText } from './flagText';
+import { flagDate, useFlagText } from './flagText';
 import styles from './Roster.module.css';
 
 function targetId(flag: RosterFlag, week: RosterWeek): string {
@@ -16,19 +17,31 @@ function targetId(flag: RosterFlag, week: RosterWeek): string {
 }
 
 /** A4: every flag the API returned, each one jumping to and focusing the cell it is about. */
-export function FlagsPanel({ week }: { week: RosterWeek }) {
+export function FlagsPanel({
+  week,
+  onBeforeJump,
+}: {
+  week: RosterWeek;
+  /** Phones show one day at a time: select that day first. */
+  onBeforeJump?: (date: string) => void;
+}) {
   const { t } = useTranslation();
   const text = useFlagText((id) => week.trainers.find((x) => x.trainerId === id)?.firstName ?? '');
 
   function jump(flag: RosterFlag) {
-    const el = document.getElementById(targetId(flag, week));
-    if (!el) return;
-    el.scrollIntoView?.({ block: 'center', inline: 'center' });
-    el.focus();
+    onBeforeJump?.(flagDate(flag, week));
+    const focus = () => {
+      const el = document.getElementById(targetId(flag, week));
+      if (!el) return;
+      el.scrollIntoView?.({ block: 'center', inline: 'center' });
+      el.focus();
+    };
+    if (onBeforeJump) setTimeout(focus, 0);
+    else focus();
   }
 
   return (
-    <section className={styles.flags} aria-labelledby="flags-title">
+    <Card as="section" className={styles.flags} aria-labelledby="flags-title">
       <h2 id="flags-title">{t('roster.flags.title')}</h2>
       {week.flags.length === 0 ? (
         <p className={styles.note}>{t('roster.flags.none')}</p>
@@ -43,6 +56,6 @@ export function FlagsPanel({ week }: { week: RosterWeek }) {
           ))}
         </ul>
       )}
-    </section>
+    </Card>
   );
 }

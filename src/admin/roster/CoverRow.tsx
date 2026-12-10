@@ -17,10 +17,12 @@ export function CoverRow({
   block,
   dates,
   cover,
+  today,
 }: {
   block: CoverBlock;
   dates: string[];
   cover: CoverCell[];
+  today?: string;
 }) {
   const { t } = useTranslation();
   return (
@@ -31,7 +33,12 @@ export function CoverRow({
       {dates.map((date) => {
         const cell = cover.find((c) => c.date === date && c.block === block);
         return (
-          <td key={date} id={`cover-${date}-${block}`} tabIndex={-1} className={styles.coverTd}>
+          <td
+            key={date}
+            id={`cover-${date}-${block}`}
+            tabIndex={-1}
+            className={`${styles.coverTd} ${date === today ? styles.todayCol : ''}`}
+          >
             {cell && <CoverPill cell={cell} />}
           </td>
         );

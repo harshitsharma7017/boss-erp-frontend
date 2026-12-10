@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { COVER_BLOCKS, type RosterWeek } from '@contract';
-import { formatDay } from '../../lib/dates';
+import { Avatar } from '../../components/ui/ui';
+import { formatDay, todayIst } from '../../lib/dates';
 import { CoverRow } from './CoverRow';
 import { HoursCell } from './HoursCell';
 import { RosterCell } from './RosterCell';
@@ -15,8 +16,9 @@ export interface GridProps {
 
 export function RosterGrid({ week, busyCells, onSelect }: GridProps) {
   const { t, i18n } = useTranslation();
+  const today = todayIst();
   return (
-    <div className={styles.scroll}>
+    <div className={styles.scroll} role="region" aria-label={t('roster.title')} tabIndex={0}>
       <table className={styles.grid}>
         <thead>
           <tr>
@@ -24,8 +26,9 @@ export function RosterGrid({ week, busyCells, onSelect }: GridProps) {
               {t('roster.trainer')}
             </th>
             {week.dates.map((d) => (
-              <th key={d} scope="col">
+              <th key={d} scope="col" className={d === today ? styles.todayHead : undefined}>
                 {formatDay(d, i18n.language)}
+                {d === today && ` • ${t('roster.today')}`}
               </th>
             ))}
             <th scope="col">{t('roster.hours')}</th>
@@ -35,7 +38,10 @@ export function RosterGrid({ week, busyCells, onSelect }: GridProps) {
           {week.trainers.map((tr) => (
             <tr key={tr.trainerId}>
               <th scope="row" className={styles.rowHead}>
-                {tr.firstName}
+                <span className={styles.person}>
+                  <Avatar name={tr.firstName} />
+                  {tr.firstName}
+                </span>
               </th>
               {week.dates.map((date) => (
                 <RosterCell
@@ -43,6 +49,7 @@ export function RosterGrid({ week, busyCells, onSelect }: GridProps) {
                   trainerId={tr.trainerId}
                   trainerName={tr.firstName}
                   date={date}
+                  today={date === today}
                   entry={week.entries.find((e) => e.trainerId === tr.trainerId && e.date === date)}
                   busy={busyCells?.has(`${tr.trainerId}:${date}`)}
                   onSelect={onSelect && ((opener) => onSelect(tr.trainerId, date, opener))}
@@ -58,7 +65,13 @@ export function RosterGrid({ week, busyCells, onSelect }: GridProps) {
         </tbody>
         <tfoot>
           {COVER_BLOCKS.map((block) => (
-            <CoverRow key={block} block={block} dates={week.dates} cover={week.cover} />
+            <CoverRow
+              key={block}
+              block={block}
+              dates={week.dates}
+              cover={week.cover}
+              today={today}
+            />
           ))}
         </tfoot>
       </table>
