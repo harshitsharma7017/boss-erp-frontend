@@ -87,6 +87,31 @@
     "statuses": {
       "active": "Active",
       "suspended": "Suspended"
+    },
+    "title": "Staff Directory",
+    "subtitle": "Accounts, today's shifts and attendance",
+    "search": "Search by name or email",
+    "add_trainer": "Add trainer",
+    "add_member": "Add member",
+    "add_admin": "Add admin",
+    "loadError": "Could not load users.",
+    "empty": "No users match.",
+    "filter": {
+      "role": "Filter by role",
+      "shift": "Filter by shift",
+      "status": "Filter by status",
+      "allRoles": "All roles",
+      "trainers": "Trainers",
+      "members": "Members",
+      "admins": "Admins",
+      "allShifts": "All shifts",
+      "allStatuses": "All statuses"
+    },
+    "col": {
+      "shift": "Today's shift",
+      "hours": "Weekly hours",
+      "attendance": "Attendance today",
+      "actions": "Actions"
     }
   },
   "shift": {

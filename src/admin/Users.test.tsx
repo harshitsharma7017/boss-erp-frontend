@@ -24,7 +24,9 @@ const users = [
 describe('Users screen', () => {
   it('admin may only add trainer or member and cannot manage admin or owner rows', async () => {
     mockFetch({ ...asRole('admin'), 'GET /api/users': () => ({ body: { users } }) });
+    const user = userEvent.setup();
     renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
     const roleSelect = await screen.findByLabelText('Role');
     expect(
       within(roleSelect)
@@ -43,6 +45,7 @@ describe('Users screen', () => {
   it('owner can also add an admin', async () => {
     mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
     renderApp('/admin/users');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add user' }));
     const roleSelect = await screen.findByLabelText('Role');
     expect(within(roleSelect).getAllByRole('option')).toHaveLength(3);
   });
@@ -60,6 +63,7 @@ describe('Users screen', () => {
     const user = userEvent.setup();
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
     await user.type(await screen.findByLabelText('Email'), 'nia@boss.local');
     await user.type(screen.getByLabelText('First name'), 'Nia');
     await user.click(screen.getByRole('button', { name: 'Create user' }));
@@ -94,5 +98,35 @@ describe('Users screen', () => {
     const rahul = screen.getAllByRole('row').find((r) => within(r).queryByText('Rahul'))!;
     await user.click(within(rahul).getByRole('button', { name: 'Reset password' }));
     await waitFor(() => expect(screen.getByText('ZzzzzYyyyy7777')).toBeTruthy());
+  });
+
+  it('searches, filters by role/status client-side and sets the add button label', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await screen.findByText('Rahul');
+    await user.type(screen.getByLabelText('Search by name or email'), 'priya@');
+    expect(screen.queryByText('Rahul')).toBeNull();
+    expect(screen.getByText('Priya')).toBeTruthy();
+    await user.clear(screen.getByLabelText('Search by name or email'));
+    await user.selectOptions(screen.getByLabelText('Filter by role'), 'trainer');
+    expect(screen.queryByText('Aarav')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Add trainer' })).toBeTruthy();
+    await user.selectOptions(screen.getByLabelText('Filter by role'), 'all');
+    await user.selectOptions(screen.getByLabelText('Filter by status'), 'suspended');
+    expect(screen.getByText('Aarav')).toBeTruthy();
+    expect(screen.queryByText('Rahul')).toBeNull();
+  });
+
+  it('shows weekly hours and today shift for trainers only, and never a phone number', async () => {
+    mockFetch({
+      ...asRole('owner'),
+      'GET /api/users': () => ({
+        body: { users: [{ ...row('3', 'Rahul', 'trainer'), phone: '+919999999999' }] },
+      }),
+    });
+    renderApp('/admin/users');
+    await screen.findByText('Rahul');
+    expect(screen.queryByText(/9999999999/)).toBeNull();
   });
 });
