@@ -1,0 +1,83 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0 var(--space-4);
+  min-height: var(--touch-target);
+  background: var(--color-surface);
+}
+
+.brand {
+  flex: 1;
+  font-weight: 700;
+}
+
+.bell,
+.signOut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  background: none;
+  border: 0;
+  color: var(--color-text);
+  cursor: pointer;
+  font-size: var(--text-14);
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-4);
+}
+
+.tabs {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-surface-2);
+}
+
+.tab {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  text-align: center;
+  text-decoration: none;
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+}
+
+.active {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.bell,
+.tab {
+  position: relative;
+}
+
+.badge {
+  display: inline-block;
+  min-width: 18px;
+  margin-left: var(--space-1);
+  padding: 0 5px;
+  border-radius: var(--radius-chip);
+  background: var(--color-primary);
+  color: #fff;
+  font-size: var(--text-12);
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}

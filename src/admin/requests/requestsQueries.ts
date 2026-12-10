@@ -11,11 +11,10 @@ import { rosterKey } from '../roster/rosterQueries';
 
 export const PENDING_KEY = ['requests', 'pending'] as const;
 
-export const usePendingRequests = (enabled = true) =>
+export const usePendingRequests = () =>
   useQuery({
     queryKey: PENDING_KEY,
     queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=pending'),
-    enabled,
   });
 
 /** The impact of approving, recomputed by the server against the current roster. */
@@ -47,27 +46,4 @@ export function useDecline() {
       api<{ request: RequestDto }>(`/requests/${id}/decline`, { method: 'POST', body }),
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['requests'] }),
   });
-}
-
-/** Decided requests (approved or declined), newest decision first. Only fetched when `enabled`. */
-export function useDecidedRequests(enabled: boolean) {
-  const approved = useQuery({
-    queryKey: ['requests', 'approved'],
-    queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=approved'),
-    enabled,
-  });
-  const declined = useQuery({
-    queryKey: ['requests', 'declined'],
-    queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=declined'),
-    enabled,
-  });
-  const requests = [...(approved.data?.requests ?? []), ...(declined.data?.requests ?? [])].sort(
-    (a, b) => (b.decidedAt ?? '').localeCompare(a.decidedAt ?? ''),
-  );
-  return {
-    requests,
-    isPending: enabled && (approved.isPending || declined.isPending),
-    isError: approved.isError || declined.isError,
-    refetch: () => Promise.all([approved.refetch(), declined.refetch()]),
-  };
 }

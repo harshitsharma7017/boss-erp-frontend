@@ -6,7 +6,6 @@ import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
 import { Loading } from '../components/Loading';
-import { AuthShell } from './AuthShell';
 import styles from './Login.module.css';
 
 /** Shown before anything else when staff issued a temporary password. */
@@ -42,7 +41,7 @@ export function ChangePassword() {
   }
 
   return (
-    <AuthShell>
+    <main className={styles.page}>
       <h1>{t('changePassword.title')}</h1>
       <p>{t('changePassword.intro')}</p>
       <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
@@ -88,6 +87,6 @@ export function ChangePassword() {
           {error}
         </p>
       )}
-    </AuthShell>
+    </main>
   );
 }

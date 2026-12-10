@@ -96,7 +96,7 @@ describe('A5 requests', () => {
       }),
     });
     renderApp('/admin/requests');
-    await userEvent.click(await screen.findByRole('button', { name: /Approve/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /Review/ }));
 
     const sheet = await screen.findByRole('dialog');
     const approve = within(sheet).getByRole('button', { name: 'Approve request' });
@@ -137,7 +137,7 @@ describe('A5 requests', () => {
       }),
     });
     renderApp('/admin/requests');
-    await userEvent.click(await screen.findByRole('button', { name: /Approve/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /Review/ }));
     const sheet = await screen.findByRole('dialog');
     expect(within(sheet).queryByLabelText('Swap with')).not.toBeInTheDocument();
     await within(sheet).findByText('What changes');
@@ -159,7 +159,7 @@ describe('A5 requests', () => {
     });
     renderApp('/admin/requests');
     expect(await screen.findByText(/with Rahul/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /Approve/ }));
+    await userEvent.click(screen.getByRole('button', { name: /Review/ }));
     const sheet = await screen.findByRole('dialog');
     await within(sheet).findByText('What changes');
     await userEvent.click(within(sheet).getByRole('button', { name: 'Approve request' }));
@@ -182,43 +182,6 @@ describe('A5 access', () => {
       [`GET /api/roster?week=${WEEK}`]: () => ({ body: rosterWeek() }),
     });
     const router = renderApp('/admin/requests');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
-  });
-});
-
-describe('Stitch requests table', () => {
-  it('shows the current shift from the roster and opens the preview from Reject too', async () => {
-    mockFetch({
-      ...base([request({ date: WEEK })]),
-      [`GET /api/roster?week=${WEEK}`]: () => ({ body: rosterWeek() }),
-      'GET /api/requests/r1/preview?swapWithId=': () => ({ body: impact() }),
-      'GET /api/requests/r1/preview': () => ({ body: impact() }),
-    });
-    renderApp('/admin/requests');
-    const row = (await screen.findByRole('rowheader', { name: /Neha/ })).closest('tr')!;
-    expect(within(row).getByText('Swap shift')).toBeInTheDocument();
-    expect(await within(row).findByText(/Morning 06:00–12:00/)).toBeInTheDocument();
-    expect(within(row).getByText(/Owner chooses partner/)).toBeInTheDocument();
-    await userEvent.click(within(row).getByRole('button', { name: /Reject/ }));
-    const sheet = await screen.findByRole('dialog');
-    expect(within(sheet).getByRole('button', { name: 'Decline request' })).toBeInTheDocument();
-    expect(within(sheet).getByRole('button', { name: 'Approve request' })).toBeInTheDocument();
-  });
-
-  it('lists decided requests on the Decided tab without actions', async () => {
-    mockFetch({
-      ...base([]),
-      'GET /api/requests?status=approved': () => ({
-        body: {
-          requests: [request({ status: 'approved', decidedAt: '2026-12-09T00:00:00.000Z' })],
-        },
-      }),
-      'GET /api/requests?status=declined': () => ({ body: { requests: [] } }),
-    });
-    renderApp('/admin/requests');
-    await userEvent.click(await screen.findByRole('tab', { name: 'Decided' }));
-    const row = (await screen.findByRole('rowheader', { name: /Neha/ })).closest('tr')!;
-    expect(within(row).getByText('Approved')).toBeInTheDocument();
-    expect(within(row).queryByRole('button')).not.toBeInTheDocument();
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/roster'));
   });
 });

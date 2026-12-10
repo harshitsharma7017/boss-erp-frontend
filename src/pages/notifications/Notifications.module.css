@@ -1,14 +1,13 @@
-.groups {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
-  gap: var(--gutter-lg);
-  align-items: start;
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--gutter-sm);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -18,71 +17,68 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--gutter-md);
+  gap: var(--space-3);
   width: 100%;
-  min-height: 48px;
-  padding: var(--gutter-md);
-  background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
+  min-height: var(--touch-target);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 0;
   border-left: 4px solid transparent;
-  border-radius: var(--radius-md);
-  color: var(--on-surface-variant);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
   font: inherit;
   text-align: start;
   cursor: pointer;
 }
 
-.item:hover {
-  background: var(--surface-container-high);
-}
-
 .unread {
-  border-left-color: var(--primary);
-  color: var(--on-surface);
-  font-weight: 600;
+  border-left-color: var(--color-primary);
+  color: var(--color-text);
+  font-weight: 700;
 }
 
 .dot {
   flex: none;
-  padding: 2px var(--gutter-sm);
-  border-radius: var(--radius-full);
-  background: color-mix(in srgb, var(--primary) 18%, transparent);
-  color: var(--primary);
-  font-size: var(--fs-label-md);
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-primary);
+  border-radius: var(--radius-chip);
+  color: var(--color-primary);
+  font-size: var(--text-12);
 }
 
 .optIn {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: var(--gutter-sm);
-  padding: var(--gutter-lg);
-  background: var(--surface-container-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-lg);
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
 }
 
-.optIn h2 {
-  font-size: var(--fs-title-lg);
-}
-
+.optIn h2,
 .optIn p {
-  color: var(--on-surface-variant);
+  margin: 0;
 }
 
-.primary {
-  min-height: 36px;
-  padding: 0 var(--gutter-lg);
+.primary,
+.secondary {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
   border: 0;
-  border-radius: var(--radius);
-  background: var(--primary);
-  color: var(--on-primary);
-  font-weight: 600;
+  border-radius: var(--radius-card);
+  font: inherit;
   cursor: pointer;
 }
 
-@media (pointer: coarse), (max-width: 767px) {
-  .primary {
-    min-height: 44px;
-  }
+.primary {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.secondary {
+  align-self: flex-start;
+  background: var(--color-surface-2);
+  color: var(--color-text);
 }

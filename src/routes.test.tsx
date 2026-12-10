@@ -7,9 +7,9 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('role landing pages', () => {
   it.each([
-    ['owner', '/admin/overview', 'Operations overview'],
-    ['admin', '/admin/overview', 'Operations overview'],
-    ['trainer', '/trainer/overview', 'Welcome back, Test'],
+    ['owner', '/admin/roster', 'Roster'],
+    ['admin', '/admin/roster', 'Roster'],
+    ['trainer', '/trainer/roster', 'My roster'],
     ['member', '/member/feed', 'Feed'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
@@ -40,79 +40,52 @@ describe('route guards', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
   });
 
-  it('owner sees all seven sidebar links', async () => {
-    mockFetch({
-      ...asRole('owner'),
-      'GET /api/requests?status=pending': () => ({ body: { requests: [] } }),
-    });
+  it('owner sees all six sidebar links; admin only the allowed ones (decision 5)', async () => {
+    mockFetch(asRole('owner'));
     renderApp('/admin/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
-    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
-      'Overview',
-      'Staff Management',
-      'Weekly Roster',
-      'Shift Management',
-      'Attendance',
-      'Swap & Day-off',
-      'Community',
-    ]);
+    expect(nav.querySelectorAll('a')).toHaveLength(6);
   });
 
   it('admin has no Requests or Shift settings and is redirected from them', async () => {
     mockFetch(asRole('admin'));
     const router = renderApp('/admin/shift-settings');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/roster'));
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     const labels = [...nav.querySelectorAll('a')].map((a) => a.textContent);
-    expect(labels).toEqual([
-      'Overview',
-      'Staff Management',
-      'Weekly Roster',
-      'Attendance',
-      'Community',
-    ]);
+    expect(labels).toEqual(['Roster', 'Attendance', 'Moderation', 'Users']);
   });
 });
 
-describe('sidebar navigation', () => {
-  it('trainer nav keeps Scan and adds Overview', async () => {
+describe('tab layouts', () => {
+  it('trainer has the five tabs', async () => {
     mockFetch(asRole('trainer'));
     renderApp('/trainer/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
-      'Overview',
-      'My Schedule',
-      'Swap & Day-off',
+      'My roster',
+      'Requests',
       'Scan',
       'Notifications',
       'Profile',
     ]);
   });
 
-  it('member nav has the community links and Notifications', async () => {
+  it('member has five tabs plus a header bell, with no Notifications tab', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
-      'Community Feed',
-      'Partner Matching',
-      'Joint Classes',
+      'Feed',
+      'Buddy',
+      'Book',
       'Saved',
-      'Notifications',
       'Profile',
     ]);
     expect(screen.getByRole('link', { name: 'Notifications' })).toHaveAttribute(
       'href',
       '/member/notifications',
     );
-  });
-
-  it('shows the signed-in user and no role switcher', async () => {
-    mockFetch(asRole('owner'));
-    renderApp('/admin/overview');
-    expect(await screen.findByText('Test')).toBeInTheDocument();
-    expect(screen.getAllByText('Owner').length).toBeGreaterThan(0);
-    expect(screen.queryByRole('tab', { name: 'Trainer' })).not.toBeInTheDocument();
   });
 });
 
@@ -134,7 +107,7 @@ describe('login', () => {
     await user.type(email, 'rahul@boss.local');
     await user.type(screen.getByLabelText('Password'), 'BossFitness#2026');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
-    await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/overview'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/roster'));
     const call = fetchMock.mock.calls.find(([u]) => String(u).endsWith('/auth/login'))!;
     expect(JSON.parse(String(call[1]!.body))).toEqual({
       email: 'rahul@boss.local',
@@ -208,7 +181,7 @@ describe('sign out', () => {
 });
 
 describe('unread badges', () => {
-  it('shows the unread count on the trainer nav item', async () => {
+  it('shows the unread count on the trainer tab and the member bell', async () => {
     mockFetch({
       ...asRole('trainer'),
       'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 3 } }),
@@ -219,7 +192,7 @@ describe('unread badges', () => {
     ).toBeInTheDocument();
   });
 
-  it('puts the count in the member nav label', async () => {
+  it('puts the count in the member bell label', async () => {
     mockFetch({
       ...asRole('member'),
       'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 2 } }),

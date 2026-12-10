@@ -4,9 +4,9 @@ export function homePathFor(role: Role): string {
   switch (role) {
     case 'owner':
     case 'admin':
-      return '/admin/overview';
+      return '/admin/roster';
     case 'trainer':
-      return '/trainer/overview';
+      return '/trainer/roster';
     case 'member':
       return '/member/feed';
   }

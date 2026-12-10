@@ -1,61 +1,45 @@
-/* Shift pill: tinted fill, 1 px border and name in the shift colour; the text label is always there. */
 .label {
-  --c: var(--shift-off);
-  --bg: var(--shift-off-bg);
-  display: flex;
+  display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  min-width: 0;
-  padding: 6px var(--gutter-sm);
-  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
-  border-radius: var(--radius-sm);
-  background: var(--bg);
+  padding-left: var(--space-2);
+  border-left: 4px solid var(--shift-off);
   line-height: 1.2;
 }
 
 .name {
-  font-size: var(--fs-label-md);
-  font-weight: 600;
-  color: var(--c);
+  font-size: var(--text-14);
+  font-weight: 700;
 }
 
 .times {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label-sm);
-  font-variant-numeric: tabular-nums;
-  color: var(--on-surface);
-  overflow-wrap: anywhere;
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
 }
 
 .MORNING {
-  --c: var(--shift-morning);
-  --bg: var(--shift-morning-bg);
+  border-left-color: var(--shift-morning);
 }
 
 .EVENING {
-  --c: var(--shift-evening);
-  --bg: var(--shift-evening-bg);
+  border-left-color: var(--shift-evening);
 }
 
 .SPLIT {
-  --c: var(--shift-split);
-  --bg: var(--shift-split-bg);
+  border-left-color: var(--shift-split);
 }
 
 .OFF {
-  --c: var(--on-surface-variant);
-  background: transparent;
-  border-color: var(--outline-variant);
+  border-left-color: var(--shift-off);
 }
 
 .CUSTOM {
-  --c: var(--secondary);
-  --bg: color-mix(in srgb, var(--secondary-container) 60%, transparent);
+  border-left-color: var(--color-accent);
 }
 
 .NONE {
-  --c: var(--error);
-  background: transparent;
-  border: 1px dashed var(--error);
+  border-left: 0;
+  padding-left: 0;
+  color: var(--color-text-muted);
 }

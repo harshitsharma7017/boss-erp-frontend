@@ -1,14 +1,13 @@
 .page {
   display: flex;
   flex-direction: column;
-  gap: var(--gutter-lg);
-  max-width: 720px;
+  gap: var(--space-3);
 }
 
 .days {
   display: flex;
   flex-direction: column;
-  gap: var(--gutter-sm);
+  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -16,35 +15,27 @@
 
 .day {
   display: grid;
-  grid-template-columns: 120px minmax(0, 1fr);
+  grid-template-columns: 88px 1fr;
   align-items: center;
-  gap: var(--gutter-xs) var(--gutter-md);
-  padding: var(--gutter-sm) var(--gutter-md);
-  background: var(--surface-container-low);
-  border: 1px solid var(--outline-variant);
-  border-radius: var(--radius-md);
-}
-
-.today {
-  border-color: var(--primary);
+  gap: var(--space-1) var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border-radius: var(--radius-card);
 }
 
 .date {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .note {
   grid-column: 2;
-  font-size: var(--fs-body-sm);
-  color: var(--on-surface-variant);
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
 }
 
 .total {
-  font-family: var(--font-headline);
-  font-size: var(--fs-title-lg);
-  font-weight: 600;
+  margin: 0;
+  font-size: var(--text-20);
+  font-weight: 700;
 }

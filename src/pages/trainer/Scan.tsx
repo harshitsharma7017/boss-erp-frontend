@@ -2,7 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { ScanResult } from '@contract';
-import { PageBody, PageHeader } from '../../components/ui/PageHeader';
 import { ApiError, api } from '../../lib/api';
 import { formatSegments } from '../../lib/dates';
 import { useOnline } from '../../lib/useOnline';
@@ -126,83 +125,79 @@ export function Scan() {
   const errorCode = scan.error instanceof ApiError ? scan.error.code : undefined;
 
   return (
-    <>
-      <PageHeader title={t('scan.title')} subtitle={t('scan.hint')} />
-      <PageBody>
-        <div className={styles.page}>
-          {!online && <p role="status">{t('scan.offline')}</p>}
+    <div className={styles.page}>
+      <h1>{t('scan.title')}</h1>
+      <p>{t('scan.hint')}</p>
 
-          <div className={styles.viewport} hidden={phase !== 'scanning'}>
-            <video ref={videoRef} className={styles.video} playsInline muted />
-            <p>{t('scan.scanning')}</p>
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={() => {
-                stopCamera();
-                setPhase('idle');
-              }}
-            >
-              {t('scan.stop')}
-            </button>
-          </div>
+      {!online && <p role="status">{t('scan.offline')}</p>}
 
-          {problem && (
-            <div role="alert" className={styles.problem}>
-              <strong>
-                {t(problem === 'denied' ? 'scan.camera.deniedTitle' : `scan.camera.${problem}`)}
-              </strong>
-              {problem === 'denied' && (
-                <p>
-                  {t(
-                    {
-                      ios: 'scan.camera.deniedIos',
-                      android: 'scan.camera.deniedAndroid',
-                      other: 'scan.camera.deniedOther',
-                    }[platform()],
-                  )}
-                </p>
+      <div className={styles.viewport} hidden={phase !== 'scanning'}>
+        <video ref={videoRef} className={styles.video} playsInline muted />
+        <p>{t('scan.scanning')}</p>
+        <button
+          type="button"
+          className={styles.secondary}
+          onClick={() => {
+            stopCamera();
+            setPhase('idle');
+          }}
+        >
+          {t('scan.stop')}
+        </button>
+      </div>
+
+      {problem && (
+        <div role="alert" className={styles.problem}>
+          <strong>
+            {t(problem === 'denied' ? 'scan.camera.deniedTitle' : `scan.camera.${problem}`)}
+          </strong>
+          {problem === 'denied' && (
+            <p>
+              {t(
+                {
+                  ios: 'scan.camera.deniedIos',
+                  android: 'scan.camera.deniedAndroid',
+                  other: 'scan.camera.deniedOther',
+                }[platform()],
               )}
-            </div>
-          )}
-
-          <div aria-live="polite" className={styles.live}>
-            {phase === 'submitting' && <p>{t('scan.submitting')}</p>}
-            {phase === 'result' && result && (
-              <div className={result.attendance.status === 'late' ? styles.late : styles.ok}>
-                <strong>
-                  {result.attendance.status === 'late'
-                    ? t('scan.late', { count: result.attendance.lateMinutes })
-                    : t('scan.onTime')}
-                </strong>
-                <span>
-                  {t('scan.shiftLine', {
-                    shift: t(`shift.${result.shiftCode}`),
-                    times: formatSegments([result.attendance]),
-                  })}
-                </span>
-                {result.alreadyRecorded && <span>{t('scan.already')}</span>}
-              </div>
-            )}
-            {phase === 'result' && scan.isError && (
-              <p className={styles.error}>
-                {t([`scan.errors.${errorCode}`, 'scan.errors.generic'])}
-              </p>
-            )}
-          </div>
-
-          {(phase === 'idle' || phase === 'result') && (
-            <button
-              type="button"
-              className={styles.primary}
-              onClick={() => void start()}
-              disabled={!online}
-            >
-              {phase === 'result' ? t('scan.again') : t('scan.start')}
-            </button>
+            </p>
           )}
         </div>
-      </PageBody>
-    </>
+      )}
+
+      <div aria-live="polite" className={styles.live}>
+        {phase === 'submitting' && <p>{t('scan.submitting')}</p>}
+        {phase === 'result' && result && (
+          <div className={result.attendance.status === 'late' ? styles.late : styles.ok}>
+            <strong>
+              {result.attendance.status === 'late'
+                ? t('scan.late', { count: result.attendance.lateMinutes })
+                : t('scan.onTime')}
+            </strong>
+            <span>
+              {t('scan.shiftLine', {
+                shift: t(`shift.${result.shiftCode}`),
+                times: formatSegments([result.attendance]),
+              })}
+            </span>
+            {result.alreadyRecorded && <span>{t('scan.already')}</span>}
+          </div>
+        )}
+        {phase === 'result' && scan.isError && (
+          <p className={styles.error}>{t([`scan.errors.${errorCode}`, 'scan.errors.generic'])}</p>
+        )}
+      </div>
+
+      {(phase === 'idle' || phase === 'result') && (
+        <button
+          type="button"
+          className={styles.primary}
+          onClick={() => void start()}
+          disabled={!online}
+        >
+          {phase === 'result' ? t('scan.again') : t('scan.start')}
+        </button>
+      )}
+    </div>
   );
 }

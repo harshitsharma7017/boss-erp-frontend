@@ -76,33 +76,19 @@ const handlers = (role: 'owner' | 'admin') => ({
 });
 
 describe('A6 attendance board', () => {
-  it('shows statuses as text for each segment, with scan time and variance (R-11, R-13)', async () => {
+  it('shows statuses as text for each segment, with scan time and minutes late (R-11, R-13)', async () => {
     mockFetch(handlers('owner'));
     renderApp('/admin/attendance');
     const neha = (await screen.findByRole('rowheader', { name: 'Neha' })).closest('tr')!;
     expect(within(neha).getByText('Late')).toBeInTheDocument();
-    expect(within(neha).getByText('06:08')).toBeInTheDocument();
-    // scannedAt minus the segment start, shown as display arithmetic
-    expect(within(neha).getByText('+8m')).toBeInTheDocument();
-    const amit = screen.getAllByRole('rowheader', { name: 'Amit' }).map((th) => th.closest('tr')!);
-    expect(within(amit[0]!).getByText('Not yet')).toBeInTheDocument();
-    expect(within(amit[1]!).getByText('On time')).toBeInTheDocument();
-    expect(within(amit[1]!).getByText('−5m')).toBeInTheDocument();
+    expect(within(neha).getByText(/Scanned 06:08, 8 min late/)).toBeInTheDocument();
+    const amit = screen.getByRole('rowheader', { name: 'Amit' }).closest('tr')!;
+    expect(within(amit).getByText('On time')).toBeInTheDocument();
+    expect(within(amit).getByText('Not yet')).toBeInTheDocument();
     const rahul = screen.getByRole('rowheader', { name: 'Rahul' }).closest('tr')!;
     expect(within(rahul).getByText('Missed')).toBeInTheDocument();
-    expect(within(rahul).getByText('Absent')).toBeInTheDocument();
     const vikram = screen.getByRole('rowheader', { name: 'Vikram' }).closest('tr')!;
     expect(within(vikram).getByText('No shift')).toBeInTheDocument();
-  });
-
-  it('draws one bar per segment with status text, and filters by trainer', async () => {
-    mockFetch(handlers('owner'));
-    renderApp('/admin/attendance');
-    await screen.findByRole('rowheader', { name: 'Neha' });
-    expect(screen.getAllByRole('img', { name: /Neha 06:00–12:00, Late/ })).toHaveLength(1);
-    expect(screen.getAllByRole('img', { name: /Rahul 06:00–12:00, Missed/ })).toHaveLength(1);
-    await userEvent.selectOptions(screen.getByLabelText('Trainer'), 'r');
-    expect(screen.queryByRole('rowheader', { name: 'Neha' })).not.toBeInTheDocument();
   });
 
   it('requests another day when the date changes', async () => {

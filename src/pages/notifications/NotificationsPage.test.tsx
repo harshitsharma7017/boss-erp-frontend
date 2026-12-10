@@ -88,17 +88,3 @@ describe('T5 notifications', () => {
     expect(await screen.findByText('No notifications yet.')).toBeInTheDocument();
   });
 });
-
-describe('notification center groups', () => {
-  it('groups by category with unread counts and only shows groups that have items', async () => {
-    mockFetch({ ...asRole('trainer'), ...list([shift, approved, declined], 2) });
-    renderApp('/trainer/notifications');
-    const shifts = await screen.findByRole('region', { name: 'Shift changes' });
-    expect(shifts).toHaveTextContent('1 unread');
-    const requests = screen.getByRole('region', { name: 'Requests' });
-    expect(requests).toHaveTextContent('1 unread');
-    expect(screen.queryByRole('region', { name: 'Partner matching' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('region', { name: 'Community' })).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Mark all read' })).toBeInTheDocument();
-  });
-});

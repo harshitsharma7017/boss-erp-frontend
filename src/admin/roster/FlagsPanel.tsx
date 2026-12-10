@@ -1,6 +1,5 @@
 import { useTranslation } from 'react-i18next';
 import type { RosterFlag, RosterWeek } from '@contract';
-import { Card, CardHeader } from '../../components/ui/Card';
 import { FlagIcon } from './FlagIcon';
 import { useFlagText } from './flagText';
 import styles from './Roster.module.css';
@@ -29,8 +28,8 @@ export function FlagsPanel({ week }: { week: RosterWeek }) {
   }
 
   return (
-    <Card aria-labelledby="flags-title">
-      <CardHeader headingId="flags-title" title={t('roster.flags.title')} />
+    <section className={styles.flags} aria-labelledby="flags-title">
+      <h2 id="flags-title">{t('roster.flags.title')}</h2>
       {week.flags.length === 0 ? (
         <p className={styles.note}>{t('roster.flags.none')}</p>
       ) : (
@@ -44,6 +43,6 @@ export function FlagsPanel({ week }: { week: RosterWeek }) {
           ))}
         </ul>
       )}
-    </Card>
+    </section>
   );
 }

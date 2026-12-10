@@ -60,39 +60,3 @@ export const formatTime = (iso: string, lang: string): string =>
     minute: '2-digit',
     hourCycle: 'h23',
   }).format(new Date(iso));
-
-/** Minutes since midnight in Asia/Kolkata (for "is this segment still running" display checks). */
-export function istMinutes(now: Date = new Date()): number {
-  const [h, m] = new Intl.DateTimeFormat('en-GB', {
-    timeZone: TZ,
-    hour: '2-digit',
-    minute: '2-digit',
-    hourCycle: 'h23',
-  })
-    .format(now)
-    .split(':')
-    .map(Number);
-  return h! * 60 + m!;
-}
-
-/** "HH:mm" to minutes since midnight. */
-export const hmToMinutes = (hm: string): number =>
-  Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5));
-
-/** Weekday only ("Mon") for day headers. */
-export const formatWeekday = (date: string, lang: string): string =>
-  new Intl.DateTimeFormat(lang, { timeZone: 'UTC', weekday: 'short' }).format(
-    new Date(`${date}T00:00:00Z`),
-  );
-
-/** "Dec 7 – Dec 13, 2026" */
-export function weekRange(weekStart: string, lang: string): string {
-  const fmt = (d: string, year: boolean) =>
-    new Intl.DateTimeFormat(lang, {
-      timeZone: 'UTC',
-      day: 'numeric',
-      month: 'short',
-      year: year ? 'numeric' : undefined,
-    }).format(new Date(`${d}T00:00:00Z`));
-  return `${fmt(weekStart, false)} – ${fmt(addDays(weekStart, 6), true)}`;
-}

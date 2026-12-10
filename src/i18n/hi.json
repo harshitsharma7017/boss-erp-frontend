@@ -30,17 +30,7 @@
     "feed": "फीड",
     "buddy": "बडी",
     "book": "बुक",
-    "saved": "सेव किए गए",
-    "overview": "ओवरव्यू",
-    "staff": "स्टाफ प्रबंधन",
-    "weeklyRoster": "साप्ताहिक रोस्टर",
-    "shiftManagement": "शिफ्ट प्रबंधन",
-    "swapDayOff": "अदला-बदली और छुट्टी",
-    "community": "कम्युनिटी",
-    "mySchedule": "मेरा शेड्यूल",
-    "communityFeed": "कम्युनिटी फ़ीड",
-    "partnerMatching": "पार्टनर मैचिंग",
-    "jointClasses": "संयुक्त क्लास"
+    "saved": "सेव किए गए"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -87,31 +77,6 @@
     "statuses": {
       "active": "सक्रिय",
       "suspended": "निलंबित"
-    },
-    "title": "स्टाफ़ डायरेक्टरी",
-    "subtitle": "खाते, आज की शिफ्ट और उपस्थिति",
-    "search": "नाम या ईमेल से खोजें",
-    "add_trainer": "ट्रेनर जोड़ें",
-    "add_member": "सदस्य जोड़ें",
-    "add_admin": "एडमिन जोड़ें",
-    "loadError": "उपयोगकर्ता लोड नहीं हो सके।",
-    "empty": "कोई उपयोगकर्ता नहीं मिला।",
-    "filter": {
-      "role": "भूमिका के अनुसार फ़िल्टर",
-      "shift": "शिफ्ट के अनुसार फ़िल्टर",
-      "status": "स्थिति के अनुसार फ़िल्टर",
-      "allRoles": "सभी भूमिकाएँ",
-      "trainers": "ट्रेनर",
-      "members": "सदस्य",
-      "admins": "एडमिन",
-      "allShifts": "सभी शिफ्ट",
-      "allStatuses": "सभी स्थितियाँ"
-    },
-    "col": {
-      "shift": "आज की शिफ्ट",
-      "hours": "साप्ताहिक घंटे",
-      "attendance": "आज की उपस्थिति",
-      "actions": "कार्रवाई"
     }
   },
   "shift": {
@@ -122,7 +87,7 @@
     "CUSTOM": "कस्टम"
   },
   "roster": {
-    "title": "साप्ताहिक रोस्टर",
+    "title": "रोस्टर",
     "week": "सप्ताह {{date}}",
     "prev": "पिछला सप्ताह",
     "thisWeek": "इस सप्ताह",
@@ -164,31 +129,6 @@
       "clear": "दिन खाली करें",
       "cancel": "रद्द करें",
       "error": "सेव नहीं हो सका। फिर कोशिश करें।"
-    },
-    "subtitle": "{{range}} · शिफ्ट शेड्यूलिंग और अनुपालन",
-    "assign": "+ असाइन करें",
-    "clickToEdit": "बदलने या दोबारा असाइन करने के लिए किसी शिफ्ट सेल पर क्लिक करें",
-    "legend": "शिफ्ट संकेत",
-    "badge": {
-      "over": ">48 घंटे सीमा",
-      "noOff": "छुट्टी नहीं"
-    },
-    "kpi": {
-      "total": "कुल निर्धारित",
-      "over": "48 घंटे से अधिक",
-      "noOff": "साप्ताहिक छुट्टी नहीं",
-      "missing": "कवरेज की कमी",
-      "trainers_one": "{{count}} ट्रेनर",
-      "trainers_other": "{{count}} ट्रेनर",
-      "blocks_one": "{{count}} ब्लॉक कम",
-      "blocks_other": "{{count}} ब्लॉक कम",
-      "none": "कोई नहीं"
-    },
-    "filter": {
-      "trainers": "ट्रेनर के अनुसार फ़िल्टर",
-      "shiftTypes": "शिफ्ट प्रकार के अनुसार फ़िल्टर",
-      "allTrainers": "सभी ट्रेनर",
-      "allShiftTypes": "सभी शिफ्ट प्रकार"
     }
   },
   "shiftSettings": {
@@ -280,12 +220,7 @@
         "request_date_passed": "वह दिन बीत चुका है। आप इसे केवल अस्वीकार कर सकते हैं।",
         "swap_partner_required": "चुनें कि किसके साथ बदलना है।",
         "generic": "फ़ैसला सहेजा नहीं जा सका। फिर कोशिश करें।"
-      },
-      "subtitle_one": "{{count}} मंज़ूरी लंबित · 48 घंटे का नियम और कवर सर्वर जाँचता है",
-      "subtitle_other": "{{count}} मंज़ूरियाँ लंबित · 48 घंटे का नियम और कवर सर्वर जाँचता है",
-      "reject": "अस्वीकार करें",
-      "decided": "तय हुए",
-      "noneDecided": "अभी कोई तय अनुरोध नहीं।"
+      }
     },
     "impact": {
       "title": "क्या बदलेगा",
@@ -302,13 +237,6 @@
         "EVENING": "शाम"
       },
       "floor": "फ़्लोर पर {{before}} से {{after}} (ज़रूरत {{required}})"
-    },
-    "table": {
-      "current": "वर्तमान शिफ्ट",
-      "requested": "माँगी गई शिफ्ट / तारीख",
-      "reason": "कारण",
-      "actions": "कार्रवाई",
-      "ownerChooses": "पार्टनर मालिक चुनेगा"
     }
   },
   "attendance": {
@@ -329,29 +257,6 @@
       "print": "प्रिंट",
       "close": "बंद करें",
       "loadError": "QR कोड लोड नहीं हो सका।"
-    },
-    "subtitle": "{{date}} · निर्धारित बनाम वास्तविक चेक-इन",
-    "kpi": {
-      "scheduled": "निर्धारित शिफ्ट",
-      "trainers_one": "{{count}} ट्रेनर",
-      "trainers_other": "{{count}} ट्रेनर",
-      "onTime": "समय पर उपस्थित",
-      "checkedIn_one": "{{count}} ने चेक-इन किया",
-      "checkedIn_other": "{{count}} ने चेक-इन किया",
-      "late": "देर से आए",
-      "missed": "छूटी शिफ्ट"
-    },
-    "timeline": {
-      "title": "निर्धारित बनाम वास्तविक टाइमलाइन",
-      "subtitle": "{{from}} – {{to}} फ़्लोर समय · मार्कर स्कैन का समय दिखाता है"
-    },
-    "table": {
-      "title": "चेक-इन",
-      "scheduled": "निर्धारित",
-      "actual": "वास्तविक चेक-इन",
-      "variance": "अंतर",
-      "status": "स्थिति",
-      "absent": "अनुपस्थित"
     }
   },
   "scan": {
@@ -402,17 +307,7 @@
     "request_declined": "{{day}} के लिए आपका {{type}} अनुरोध अस्वीकार हुआ।",
     "withNote": "नोट: {{note}}",
     "other": "आपके लिए एक नई सूचना है।",
-    "tabUnread": "{{label}}, {{count}} अपठित",
-    "subtitle": "आपकी शिफ्ट और अनुरोधों की जानकारी",
-    "groupUnread_one": "{{count}} अपठित",
-    "groupUnread_other": "{{count}} अपठित",
-    "groups": {
-      "shifts": "शिफ्ट में बदलाव",
-      "requests": "अनुरोध",
-      "matching": "पार्टनर मैचिंग",
-      "community": "कम्युनिटी",
-      "other": "अन्य"
-    }
+    "tabUnread": "{{label}}, {{count}} अपठित"
   },
   "push": {
     "title": "इस फ़ोन पर सूचनाएं",
@@ -426,120 +321,5 @@
   },
   "meta": {
     "hiReview": "अनुरोध, उपस्थिति, स्कैन, सूचना और पुश का हिंदी पाठ समीक्षा के लिए है; किसी हिंदी-भाषी से जँचवाएं।"
-  },
-  "theme": {
-    "toLight": "लाइट थीम पर जाएँ",
-    "toDark": "डार्क थीम पर जाएँ"
-  },
-  "placeholder": {
-    "title": "जल्द आ रहा है",
-    "body": "यह स्क्रीन आगे के रिलीज़ में आएगी।"
-  },
-  "shell": {
-    "menu": "मेन्यू",
-    "openMenu": "मेन्यू खोलें",
-    "closeMenu": "मेन्यू बंद करें",
-    "primaryNav": "मुख्य"
-  },
-  "overview": {
-    "title": "संचालन ओवरव्यू",
-    "subtitle": "{{date}} · फ़्लोर की लाइव स्थिति",
-    "assignShift": "शिफ्ट असाइन करें",
-    "loadError": "ओवरव्यू लोड नहीं हो सका।",
-    "assign": {
-      "continue": "शिफ्ट चुनें"
-    },
-    "kpi": {
-      "onFloor": "फ़्लोर पर ट्रेनर",
-      "activeRoster": "रोस्टर में {{count}} सक्रिय",
-      "attendance": "आज की उपस्थिति",
-      "lateMissed": "{{late}} देर से · {{missed}} छूटी",
-      "coverage": "साप्ताहिक कवरेज",
-      "shortBlocks_one": "{{count}} ब्लॉक कम",
-      "shortBlocks_other": "{{count}} ब्लॉक कम",
-      "allCovered": "सभी ब्लॉक कवर",
-      "pending": "लंबित अनुरोध",
-      "swapsDayOff": "{{swaps}} अदला-बदली · {{dayOff}} छुट्टी",
-      "flags": "इस सप्ताह के फ़्लैग",
-      "flagsHint": "साप्ताहिक रोस्टर से"
-    },
-    "coverage": {
-      "title": "साप्ताहिक स्टाफ़ कवरेज",
-      "subtitle": "फ़्लोर पर / ज़रूरी, हर कवर ब्लॉक के लिए",
-      "understaffedDays_one": "{{count}} दिन स्टाफ़ कम",
-      "understaffedDays_other": "{{count}} दिन स्टाफ़ कम",
-      "understaffed": "स्टाफ़ कम",
-      "today": "आज",
-      "covered": "कवर",
-      "short": "कम"
-    },
-    "availability": {
-      "title": "स्टाफ़ उपलब्धता",
-      "subtitle": "चेक-इन से आज की फ़्लोर उपस्थिति",
-      "onFloor": "फ़्लोर पर",
-      "upcoming": "आने वाले",
-      "unavailable": "अनुपलब्ध",
-      "empty": "इस सूची में अभी कोई नहीं।",
-      "badge": {
-        "onFloor": "फ़्लोर पर",
-        "late": "देर से · {{count}} मिनट",
-        "notYet": "अभी नहीं",
-        "missed": "छूटी",
-        "done": "पूरी",
-        "off": "छुट्टी"
-      }
-    },
-    "attention": {
-      "title": "ध्यान देने योग्य",
-      "subtitle": "वे अपवाद और मंज़ूरियाँ जिन पर आपकी ज़रूरत है",
-      "none": "किसी चीज़ पर ध्यान देने की ज़रूरत नहीं।",
-      "missed": "छूटी हुई शिफ्ट",
-      "missedMeta": "{{name}} · {{time}}",
-      "late": "देर से आगमन",
-      "lateMeta": "{{name}} · आज {{count}} मिनट देर",
-      "critical": "गंभीर",
-      "openAttendance": "उपस्थिति खोलें",
-      "openRoster": "रोस्टर में खोलें",
-      "shortCover": "कवर की कमी",
-      "over48": "साप्ताहिक घंटों की सीमा पार",
-      "noWeeklyOff": "साप्ताहिक छुट्टी नहीं",
-      "gap": "बिना शिफ्ट का दिन",
-      "swap": "शिफ्ट अदला-बदली अनुरोध",
-      "dayOff": "छुट्टी का अनुरोध",
-      "requestMeta": "{{name}} · {{day}}",
-      "review": "अनुरोध देखें",
-      "badge": {
-        "shortCover": "स्टाफ़ कम",
-        "over48": "> 48 घंटे",
-        "noWeeklyOff": "नीति",
-        "gap": "खाली"
-      },
-      "showAll": "सभी दिखाएँ ({{count}})",
-      "showLess": "कम दिखाएँ"
-    }
-  },
-  "trainerHome": {
-    "welcome": "वापसी पर स्वागत, {{name}}",
-    "request": "अदला-बदली / छुट्टी माँगें",
-    "loadError": "आपका ओवरव्यू लोड नहीं हो सका।",
-    "noShift": "शिफ्ट नहीं",
-    "checkedIn": "{{time}} बजे चेक-इन",
-    "notCheckedIn": "अभी चेक-इन नहीं",
-    "shiftsThisWeek_one": "इस सप्ताह {{count}} शिफ्ट",
-    "shiftsThisWeek_other": "इस सप्ताह {{count}} शिफ्ट",
-    "shifts_one": "{{count}} शिफ्ट",
-    "shifts_other": "{{count}} शिफ्ट",
-    "afterToday": "आज के बाद बची शिफ्ट",
-    "today": "आज",
-    "week": "मेरा साप्ताहिक शेड्यूल",
-    "history": "मेरे अनुरोधों का इतिहास",
-    "notifications": "सूचनाएँ",
-    "viewAll": "सभी देखें",
-    "kpi": {
-      "today": "आज की शिफ्ट",
-      "hours": "कुल साप्ताहिक घंटे",
-      "remaining": "बची हुई शिफ्ट",
-      "attendance": "उपस्थिति की स्थिति"
-    }
   }
 }

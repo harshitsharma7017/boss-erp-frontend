@@ -1,5 +1,6 @@
-import { Skeleton } from './ui/Skeleton';
+import { useTranslation } from 'react-i18next';
 
 export function Loading() {
-  return <Skeleton />;
+  const { t } = useTranslation();
+  return <p role="status">{t('app.loading')}</p>;
 }

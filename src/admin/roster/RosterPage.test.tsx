@@ -12,10 +12,10 @@ describe('A2 roster grid', () => {
   it('shows hours with danger, near-limit and cover text from the API', async () => {
     mockFetch({ ...asRole('owner'), ...roster });
     renderApp(`/admin/roster?week=${WEEK}`);
-    const amit = (await screen.findByRole('rowheader', { name: /^Amit/ })).closest('tr')!;
+    const amit = (await screen.findByRole('rowheader', { name: 'Amit' })).closest('tr')!;
     expect(within(amit).getByText(/56 h/)).toBeInTheDocument();
     expect(within(amit).getByText('Over 48 h')).toBeInTheDocument();
-    const neha = screen.getByRole('rowheader', { name: /^Neha/ }).closest('tr')!;
+    const neha = screen.getByRole('rowheader', { name: 'Neha' }).closest('tr')!;
     expect(within(neha).getByText('near 48 h')).toBeInTheDocument();
     const short = document.getElementById('cover-2026-12-08-MORNING')!;
     expect(short).toHaveTextContent('3 needed / 2 on floor');
@@ -27,7 +27,7 @@ describe('A2 roster grid', () => {
   it('shows a gap as Unassigned with a text label', async () => {
     mockFetch({ ...asRole('owner'), ...roster });
     renderApp(`/admin/roster?week=${WEEK}`);
-    await screen.findByRole('rowheader', { name: /^Rahul/ });
+    await screen.findByRole('rowheader', { name: 'Rahul' });
     const gap = document.getElementById('cell-rahul-2026-12-08')!;
     expect(gap).toHaveTextContent('Unassigned');
     expect(document.getElementById('cell-amit-2026-12-07')).toHaveTextContent('Split');
@@ -36,7 +36,7 @@ describe('A2 roster grid', () => {
   it('admin sees the grid read-only', async () => {
     mockFetch({ ...asRole('admin'), ...roster });
     renderApp(`/admin/roster?week=${WEEK}`);
-    await screen.findByRole('rowheader', { name: /^Amit/ });
+    await screen.findByRole('rowheader', { name: 'Amit' });
     expect(document.querySelectorAll('td button')).toHaveLength(0);
     expect(screen.getByText(/View only/)).toBeInTheDocument();
   });
@@ -118,7 +118,7 @@ describe('A3 shift picker', () => {
   it('admin cannot open the picker', async () => {
     mockFetch({ ...asRole('admin'), ...roster });
     renderApp(`/admin/roster?week=${WEEK}`);
-    await screen.findByRole('rowheader', { name: /^Amit/ });
+    await screen.findByRole('rowheader', { name: 'Amit' });
     expect(screen.queryByRole('button', { name: /Rahul, / })).toBeNull();
   });
 });
@@ -130,7 +130,7 @@ describe('A4 flags panel', () => {
     renderApp(`/admin/roster?week=${WEEK}`);
     const panel = await screen.findByRole('region', { name: 'Flags' });
     const buttons = within(panel).getAllByRole('button');
-    expect(buttons.map((b) => b.textContent?.trim())).toEqual([
+    expect(buttons.map((b) => b.textContent?.replace(/^\S\s/, ''))).toEqual([
       '8 Tue Morning: 3 needed / 2 on floor',
       'Amit is over 48 h (56 h)',
       'Amit has no weekly off',
@@ -151,58 +151,5 @@ describe('A4 flags panel', () => {
     });
     renderApp(`/admin/roster?week=${WEEK}`);
     expect(await screen.findByText('No flags this week.')).toBeInTheDocument();
-  });
-});
-
-describe('Stitch roster extras', () => {
-  const types = {
-    'GET /api/shift-types': () => ({
-      body: {
-        shiftTypes: [
-          {
-            id: '1',
-            code: 'MORNING',
-            name: 'Morning',
-            segments: [{ start: '06:00', end: '12:00' }],
-            active: true,
-          },
-          { id: '2', code: 'OFF', name: 'Off', segments: [], active: true },
-        ],
-      },
-    }),
-  };
-
-  it('shows KPIs counted from API fields, inline trainer badges and the real legend times', async () => {
-    mockFetch({ ...asRole('owner'), ...roster, ...types });
-    renderApp(`/admin/roster?week=${WEEK}`);
-    expect(await screen.findByText('Total scheduled')).toBeInTheDocument();
-    expect(screen.getByText('107 h')).toBeInTheDocument(); // 3360 + 2700 + 360 minutes = 107 h, summed for display
-    expect(screen.getByText('1 block short')).toBeInTheDocument();
-    const amit = screen.getByRole('rowheader', { name: /^Amit/ });
-    expect(within(amit).getByText('>48h cap')).toBeInTheDocument();
-    expect(within(amit).getByText('No day off')).toBeInTheDocument();
-    expect(await screen.findByText('(06:00–12:00)')).toBeInTheDocument();
-    expect(screen.getAllByText('+ Assign').length).toBeGreaterThan(0);
-  });
-
-  it('filters by trainer and by shift type on the client', async () => {
-    mockFetch({ ...asRole('owner'), ...roster });
-    const user = userEvent.setup();
-    renderApp(`/admin/roster?week=${WEEK}`);
-    await screen.findByRole('rowheader', { name: /^Amit/ });
-    await user.selectOptions(screen.getByLabelText('Filter by trainer'), 'neha');
-    expect(screen.queryByRole('rowheader', { name: /^Amit/ })).not.toBeInTheDocument();
-    expect(screen.getByRole('rowheader', { name: /^Neha/ })).toBeInTheDocument();
-    await user.selectOptions(screen.getByLabelText('Filter by trainer'), 'all');
-    await user.selectOptions(screen.getByLabelText('Filter by shift type'), 'SPLIT');
-    expect(screen.getByRole('rowheader', { name: /^Amit/ })).toBeInTheDocument();
-    expect(screen.queryByRole('rowheader', { name: /^Neha/ })).not.toBeInTheDocument();
-  });
-
-  it('focuses the cover row named by the focus link from the Overview', async () => {
-    mockFetch({ ...asRole('admin'), ...roster });
-    renderApp(`/admin/roster?week=${WEEK}&focus=cover-2026-12-08-MORNING`);
-    await screen.findByRole('rowheader', { name: /^Amit/ });
-    await waitFor(() => expect(document.getElementById('cover-2026-12-08-MORNING')).toHaveFocus());
   });
 });

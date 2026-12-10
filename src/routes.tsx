@@ -2,13 +2,12 @@ import { Outlet, type RouteObject } from 'react-router';
 import { Placeholder } from './components/Placeholder';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
-import { AppShell } from './layouts/AppShell';
+import { MemberLayout, TrainerLayout } from './layouts/RoleLayouts';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { NewRequest } from './pages/trainer/requests/NewRequest';
 import { RequestsTab } from './pages/trainer/requests/RequestsTab';
-import { TrainerOverview } from './pages/trainer/overview/TrainerOverview';
 import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
 
@@ -34,11 +33,10 @@ export const routes: RouteObject[] = [
     path: '/trainer',
     element: (
       <RequireRole roles={['trainer']}>
-        <AppShell />
+        <TrainerLayout />
       </RequireRole>
     ),
     children: [
-      { path: 'overview', element: <TrainerOverview /> },
       { path: 'roster', element: <MyRoster /> },
       { path: 'requests', element: <RequestsTab /> },
       { path: 'requests/new', element: <NewRequest /> },
@@ -51,7 +49,7 @@ export const routes: RouteObject[] = [
     path: '/member',
     element: (
       <RequireRole roles={['member']}>
-        <AppShell />
+        <MemberLayout />
       </RequireRole>
     ),
     children: [
