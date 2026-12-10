@@ -312,7 +312,8 @@
       },
       "floor": "फ़्लोर पर {{before}} से {{after}} (ज़रूरत {{required}})"
     },
-    "requestedOn": "{{date}} को अनुरोध किया"
+    "requestedOn": "{{date}} को अनुरोध किया",
+    "newHint": "स्वैप या छुट्टी मांगें। निर्णय मालिक का होगा।"
   },
   "attendance": {
     "title": "उपस्थिति",
@@ -388,7 +389,8 @@
     "request_declined": "{{day}} के लिए आपका {{type}} अनुरोध अस्वीकार हुआ।",
     "withNote": "नोट: {{note}}",
     "other": "आपके लिए एक नई सूचना है।",
-    "tabUnread": "{{label}}, {{count}} अपठित"
+    "tabUnread": "{{label}}, {{count}} अपठित",
+    "subtitle": "शिफ्ट बदलाव और अनुरोध निर्णय"
   },
   "push": {
     "title": "इस फ़ोन पर सूचनाएं",
@@ -445,5 +447,21 @@
     "approvalsSub": "हाल के शिफ्ट स्वैप और छुट्टी अनुरोध",
     "viewAll": "सभी देखें ({{count}})",
     "moreAlerts": "रोस्टर में +{{count}} और"
+  },
+  "trainer": {
+    "title": "ट्रेनर पोर्टल",
+    "subtitle": "{{name}}: आज की शिफ्ट, चेक-इन और साप्ताहिक घंटे",
+    "requestSwap": "स्वैप का अनुरोध",
+    "summary": "आपका सप्ताह एक नज़र में",
+    "todayShift": "आज की शिफ्ट",
+    "noShift": "आज कोई शिफ्ट नहीं",
+    "checkedInAt": "{{time}} पर चेक-इन",
+    "weeklyHours": "साप्ताहिक घंटे",
+    "pendingRequests": "लंबित अनुरोध",
+    "viewRequests": "अनुरोध देखें",
+    "upcoming": "इस सप्ताह के बाकी दिन",
+    "noUpcoming": "इस सप्ताह कोई और दिन नहीं।",
+    "shiftsScheduled_one": "{{count}} शिफ्ट निर्धारित",
+    "shiftsScheduled_other": "{{count}} शिफ्ट निर्धारित"
   }
 }

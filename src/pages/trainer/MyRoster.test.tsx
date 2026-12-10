@@ -25,7 +25,7 @@ describe('T1 My roster', () => {
     expect(within(list).getAllByRole('listitem')).toHaveLength(7);
     expect(within(list).getByText('Open the gym')).toBeInTheDocument();
     expect(within(list).getByText('Unassigned')).toBeInTheDocument();
-    expect(screen.getByText(/Total this week: 36.5 h/)).toBeInTheDocument();
+    expect(screen.getByText(/Total this week/)).toHaveTextContent('Total this week: 36.5 h');
     expect(screen.queryByText(/over 48|no weekly off|Short/i)).toBeNull();
   });
 });

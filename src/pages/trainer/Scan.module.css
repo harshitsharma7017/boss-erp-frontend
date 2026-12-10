@@ -1,13 +1,3 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
-.page p {
-  margin: 0;
-}
-
 .viewport {
   display: flex;
   flex-direction: column;
@@ -37,59 +27,37 @@
   flex-direction: column;
   gap: var(--space-1);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-left: 4px solid currentColor;
   border-radius: var(--radius-card);
 }
 
 .ok {
-  color: var(--color-success);
+  color: var(--success-text);
 }
 
 .late {
-  color: var(--color-warning);
+  color: var(--warning-text);
 }
 
 .ok span,
 .late span {
-  color: var(--color-text);
+  color: var(--text);
 }
 
 .problem {
-  color: var(--color-danger);
+  color: var(--critical-text);
 }
 
 .problem p {
-  color: var(--color-text);
+  color: var(--text);
 }
 
 .error {
-  color: var(--color-danger);
+  color: var(--critical-text);
 }
 
-.primary,
-.secondary {
+.start {
   align-self: flex-start;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  font: inherit;
-  cursor: pointer;
-}
-
-.primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
-}
-
-.secondary {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-.primary:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
 }

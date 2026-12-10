@@ -10,6 +10,7 @@ import { NewRequest } from './pages/trainer/requests/NewRequest';
 import { RequestsTab } from './pages/trainer/requests/RequestsTab';
 import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
+import { TrainerOverview } from './pages/trainer/Overview';
 
 const page = (path: string, titleKey: string): RouteObject => ({
   path,
@@ -37,6 +38,7 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
+      { path: 'overview', element: <TrainerOverview /> },
       { path: 'roster', element: <MyRoster /> },
       { path: 'requests', element: <RequestsTab /> },
       { path: 'requests/new', element: <NewRequest /> },

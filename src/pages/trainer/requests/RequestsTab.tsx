@@ -1,7 +1,9 @@
-import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Loading } from '../../../components/Loading';
+import { ArrowLeftRight, Plus } from 'lucide-react';
 import { StatusBadge } from '../../../components/StatusBadge';
+import { Page } from '../../../components/ui/Page';
+import { Badge, Button, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
 import { formatDay } from '../../../lib/dates';
 import styles from './Requests.module.css';
 import { useCancelRequest, useMyRequests } from './requestsQueries';
@@ -12,17 +14,26 @@ export function RequestsTab() {
   const query = useMyRequests();
   const cancel = useCancelRequest();
   return (
-    <div className={styles.page}>
-      <h1>{t('nav.requests')}</h1>
-      <Link to="/trainer/requests/new" className={styles.primary}>
-        {t('requests.new')}
-      </Link>
+    <Page
+      icon={ArrowLeftRight}
+      title={t('nav.requests')}
+      subtitle={t('requests.mine')}
+      actions={
+        <LinkButton to="/trainer/requests/new" variant="primary" icon={Plus} compact>
+          {t('requests.new')}
+        </LinkButton>
+      }
+    >
       {query.isPending && <Loading />}
       {query.isError && <p role="alert">{t('requests.loadError')}</p>}
-      {query.data && query.data.requests.length === 0 && <p>{t('requests.empty')}</p>}
+      {query.data && query.data.requests.length === 0 && (
+        <Card>
+          <EmptyState icon={ArrowLeftRight} title={t('requests.empty')} />
+        </Card>
+      )}
       <ul className={styles.list}>
         {query.data?.requests.map((r) => (
-          <li key={r.id} className={styles.card}>
+          <Card as="li" key={r.id} className={styles.card}>
             <div className={styles.row}>
               <strong>
                 {t('requests.forDay', {
@@ -32,7 +43,9 @@ export function RequestsTab() {
               </strong>
               <StatusBadge status={r.status} />
             </div>
-            {r.swapWithName && <span>{t('requests.swapWith', { name: r.swapWithName })}</span>}
+            {r.swapWithName && (
+              <Badge tone="info">{t('requests.swapWith', { name: r.swapWithName })}</Badge>
+            )}
             <span className={styles.muted}>{r.reason}</span>
             {r.decisionNote && (
               <span className={styles.muted}>
@@ -40,18 +53,18 @@ export function RequestsTab() {
               </span>
             )}
             {r.status === 'pending' && (
-              <button
-                type="button"
-                className={styles.secondary}
+              <Button
+                size="sm"
+                className={styles.cancel}
                 onClick={() => cancel.mutate(r.id)}
                 disabled={cancel.isPending}
               >
                 {t('requests.cancel')}
-              </button>
+              </Button>
             )}
-          </li>
+          </Card>
         ))}
       </ul>
-    </div>
+    </Page>
   );
 }

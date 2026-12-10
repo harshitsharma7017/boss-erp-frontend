@@ -2,6 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { REQUEST_TYPES, type RequestType } from '@contract';
+import { Plus } from 'lucide-react';
+import { Page } from '../../../components/ui/Page';
+import { Button, Card } from '../../../components/ui/ui';
 import { ApiError } from '../../../lib/api';
 import { addDays, todayIst } from '../../../lib/dates';
 import styles from './Requests.module.css';
@@ -36,77 +39,81 @@ export function NewRequest() {
   const errorKey = code && `requests.errors.${code}`;
 
   return (
-    <form className={styles.page} onSubmit={submit}>
-      <h1>{t('requests.new')}</h1>
-      <fieldset className={styles.fieldset}>
-        <legend>{t('requests.type')}</legend>
-        {REQUEST_TYPES.map((value) => (
-          <label key={value} className={styles.choice}>
-            <input
-              type="radio"
-              name="type"
-              value={value}
-              checked={type === value}
-              onChange={() => setType(value)}
-            />
-            {t(`requests.types.${value}`)}
-          </label>
-        ))}
-      </fieldset>
-      <label className={styles.field}>
-        {t('requests.date')}
-        <input
-          type="date"
-          required
-          min={today}
-          max={addDays(today, 90)}
-          value={date}
-          onChange={(e) => setDate(e.target.value)}
-          className={styles.input}
-        />
-      </label>
-      {type === 'swap' && (
-        <label className={styles.field}>
-          {t('requests.partner')}
-          <select
-            value={partner}
-            onChange={(e) => setPartner(e.target.value)}
-            className={styles.input}
-          >
-            <option value="">{t('requests.partnerAny')}</option>
-            {partners.data?.trainers.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.firstName}
-              </option>
+    <Page icon={Plus} title={t('requests.new')} subtitle={t('requests.newHint')}>
+      <Card pad>
+        <form className={styles.form} onSubmit={submit}>
+          <fieldset className={styles.fieldset}>
+            <legend>{t('requests.type')}</legend>
+            {REQUEST_TYPES.map((value) => (
+              <label key={value} className={styles.choice}>
+                <input
+                  type="radio"
+                  name="type"
+                  value={value}
+                  checked={type === value}
+                  onChange={() => setType(value)}
+                />
+                {t(`requests.types.${value}`)}
+              </label>
             ))}
-          </select>
-        </label>
-      )}
-      <label className={styles.field}>
-        {t('requests.reason')}
-        <textarea
-          required
-          maxLength={280}
-          rows={4}
-          value={reason}
-          onChange={(e) => setReason(e.target.value)}
-          className={styles.input}
-        />
-      </label>
-      {create.isError && (
-        <p role="alert">
-          {errorKey && code !== 'validation_error'
-            ? t([errorKey, 'requests.errors.generic'])
-            : t('requests.errors.generic')}
-        </p>
-      )}
-      <button
-        type="submit"
-        className={styles.primary}
-        disabled={create.isPending || !reason.trim()}
-      >
-        {t('requests.submit')}
-      </button>
-    </form>
+          </fieldset>
+          <label className={styles.field}>
+            {t('requests.date')}
+            <input
+              type="date"
+              required
+              min={today}
+              max={addDays(today, 90)}
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+              className={styles.input}
+            />
+          </label>
+          {type === 'swap' && (
+            <label className={styles.field}>
+              {t('requests.partner')}
+              <select
+                value={partner}
+                onChange={(e) => setPartner(e.target.value)}
+                className={styles.input}
+              >
+                <option value="">{t('requests.partnerAny')}</option>
+                {partners.data?.trainers.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.firstName}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
+          <label className={styles.field}>
+            {t('requests.reason')}
+            <textarea
+              required
+              maxLength={280}
+              rows={4}
+              value={reason}
+              onChange={(e) => setReason(e.target.value)}
+              className={styles.input}
+            />
+          </label>
+          {create.isError && (
+            <p role="alert">
+              {errorKey && code !== 'validation_error'
+                ? t([errorKey, 'requests.errors.generic'])
+                : t('requests.errors.generic')}
+            </p>
+          )}
+          <Button
+            type="submit"
+            variant="primary"
+            className={styles.submit}
+            disabled={create.isPending || !reason.trim()}
+          >
+            {t('requests.submit')}
+          </Button>
+        </form>
+      </Card>
+    </Page>
   );
 }

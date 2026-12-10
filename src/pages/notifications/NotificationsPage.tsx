@@ -1,7 +1,10 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { NotificationDto, NotificationsResponse } from '@contract';
+import { Bell, CalendarClock, ArrowLeftRight } from 'lucide-react';
 import { Loading } from '../../components/Loading';
+import { Page } from '../../components/ui/Page';
+import { Button, Card, EmptyState } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { formatDay, formatSegments } from '../../lib/dates';
 import { UNREAD_KEY } from '../../lib/notifications';
@@ -66,50 +69,60 @@ export function NotificationsPage() {
   const unread = query.data?.pages[0]?.unreadCount ?? 0;
 
   return (
-    <div className={styles.page}>
-      <h1>{t('notifications.title')}</h1>
+    <Page
+      icon={Bell}
+      title={t('notifications.title')}
+      subtitle={t('notifications.subtitle')}
+      actions={
+        unread > 0 && (
+          <Button onClick={() => markAll.mutate()} disabled={markAll.isPending}>
+            {t('notifications.markAllRead')}
+          </Button>
+        )
+      }
+    >
       <PushOptIn />
       {query.isPending && <Loading />}
       {query.isError && <p role="alert">{t('notifications.loadError')}</p>}
       {query.data && (
         <>
-          {unread > 0 && (
-            <button
-              type="button"
-              className={styles.secondary}
-              onClick={() => markAll.mutate()}
-              disabled={markAll.isPending}
-            >
-              {t('notifications.markAllRead')}
-            </button>
+          {items.length === 0 && (
+            <Card>
+              <EmptyState icon={Bell} title={t('notifications.empty')} />
+            </Card>
           )}
-          {items.length === 0 && <p>{t('notifications.empty')}</p>}
           <ul className={styles.list}>
-            {items.map((n) => (
-              <li key={n.id}>
-                <button
-                  type="button"
-                  className={`${styles.item} ${n.readAt ? '' : styles.unread}`}
-                  onClick={() => !n.readAt && markRead.mutate(n.id)}
-                >
-                  <span>{renderText(n, t, i18n.language)}</span>
-                  {!n.readAt && <span className={styles.dot}>{t('notifications.unread')}</span>}
-                </button>
-              </li>
-            ))}
+            {items.map((n) => {
+              const Icon = n.type === 'shift_changed' ? CalendarClock : ArrowLeftRight;
+              return (
+                <li key={n.id}>
+                  <button
+                    type="button"
+                    className={`${styles.item} ${n.readAt ? '' : styles.unread}`}
+                    onClick={() => !n.readAt && markRead.mutate(n.id)}
+                  >
+                    <Icon size={18} aria-hidden="true" className={styles.icon} />
+                    <span className={styles.text}>{renderText(n, t, i18n.language)}</span>
+                    <span className={styles.when}>
+                      {formatDay(n.createdAt.slice(0, 10), i18n.language)}
+                    </span>
+                    {!n.readAt && <span className={styles.dot}>{t('notifications.unread')}</span>}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
           {query.hasNextPage && (
-            <button
-              type="button"
-              className={styles.secondary}
+            <Button
+              className={styles.more}
               onClick={() => void query.fetchNextPage()}
               disabled={query.isFetchingNextPage}
             >
               {t('notifications.loadMore')}
-            </button>
+            </Button>
           )}
         </>
       )}
-    </div>
+    </Page>
   );
 }

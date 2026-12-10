@@ -6,7 +6,7 @@ export function homePathFor(role: Role): string {
     case 'admin':
       return '/admin/overview';
     case 'trainer':
-      return '/trainer/roster';
+      return '/trainer/overview';
     case 'member':
       return '/member/feed';
   }

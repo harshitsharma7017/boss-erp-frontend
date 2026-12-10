@@ -312,7 +312,8 @@
       },
       "floor": "{{before}} to {{after}} on floor (needs {{required}})"
     },
-    "requestedOn": "Requested {{date}}"
+    "requestedOn": "Requested {{date}}",
+    "newHint": "Ask for a swap or a day off. The owner decides."
   },
   "attendance": {
     "title": "Attendance",
@@ -388,7 +389,8 @@
     "request_declined": "Your {{type}} request for {{day}} was declined.",
     "withNote": "Note: {{note}}",
     "other": "You have a new notification.",
-    "tabUnread": "{{label}}, {{count}} unread"
+    "tabUnread": "{{label}}, {{count}} unread",
+    "subtitle": "Shift changes and request decisions"
   },
   "push": {
     "title": "Notifications on this phone",
@@ -445,5 +447,21 @@
     "approvalsSub": "Recent shift swap and day-off requests",
     "viewAll": "View all ({{count}})",
     "moreAlerts": "+{{count}} more in the roster"
+  },
+  "trainer": {
+    "title": "Trainer portal",
+    "subtitle": "{{name}}: today's shift, check-in and weekly hours",
+    "requestSwap": "Request swap",
+    "summary": "Your week at a glance",
+    "todayShift": "Today's shift",
+    "noShift": "No shift today",
+    "checkedInAt": "Checked in {{time}}",
+    "weeklyHours": "Weekly hours",
+    "pendingRequests": "Pending requests",
+    "viewRequests": "View requests",
+    "upcoming": "Rest of this week",
+    "noUpcoming": "No more days this week.",
+    "shiftsScheduled_one": "{{count}} shift scheduled",
+    "shiftsScheduled_other": "{{count}} shifts scheduled"
   }
 }

@@ -145,10 +145,10 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionTrainer',
-            items: [T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
+            items: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
           },
         ],
-        tabs: [T_ROSTER, T_REQUESTS, T_SCAN],
+        tabs: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN],
       };
     case 'member':
       return {

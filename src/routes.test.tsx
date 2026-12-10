@@ -9,7 +9,7 @@ describe('role landing pages', () => {
   it.each([
     ['owner', '/admin/overview', 'Operations overview'],
     ['admin', '/admin/overview', 'Operations overview'],
-    ['trainer', '/trainer/roster', 'My roster'],
+    ['trainer', '/trainer/overview', 'Trainer portal'],
     ['member', '/member/feed', 'Community Feed'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
@@ -71,7 +71,13 @@ describe('navigation', () => {
     mockFetch(asRole('trainer'));
     renderApp('/trainer/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
-    expect(links(nav)).toEqual(['My roster', 'Requests', 'Scan', 'Notifications']);
+    expect(links(nav)).toEqual([
+      'Trainer Portal',
+      'My roster',
+      'Requests',
+      'Scan',
+      'Notifications',
+    ]);
     const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
     expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
   });
@@ -124,7 +130,7 @@ describe('login', () => {
     await user.type(email, 'rahul@boss.local');
     await user.type(screen.getByLabelText('Password'), 'BossFitness#2026');
     await user.click(screen.getByRole('button', { name: 'Sign in' }));
-    await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/roster'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/overview'));
     const call = fetchMock.mock.calls.find(([u]) => String(u).endsWith('/auth/login'))!;
     expect(JSON.parse(String(call[1]!.body))).toEqual({
       email: 'rahul@boss.local',

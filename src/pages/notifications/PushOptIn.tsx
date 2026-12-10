@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { VapidKeyResponse } from '@contract';
+import { Button } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { enablePush, isPushSupported, needsAddToHome } from '../../lib/push';
 import styles from './Notifications.module.css';
@@ -52,9 +53,9 @@ export function PushOptIn() {
       ) : (
         <>
           <p>{t('push.hint')}</p>
-          <button type="button" className={styles.primary} onClick={onEnable} disabled={busy}>
+          <Button variant="primary" onClick={onEnable} disabled={busy}>
             {busy ? t('push.working') : t('push.enable')}
-          </button>
+          </Button>
         </>
       )}
       {failed && <p role="alert">{t('push.error')}</p>}

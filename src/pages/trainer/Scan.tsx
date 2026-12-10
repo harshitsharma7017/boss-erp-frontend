@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { ScanResult } from '@contract';
+import { QrCode } from 'lucide-react';
+import { Page } from '../../components/ui/Page';
+import { Button } from '../../components/ui/ui';
 import { ApiError, api } from '../../lib/api';
 import { formatSegments } from '../../lib/dates';
 import { useOnline } from '../../lib/useOnline';
@@ -125,25 +128,20 @@ export function Scan() {
   const errorCode = scan.error instanceof ApiError ? scan.error.code : undefined;
 
   return (
-    <div className={styles.page}>
-      <h1>{t('scan.title')}</h1>
-      <p>{t('scan.hint')}</p>
-
+    <Page icon={QrCode} title={t('scan.title')} subtitle={t('scan.hint')}>
       {!online && <p role="status">{t('scan.offline')}</p>}
 
       <div className={styles.viewport} hidden={phase !== 'scanning'}>
         <video ref={videoRef} className={styles.video} playsInline muted />
         <p>{t('scan.scanning')}</p>
-        <button
-          type="button"
-          className={styles.secondary}
+        <Button
           onClick={() => {
             stopCamera();
             setPhase('idle');
           }}
         >
           {t('scan.stop')}
-        </button>
+        </Button>
       </div>
 
       {problem && (
@@ -189,15 +187,16 @@ export function Scan() {
       </div>
 
       {(phase === 'idle' || phase === 'result') && (
-        <button
-          type="button"
-          className={styles.primary}
+        <Button
+          variant="primary"
+          icon={QrCode}
+          className={styles.start}
           onClick={() => void start()}
           disabled={!online}
         >
           {phase === 'result' ? t('scan.again') : t('scan.start')}
-        </button>
+        </Button>
       )}
-    </div>
+    </Page>
   );
 }

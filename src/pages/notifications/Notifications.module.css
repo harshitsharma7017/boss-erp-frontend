@@ -1,49 +1,74 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-}
-
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+}
+
+.list:empty {
+  display: none;
+}
+
+.list li + li {
+  border-top: 1px solid var(--border);
 }
 
 .item {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: var(--space-3);
   width: 100%;
-  min-height: var(--touch-target);
-  padding: var(--space-3);
-  background: var(--color-surface);
+  min-height: 56px;
+  padding: var(--space-3) var(--space-4);
+  background: none;
   border: 0;
-  border-left: 4px solid transparent;
-  border-radius: var(--radius-card);
-  color: var(--color-text-muted);
+  color: var(--text-2);
   font: inherit;
   text-align: start;
   cursor: pointer;
 }
 
+.item:hover {
+  background: var(--surface-2);
+}
+
 .unread {
-  border-left-color: var(--color-primary);
-  color: var(--color-text);
-  font-weight: 700;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.icon {
+  flex: none;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.when {
+  flex: none;
+  font-size: var(--text-12);
+  font-weight: 400;
 }
 
 .dot {
   flex: none;
   padding: 2px var(--space-2);
-  border: 1px solid var(--color-primary);
-  border-radius: var(--radius-chip);
-  color: var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: var(--info-container);
+  color: var(--on-info-container);
   font-size: var(--text-12);
+  font-weight: 600;
+}
+
+.more {
+  align-self: flex-start;
 }
 
 .optIn {
@@ -52,33 +77,12 @@
   align-items: flex-start;
   gap: var(--space-2);
   padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-card);
 }
 
-.optIn h2,
-.optIn p {
-  margin: 0;
-}
-
-.primary,
-.secondary {
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  font: inherit;
-  cursor: pointer;
-}
-
-.primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
-}
-
-.secondary {
-  align-self: flex-start;
-  background: var(--color-surface-2);
-  color: var(--color-text);
+.optIn h2 {
+  font-size: var(--text-16);
+  font-weight: 600;
 }
