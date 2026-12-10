@@ -113,9 +113,7 @@
     },
     "subtitle": "Manage accounts, roles and access. {{count}} active accounts.",
     "search": "Search by name or email",
-    "filterRole": "Filter by role",
     "filterStatus": "Filter by status",
-    "allRoles": "All roles",
     "allStatuses": "All statuses",
     "resetFilters": "Reset",
     "none": "No one matches.",
@@ -123,7 +121,22 @@
     "shiftToday": "Shift today",
     "weeklyHours": "Weekly hours",
     "actions": "Actions",
-    "phoneShort": "Mobile"
+    "phoneShort": "Mobile",
+    "tabsLabel": "Staff by role",
+    "tabAll": "All",
+    "tabs": {
+      "owner": "Owner",
+      "admin": "Admins",
+      "trainer": "Trainers",
+      "member": "Members"
+    },
+    "empty": {
+      "all": "No users yet",
+      "owner": "No owner yet",
+      "admin": "No admins yet",
+      "trainer": "No trainers yet",
+      "member": "No members yet"
+    }
   },
   "shift": {
     "MORNING": "Morning",

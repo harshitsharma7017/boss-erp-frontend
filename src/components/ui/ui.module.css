@@ -276,6 +276,26 @@
   gap: var(--space-2);
 }
 
+.tabsScroll {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.tabsScroll .tab {
+  flex: none;
+}
+
+.tabCount {
+  margin-inline-start: var(--space-2);
+  padding: 0 6px;
+  border-radius: 999px;
+  background: rgb(127 127 127 / 0.2);
+  font-size: var(--text-12, 12px);
+  font-variant-numeric: tabular-nums;
+}
+
 .tab {
   display: inline-flex;
   align-items: center;

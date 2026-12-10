@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { UserPlus, Users as UsersIcon } from 'lucide-react';
@@ -14,6 +15,7 @@ import {
   SearchInput,
   SelectField,
   Table,
+  Tabs,
 } from '../components/ui/ui';
 import { ApiError, api } from '../lib/api';
 import { useAuth } from '../lib/auth';
@@ -30,6 +32,9 @@ const MANAGES: Partial<Record<Role, Role[]>> = {
   admin: ['trainer', 'member'],
 };
 
+const ROLE_TABS = ['owner', 'admin', 'trainer', 'member'] as const;
+type RoleTab = Role | 'all';
+
 interface Reveal {
   email: string;
   password: string;
@@ -43,14 +48,33 @@ export function Users() {
   const phoneView = useMediaQuery('(max-width: 767px)');
   const [addOpen, setAddOpen] = useState(false);
   const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState<Role | 'all'>('all');
+  const [params, setParams] = useSearchParams();
+  const rawRole = params.get('role');
+  const roleFilter: RoleTab = ROLE_TABS.find((r) => r === rawRole) ?? 'all';
+  const selectTab = (tab: RoleTab) =>
+    setParams(
+      (p) => {
+        const n = new URLSearchParams(p);
+        if (tab === 'all') n.delete('role');
+        else n.set('role', tab);
+        return n;
+      },
+      { replace: true },
+    );
   const [statusFilter, setStatusFilter] = useState<'active' | 'suspended' | 'all'>('all');
   // Today's shift and weekly hours come from the roster API (trainers only); the table works without it.
   const roster = useRosterWeek(thisWeekStart());
 
   const [email, setEmail] = useState('');
   const [firstName, setFirstName] = useState('');
-  const [role, setRole] = useState<Role>(manageable[manageable.length - 1] ?? 'member');
+  const [pickedRole, setRole] = useState<Role | null>(null);
+  // The form defaults to the selected tab's role when the viewer may create it.
+  const role: Role =
+    pickedRole && manageable.includes(pickedRole)
+      ? pickedRole
+      : roleFilter !== 'all' && manageable.includes(roleFilter)
+        ? roleFilter
+        : (manageable[manageable.length - 1] ?? 'member');
   const [phone, setPhone] = useState('');
   const [error, setError] = useState<string | null>(null);
   // The temporary password lives only in this state: shown once, gone on dismiss or reload.
@@ -124,11 +148,22 @@ export function Users() {
   }
 
   const users = list.data?.users ?? [];
+  const countOf = (r: Role) => users.filter((u) => u.role === r).length;
+  const tabItems = [
+    { id: 'all' as RoleTab, label: t('users.tabAll'), count: users.length },
+    ...ROLE_TABS.filter((r) => countOf(r) > 0).map((r) => ({
+      id: r as RoleTab,
+      label: t(`users.tabs.${r}`),
+      count: countOf(r),
+    })),
+  ];
+  // A deep link to a role the viewer cannot see (or that has no users) shows All.
+  const activeTab: RoleTab = tabItems.some((i) => i.id === roleFilter) ? roleFilter : 'all';
   const q = search.trim().toLowerCase();
   const visible = users.filter(
     (u) =>
       (!q || u.firstName.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)) &&
-      (roleFilter === 'all' || u.role === roleFilter) &&
+      (activeTab === 'all' || u.role === activeTab) &&
       (statusFilter === 'all' || u.status === statusFilter),
   );
   const shiftName = useShiftName();
@@ -139,7 +174,7 @@ export function Users() {
     const w = roster.data?.trainers.find((x) => x.trainerId === u.id);
     return w ? t('roster.hoursValue', { hours: formatHours(w.minutes) }) : null;
   };
-  const filtered = q !== '' || roleFilter !== 'all' || statusFilter !== 'all';
+  const filtered = q !== '' || activeTab !== 'all' || statusFilter !== 'all';
   const active = users.filter((u) => u.status === 'active').length;
 
   const roleBadge = (u: UserListItem) => (
@@ -188,7 +223,15 @@ export function Users() {
       title={t('nav.staffDirectory')}
       subtitle={t('users.subtitle', { count: active })}
       actions={
-        <Button variant="primary" icon={UserPlus} compact onClick={() => setAddOpen(true)}>
+        <Button
+          variant="primary"
+          icon={UserPlus}
+          compact
+          onClick={() => {
+            setRole(null);
+            setAddOpen(true);
+          }}
+        >
           {t('users.add')}
         </Button>
       }
@@ -273,6 +316,17 @@ export function Users() {
         </p>
       )}
 
+      {list.data && (
+        <Tabs<RoleTab>
+          label={t('users.tabsLabel')}
+          idPrefix="users"
+          scroll
+          items={tabItems}
+          value={activeTab}
+          onChange={selectTab}
+        />
+      )}
+
       <Card className={styles.filters}>
         <SearchInput
           label={t('users.search')}
@@ -280,18 +334,6 @@ export function Users() {
           value={search}
           onChange={(e) => setSearch(e.target.value)}
         />
-        <SelectField
-          label={t('users.filterRole')}
-          value={roleFilter}
-          onChange={(e) => setRoleFilter(e.target.value as Role | 'all')}
-        >
-          <option value="all">{t('users.allRoles')}</option>
-          {(['owner', 'admin', 'trainer', 'member'] as const).map((r) => (
-            <option key={r} value={r}>
-              {t(`users.roles.${r}`)}
-            </option>
-          ))}
-        </SelectField>
         <SelectField
           label={t('users.filterStatus')}
           value={statusFilter}
@@ -306,7 +348,7 @@ export function Users() {
           disabled={!filtered}
           onClick={() => {
             setSearch('');
-            setRoleFilter('all');
+            selectTab('all');
             setStatusFilter('all');
           }}
         >
@@ -314,68 +356,80 @@ export function Users() {
         </Button>
       </Card>
 
-      {list.isError && <p role="alert">{t('common.retry')}</p>}
-      {list.data && visible.length === 0 && (
-        <Card>
-          <EmptyState icon={UsersIcon} title={t('users.none')} />
-        </Card>
-      )}
-      {visible.length > 0 && !phoneView && (
-        <Card>
-          <Table label={t('nav.staffDirectory')}>
-            <thead>
-              <tr>
-                <th scope="col">{t('users.member')}</th>
-                <th scope="col">{t('users.role')}</th>
-                <th scope="col">{t('users.phoneShort')}</th>
-                <th scope="col">{t('users.shiftToday')}</th>
-                <th scope="col">{t('users.weeklyHours')}</th>
-                <th scope="col">{t('users.status')}</th>
-                <th scope="col">
-                  <span className="sr-only">{t('users.actions')}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {visible.map((u) => (
-                <tr key={u.id}>
-                  <th scope="row">{person(u)}</th>
-                  <td>{roleBadge(u)}</td>
-                  <td className="mono">{phoneLink(u)}</td>
-                  <td>{shiftOf(u) ? shiftName(shiftOf(u)!) : '–'}</td>
-                  <td className="mono">{hoursOf(u) ?? '–'}</td>
-                  <td>{statusBadge(u)}</td>
-                  <td>
-                    <span className={styles.actions}>{actions(u)}</span>
-                  </td>
+      <div
+        id="users-panel"
+        role="tabpanel"
+        aria-labelledby={`users-tab-${activeTab}`}
+        className={styles.panel}
+      >
+        {list.isError && <p role="alert">{t('common.retry')}</p>}
+        {list.data && visible.length === 0 && (
+          <Card>
+            <EmptyState
+              icon={UsersIcon}
+              title={
+                q === '' && statusFilter === 'all' ? t(`users.empty.${activeTab}`) : t('users.none')
+              }
+            />
+          </Card>
+        )}
+        {visible.length > 0 && !phoneView && (
+          <Card>
+            <Table label={t('nav.staffDirectory')}>
+              <thead>
+                <tr>
+                  <th scope="col">{t('users.member')}</th>
+                  <th scope="col">{t('users.role')}</th>
+                  <th scope="col">{t('users.phoneShort')}</th>
+                  <th scope="col">{t('users.shiftToday')}</th>
+                  <th scope="col">{t('users.weeklyHours')}</th>
+                  <th scope="col">{t('users.status')}</th>
+                  <th scope="col">
+                    <span className="sr-only">{t('users.actions')}</span>
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </Table>
-        </Card>
-      )}
-      {visible.length > 0 && phoneView && (
-        <ul className={styles.cards}>
-          {visible.map((u) => (
-            <Card as="li" key={u.id} className={styles.personCard}>
-              <div className={styles.cardTop}>
-                {person(u)}
-                {statusBadge(u)}
-              </div>
-              <div className={styles.cardMeta}>
-                {roleBadge(u)}
-                {u.phone && <span className="mono">{phoneLink(u)}</span>}
-                <span className="mono">
-                  {[shiftOf(u) ? shiftName(shiftOf(u)!) : null, hoursOf(u)]
-                    .filter(Boolean)
-                    .join(' • ')}
-                </span>
-              </div>
-              <div className={styles.cardActions}>{actions(u)}</div>
-            </Card>
-          ))}
-        </ul>
-      )}
+              </thead>
+              <tbody>
+                {visible.map((u) => (
+                  <tr key={u.id}>
+                    <th scope="row">{person(u)}</th>
+                    <td>{roleBadge(u)}</td>
+                    <td className="mono">{phoneLink(u)}</td>
+                    <td>{shiftOf(u) ? shiftName(shiftOf(u)!) : '–'}</td>
+                    <td className="mono">{hoursOf(u) ?? '–'}</td>
+                    <td>{statusBadge(u)}</td>
+                    <td>
+                      <span className={styles.actions}>{actions(u)}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </Table>
+          </Card>
+        )}
+        {visible.length > 0 && phoneView && (
+          <ul className={styles.cards}>
+            {visible.map((u) => (
+              <Card as="li" key={u.id} className={styles.personCard}>
+                <div className={styles.cardTop}>
+                  {person(u)}
+                  {statusBadge(u)}
+                </div>
+                <div className={styles.cardMeta}>
+                  {roleBadge(u)}
+                  {u.phone && <span className="mono">{phoneLink(u)}</span>}
+                  <span className="mono">
+                    {[shiftOf(u) ? shiftName(shiftOf(u)!) : null, hoursOf(u)]
+                      .filter(Boolean)
+                      .join(' • ')}
+                  </span>
+                </div>
+                <div className={styles.cardActions}>{actions(u)}</div>
+              </Card>
+            ))}
+          </ul>
+        )}
+      </div>
     </Page>
   );
 }

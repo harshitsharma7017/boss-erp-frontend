@@ -129,7 +129,7 @@ describe('G7 search and filters', () => {
     expect(screen.getByText('Aarav')).toBeInTheDocument();
     expect(screen.queryByText('Rahul')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Reset' }));
-    await user.selectOptions(screen.getByLabelText('Filter by role'), 'trainer');
+    await user.click(screen.getByRole('tab', { name: /Trainers/ }));
     expect(screen.getByText('Rahul')).toBeInTheDocument();
     expect(screen.queryByText('Aarav')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Reset' }));
@@ -171,5 +171,82 @@ describe('G7 search and filters', () => {
     const rahul = (await screen.findByText('Rahul')).closest('tr')!;
     await within(rahul).findByText('Evening');
     expect(within(rahul).getByText('40 h')).toBeInTheDocument();
+  });
+});
+
+describe('role tabs', () => {
+  it('renders All plus one tab per role with counts; admin gets no Owner tab', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    renderApp('/admin/users');
+    const tabs = await screen.findAllByRole('tab');
+    expect(tabs.map((t) => t.textContent)).toEqual([
+      'All4',
+      'Owner1',
+      'Admins1',
+      'Trainers1',
+      'Members1',
+    ]);
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', 'users-tab-all');
+  });
+
+  it('admin sees no Owner tab', async () => {
+    const noOwner = users.filter((u) => u.role !== 'owner');
+    mockFetch({ ...asRole('admin'), 'GET /api/users': () => ({ body: { users: noOwner } }) });
+    renderApp('/admin/users');
+    await screen.findByRole('tab', { name: /Trainers/ });
+    expect(screen.queryByRole('tab', { name: /Owner/ })).toBeNull();
+  });
+
+  it('switching tab filters the list, arrows move between tabs, Reset returns to All', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    const user = userEvent.setup();
+    const router = renderApp('/admin/users');
+    await user.click(await screen.findByRole('tab', { name: /Trainers/ }));
+    expect(router.state.location.search).toBe('?role=trainer');
+    expect(screen.getByRole('tab', { name: /Trainers/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Rahul')).toBeInTheDocument();
+    expect(screen.queryByText('Priya')).not.toBeInTheDocument();
+    await user.keyboard('{ArrowRight}');
+    expect(screen.getByRole('tab', { name: /Members/ })).toHaveAttribute('aria-selected', 'true');
+    expect(screen.getByText('Aarav')).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
+    expect(screen.getByRole('tab', { name: /All/ })).toHaveAttribute('aria-selected', 'true');
+    expect(router.state.location.search).toBe('');
+    expect(screen.getByText('Priya')).toBeInTheDocument();
+  });
+
+  it('?role= selects the tab; an invalid value falls back to All', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    renderApp('/admin/users?role=trainer');
+    expect(await screen.findByRole('tab', { name: /Trainers/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+    expect(screen.queryByText('Priya')).not.toBeInTheDocument();
+  });
+
+  it('an invalid ?role= falls back to All', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    renderApp('/admin/users?role=nope');
+    expect(await screen.findByRole('tab', { name: /All/ })).toHaveAttribute(
+      'aria-selected',
+      'true',
+    );
+  });
+
+  it('create form role defaults to the selected tab when the viewer may create it', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    const user = userEvent.setup();
+    renderApp('/admin/users?role=trainer');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    expect(await screen.findByLabelText('Role')).toHaveValue('trainer');
+  });
+
+  it('owner tab does not change the default (owner cannot be created)', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    const user = userEvent.setup();
+    renderApp('/admin/users?role=owner');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    expect(await screen.findByLabelText('Role')).toHaveValue('member');
   });
 });

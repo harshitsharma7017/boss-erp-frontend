@@ -1,6 +1,7 @@
 import type {
   ButtonHTMLAttributes,
   InputHTMLAttributes,
+  KeyboardEvent,
   ReactNode,
   SelectHTMLAttributes,
 } from 'react';
@@ -187,32 +188,69 @@ export function Avatar({ name, large, xl }: { name: string; large?: boolean; xl?
 export interface TabItem<T extends string> {
   id: T;
   label: string;
+  /** Optional count badge shown after the label. */
+  count?: number;
 }
 
-/** Segmented tabs: a tablist, each tab a button. */
+/**
+ * Segmented tabs: a tablist, each tab a button. Arrow keys, Home and End move between tabs.
+ * Give `idPrefix` to link each tab to a tabpanel: the panel needs `id={`${idPrefix}-panel`}`
+ * and `aria-labelledby={`${idPrefix}-tab-${value}`}`. With `scroll` the row scrolls sideways
+ * instead of wrapping.
+ */
 export function Tabs<T extends string>({
   items,
   value,
   onChange,
   label,
+  idPrefix,
+  scroll,
 }: {
   items: TabItem<T>[];
   value: T;
   onChange: (id: T) => void;
   label: string;
+  idPrefix?: string;
+  scroll?: boolean;
 }) {
+  function onKeyDown(e: KeyboardEvent<HTMLDivElement>) {
+    const i = items.findIndex((x) => x.id === value);
+    const next =
+      e.key === 'ArrowRight'
+        ? (i + 1) % items.length
+        : e.key === 'ArrowLeft'
+          ? (i - 1 + items.length) % items.length
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? items.length - 1
+              : -1;
+    if (next < 0) return;
+    e.preventDefault();
+    onChange(items[next]!.id);
+    e.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]')[next]?.focus();
+  }
   return (
-    <div className={styles.tabs} role="tablist" aria-label={label}>
+    <div
+      className={cx(styles.tabs, scroll && styles.tabsScroll)}
+      role="tablist"
+      aria-label={label}
+      onKeyDown={onKeyDown}
+    >
       {items.map((item) => (
         <button
           key={item.id}
           type="button"
           role="tab"
+          id={idPrefix ? `${idPrefix}-tab-${item.id}` : undefined}
+          aria-controls={idPrefix ? `${idPrefix}-panel` : undefined}
           aria-selected={item.id === value}
+          tabIndex={item.id === value ? 0 : -1}
           className={styles.tab}
           onClick={() => onChange(item.id)}
         >
           {item.label}
+          {item.count !== undefined && <span className={styles.tabCount}>{item.count}</span>}
         </button>
       ))}
     </div>
