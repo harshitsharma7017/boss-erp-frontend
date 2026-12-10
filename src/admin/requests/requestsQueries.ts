@@ -48,3 +48,26 @@ export function useDecline() {
     onSuccess: () => void queryClient.invalidateQueries({ queryKey: ['requests'] }),
   });
 }
+
+/** Decided requests (approved or declined), newest decision first. Only fetched when `enabled`. */
+export function useDecidedRequests(enabled: boolean) {
+  const approved = useQuery({
+    queryKey: ['requests', 'approved'],
+    queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=approved'),
+    enabled,
+  });
+  const declined = useQuery({
+    queryKey: ['requests', 'declined'],
+    queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=declined'),
+    enabled,
+  });
+  const requests = [...(approved.data?.requests ?? []), ...(declined.data?.requests ?? [])].sort(
+    (a, b) => (b.decidedAt ?? '').localeCompare(a.decidedAt ?? ''),
+  );
+  return {
+    requests,
+    isPending: enabled && (approved.isPending || declined.isPending),
+    isError: approved.isError || declined.isError,
+    refetch: () => Promise.all([approved.refetch(), declined.refetch()]),
+  };
+}

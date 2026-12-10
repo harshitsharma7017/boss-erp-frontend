@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { RequestDto } from '@contract';
 import { Sheet } from '../../components/Sheet';
+import { Button } from '../../components/ui/Button';
 import { ApiError } from '../../lib/api';
 import { formatDay, mondayOf } from '../../lib/dates';
 import { useRosterWeek } from '../roster/rosterQueries';
@@ -73,9 +74,8 @@ function DecisionForm({
         <p role="alert">{t([`requests.admin.errors.${code}`, 'requests.admin.errors.generic'])}</p>
       )}
       <div className={styles.actions}>
-        <button
-          type="button"
-          className={styles.primary}
+        <Button
+          variant="primary"
           disabled={needsPartner || approve.isPending || decline.isPending}
           onClick={() =>
             approve.mutate(
@@ -85,20 +85,17 @@ function DecisionForm({
           }
         >
           {t('requests.admin.confirmApprove')}
-        </button>
-        <button
-          type="button"
-          className={styles.danger}
+        </Button>
+        <Button
+          variant="danger"
           disabled={approve.isPending || decline.isPending}
           onClick={() =>
             decline.mutate({ id: request.id, body }, { onSuccess: () => onDone('declined') })
           }
         >
           {t('requests.admin.confirmDecline')}
-        </button>
-        <button type="button" className={styles.secondary} onClick={onClose}>
-          {t('requests.admin.cancel')}
-        </button>
+        </Button>
+        <Button onClick={onClose}>{t('requests.admin.cancel')}</Button>
       </div>
     </div>
   );

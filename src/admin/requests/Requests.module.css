@@ -1,126 +1,118 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
-  max-width: 720px;
-}
-
 .message {
-  min-height: 1.5em;
-  margin: 0;
-  color: var(--color-success);
+  padding: var(--gutter-md) var(--gutter-lg);
+  background: var(--success-container);
+  color: var(--on-success-container);
+  border-radius: var(--radius-md);
 }
 
-.list,
-.plain,
-.chips {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-  margin: 0;
-  padding: 0;
-  list-style: none;
+.trainerCell {
+  padding: var(--gutter-md) var(--gutter-lg);
+  border-bottom: 1px solid var(--outline-variant);
+  text-align: start;
 }
 
-.card {
+.person {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
+  align-items: center;
+  gap: var(--gutter-md);
+  font-family: var(--font-headline);
+  font-size: var(--fs-title-md);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.reason {
+  min-width: 180px;
 }
 
 .muted,
 .hint {
-  color: var(--color-text-muted);
-  font-size: var(--text-14);
+  display: block;
+  color: var(--on-surface-variant);
+  font-size: var(--fs-body-sm);
+}
+
+.actionsHead {
+  text-align: end;
+}
+
+.actionsCell {
+  text-align: end;
+}
+
+.rowActions {
+  display: inline-flex;
+  gap: var(--gutter-sm);
 }
 
 .form {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--gutter-md);
 }
 
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--gutter-xs);
+  font-size: var(--fs-label-lg);
+  font-weight: 600;
 }
 
 .input {
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-surface-2);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
+  min-height: 40px;
+  padding: var(--gutter-sm) var(--gutter-md);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius);
+  color: var(--on-surface);
   font: inherit;
+  font-weight: 400;
+}
+
+.input:focus-visible {
+  outline: 0;
+  border-color: var(--primary);
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
-}
-
-.primary,
-.secondary,
-.danger {
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  font: inherit;
-  cursor: pointer;
-}
-
-.primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
-}
-
-.secondary {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-.danger {
-  background: none;
-  border: 1px solid var(--color-danger);
-  color: var(--color-danger);
-}
-
-.primary:disabled,
-.danger:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+  gap: var(--gutter-sm);
 }
 
 .impact h3,
 .impact h4 {
-  margin: var(--space-2) 0 var(--space-1);
+  margin: var(--gutter-sm) 0 var(--gutter-xs);
+  font-size: var(--fs-title-md);
 }
 
 .table {
   width: 100%;
   border-collapse: collapse;
-  font-size: var(--text-14);
+  font-size: var(--fs-body-md);
 }
 
 .table th,
 .table td {
-  padding: var(--space-2);
-  border-bottom: 1px solid var(--color-surface-2);
+  padding: var(--gutter-sm);
+  border-bottom: 1px solid var(--outline-variant);
   text-align: start;
   vertical-align: top;
 }
 
+.plain,
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--gutter-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 .danger {
-  color: var(--color-danger);
+  color: var(--error);
 }
 
 .chips {
@@ -130,25 +122,23 @@
 
 .chipAdded,
 .chipRemoved {
-  padding: 2px var(--space-2);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-chip);
-  font-size: var(--text-12);
+  padding: 2px var(--gutter-sm);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-label-md);
 }
 
 .chipAdded {
-  color: var(--color-warning);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
 }
 
 .chipRemoved {
-  color: var(--color-success);
+  background: var(--success-container);
+  color: var(--on-success-container);
 }
 
-.srOnly {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+@media (pointer: coarse) {
+  .input {
+    min-height: 44px;
+  }
 }

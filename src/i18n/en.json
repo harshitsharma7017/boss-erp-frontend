@@ -255,7 +255,12 @@
         "request_date_passed": "That day has passed. You can only decline it.",
         "swap_partner_required": "Choose who to swap with.",
         "generic": "Could not save the decision. Try again."
-      }
+      },
+      "subtitle_one": "{{count}} pending approval · the server checks the 48 h rule and cover",
+      "subtitle_other": "{{count}} pending approvals · the server checks the 48 h rule and cover",
+      "reject": "Reject",
+      "decided": "Decided",
+      "noneDecided": "No decided requests yet."
     },
     "impact": {
       "title": "What changes",
@@ -272,6 +277,13 @@
         "EVENING": "Evening"
       },
       "floor": "{{before}} to {{after}} on floor (needs {{required}})"
+    },
+    "table": {
+      "current": "Current shift",
+      "requested": "Requested shift / date",
+      "reason": "Reason",
+      "actions": "Actions",
+      "ownerChooses": "Owner chooses partner"
     }
   },
   "attendance": {
