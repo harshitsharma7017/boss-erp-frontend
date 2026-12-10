@@ -292,6 +292,29 @@
       "print": "प्रिंट",
       "close": "बंद करें",
       "loadError": "QR कोड लोड नहीं हो सका।"
+    },
+    "subtitle": "{{date}} · निर्धारित बनाम वास्तविक चेक-इन",
+    "kpi": {
+      "scheduled": "निर्धारित शिफ्ट",
+      "trainers_one": "{{count}} ट्रेनर",
+      "trainers_other": "{{count}} ट्रेनर",
+      "onTime": "समय पर उपस्थित",
+      "checkedIn_one": "{{count}} ने चेक-इन किया",
+      "checkedIn_other": "{{count}} ने चेक-इन किया",
+      "late": "देर से आए",
+      "missed": "छूटी शिफ्ट"
+    },
+    "timeline": {
+      "title": "निर्धारित बनाम वास्तविक टाइमलाइन",
+      "subtitle": "{{from}} – {{to}} फ़्लोर समय · मार्कर स्कैन का समय दिखाता है"
+    },
+    "table": {
+      "title": "चेक-इन",
+      "scheduled": "निर्धारित",
+      "actual": "वास्तविक चेक-इन",
+      "variance": "अंतर",
+      "status": "स्थिति",
+      "absent": "अनुपस्थित"
     }
   },
   "scan": {

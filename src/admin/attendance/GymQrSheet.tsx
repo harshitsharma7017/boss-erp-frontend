@@ -1,5 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { Sheet } from '../../components/Sheet';
+import { Button } from '../../components/ui/Button';
+import { ErrorState } from '../../components/ui/ErrorState';
 import { useGymQr } from './attendanceQueries';
 import styles from './Attendance.module.css';
 
@@ -11,7 +13,9 @@ export function GymQrSheet({ open, onClose }: { open: boolean; onClose: () => vo
     <Sheet open={open} onClose={onClose} title={t('attendance.qr.title')}>
       <div className={styles.qr}>
         <p>{t('attendance.qr.hint')}</p>
-        {qr.isError && <p role="alert">{t('attendance.qr.loadError')}</p>}
+        {qr.isError && (
+          <ErrorState message={t('attendance.qr.loadError')} onRetry={() => void qr.refetch()} />
+        )}
         {qr.data && (
           <img
             className={styles.qrImage}
@@ -20,12 +24,10 @@ export function GymQrSheet({ open, onClose }: { open: boolean; onClose: () => vo
           />
         )}
         <div className={styles.actions}>
-          <button type="button" className={styles.primary} onClick={() => window.print()}>
+          <Button variant="primary" onClick={() => window.print()}>
             {t('attendance.qr.print')}
-          </button>
-          <button type="button" className={styles.secondary} onClick={onClose}>
-            {t('attendance.qr.close')}
-          </button>
+          </Button>
+          <Button onClick={onClose}>{t('attendance.qr.close')}</Button>
         </div>
       </div>
     </Sheet>

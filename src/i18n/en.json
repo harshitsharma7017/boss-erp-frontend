@@ -292,6 +292,29 @@
       "print": "Print",
       "close": "Close",
       "loadError": "Could not load the QR code."
+    },
+    "subtitle": "{{date}} · Scheduled vs. actual check-ins",
+    "kpi": {
+      "scheduled": "Scheduled shifts",
+      "trainers_one": "{{count}} trainer",
+      "trainers_other": "{{count}} trainers",
+      "onTime": "Present on time",
+      "checkedIn_one": "{{count}} checked in",
+      "checkedIn_other": "{{count}} checked in",
+      "late": "Late arrivals",
+      "missed": "Missed shifts"
+    },
+    "timeline": {
+      "title": "Scheduled vs. actual timeline",
+      "subtitle": "{{from}} – {{to}} floor window · the marker shows the scan time"
+    },
+    "table": {
+      "title": "Check-ins",
+      "scheduled": "Scheduled",
+      "actual": "Actual check-in",
+      "variance": "Variance",
+      "status": "Status",
+      "absent": "Absent"
     }
   },
   "scan": {
