@@ -11,6 +11,7 @@ async function login(page: Page, email: string) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL((u) => !u.pathname.startsWith('/login'));
 }
 
 const row = (page: Page, name: string) =>
@@ -18,7 +19,7 @@ const row = (page: Page, name: string) =>
 
 test('owner sees Amit at 56 h flagged over 48 h', async ({ page }) => {
   await login(page, 'owner@boss.local');
-  await expect(page).toHaveURL(/\/admin\/roster$/);
+  await page.goto('/admin/roster');
   await expect(row(page, 'Amit')).toContainText('56 h');
   await expect(row(page, 'Amit')).toContainText('Over 48 h');
   await expect(page.getByRole('region', { name: 'Flags' })).toContainText(
@@ -28,6 +29,7 @@ test('owner sees Amit at 56 h flagged over 48 h', async ({ page }) => {
 
 test('owner edits a day and the hours update from the server', async ({ page }) => {
   await login(page, 'owner@boss.local');
+  await page.goto('/admin/roster');
   const sana = row(page, 'Sana');
   await expect(sana).toContainText('36 h');
 
@@ -45,6 +47,7 @@ test('owner edits a day and the hours update from the server', async ({ page }) 
 
 test('a flag in the panel jumps to and focuses its cell', async ({ page }) => {
   await login(page, 'owner@boss.local');
+  await page.goto('/admin/roster');
   await page.getByRole('button', { name: /Amit has no weekly off/ }).click();
   await expect(page.locator(':focus')).toHaveAttribute('id', /^cell-.+-\d{4}-\d{2}-\d{2}$/);
   await expect(page.locator(':focus')).toHaveAccessibleName(/^Amit, /);
@@ -54,7 +57,7 @@ test('a flag in the panel jumps to and focuses its cell', async ({ page }) => {
 
 test('admin sees the roster and flags but cannot edit', async ({ page }) => {
   await login(page, 'admin@boss.local');
-  await expect(page).toHaveURL(/\/admin\/roster$/);
+  await page.goto('/admin/roster');
   await expect(row(page, 'Amit')).toContainText('56 h');
   await expect(page.getByRole('region', { name: 'Flags' })).toBeVisible();
   await expect(page.locator('table button')).toHaveCount(0);
@@ -63,7 +66,7 @@ test('admin sees the roster and flags but cannot edit', async ({ page }) => {
 
 test('trainer sees My roster with seven days and total hours', async ({ page }) => {
   await login(page, 'rahul@boss.local');
-  await expect(page).toHaveURL(/\/trainer\/roster$/);
+  await page.goto('/trainer/roster');
   await expect(page.getByRole('heading', { name: 'My roster' })).toBeVisible();
   await expect(page.getByRole('listitem')).toHaveCount(7);
   await expect(page.getByText('Total this week: 50 h')).toBeVisible();
@@ -71,7 +74,7 @@ test('trainer sees My roster with seven days and total hours', async ({ page }) 
 
 test('a trainer opening /admin/roster is redirected', async ({ page }) => {
   await login(page, 'rahul@boss.local');
-  await expect(page).toHaveURL(/\/trainer\/roster$/);
+  await expect(page).toHaveURL(/\/trainer\/overview$/);
   await page.goto('/admin/roster');
-  await expect(page).toHaveURL(/\/trainer\/roster$/);
+  await expect(page).toHaveURL(/\/trainer\/overview$/);
 });

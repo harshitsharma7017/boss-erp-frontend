@@ -40,7 +40,7 @@ test('R-08: a trainer asks for a swap, the owner sees the impact and approves, t
 
     // Vikram asks to swap today with Sana.
     await login(page, 'vikram@boss.local');
-    await page.getByRole('link', { name: 'Requests' }).click();
+    await page.getByRole('link', { name: 'Requests', exact: true }).click();
     await page.getByRole('link', { name: 'New request' }).click();
     await page.getByLabel('Swap with').selectOption({ label: 'Sana' });
     await page.getByLabel(/Reason/).fill('Family event');
@@ -51,8 +51,8 @@ test('R-08: a trainer asks for a swap, the owner sees the impact and approves, t
     // The owner reviews the impact and approves.
     const ownerPage = await (await browser.newContext()).newPage();
     await login(ownerPage, 'owner@boss.local');
-    await ownerPage.getByRole('link', { name: 'Requests' }).click();
-    await ownerPage.getByRole('button', { name: /Review/ }).click();
+    await ownerPage.getByRole('link', { name: 'Swap & Day-off' }).click();
+    await ownerPage.getByRole('button', { name: /^Approve: Vikram/ }).click();
     const sheet = ownerPage.getByRole('dialog');
     await expect(sheet.getByText('What changes')).toBeVisible();
     await expect(sheet.getByRole('rowheader', { name: 'Vikram' })).toBeVisible();
@@ -62,7 +62,7 @@ test('R-08: a trainer asks for a swap, the owner sees the impact and approves, t
     await expect(ownerPage.getByRole('status')).toContainText('Request approved');
 
     // The grid now shows the days exchanged.
-    await ownerPage.getByRole('link', { name: 'Roster' }).click();
+    await ownerPage.getByRole('link', { name: 'Weekly Roster' }).click();
     const cell = (id: string) => ownerPage.locator(`#cell-${id}-${today}`);
     await expect(cell(vikram)).toHaveAccessibleName(
       new RegExp(`: ${shiftName(original.sana.shiftCode)}$`),
@@ -72,7 +72,7 @@ test('R-08: a trainer asks for a swap, the owner sees the impact and approves, t
     );
 
     // Vikram sees it approved.
-    await page.getByRole('link', { name: 'Requests' }).click();
+    await page.getByRole('link', { name: 'Requests', exact: true }).click();
     await page.reload();
     await expect(page.getByText('Approved')).toBeVisible();
   } finally {
