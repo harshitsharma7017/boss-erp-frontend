@@ -6,6 +6,8 @@ import { MemberLayout, TrainerLayout } from './layouts/RoleLayouts';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
+import { NewRequest } from './pages/trainer/requests/NewRequest';
+import { RequestsTab } from './pages/trainer/requests/RequestsTab';
 import { MyRoster } from './pages/trainer/MyRoster';
 
 const page = (path: string, titleKey: string): RouteObject => ({
@@ -35,7 +37,8 @@ export const routes: RouteObject[] = [
     ),
     children: [
       { path: 'roster', element: <MyRoster /> },
-      page('requests', 'nav.requests'),
+      { path: 'requests', element: <RequestsTab /> },
+      { path: 'requests/new', element: <NewRequest /> },
       page('scan', 'nav.scan'),
       { path: 'notifications', element: <NotificationsPage /> },
       page('profile', 'nav.profile'),
