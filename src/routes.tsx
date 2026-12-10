@@ -2,7 +2,7 @@ import { Outlet, type RouteObject } from 'react-router';
 import { Placeholder } from './components/Placeholder';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
-import { MemberLayout, TrainerLayout } from './layouts/RoleLayouts';
+import { AppShell } from './layouts/AppShell';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
@@ -33,10 +33,11 @@ export const routes: RouteObject[] = [
     path: '/trainer',
     element: (
       <RequireRole roles={['trainer']}>
-        <TrainerLayout />
+        <AppShell />
       </RequireRole>
     ),
     children: [
+      { path: 'overview', element: <Placeholder titleKey="nav.overview" /> },
       { path: 'roster', element: <MyRoster /> },
       { path: 'requests', element: <RequestsTab /> },
       { path: 'requests/new', element: <NewRequest /> },
@@ -49,7 +50,7 @@ export const routes: RouteObject[] = [
     path: '/member',
     element: (
       <RequireRole roles={['member']}>
-        <MemberLayout />
+        <AppShell />
       </RequireRole>
     ),
     children: [

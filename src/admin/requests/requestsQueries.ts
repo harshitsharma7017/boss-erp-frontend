@@ -11,10 +11,11 @@ import { rosterKey } from '../roster/rosterQueries';
 
 export const PENDING_KEY = ['requests', 'pending'] as const;
 
-export const usePendingRequests = () =>
+export const usePendingRequests = (enabled = true) =>
   useQuery({
     queryKey: PENDING_KEY,
     queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=pending'),
+    enabled,
   });
 
 /** The impact of approving, recomputed by the server against the current roster. */

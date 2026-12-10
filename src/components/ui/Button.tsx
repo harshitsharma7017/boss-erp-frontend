@@ -1,4 +1,4 @@
-import type { ButtonHTMLAttributes, ComponentType } from 'react';
+import type { ButtonHTMLAttributes, ComponentType, Ref } from 'react';
 import { Link } from 'react-router';
 import type { LucideProps } from 'lucide-react';
 import styles from './Button.module.css';
@@ -47,6 +47,7 @@ export function Button({
 }
 
 interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+  ref?: Ref<HTMLButtonElement>;
   icon: Icon;
   /** Required: icon-only buttons need an accessible name. */
   label: string;

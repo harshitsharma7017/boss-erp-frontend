@@ -30,7 +30,17 @@
     "feed": "फीड",
     "buddy": "बडी",
     "book": "बुक",
-    "saved": "सेव किए गए"
+    "saved": "सेव किए गए",
+    "overview": "ओवरव्यू",
+    "staff": "स्टाफ प्रबंधन",
+    "weeklyRoster": "साप्ताहिक रोस्टर",
+    "shiftManagement": "शिफ्ट प्रबंधन",
+    "swapDayOff": "अदला-बदली और छुट्टी",
+    "community": "कम्युनिटी",
+    "mySchedule": "मेरा शेड्यूल",
+    "communityFeed": "कम्युनिटी फ़ीड",
+    "partnerMatching": "पार्टनर मैचिंग",
+    "jointClasses": "संयुक्त क्लास"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -329,5 +339,11 @@
   "placeholder": {
     "title": "जल्द आ रहा है",
     "body": "यह स्क्रीन आगे के रिलीज़ में आएगी।"
+  },
+  "shell": {
+    "menu": "मेन्यू",
+    "openMenu": "मेन्यू खोलें",
+    "closeMenu": "मेन्यू बंद करें",
+    "primaryNav": "मुख्य"
   }
 }

@@ -182,6 +182,6 @@ describe('A5 access', () => {
       [`GET /api/roster?week=${WEEK}`]: () => ({ body: rosterWeek() }),
     });
     const router = renderApp('/admin/requests');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/roster'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
   });
 });

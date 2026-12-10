@@ -21,7 +21,7 @@
     "requests": "Requests",
     "attendance": "Attendance",
     "shiftSettings": "Shift settings",
-    "moderation": "Moderation",
+    "moderation": "Community",
     "users": "Users",
     "myRoster": "My roster",
     "scan": "Scan",
@@ -30,7 +30,17 @@
     "feed": "Feed",
     "buddy": "Buddy",
     "book": "Book",
-    "saved": "Saved"
+    "saved": "Saved",
+    "overview": "Overview",
+    "staff": "Staff Management",
+    "weeklyRoster": "Weekly Roster",
+    "shiftManagement": "Shift Management",
+    "swapDayOff": "Swap & Day-off",
+    "community": "Community",
+    "mySchedule": "My Schedule",
+    "communityFeed": "Community Feed",
+    "partnerMatching": "Partner Matching",
+    "jointClasses": "Joint Classes"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -329,5 +339,11 @@
   "placeholder": {
     "title": "Coming soon",
     "body": "This screen arrives in a later release."
+  },
+  "shell": {
+    "menu": "Menu",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary"
   }
 }
