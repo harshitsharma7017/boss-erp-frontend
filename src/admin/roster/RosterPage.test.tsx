@@ -119,6 +119,37 @@ describe('A3 shift picker', () => {
     mockFetch({ ...asRole('admin'), ...roster });
     renderApp(`/admin/roster?week=${WEEK}`);
     await screen.findByRole('rowheader', { name: 'Amit' });
-    expect(screen.queryByRole('button', { name: /Rahul/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Rahul, / })).toBeNull();
+  });
+});
+
+describe('A4 flags panel', () => {
+  it('lists every flag as text, and clicking one focuses its cell', async () => {
+    mockFetch({ ...asRole('admin'), ...roster });
+    const user = userEvent.setup();
+    renderApp(`/admin/roster?week=${WEEK}`);
+    const panel = await screen.findByRole('region', { name: 'Flags' });
+    const buttons = within(panel).getAllByRole('button');
+    expect(buttons.map((b) => b.textContent?.replace(/^\S\s/, ''))).toEqual([
+      '8 Tue Morning: 3 needed / 2 on floor',
+      'Amit is over 48 h (56 h)',
+      'Amit has no weekly off',
+      'Rahul has no shift on 8 Tue',
+    ]);
+    await user.click(buttons[0]!);
+    expect(document.getElementById('cover-2026-12-08-MORNING')).toHaveFocus();
+    await user.click(buttons[3]!);
+    expect(document.getElementById('cell-rahul-2026-12-08')).toHaveFocus();
+    await user.click(buttons[1]!);
+    expect(document.getElementById('cell-amit-2026-12-07')).toHaveFocus();
+  });
+
+  it('shows an empty state when the week has no flags', async () => {
+    mockFetch({
+      ...asRole('owner'),
+      [`GET /api/roster?week=${WEEK}`]: () => ({ body: { ...rosterWeek(), flags: [] } }),
+    });
+    renderApp(`/admin/roster?week=${WEEK}`);
+    expect(await screen.findByText('No flags this week.')).toBeInTheDocument();
   });
 });

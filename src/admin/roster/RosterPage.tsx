@@ -5,6 +5,7 @@ import type { UpsertRosterEntryRequest } from '@contract';
 import { Loading } from '../../components/Loading';
 import { useAuth } from '../../lib/auth';
 import { mondayOf, thisWeekStart } from '../../lib/dates';
+import { FlagsPanel } from './FlagsPanel';
 import { RosterGrid } from './RosterGrid';
 import { ShiftPickerSheet, type PickerTarget } from './ShiftPickerSheet';
 import { WeekSwitcher } from './WeekSwitcher';
@@ -88,6 +89,7 @@ export function RosterPage() {
           }
         />
       )}
+      {query.data && <FlagsPanel week={query.data} />}
       {canEdit && (
         <ShiftPickerSheet
           target={target}

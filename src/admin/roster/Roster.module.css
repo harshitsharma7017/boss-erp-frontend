@@ -210,3 +210,30 @@ button.cell[aria-busy='true'] {
 .error {
   color: var(--color-danger);
 }
+
+.flags h2 {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-16);
+}
+
+.flagList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flagButton {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  width: 100%;
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid var(--color-warning);
+  border-radius: var(--radius-card);
+  font: inherit;
+  cursor: pointer;
+}
