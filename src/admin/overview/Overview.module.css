@@ -285,3 +285,27 @@
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   }
 }
+
+@media (max-width: 767px) {
+  .more {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+}
+
+@media (max-width: 767px) {
+  .alertLink {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+}
+
+@media (max-width: 767px) {
+  .review {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+}

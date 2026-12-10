@@ -369,6 +369,7 @@
 
 /* Table wrapper: wide tables scroll inside it, never the page */
 .tableWrap {
+  position: relative;
   overflow-x: auto;
   max-width: 100%;
 }

@@ -65,3 +65,11 @@
     gap: var(--space-4);
   }
 }
+
+@media (max-width: 767px) {
+  .link {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+  }
+}
