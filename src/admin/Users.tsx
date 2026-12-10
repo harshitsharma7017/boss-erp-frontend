@@ -19,6 +19,7 @@ import { ApiError, api } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { formatPhone } from '../lib/phone';
 import { formatHours, thisWeekStart, todayIst } from '../lib/dates';
+import { useShiftName } from '../lib/shiftCatalog';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useRosterWeek } from './roster/rosterQueries';
 import styles from './Users.module.css';
@@ -130,6 +131,7 @@ export function Users() {
       (roleFilter === 'all' || u.role === roleFilter) &&
       (statusFilter === 'all' || u.status === statusFilter),
   );
+  const shiftName = useShiftName();
   const today = todayIst();
   const shiftOf = (u: UserListItem) =>
     roster.data?.entries.find((e) => e.trainerId === u.id && e.date === today)?.shiftCode;
@@ -340,7 +342,7 @@ export function Users() {
                   <th scope="row">{person(u)}</th>
                   <td>{roleBadge(u)}</td>
                   <td className="mono">{phoneLink(u)}</td>
-                  <td>{shiftOf(u) ? t(`shift.${shiftOf(u)}`) : '–'}</td>
+                  <td>{shiftOf(u) ? shiftName(shiftOf(u)!) : '–'}</td>
                   <td className="mono">{hoursOf(u) ?? '–'}</td>
                   <td>{statusBadge(u)}</td>
                   <td>
@@ -364,7 +366,7 @@ export function Users() {
                 {roleBadge(u)}
                 {u.phone && <span className="mono">{phoneLink(u)}</span>}
                 <span className="mono">
-                  {[shiftOf(u) ? t(`shift.${shiftOf(u)}`) : null, hoursOf(u)]
+                  {[shiftOf(u) ? shiftName(shiftOf(u)!) : null, hoursOf(u)]
                     .filter(Boolean)
                     .join(' • ')}
                 </span>

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { RosterEntryDto } from '@contract';
 import { ShiftLabel } from '../../components/ShiftLabel';
+import { useShiftName } from '../../lib/shiftCatalog';
 import { formatDay } from '../../lib/dates';
 import styles from './Roster.module.css';
 
@@ -25,6 +26,7 @@ export function RosterCell({
   onSelect,
 }: RosterCellProps) {
   const { i18n, t } = useTranslation();
+  const shiftName = useShiftName();
   const label = <ShiftLabel code={entry?.shiftCode ?? null} segments={entry?.segments} />;
   const className = styles.cell;
   const id = `cell-${trainerId}-${date}`;
@@ -36,7 +38,7 @@ export function RosterCell({
           id={id}
           className={className}
           aria-busy={busy || undefined}
-          aria-label={`${trainerName}, ${formatDay(date, i18n.language)}: ${entry ? t(`shift.${entry.shiftCode}`) : t('roster.unassigned')}`}
+          aria-label={`${trainerName}, ${formatDay(date, i18n.language)}: ${entry ? shiftName(entry.shiftCode) : t('roster.unassigned')}`}
           onClick={(e) => onSelect(e.currentTarget)}
         >
           {label}

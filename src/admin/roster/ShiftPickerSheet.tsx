@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
-  ROSTER_ENTRY_CODES,
   type RosterEntryCode,
   type RosterEntryDto,
   type Segment,
@@ -10,6 +9,7 @@ import {
 import { Sheet } from '../../components/Sheet';
 import { Button } from '../../components/ui/ui';
 import { TIME_OPTIONS, formatDay } from '../../lib/dates';
+import { useShiftTypes } from '../shift-settings/shiftSettingsQueries';
 import styles from './Roster.module.css';
 
 export interface PickerTarget {
@@ -54,6 +54,14 @@ function TimeSelect({
 function PickerForm({ target, onClose, onSave, onClear }: Props & { target: PickerTarget }) {
   const { t } = useTranslation();
   const { entry } = target;
+  const types = useShiftTypes();
+  // Active types (built-in first, then the owner's own), then free-form Custom.
+  const codes = [
+    ...(types.data?.shiftTypes.map((s) => s.code) ?? ['MORNING', 'EVENING', 'SPLIT', 'OFF']),
+    'CUSTOM',
+  ];
+  const nameOf = (c: string) =>
+    types.data?.shiftTypes.find((s) => s.code === c)?.name ?? t(`shift.${c}`);
   const [code, setCode] = useState<RosterEntryCode>(entry?.shiftCode ?? 'MORNING');
   const [segments, setSegments] = useState<Segment[]>(
     entry?.shiftCode === 'CUSTOM' && entry.segments.length ? entry.segments : [DEFAULT_SEGMENT],
@@ -78,7 +86,7 @@ function PickerForm({ target, onClose, onSave, onClear }: Props & { target: Pick
     <form onSubmit={submit} className={styles.picker}>
       <fieldset className={styles.options}>
         <legend className={styles.srOnly}>{t('roster.title')}</legend>
-        {ROSTER_ENTRY_CODES.map((c) => (
+        {codes.map((c) => (
           <label key={c} className={styles.option}>
             <input
               type="radio"
@@ -87,7 +95,7 @@ function PickerForm({ target, onClose, onSave, onClear }: Props & { target: Pick
               checked={code === c}
               onChange={() => setCode(c)}
             />
-            {c === 'CUSTOM' ? t('roster.picker.custom') : t(`shift.${c}`)}
+            {c === 'CUSTOM' ? t('roster.picker.custom') : nameOf(c)}
           </label>
         ))}
       </fieldset>

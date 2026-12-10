@@ -219,7 +219,28 @@
     "templatesHint": "Change the start and end times, then save each shift.",
     "category": "Category",
     "duration": "Duration",
-    "blocksHint": "Cover is counted per block. Minimum trainers are set per block for weekdays and for Sunday."
+    "blocksHint": "Cover is counted per block. Minimum trainers are set per block for weekdays and for Sunday.",
+    "create": "Create shift",
+    "createSubmit": "Create shift",
+    "createHint": "Shift length:",
+    "color": "Colour",
+    "colors": {
+      "none": "No colour",
+      "sky": "Sky",
+      "teal": "Teal",
+      "violet": "Violet",
+      "amber": "Amber",
+      "rose": "Rose",
+      "slate": "Slate"
+    },
+    "nameInvalid": "Enter a name of 1 to 30 characters",
+    "segmentsInvalid": "End must be after start, and the two parts must not overlap",
+    "nameTaken": "A shift with that name already exists",
+    "ownBadge": "Custom shift",
+    "delete": "Delete",
+    "deleteTitle": "Delete {{name}}?",
+    "deleteBody": "It will no longer appear in the shift picker or this list. Roster entries that already use it keep their name, times and hours, and cover for past and current weeks does not change.",
+    "deleteConfirm": "Delete shift"
   },
   "myRoster": {
     "total": "Total this week",

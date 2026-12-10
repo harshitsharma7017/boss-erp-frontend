@@ -7,6 +7,7 @@ import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { formatDay, formatSegments } from '../../lib/dates';
+import { useShiftName } from '../../lib/shiftCatalog';
 import { UNREAD_KEY } from '../../lib/notifications';
 import styles from './Notifications.module.css';
 import { PushOptIn } from './PushOptIn';
@@ -16,16 +17,21 @@ const LIST_KEY = ['notifications', 'list'] as const;
 type Translate = ReturnType<typeof useTranslation>['t'];
 
 /** The in-app text is rendered from i18n by event type; the server only sends the data. */
-function renderText(n: NotificationDto, t: Translate, lang: string): string {
+function renderText(
+  n: NotificationDto,
+  t: Translate,
+  lang: string,
+  shiftName: (code: string) => string,
+): string {
   if (n.type === 'shift_changed') {
     const p = n.payload;
     const day = formatDay(p.date, lang, 'long');
     if (p.cause === 'shift_type') {
-      return t('notifications.shift_type', { shift: t(`shift.${p.shiftCode ?? 'CUSTOM'}`), day });
+      return t('notifications.shift_type', { shift: shiftName(p.shiftCode ?? 'CUSTOM'), day });
     }
     if (p.shiftCode === null) return t('notifications.shift_cleared', { day });
     const times = p.segments.length > 0 ? ` ${formatSegments(p.segments)}` : '';
-    return t('notifications.shift_changed', { day, shift: `${t(`shift.${p.shiftCode}`)}${times}` });
+    return t('notifications.shift_changed', { day, shift: `${shiftName(p.shiftCode)}${times}` });
   }
   if (n.type === 'request_approved' || n.type === 'request_declined') {
     const p = n.payload;
@@ -41,6 +47,7 @@ function renderText(n: NotificationDto, t: Translate, lang: string): string {
 /** T5: notifications for trainers and members. Tapping an item marks it read. */
 export function NotificationsPage() {
   const { t, i18n } = useTranslation();
+  const shiftName = useShiftName();
   const queryClient = useQueryClient();
   const query = useInfiniteQuery({
     queryKey: LIST_KEY,
@@ -102,7 +109,9 @@ export function NotificationsPage() {
                     onClick={() => !n.readAt && markRead.mutate(n.id)}
                   >
                     <Icon size={16} aria-hidden="true" className={styles.icon} />
-                    <span className={styles.text}>{renderText(n, t, i18n.language)}</span>
+                    <span className={styles.text}>
+                      {renderText(n, t, i18n.language, shiftName)}
+                    </span>
                     <span className={styles.when}>
                       {formatDay(n.createdAt.slice(0, 10), i18n.language)}
                     </span>

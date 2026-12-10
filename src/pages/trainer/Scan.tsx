@@ -7,6 +7,7 @@ import { Page } from '../../components/ui/Page';
 import { Button } from '../../components/ui/ui';
 import { ApiError, api } from '../../lib/api';
 import { formatSegments } from '../../lib/dates';
+import { useShiftName } from '../../lib/shiftCatalog';
 import { useOnline } from '../../lib/useOnline';
 import styles from './Scan.module.css';
 
@@ -51,6 +52,7 @@ async function checkCamera(): Promise<CameraProblem | null> {
 /** T4: check in by scanning the gym QR code. Scans are never queued offline. */
 export function Scan() {
   const { t } = useTranslation();
+  const shiftName = useShiftName();
   const queryClient = useQueryClient();
   const online = useOnline();
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -174,7 +176,7 @@ export function Scan() {
             </strong>
             <span>
               {t('scan.shiftLine', {
-                shift: t(`shift.${result.shiftCode}`),
+                shift: shiftName(result.shiftCode),
                 times: formatSegments([result.attendance]),
               })}
             </span>

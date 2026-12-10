@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { COVER_BLOCKS, type RosterWeek } from '@contract';
 import { ShiftLabel } from '../../components/ShiftLabel';
+import { useShiftName } from '../../lib/shiftCatalog';
 import { Avatar } from '../../components/ui/ui';
 import { formatDay, formatHours, todayIst } from '../../lib/dates';
 import styles from './Roster.module.css';
@@ -20,6 +21,7 @@ export function RosterDayView({
   onSelect?: (trainerId: string, date: string) => void;
 }) {
   const { t, i18n } = useTranslation();
+  const shiftName = useShiftName();
   const today = todayIst();
   return (
     <>
@@ -95,7 +97,7 @@ export function RosterDayView({
                   id={id}
                   className={cls}
                   aria-busy={busy || undefined}
-                  aria-label={`${tr.firstName}, ${formatDay(date, i18n.language)}: ${entry ? t(`shift.${entry.shiftCode}`) : t('roster.unassigned')}`}
+                  aria-label={`${tr.firstName}, ${formatDay(date, i18n.language)}: ${entry ? shiftName(entry.shiftCode) : t('roster.unassigned')}`}
                   onClick={() => onSelect(tr.trainerId, date)}
                 >
                   {body}

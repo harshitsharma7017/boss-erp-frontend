@@ -13,6 +13,8 @@ const shiftTypes = [
     name: 'Morning',
     segments: [{ start: '06:00', end: '12:00' }],
     active: true,
+    builtIn: true,
+    color: null,
   },
   {
     id: '2',
@@ -20,6 +22,8 @@ const shiftTypes = [
     name: 'Evening',
     segments: [{ start: '16:00', end: '22:00' }],
     active: true,
+    builtIn: true,
+    color: null,
   },
   {
     id: '3',
@@ -30,8 +34,10 @@ const shiftTypes = [
       { start: '17:00', end: '21:00' },
     ],
     active: true,
+    builtIn: true,
+    color: null,
   },
-  { id: '4', code: 'OFF', name: 'Off', segments: [], active: true },
+  { id: '4', code: 'OFF', name: 'Off', segments: [], active: true, builtIn: true, color: null },
 ];
 const settings = {
   settings: {
@@ -51,10 +57,28 @@ const settings = {
   ],
 };
 
-function setup(put: (url: string, init?: RequestInit) => { body: unknown }) {
+const late = {
+  id: '9',
+  code: 'X_ABCD1234',
+  name: 'Late',
+  segments: [{ start: '12:00', end: '18:00' }],
+  active: true,
+  builtIn: false,
+  color: 'teal',
+};
+
+function setup(
+  put: (url: string, init?: RequestInit) => { body: unknown },
+  types: unknown[] = shiftTypes,
+  extra: Record<
+    string,
+    (url: string, init?: RequestInit) => { status?: number; body: unknown }
+  > = {},
+) {
   return mockFetch({
     ...asRole('owner'),
-    'GET /api/shift-types': () => ({ body: { shiftTypes } }),
+    ...extra,
+    'GET /api/shift-types': () => ({ body: { shiftTypes: types } }),
     'GET /api/settings': () => ({ body: settings }),
     'GET /api/auth/csrf': () => ({ body: { csrfToken: 'tok' } }),
     'PUT /api/shift-types/MORNING': put,
@@ -66,6 +90,67 @@ const sent = (fetchMock: ReturnType<typeof mockFetch>, method: string) =>
   fetchMock.mock.calls
     .filter(([, i]) => i?.method === method)
     .map(([u, i]) => ({ url: String(u), body: JSON.parse(String(i!.body)) }));
+
+describe('custom shift types', () => {
+  it('creates a shift from the sheet and posts the contract body', async () => {
+    const fetchMock = setup(() => ({ body: {} }), shiftTypes, {
+      'POST /api/shift-types': () => ({ status: 201, body: { shiftType: late } }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/shift-settings');
+    await user.click(await screen.findByRole('button', { name: 'Create shift' }));
+    const form = await screen.findByRole('form', { name: 'Create shift' });
+    await user.type(within(form).getByLabelText('Name'), 'Late');
+    await user.selectOptions(within(form).getByLabelText('Colour'), 'teal');
+    await user.selectOptions(within(form).getByLabelText('Segment 1: Start'), '12:00');
+    await user.selectOptions(within(form).getByLabelText('Segment 1: End'), '18:00');
+    await user.click(within(form).getByRole('button', { name: 'Create shift' }));
+    await waitFor(() => expect(sent(fetchMock, 'POST')).toHaveLength(1));
+    expect(sent(fetchMock, 'POST')[0]).toEqual({
+      url: '/api/shift-types',
+      body: { name: 'Late', color: 'teal', segments: [{ start: '12:00', end: '18:00' }] },
+    });
+  });
+
+  it('refuses overlapping segments and shows a name clash next to the form', async () => {
+    setup(() => ({ body: {} }), shiftTypes, {
+      'POST /api/shift-types': () => ({ status: 409, body: { error: { message: 'x' } } }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/shift-settings');
+    await user.click(await screen.findByRole('button', { name: 'Create shift' }));
+    const form = await screen.findByRole('form', { name: 'Create shift' });
+    await user.type(within(form).getByLabelText('Name'), 'Dup');
+    await user.click(within(form).getByRole('button', { name: 'Add second segment' }));
+    await user.selectOptions(within(form).getByLabelText('Segment 2: Start'), '10:00');
+    await user.click(within(form).getByRole('button', { name: 'Create shift' }));
+    expect(await within(form).findByRole('alert')).toHaveTextContent(/must not overlap/);
+    await user.click(within(form).getByRole('button', { name: 'Remove second segment' }));
+    await user.click(within(form).getByRole('button', { name: 'Create shift' }));
+    expect(await within(form).findByRole('alert')).toHaveTextContent('already exists');
+  });
+
+  it('only custom types have Delete; the confirm explains the archive', async () => {
+    const fetchMock = setup(() => ({ body: {} }), [...shiftTypes, late], {
+      'DELETE /api/shift-types/X_ABCD1234': () => ({ body: { shiftType: late } }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/shift-settings');
+    const own = await screen.findByRole('region', { name: 'Late' });
+    expect(
+      within(await screen.findByRole('region', { name: 'Morning' })).queryByRole('button', {
+        name: 'Delete',
+      }),
+    ).toBeNull();
+    await user.click(within(own).getByRole('button', { name: 'Delete' }));
+    const dialog = await screen.findByRole('dialog');
+    expect(dialog).toHaveTextContent(/keep their name, times and hours/);
+    await user.click(within(dialog).getByRole('button', { name: 'Delete shift' }));
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([, i]) => i?.method === 'DELETE')).toBe(true),
+    );
+  });
+});
 
 describe('A1 shift settings', () => {
   it('saves a shift type with "apply from" (unchecked by default, next Monday, min tomorrow)', async () => {

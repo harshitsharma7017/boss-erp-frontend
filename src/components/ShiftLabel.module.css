@@ -55,3 +55,10 @@
   color: var(--critical-text);
   background: var(--critical-container);
 }
+
+/* Owner-made type with a palette colour (--c set inline). */
+.OWN {
+  background: color-mix(in srgb, var(--c) 14%, var(--surface));
+  color: color-mix(in srgb, var(--c) 65%, var(--text));
+  border-color: color-mix(in srgb, var(--c) 55%, var(--surface));
+}

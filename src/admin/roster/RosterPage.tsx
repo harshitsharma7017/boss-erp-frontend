@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { SHIFT_COLOR_HEX, useShiftCatalog } from '../../lib/shiftCatalog';
 import { CalendarDays } from 'lucide-react';
 import type { ShiftCode, UpsertRosterEntryRequest } from '@contract';
 import { Loading } from '../../components/Loading';
@@ -70,6 +71,8 @@ export function RosterPage() {
     setParams(next ? { week: next } : {});
   };
   const week = query.data;
+  const catalog = useShiftCatalog();
+  const ownTypes = catalog.data?.shiftTypes.filter((s) => !s.builtIn && s.active) ?? [];
   // Phone day view: the picked day if it is in this week, else today if it is, else Monday.
   const today = todayIst();
   const day =
@@ -112,6 +115,16 @@ export function RosterPage() {
               <li key={code}>
                 <span className={`${styles.dot} ${styles[`dot${code}`]}`} aria-hidden="true" />
                 {t(`shift.${code}`)}
+              </li>
+            ))}
+            {ownTypes.map((s) => (
+              <li key={s.code}>
+                <span
+                  className={styles.dot}
+                  style={{ background: s.color ? SHIFT_COLOR_HEX[s.color] : undefined }}
+                  aria-hidden="true"
+                />
+                {s.name}
               </li>
             ))}
           </ul>
