@@ -5,6 +5,7 @@ import { RootRedirect } from './components/RootRedirect';
 import { TabLayout, type Tab } from './layouts/TabLayout';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
+import { MyRoster } from './pages/trainer/MyRoster';
 
 const trainerTabs: Tab[] = [
   { to: '/trainer/roster', labelKey: 'nav.myRoster' },
@@ -49,7 +50,7 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
-      page('roster', 'nav.myRoster'),
+      { path: 'roster', element: <MyRoster /> },
       page('requests', 'nav.requests'),
       page('scan', 'nav.scan'),
       page('notifications', 'nav.notifications'),
