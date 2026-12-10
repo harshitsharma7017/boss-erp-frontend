@@ -156,5 +156,169 @@
     "total": "Total this week",
     "off": "Off",
     "loadError": "Could not load your roster."
+  },
+  "status": {
+    "pending": "Pending",
+    "approved": "Approved",
+    "declined": "Declined",
+    "cancelled": "Cancelled",
+    "on_time": "On time",
+    "late": "Late",
+    "missed": "Missed",
+    "not_yet": "Not yet"
+  },
+  "requests": {
+    "title": "Requests",
+    "mine": "My requests",
+    "new": "New request",
+    "empty": "No requests yet.",
+    "loadError": "Could not load requests.",
+    "type": "Type",
+    "types": {
+      "swap": "Swap shift",
+      "day_off": "Day off"
+    },
+    "date": "Day",
+    "partner": "Swap with",
+    "partnerAny": "Let the owner choose",
+    "reason": "Reason (up to 280 characters)",
+    "submit": "Send request",
+    "sent": "Request sent.",
+    "cancel": "Cancel request",
+    "cancelled": "Request cancelled.",
+    "forDay": "{{type}} on {{day}}",
+    "swapWith": "with {{name}}",
+    "decisionNote": "Owner note: {{note}}",
+    "errors": {
+      "duplicate_pending_request": "You already have a pending request for that day.",
+      "date_in_past": "Choose today or a later day.",
+      "date_too_far": "Choose a day within the next 90 days.",
+      "swap_with_self": "Choose another trainer.",
+      "invalid_partner": "Choose an active trainer.",
+      "generic": "Could not send the request. Try again."
+    },
+    "admin": {
+      "title": "Requests",
+      "none": "No pending requests.",
+      "review": "Review",
+      "approve": "Approve",
+      "decline": "Decline",
+      "decideTitle": "{{name}}: {{type}} on {{day}}",
+      "reason": "Reason: {{reason}}",
+      "partnerLabel": "Swap with",
+      "partnerChoose": "Choose a trainer",
+      "partnerRequired": "Choose who to swap with before approving.",
+      "note": "Note to the trainer (optional, up to 140 characters)",
+      "confirmApprove": "Approve request",
+      "confirmDecline": "Decline request",
+      "cancel": "Cancel",
+      "approved": "Request approved. The roster is updated.",
+      "declined": "Request declined.",
+      "loadError": "Could not load the preview.",
+      "errors": {
+        "request_not_pending": "This request was already decided.",
+        "request_date_passed": "That day has passed. You can only decline it.",
+        "swap_partner_required": "Choose who to swap with.",
+        "generic": "Could not save the decision. Try again."
+      }
+    },
+    "impact": {
+      "title": "What changes",
+      "changes": "Shifts",
+      "before": "Before",
+      "after": "After",
+      "cover": "Cover on that day",
+      "hours": "Hours this week",
+      "flagsAdded": "New flags",
+      "flagsRemoved": "Flags cleared",
+      "noChange": "Nothing changes in the roster.",
+      "block": {
+        "MORNING": "Morning",
+        "EVENING": "Evening"
+      },
+      "floor": "{{before}} to {{after}} on floor (needs {{required}})"
+    }
+  },
+  "attendance": {
+    "title": "Attendance",
+    "date": "Day",
+    "trainer": "Trainer",
+    "shift": "Shift",
+    "noShift": "No shift",
+    "loadError": "Could not load attendance.",
+    "segment": "Segment {{n}}",
+    "scanned": "Scanned {{time}}",
+    "lateBy": "{{count}} min late",
+    "empty": "No trainers.",
+    "qr": {
+      "open": "Gym QR code",
+      "title": "Gym QR code",
+      "hint": "Print this and put it up at the gym. Trainers scan it to check in.",
+      "print": "Print",
+      "close": "Close",
+      "loadError": "Could not load the QR code."
+    }
+  },
+  "scan": {
+    "title": "Check in",
+    "hint": "Scan the QR code at the gym when your shift starts.",
+    "start": "Start scan",
+    "stop": "Stop",
+    "scanning": "Point the camera at the gym QR code.",
+    "submitting": "Checking in...",
+    "again": "Scan again",
+    "onTime": "Checked in, on time",
+    "late": "Checked in, {{count}} minutes late",
+    "already": "You already checked in for this shift.",
+    "shiftLine": "{{shift}} {{times}}",
+    "offline": "Scans need a connection",
+    "errors": {
+      "invalid_qr": "That is not the gym QR code.",
+      "no_shift_today": "You have no shift today.",
+      "outside_scan_window": "You can check in from 60 minutes before your shift until it ends.",
+      "rate_limited": "Too many scans. Wait a minute and try again.",
+      "generic": "Could not check in. Try again."
+    },
+    "camera": {
+      "deniedTitle": "Camera is blocked",
+      "deniedAndroid": "Android: tap the lock icon in the address bar, then Permissions, then Camera, then Allow.",
+      "deniedIos": "iPhone: open Settings, then Safari, then Camera, then choose Ask or Allow.",
+      "deniedOther": "Allow camera access for this site in your browser settings, then try again.",
+      "none": "No camera was found on this device.",
+      "insecure": "The camera needs a secure (HTTPS) connection.",
+      "unsupported": "This browser cannot scan. Try Chrome on Android or Safari on iPhone.",
+      "failed": "Could not start the camera."
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications yet.",
+    "loadError": "Could not load notifications.",
+    "markAllRead": "Mark all read",
+    "loadMore": "Load more",
+    "unread": "Unread",
+    "bell": "Notifications",
+    "bellUnread": "Notifications, {{count}} unread",
+    "shift_changed": "Your shift on {{day}} changed to {{shift}}.",
+    "shift_cleared": "Your shift on {{day}} was cleared.",
+    "shift_type": "Your {{shift}} shift times changed from {{day}}.",
+    "request_approved": "Your {{type}} request for {{day}} was approved.",
+    "request_declined": "Your {{type}} request for {{day}} was declined.",
+    "withNote": "Note: {{note}}",
+    "other": "You have a new notification.",
+    "tabUnread": "{{label}}, {{count}} unread"
+  },
+  "push": {
+    "title": "Notifications on this phone",
+    "hint": "Get a message when your shift changes or a request is decided.",
+    "enable": "Turn on notifications",
+    "enabled": "Notifications are on.",
+    "working": "Turning on...",
+    "iosAddToHome": "Add to Home Screen first (Share, then Add to Home Screen).",
+    "denied": "Notifications are blocked. To turn them on, open this site's settings in your browser or phone and allow notifications.",
+    "error": "Could not turn on notifications. Try again."
+  },
+  "meta": {
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications and push needs review by a native speaker."
   }
 }

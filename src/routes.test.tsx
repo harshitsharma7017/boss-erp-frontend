@@ -179,3 +179,28 @@ describe('sign out', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
   });
 });
+
+describe('unread badges', () => {
+  it('shows the unread count on the trainer tab and the member bell', async () => {
+    mockFetch({
+      ...asRole('trainer'),
+      'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 3 } }),
+    });
+    renderApp('/trainer/roster');
+    expect(
+      await screen.findByRole('link', { name: 'Notifications, 3 unread' }),
+    ).toBeInTheDocument();
+  });
+
+  it('puts the count in the member bell label', async () => {
+    mockFetch({
+      ...asRole('member'),
+      'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 2 } }),
+    });
+    renderApp('/member/feed');
+    expect(await screen.findByRole('link', { name: 'Notifications, 2 unread' })).toHaveAttribute(
+      'href',
+      '/member/notifications',
+    );
+  });
+});
