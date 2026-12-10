@@ -2,7 +2,8 @@ import { defineConfig, devices } from '@playwright/test';
 
 // Needs the API on http://localhost:4000 (seeded; SEED_PASSWORD if it is not the default). Vite's dev proxy forwards
 // /api and /media to it, so the browser sees one origin and cookies work.
-const PORT = 5173;
+// E2E_PORT lets you run beside a dev server that already uses 5173.
+const PORT = Number(process.env.E2E_PORT ?? 5173);
 
 export default defineConfig({
   testDir: './e2e',
@@ -16,7 +17,8 @@ export default defineConfig({
   },
   projects: [{ name: 'chromium', use: { ...devices['Desktop Chrome'] } }],
   webServer: {
-    command: `npx vite --port ${PORT} --strictPort`,
+    // --bypass-lock: Vite refuses a second dev server per project unless told otherwise.
+    command: `npx vite --port ${PORT} --strictPort${process.env.E2E_PORT ? ' --bypass-lock' : ''}`,
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

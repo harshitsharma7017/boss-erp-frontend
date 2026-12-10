@@ -27,4 +27,4 @@ Rules:
 - `npm run dev` Vite on :5173, proxies `/api` and `/media` to http://localhost:4000
 - `npm run sync-contract` copy the contract from the backend repo (or `$CONTRACT_SRC`)
 - `npm run lint`, `format:check`, `typecheck`, `test`, `build` are the CI gates
-- `npm run test:e2e` Playwright smoke test; needs the seeded backend running on :4000 (logins like owner@boss.local, password `SEED_PASSWORD`)
+- `npm run test:e2e` Playwright smoke and roster specs; needs the backend seeded today and running on :4000 (logins like owner@boss.local, password `SEED_PASSWORD`). Set `E2E_PORT` to use a port other than 5173.

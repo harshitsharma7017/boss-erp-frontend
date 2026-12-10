@@ -42,6 +42,23 @@ jobs:
           path: backend
       - run: diff -r backend/src/contract src/contract
 
+  # Performance-only audit (decision 6), mobile profile, score >= 80, against `vite preview`.
+  # Allowed to fail without blocking the PR while it proves stable (Lighthouse can be flaky on shared runners).
+  lighthouse:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx --yes @lhci/cli@0.15 autorun
+
   e2e:
     needs: checks
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.fork == false
