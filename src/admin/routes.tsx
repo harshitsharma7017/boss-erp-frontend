@@ -2,6 +2,7 @@ import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
 import { SidebarLayout } from './SidebarLayout';
+import { Users } from './Users';
 
 /**
  * All owner/admin screens live behind this module, which the router loads with `lazy`,
@@ -14,7 +15,7 @@ export function Component() {
         <Route path="roster" element={<Placeholder titleKey="nav.roster" />} />
         <Route path="attendance" element={<Placeholder titleKey="nav.attendance" />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
-        <Route path="users" element={<Placeholder titleKey="nav.users" />} />
+        <Route path="users" element={<Users />} />
         {/* Owner only (decision 5) */}
         <Route
           element={

@@ -1,0 +1,87 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 900px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 400px;
+}
+
+.input {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  background: var(--color-surface-2);
+  color: var(--color-text);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+}
+
+.button,
+.secondary {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.secondary {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.reveal {
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-card);
+}
+
+.code {
+  display: block;
+  margin: var(--space-3) 0;
+  font-size: var(--text-24);
+  letter-spacing: 0.05em;
+  user-select: all;
+}
+
+.note {
+  color: var(--color-text-muted);
+}
+
+.row,
+.actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-3);
+  text-align: left;
+  border-bottom: 1px solid var(--color-surface-2);
+}
+
+.error {
+  color: var(--color-danger);
+}

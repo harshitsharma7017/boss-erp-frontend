@@ -48,5 +48,35 @@
     "submit": "Change password",
     "tooShort": "Use 10 to 128 characters",
     "mismatch": "The two passwords do not match"
+  },
+  "users": {
+    "add": "Add user",
+    "firstName": "First name",
+    "role": "Role",
+    "phone": "Mobile number (optional)",
+    "create": "Create user",
+    "status": "Status",
+    "mustChange": "must change password",
+    "reset": "Reset password",
+    "suspend": "Suspend",
+    "activate": "Activate",
+    "exists": "A user with that email or mobile number already exists",
+    "invalidPhone": "Enter a valid 10-digit mobile number",
+    "tempTitle": "Temporary password",
+    "tempFor": "Temporary password for {{email}}",
+    "tempNote": "Shown only once. Hand it to the user; they must change it when they first sign in.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "done": "Done",
+    "roles": {
+      "owner": "Owner",
+      "admin": "Admin",
+      "trainer": "Trainer",
+      "member": "Member"
+    },
+    "statuses": {
+      "active": "Active",
+      "suspended": "Suspended"
+    }
   }
 }
