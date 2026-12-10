@@ -45,3 +45,9 @@ export const formatHours = (minutes: number): string =>
 /** "06:00-10:00, 17:00-21:00" */
 export const formatSegments = (segments: Segment[]): string =>
   segments.map((s) => `${s.start}–${s.end}`).join(', ');
+
+/** "00:00", "00:30", ... "23:30" for the 30-minute time selects. */
+export const TIME_OPTIONS: string[] = Array.from(
+  { length: 48 },
+  (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
+);

@@ -1,11 +1,14 @@
+import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import type { UpsertRosterEntryRequest } from '@contract';
 import { Loading } from '../../components/Loading';
 import { useAuth } from '../../lib/auth';
 import { mondayOf, thisWeekStart } from '../../lib/dates';
 import { RosterGrid } from './RosterGrid';
+import { ShiftPickerSheet, type PickerTarget } from './ShiftPickerSheet';
 import { WeekSwitcher } from './WeekSwitcher';
-import { useRosterWeek } from './rosterQueries';
+import { useClearEntry, useRosterWeek, useUpsertEntry } from './rosterQueries';
 import styles from './Roster.module.css';
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -20,6 +23,37 @@ export function RosterPage() {
   const weekStart = raw && ISO.test(raw) ? mondayOf(raw) : thisWeekStart();
   const query = useRosterWeek(weekStart);
 
+  const upsert = useUpsertEntry();
+  const clear = useClearEntry();
+  const [target, setTarget] = useState<PickerTarget | null>(null);
+  const [busy, setBusy] = useState<string[]>([]);
+  const [error, setError] = useState(false);
+
+  // The sheet closes at once; the cell shows aria-busy until the server answers. Edits are queued
+  // by the mutation scope, so rapid picks finish in order and the last one wins (R-14).
+  async function run(key: string, job: () => Promise<unknown>) {
+    setError(false);
+    setBusy((b) => [...b, key]);
+    try {
+      await job();
+    } catch {
+      setError(true);
+    } finally {
+      setBusy((b) => {
+        const first = b.indexOf(key);
+        return b.filter((_, i) => i !== first);
+      });
+    }
+  }
+  const save = (body: UpsertRosterEntryRequest) => {
+    setTarget(null);
+    void run(`${body.trainerId}:${body.date}`, () => upsert.mutateAsync(body));
+  };
+  const clearDay = (t: PickerTarget) => {
+    setTarget(null);
+    void run(`${t.trainerId}:${t.date}`, () => clear.mutateAsync(t));
+  };
+
   const setWeek = (next: string | null) => setParams(next ? { week: next } : {});
 
   return (
@@ -29,7 +63,39 @@ export function RosterPage() {
       {!canEdit && <p className={styles.note}>{t('roster.readOnly')}</p>}
       {query.isPending && <Loading />}
       {query.isError && <p role="alert">{t('roster.loadError')}</p>}
-      {query.data && <RosterGrid week={query.data} />}
+      {error && (
+        <p role="alert" className={styles.error}>
+          {t('roster.picker.error')}
+        </p>
+      )}
+      {query.data && (
+        <RosterGrid
+          week={query.data}
+          busyCells={new Set(busy)}
+          onSelect={
+            canEdit
+              ? (trainerId, date) =>
+                  setTarget({
+                    trainerId,
+                    date,
+                    trainerName: query.data.trainers.find((x) => x.trainerId === trainerId)!
+                      .firstName,
+                    entry: query.data.entries.find(
+                      (e) => e.trainerId === trainerId && e.date === date,
+                    ),
+                  })
+              : undefined
+          }
+        />
+      )}
+      {canEdit && (
+        <ShiftPickerSheet
+          target={target}
+          onClose={() => setTarget(null)}
+          onSave={save}
+          onClear={clearDay}
+        />
+      )}
     </div>
   );
 }

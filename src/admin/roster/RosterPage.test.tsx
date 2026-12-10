@@ -1,4 +1,5 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asRole, mockFetch, renderApp } from '../../test/render';
 import { WEEK, rosterWeek } from '../../test/rosterFixtures';
@@ -38,5 +39,86 @@ describe('A2 roster grid', () => {
     await screen.findByRole('rowheader', { name: 'Amit' });
     expect(document.querySelectorAll('td button')).toHaveLength(0);
     expect(screen.getByText(/View only/)).toBeInTheDocument();
+  });
+});
+
+describe('A3 shift picker', () => {
+  const csrf = { 'GET /api/auth/csrf': () => ({ body: { csrfToken: 'tok' } }) };
+
+  function putHandler(calls: Record<string, unknown>[]) {
+    return (_url: string, init?: RequestInit) => {
+      const body = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      calls.push(body);
+      const week = rosterWeek();
+      week.entries = week.entries.filter((e) => !(e.trainerId === 'rahul' && e.date === body.date));
+      week.entries.push({
+        id: 'new',
+        trainerId: 'rahul',
+        date: String(body.date),
+        shiftCode: body.shiftCode as 'MORNING',
+        segments: [],
+        note: null,
+        updatedAt: '2026-12-10T00:00:00.000Z',
+      });
+      week.trainers[2]!.minutes = 2910; // the server recalculated this
+      return { body: { entry: week.entries.at(-1), week } };
+    };
+  }
+
+  it('owner picks a shift: sends the request and re-renders from the response', async () => {
+    const calls: Record<string, unknown>[] = [];
+    mockFetch({
+      ...asRole('owner'),
+      ...roster,
+      ...csrf,
+      'PUT /api/roster/entries': putHandler(calls),
+    });
+    const user = userEvent.setup();
+    renderApp(`/admin/roster?week=${WEEK}`);
+    await user.click(await screen.findByRole('button', { name: /Rahul, .*Tue.*Unassigned/ }));
+    const dialog = screen.getByRole('dialog');
+    await user.click(within(dialog).getByLabelText('Evening'));
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    expect(await screen.findByText('48.5 h')).toBeInTheDocument();
+    expect(calls).toEqual([
+      { trainerId: 'rahul', date: '2026-12-08', shiftCode: 'EVENING', note: null },
+    ]);
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it('custom times send segments; two quick picks end on the second (R-14)', async () => {
+    const calls: Record<string, unknown>[] = [];
+    mockFetch({
+      ...asRole('owner'),
+      ...roster,
+      ...csrf,
+      'PUT /api/roster/entries': putHandler(calls),
+    });
+    const user = userEvent.setup();
+    renderApp(`/admin/roster?week=${WEEK}`);
+    const open = async () => {
+      await user.click(await screen.findByRole('button', { name: /Rahul, .*Tue/ }));
+      return screen.getByRole('dialog');
+    };
+    let dialog = await open();
+    await user.click(within(dialog).getByLabelText('Morning'));
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    dialog = await open();
+    await user.click(within(dialog).getByLabelText('Custom times'));
+    await user.selectOptions(within(dialog).getByLabelText('End 1'), '14:30');
+    await user.click(within(dialog).getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect(calls).toHaveLength(2));
+    expect(calls.map((c) => c.shiftCode)).toEqual(['MORNING', 'CUSTOM']);
+    expect(calls[1]).toMatchObject({ segments: [{ start: '06:00', end: '14:30' }] });
+    await waitFor(() =>
+      expect(document.getElementById('cell-rahul-2026-12-08')).not.toHaveAttribute('aria-busy'),
+    );
+  });
+
+  it('admin cannot open the picker', async () => {
+    mockFetch({ ...asRole('admin'), ...roster });
+    renderApp(`/admin/roster?week=${WEEK}`);
+    await screen.findByRole('rowheader', { name: 'Amit' });
+    expect(screen.queryByRole('button', { name: /Rahul/ })).toBeNull();
   });
 });
