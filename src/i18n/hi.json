@@ -1,0 +1,42 @@
+{
+  "app": { "name": "BOSS Fitness", "loading": "लोड हो रहा है" },
+  "common": {
+    "retry": "फिर कोशिश करें",
+    "signOut": "साइन आउट",
+    "forbidden": "आपको इस पेज की अनुमति नहीं है।"
+  },
+  "login": {
+    "title": "साइन इन",
+    "phone": "मोबाइल नंबर",
+    "phoneHint": "10 अंकों का भारतीय मोबाइल नंबर",
+    "sendCode": "कोड भेजें",
+    "code": "6 अंकों का कोड",
+    "verify": "सत्यापित करें",
+    "invalidPhone": "सही 10 अंकों का मोबाइल नंबर दर्ज करें",
+    "invalidCode": "कोड गलत है या समाप्त हो गया है",
+    "codeSent": "कोड भेज दिया गया"
+  },
+  "nav": {
+    "roster": "रोस्टर",
+    "requests": "अनुरोध",
+    "attendance": "उपस्थिति",
+    "shiftSettings": "शिफ्ट सेटिंग्स",
+    "moderation": "मॉडरेशन",
+    "users": "उपयोगकर्ता",
+    "myRoster": "मेरा रोस्टर",
+    "scan": "स्कैन",
+    "notifications": "सूचनाएं",
+    "profile": "प्रोफ़ाइल",
+    "feed": "फीड",
+    "buddy": "बडी",
+    "book": "बुक",
+    "saved": "सेव किए गए"
+  },
+  "pwa": {
+    "install": "BOSS Fitness इंस्टॉल करें",
+    "installCta": "इंस्टॉल करें",
+    "dismiss": "अभी नहीं",
+    "iosSteps": "Share दबाएं, फिर Add to Home Screen चुनें।",
+    "offline": "आप ऑफ़लाइन हैं। सेव किया गया डेटा दिख रहा है।"
+  }
+}

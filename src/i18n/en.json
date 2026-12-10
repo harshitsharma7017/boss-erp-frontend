@@ -1,0 +1,42 @@
+{
+  "app": { "name": "BOSS Fitness", "loading": "Loading" },
+  "common": {
+    "retry": "Retry",
+    "signOut": "Sign out",
+    "forbidden": "You do not have access to this page."
+  },
+  "login": {
+    "title": "Sign in",
+    "phone": "Mobile number",
+    "phoneHint": "10-digit Indian mobile number",
+    "sendCode": "Send code",
+    "code": "6-digit code",
+    "verify": "Verify",
+    "invalidPhone": "Enter a valid 10-digit mobile number",
+    "invalidCode": "Invalid or expired code",
+    "codeSent": "Code sent"
+  },
+  "nav": {
+    "roster": "Roster",
+    "requests": "Requests",
+    "attendance": "Attendance",
+    "shiftSettings": "Shift settings",
+    "moderation": "Moderation",
+    "users": "Users",
+    "myRoster": "My roster",
+    "scan": "Scan",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "feed": "Feed",
+    "buddy": "Buddy",
+    "book": "Book",
+    "saved": "Saved"
+  },
+  "pwa": {
+    "install": "Install BOSS Fitness",
+    "installCta": "Install",
+    "dismiss": "Not now",
+    "iosSteps": "Tap Share, then Add to Home Screen.",
+    "offline": "You are offline. Showing saved data."
+  }
+}

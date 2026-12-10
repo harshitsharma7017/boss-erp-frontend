@@ -1,0 +1,53 @@
+/* Design tokens from UX-02 section 2. Replace values when brand assets arrive; screens only read these. */
+:root {
+  /* Colors */
+  --color-bg: #0e0e10;
+  --color-surface: #17171a;
+  --color-surface-2: #222226;
+  --color-primary: #ff4d2e;
+  --color-accent: #ffc857;
+  --color-success: #2ecc71;
+  --color-warning: #f5a623;
+  --color-danger: #e5484d;
+  --color-text: #f4f4f5;
+  --color-text-muted: #a1a1aa;
+
+  /* Fonts: Inter (Latin), Noto Sans Devanagari (Hindi) */
+  --font-sans: 'Inter Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+
+  /* Type scale (px): 12, 14, 16, 20, 24, 32. Body 14-16. */
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-16: 16px;
+  --text-20: 20px;
+  --text-24: 24px;
+  --text-32: 32px;
+
+  /* Spacing scale (px): 4, 8, 12, 16, 24, 32 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+
+  /* Radius */
+  --radius-card: 12px;
+  --radius-chip: 999px;
+
+  /* Shift colors in the roster grid. Always pair with a text label. */
+  --shift-morning: #f5a623; /* amber */
+  --shift-evening: #6366f1; /* indigo */
+  --shift-split: #14b8a6; /* teal */
+  --shift-off: #71717a; /* grey */
+
+  /* Touch target */
+  --touch-target: 48px;
+
+  /*
+   * Breakpoints (custom properties cannot be used in media queries, so repeat the values):
+   *   mobile:  under 768px
+   *   tablet:  768px to 1199px
+   *   desktop: 1200px and up
+   */
+}
