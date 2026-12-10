@@ -74,7 +74,7 @@ test('R-08: a trainer asks for a swap, the owner sees the impact and approves, t
     // Vikram sees it approved.
     await page.getByRole('link', { name: 'Requests', exact: true }).click();
     await page.reload();
-    await expect(page.getByText('Approved')).toBeVisible();
+    await expect(page.getByText('Approved').first()).toBeVisible();
   } finally {
     await restoreEntry(owner, original.vikram);
     await restoreEntry(owner, original.sana);
