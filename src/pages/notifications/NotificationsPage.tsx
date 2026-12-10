@@ -101,7 +101,7 @@ export function NotificationsPage() {
                     className={`${styles.item} ${n.readAt ? '' : styles.unread}`}
                     onClick={() => !n.readAt && markRead.mutate(n.id)}
                   >
-                    <Icon size={18} aria-hidden="true" className={styles.icon} />
+                    <Icon size={16} aria-hidden="true" className={styles.icon} />
                     <span className={styles.text}>{renderText(n, t, i18n.language)}</span>
                     <span className={styles.when}>
                       {formatDay(n.createdAt.slice(0, 10), i18n.language)}

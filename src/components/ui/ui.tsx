@@ -43,7 +43,7 @@ export function Button({
       )}
       {...rest}
     >
-      {Icon && <Icon size={16} aria-hidden="true" />}
+      {Icon && <Icon size={14} aria-hidden="true" />}
       {compact ? <span className={styles.compactLabel}>{children}</span> : children}
     </button>
   );
@@ -70,7 +70,7 @@ export function LinkButton({
       )}
       {...rest}
     >
-      {Icon && <Icon size={16} aria-hidden="true" />}
+      {Icon && <Icon size={14} aria-hidden="true" />}
       {compact ? <span className={styles.compactLabel}>{children}</span> : children}
     </Link>
   );
@@ -90,7 +90,7 @@ export function IconButton({
 }) {
   return (
     <button type={type} aria-label={label} className={cx(styles.iconBtn, className)} {...rest}>
-      <Icon size={18} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
       {children}
     </button>
   );
@@ -141,7 +141,7 @@ export function StatCard({
     <Card alert={alert} className={styles.stat}>
       <div className={styles.statHead}>
         <span>{label}</span>
-        {Icon && <Icon size={16} aria-hidden="true" />}
+        {Icon && <Icon size={14} aria-hidden="true" />}
       </div>
       <div className={styles.statBody}>
         <span className={title ? styles.statTitle : styles.statValue}>{value}</span>
@@ -222,7 +222,7 @@ export function SearchInput({
 }: Omit<InputHTMLAttributes<HTMLInputElement>, 'type' | 'aria-label'> & { label: string }) {
   return (
     <div className={styles.field}>
-      <Search size={16} className={styles.fieldIcon} aria-hidden="true" />
+      <Search size={14} className={styles.fieldIcon} aria-hidden="true" />
       <input
         type="search"
         aria-label={label}
@@ -257,7 +257,7 @@ export function EmptyState({
 }) {
   return (
     <div className={styles.empty}>
-      {Icon && <Icon size={28} className={styles.emptyIcon} aria-hidden="true" />}
+      {Icon && <Icon size={22} className={styles.emptyIcon} aria-hidden="true" />}
       <p className={styles.emptyTitle}>{title}</p>
       {children && <p>{children}</p>}
     </div>

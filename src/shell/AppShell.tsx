@@ -53,7 +53,7 @@ export function AppShell() {
       <aside className={styles.sidebar}>
         <div className={styles.brand}>
           <span className={styles.logo}>
-            <Dumbbell size={20} aria-hidden="true" />
+            <Dumbbell size={16} aria-hidden="true" />
           </span>
           <span>
             <span className={styles.brandName}>{t('app.name')}</span>
@@ -73,7 +73,7 @@ export function AppShell() {
                 >
                   {({ isActive }) => (
                     <>
-                      <item.icon size={18} aria-hidden="true" />
+                      <item.icon size={16} aria-hidden="true" />
                       <span className={styles.linkText}>{t(item.labelKey)}</span>
                       <Count n={countFor(item)} />
                       {isActive && <span className={styles.activeDot} aria-hidden="true" />}
@@ -98,7 +98,7 @@ export function AppShell() {
               onClick={() => void logout()}
               aria-label={t('common.signOut')}
             >
-              <LogOut size={18} aria-hidden="true" />
+              <LogOut size={16} aria-hidden="true" />
             </button>
           </div>
         </div>
@@ -117,7 +117,7 @@ export function AppShell() {
             className={({ isActive }) => `${styles.tab} ${isActive ? styles.tabActive : ''}`}
           >
             <span className={styles.tabIcon}>
-              <item.icon size={22} aria-hidden="true" />
+              <item.icon size={18} aria-hidden="true" />
               <Count n={countFor(item)} />
             </span>
             <span>{t(item.shortKey)}</span>
@@ -131,7 +131,7 @@ export function AppShell() {
           aria-label={moreCount ? t('nav.moreWithCount', { count: moreCount }) : undefined}
         >
           <span className={styles.tabIcon}>
-            <Ellipsis size={22} aria-hidden="true" />
+            <Ellipsis size={18} aria-hidden="true" />
             <Count n={moreCount} />
           </span>
           <span>{t('nav.more')}</span>
@@ -148,7 +148,7 @@ export function AppShell() {
                 className={styles.moreLink}
                 onClick={() => setMoreOpen(false)}
               >
-                <item.icon size={18} aria-hidden="true" />
+                <item.icon size={16} aria-hidden="true" />
                 <span className={styles.linkText}>{t(item.labelKey)}</span>
                 <Count n={countFor(item)} />
               </NavLink>
@@ -159,7 +159,7 @@ export function AppShell() {
           </li>
           <li>
             <button type="button" className={styles.moreLink} onClick={() => void logout()}>
-              <LogOut size={18} aria-hidden="true" />
+              <LogOut size={16} aria-hidden="true" />
               <span className={styles.linkText}>
                 {t('common.signOut')} ({user.firstName})
               </span>

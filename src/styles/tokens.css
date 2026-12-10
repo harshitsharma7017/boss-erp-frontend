@@ -80,27 +80,27 @@
   --font-mono: 'JetBrains Mono Variable', 'Noto Sans Devanagari', ui-monospace, monospace;
 
   /* Type scale (px) */
-  --text-12: 12px;
-  --text-13: 13px;
-  --text-14: 14px;
-  --text-15: 15px;
-  --text-16: 16px;
-  --text-20: 20px;
-  --text-24: 24px;
-  --text-32: 32px;
+  --text-12: 11px;
+  --text-13: 12px;
+  --text-14: 13px;
+  --text-15: 13px;
+  --text-16: 14px;
+  --text-20: 17px;
+  --text-24: 20px;
+  --text-32: 26px;
 
-  /* Spacing: 4, 8, 12, 16, 24, 32 */
+  /* Spacing: 4, 6, 10, 12, 18, 24 */
   --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  --space-2: 6px;
+  --space-3: 10px;
+  --space-4: 12px;
+  --space-5: 18px;
+  --space-6: 24px;
 
   /* Radius */
-  --radius-sm: 6px;
-  --radius: 8px;
-  --radius-card: 10px;
+  --radius-sm: 5px;
+  --radius: 6px;
+  --radius-card: 8px;
   --radius-chip: 999px;
 
   /* Motion */
@@ -108,10 +108,10 @@
   --t-fast: 120ms;
   --t-surface: 200ms;
 
-  /* Touch target (phones and touch devices) */
-  --touch-target: 44px;
-  --sidebar-width: 240px;
-  --bottom-nav-height: 64px;
+  /* Touch target: 32px on fine-pointer desktop; 44px on phones and touch (media block below) */
+  --touch-target: 32px;
+  --sidebar-width: 216px;
+  --bottom-nav-height: 56px;
 
   /* Legacy names still read by screens that have not been restyled */
   --color-bg: var(--bg);

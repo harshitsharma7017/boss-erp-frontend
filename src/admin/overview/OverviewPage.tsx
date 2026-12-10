@@ -283,7 +283,7 @@ export function OverviewPage() {
           {roster.isError && <p role="alert">{t('roster.loadError')}</p>}
           {week && <CoverageChart week={week} />}
           <Link to="/admin/roster" className={styles.more}>
-            {t('overview.openRoster')} <ArrowRight size={14} aria-hidden="true" />
+            {t('overview.openRoster')} <ArrowRight size={12} aria-hidden="true" />
           </Link>
         </Card>
 

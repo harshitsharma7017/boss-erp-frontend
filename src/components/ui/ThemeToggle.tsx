@@ -12,7 +12,7 @@ export function ThemeToggle({ withLabel }: { withLabel?: boolean }) {
   const Icon = dark ? Sun : Moon;
   return (
     <button type="button" className={styles.toggle} onClick={toggle} aria-label={label}>
-      <Icon size={18} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
       {withLabel && <span>{label}</span>}
     </button>
   );

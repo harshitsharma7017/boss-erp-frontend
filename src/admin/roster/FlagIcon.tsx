@@ -11,5 +11,5 @@ const ICON = {
 /** Decorative: every flag also has text next to it. */
 export function FlagIcon({ type }: { type: RosterFlag['type'] }) {
   const Icon = ICON[type];
-  return <Icon size={16} aria-hidden="true" />;
+  return <Icon size={14} aria-hidden="true" />;
 }

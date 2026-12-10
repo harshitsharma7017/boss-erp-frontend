@@ -25,7 +25,7 @@ export function Page({
     <>
       <header className={styles.header}>
         <span className={styles.logo}>
-          <Icon size={18} aria-hidden="true" />
+          <Icon size={16} aria-hidden="true" />
         </span>
         <div className={styles.titles}>
           <div className={styles.titleRow}>

@@ -1,5 +1,5 @@
 .date {
-  min-height: 36px;
+  min-height: 32px;
   padding: 0 var(--space-2);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
