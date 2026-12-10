@@ -1,48 +1,183 @@
-/* Design tokens from UX-02 section 2. Replace values when brand assets arrive; screens only read these. */
+/* BOSSFITNESS design tokens (Stitch design system, adopted 2026-12-10). Screens only read these.
+   Dark is the default; the light theme is selected by data-theme="light" on <html>. */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --primary: #9ee939;
+  --on-primary: #1f3700;
+  --primary-container: #84cc16;
+  --on-primary-container: #102000;
+  --secondary: #abd377;
+  --on-secondary: #1f3700;
+  --secondary-container: #315201;
+  --on-secondary-container: #d3ff99;
+  --tertiary: #ffc1f9;
+  --on-tertiary: #5a005f;
+  --tertiary-container: #7b1480;
+  --on-tertiary-container: #ffebf9;
+  --error: #ffb4ab;
+  --on-error: #690005;
+  --error-container: #93000a;
+  --on-error-container: #ffdad6;
+  --success: #4ade80;
+  --on-success: #052e16;
+  --success-container: #14532d;
+  --on-success-container: #dcfce7;
+  --warning: #fbbf24;
+  --on-warning: #451a03;
+  --warning-container: #78350f;
+  --on-warning-container: #fef3c7;
+  --info: #38bdf8;
+  --on-info: #082f49;
+  --info-container: #0c4a6e;
+  --on-info-container: #e0f2fe;
+  --background: #10150a;
+  --on-background: #e0e5d2;
+  --surface: #10150a;
+  --surface-dim: #0b1006;
+  --surface-bright: #363b2e;
+  --surface-container-lowest: #0b1006;
+  --surface-container-low: #181d12;
+  --surface-container: #1c2116;
+  --surface-container-high: #272c20;
+  --surface-container-highest: #32362a;
+  --on-surface: #e0e5d2;
+  --surface-variant: #424936;
+  --on-surface-variant: #c1cab0;
+  --outline: #8b947d;
+  --outline-variant: #2d3226;
+  --inverse-surface: #e0e5d2;
+  --inverse-on-surface: #2d3226;
+  --inverse-primary: #416900;
+  --shadow: #000000;
+  --scrim: #000000;
+  --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.45);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --primary: #416900;
+  --on-primary: #ffffff;
+  --primary-container: #84cc16;
+  --on-primary-container: #1f3700;
+  --secondary: #466819;
+  --on-secondary: #ffffff;
+  --secondary-container: #c6f090;
+  --on-secondary-container: #1f3700;
+  --tertiary: #97339a;
+  --on-tertiary: #ffffff;
+  --tertiary-container: #ffd6f8;
+  --on-tertiary-container: #5a005f;
+  --error: #ba1a1a;
+  --on-error: #ffffff;
+  --error-container: #ffdad6;
+  --on-error-container: #410002;
+  --success: #15803d;
+  --on-success: #ffffff;
+  --success-container: #dcfce7;
+  --on-success-container: #14532d;
+  --warning: #b45309;
+  --on-warning: #ffffff;
+  --warning-container: #fef3c7;
+  --on-warning-container: #78350f;
+  --info: #0369a1;
+  --on-info: #ffffff;
+  --info-container: #e0f2fe;
+  --on-info-container: #0c4a6e;
+  --background: #f7fbe8;
+  --on-background: #181d12;
+  --surface: #f7fbe8;
+  --surface-dim: #d7dcca;
+  --surface-bright: #ffffff;
+  --surface-container-lowest: #ffffff;
+  --surface-container-low: #f1f6e3;
+  --surface-container: #ebf0dd;
+  --surface-container-high: #e6ead8;
+  --surface-container-highest: #e0e5d2;
+  --on-surface: #181d12;
+  --surface-variant: #dde6cb;
+  --on-surface-variant: #424936;
+  --outline: #727a64;
+  --outline-variant: #c1cab0;
+  --inverse-surface: #2d3226;
+  --inverse-on-surface: #eef3e0;
+  --inverse-primary: #9ee939;
+  --shadow: #000000;
+  --scrim: #000000;
+  --shadow-pop: 0 8px 24px rgb(24 29 18 / 0.16);
+}
+
 :root {
-  /* Colors */
-  --color-bg: #0e0e10;
-  --color-surface: #17171a;
-  --color-surface-2: #222226;
-  --color-primary: #ff4d2e;
-  --color-accent: #ffc857;
-  --color-success: #2ecc71;
-  --color-warning: #f5a623;
-  --color-danger: #e5484d;
-  --color-text: #f4f4f5;
-  --color-text-muted: #a1a1aa;
+  /* Fonts: Red Hat Text (headings, KPIs), Instrument Sans (UI), Red Hat Mono (times, hours, ids).
+     Noto Sans Devanagari follows for Hindi. */
+  --font-headline: 'Red Hat Text', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-mono: 'Red Hat Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-  /* Fonts: Inter (Latin), Noto Sans Devanagari (Hindi) */
-  --font-sans: 'Inter Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
+  /* Typography scale (size / line-height); letter spacing is applied by the utility classes. */
+  --fs-display: 40px;
+  --lh-display: 48px;
+  --fs-display-mobile: 28px;
+  --lh-display-mobile: 34px;
+  --fs-headline-lg: 28px;
+  --lh-headline-lg: 36px;
+  --fs-headline-md: 22px;
+  --lh-headline-md: 28px;
+  --fs-title-lg: 18px;
+  --lh-title-lg: 24px;
+  --fs-title-md: 15px;
+  --lh-title-md: 20px;
+  --fs-body-lg: 15px;
+  --lh-body-lg: 22px;
+  --fs-body-md: 14px;
+  --lh-body-md: 20px;
+  --fs-body-sm: 12px;
+  --lh-body-sm: 16px;
+  --fs-label-lg: 13px;
+  --lh-label-lg: 18px;
+  --fs-label-md: 12px;
+  --lh-label-md: 16px;
+  --fs-label-sm: 11px;
+  --lh-label-sm: 14px;
 
-  /* Type scale (px): 12, 14, 16, 20, 24, 32. Body 14-16. */
-  --text-12: 12px;
-  --text-14: 14px;
-  --text-16: 16px;
-  --text-20: 20px;
-  --text-24: 24px;
-  --text-32: 32px;
+  /* Spacing (4 / 8 base) */
+  --gutter-xs: 4px;
+  --gutter-sm: 8px;
+  --gutter-md: 12px;
+  --gutter-lg: 16px;
+  --gutter-xl: 24px;
+  --section: 32px;
+  --page-margin: 24px;
 
-  /* Spacing scale (px): 4, 8, 12, 16, 24, 32 */
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
+  /* Radii */
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 9999px;
 
-  /* Radius */
-  --radius-card: 12px;
-  --radius-chip: 999px;
+  /* Motion */
+  --ease-state: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+  --dur-state: 120ms;
+  --dur-enter: 220ms;
+  --dur-exit: 150ms;
 
-  /* Shift colors in the roster grid. Always pair with a text label. */
-  --shift-morning: #f5a623; /* amber */
-  --shift-evening: #6366f1; /* indigo */
-  --shift-split: #14b8a6; /* teal */
-  --shift-off: #71717a; /* grey */
+  /* Shift colours. Always pair with a text label (Morning lime, Evening info-blue,
+     Split tertiary-magenta, Off neutral). */
+  --shift-morning: var(--primary);
+  --shift-morning-bg: color-mix(in srgb, var(--primary) 16%, transparent);
+  --shift-evening: var(--info);
+  --shift-evening-bg: var(--info-container);
+  --shift-split: var(--tertiary);
+  --shift-split-bg: color-mix(in srgb, var(--tertiary-container) 55%, transparent);
+  --shift-off: var(--on-surface-variant);
+  --shift-off-bg: var(--surface-container-high);
 
-  /* Touch target */
+  /* Touch target: enlarged on coarse pointers by the component styles. */
   --touch-target: 48px;
+  --sidebar-width: 240px;
 
   /*
    * Breakpoints (custom properties cannot be used in media queries, so repeat the values):
@@ -50,4 +185,32 @@
    *   tablet:  768px to 1199px
    *   desktop: 1200px and up
    */
+}
+
+/* Legacy aliases for screens not yet restyled. Remove once nothing reads them. */
+:root {
+  --color-bg: var(--background);
+  --color-surface: var(--surface-container-low);
+  --color-surface-2: var(--surface-container-high);
+  --color-primary: var(--primary);
+  --color-accent: var(--primary);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--error);
+  --color-text: var(--on-surface);
+  --color-text-muted: var(--on-surface-variant);
+  --text-12: 12px;
+  --text-14: 14px;
+  --text-16: 15px;
+  --text-20: 22px;
+  --text-24: 28px;
+  --text-32: 40px;
+  --space-1: var(--gutter-xs);
+  --space-2: var(--gutter-sm);
+  --space-3: var(--gutter-md);
+  --space-4: var(--gutter-lg);
+  --space-5: var(--gutter-xl);
+  --space-6: var(--section);
+  --radius-card: var(--radius-md);
+  --radius-chip: var(--radius-full);
 }

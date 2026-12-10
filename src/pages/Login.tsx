@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
+import { AuthShell } from './AuthShell';
 import styles from './Login.module.css';
 
 export function Login() {
@@ -42,7 +43,7 @@ export function Login() {
   }
 
   return (
-    <main className={styles.page}>
+    <AuthShell>
       <h1>{t('login.title')}</h1>
       <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
         <label htmlFor="email">{t('login.email')}</label>
@@ -75,6 +76,6 @@ export function Login() {
           {error}
         </p>
       )}
-    </main>
+    </AuthShell>
   );
 }

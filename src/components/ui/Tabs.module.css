@@ -1,0 +1,41 @@
+.tabs {
+  display: inline-flex;
+  max-width: 100%;
+  overflow-x: auto;
+  gap: var(--gutter-xs);
+  padding: var(--gutter-xs);
+  background: var(--surface-container);
+  border: 1px solid var(--outline-variant);
+  border-radius: var(--radius-md);
+}
+
+.tab {
+  min-height: 28px;
+  padding: 0 var(--gutter-md);
+  background: transparent;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--on-surface-variant);
+  font-size: var(--fs-label-lg);
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-state) var(--ease-state),
+    color var(--dur-state) var(--ease-state);
+}
+
+.tab:hover {
+  color: var(--on-surface);
+}
+
+.active {
+  background: var(--surface-container-highest);
+  color: var(--on-surface);
+}
+
+@media (pointer: coarse) {
+  .tab {
+    min-height: 44px;
+  }
+}

@@ -1,11 +1,26 @@
 import { useTranslation } from 'react-i18next';
-import styles from './StatusBadge.module.css';
+import { Badge, type Tone } from './ui/Badge';
 
 export type BadgeStatus =
   'pending' | 'approved' | 'declined' | 'cancelled' | 'on_time' | 'late' | 'missed' | 'not_yet';
 
-/** Status as text plus colour, so colour is never the only signal. */
+const TONE: Record<BadgeStatus, Tone> = {
+  approved: 'success',
+  on_time: 'success',
+  pending: 'warning',
+  late: 'warning',
+  declined: 'error',
+  missed: 'error',
+  cancelled: 'neutral',
+  not_yet: 'neutral',
+};
+
+/** Status as dot plus text on a semantic tone, so colour is never the only signal. */
 export function StatusBadge({ status }: { status: BadgeStatus }) {
   const { t } = useTranslation();
-  return <span className={`${styles.badge} ${styles[status]}`}>{t(`status.${status}`)}</span>;
+  return (
+    <Badge tone={TONE[status]} dot>
+      {t(`status.${status}`)}
+    </Badge>
+  );
 }

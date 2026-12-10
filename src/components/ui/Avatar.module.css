@@ -1,0 +1,13 @@
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background: var(--secondary-container);
+  color: var(--on-secondary-container);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  line-height: 1;
+  user-select: none;
+}

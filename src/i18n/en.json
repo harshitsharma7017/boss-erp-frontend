@@ -321,5 +321,13 @@
   },
   "meta": {
     "hiReview": "The Hindi text for requests, attendance, scan, notifications and push needs review by a native speaker."
+  },
+  "theme": {
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "body": "This screen arrives in a later release."
   }
 }

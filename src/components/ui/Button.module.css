@@ -1,0 +1,103 @@
+.button,
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--gutter-sm);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font-family: var(--font-body);
+  font-size: var(--fs-label-lg);
+  font-weight: 600;
+  line-height: var(--lh-label-lg);
+  letter-spacing: 0.1px;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color var(--dur-state) var(--ease-state),
+    color var(--dur-state) var(--ease-state),
+    border-color var(--dur-state) var(--ease-state);
+}
+
+.md {
+  min-height: 36px;
+  padding: 0 var(--gutter-lg);
+}
+
+.sm {
+  min-height: 28px;
+  padding: 0 var(--gutter-md);
+  font-size: var(--fs-label-md);
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.primary:hover {
+  background: var(--primary-container);
+}
+
+.secondary {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+  border-color: var(--outline-variant);
+}
+
+.secondary:hover {
+  background: var(--surface-container-highest);
+}
+
+.danger {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+
+.danger:hover {
+  filter: brightness(1.1);
+}
+
+.ghost {
+  background: transparent;
+  color: var(--on-surface-variant);
+}
+
+.ghost:hover {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.button:disabled,
+.icon:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  background: var(--surface-container-high);
+  color: var(--on-surface-variant);
+  border-color: var(--outline-variant);
+}
+
+.icon:hover {
+  color: var(--on-surface);
+  background: var(--surface-container-highest);
+}
+
+/* Touch devices: 44 px targets without changing desktop density. */
+@media (pointer: coarse) {
+  .md,
+  .sm {
+    min-height: 44px;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+  }
+}
