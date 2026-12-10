@@ -345,5 +345,82 @@
     "openMenu": "मेन्यू खोलें",
     "closeMenu": "मेन्यू बंद करें",
     "primaryNav": "मुख्य"
+  },
+  "overview": {
+    "title": "संचालन ओवरव्यू",
+    "subtitle": "{{date}} · फ़्लोर की लाइव स्थिति",
+    "assignShift": "शिफ्ट असाइन करें",
+    "loadError": "ओवरव्यू लोड नहीं हो सका।",
+    "assign": {
+      "continue": "शिफ्ट चुनें"
+    },
+    "kpi": {
+      "onFloor": "फ़्लोर पर ट्रेनर",
+      "activeRoster": "रोस्टर में {{count}} सक्रिय",
+      "attendance": "आज की उपस्थिति",
+      "lateMissed": "{{late}} देर से · {{missed}} छूटी",
+      "coverage": "साप्ताहिक कवरेज",
+      "shortBlocks_one": "{{count}} ब्लॉक कम",
+      "shortBlocks_other": "{{count}} ब्लॉक कम",
+      "allCovered": "सभी ब्लॉक कवर",
+      "pending": "लंबित अनुरोध",
+      "swapsDayOff": "{{swaps}} अदला-बदली · {{dayOff}} छुट्टी",
+      "flags": "इस सप्ताह के फ़्लैग",
+      "flagsHint": "साप्ताहिक रोस्टर से"
+    },
+    "coverage": {
+      "title": "साप्ताहिक स्टाफ़ कवरेज",
+      "subtitle": "फ़्लोर पर / ज़रूरी, हर कवर ब्लॉक के लिए",
+      "understaffedDays_one": "{{count}} दिन स्टाफ़ कम",
+      "understaffedDays_other": "{{count}} दिन स्टाफ़ कम",
+      "understaffed": "स्टाफ़ कम",
+      "today": "आज",
+      "covered": "कवर",
+      "short": "कम"
+    },
+    "availability": {
+      "title": "स्टाफ़ उपलब्धता",
+      "subtitle": "चेक-इन से आज की फ़्लोर उपस्थिति",
+      "onFloor": "फ़्लोर पर",
+      "upcoming": "आने वाले",
+      "unavailable": "अनुपलब्ध",
+      "empty": "इस सूची में अभी कोई नहीं।",
+      "badge": {
+        "onFloor": "फ़्लोर पर",
+        "late": "देर से · {{count}} मिनट",
+        "notYet": "अभी नहीं",
+        "missed": "छूटी",
+        "done": "पूरी",
+        "off": "छुट्टी"
+      }
+    },
+    "attention": {
+      "title": "ध्यान देने योग्य",
+      "subtitle": "वे अपवाद और मंज़ूरियाँ जिन पर आपकी ज़रूरत है",
+      "none": "किसी चीज़ पर ध्यान देने की ज़रूरत नहीं।",
+      "missed": "छूटी हुई शिफ्ट",
+      "missedMeta": "{{name}} · {{time}}",
+      "late": "देर से आगमन",
+      "lateMeta": "{{name}} · आज {{count}} मिनट देर",
+      "critical": "गंभीर",
+      "openAttendance": "उपस्थिति खोलें",
+      "openRoster": "रोस्टर में खोलें",
+      "shortCover": "कवर की कमी",
+      "over48": "साप्ताहिक घंटों की सीमा पार",
+      "noWeeklyOff": "साप्ताहिक छुट्टी नहीं",
+      "gap": "बिना शिफ्ट का दिन",
+      "swap": "शिफ्ट अदला-बदली अनुरोध",
+      "dayOff": "छुट्टी का अनुरोध",
+      "requestMeta": "{{name}} · {{day}}",
+      "review": "अनुरोध देखें",
+      "badge": {
+        "shortCover": "स्टाफ़ कम",
+        "over48": "> 48 घंटे",
+        "noWeeklyOff": "नीति",
+        "gap": "खाली"
+      },
+      "showAll": "सभी दिखाएँ ({{count}})",
+      "showLess": "कम दिखाएँ"
+    }
   }
 }

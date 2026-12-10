@@ -345,5 +345,82 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "primaryNav": "Primary"
+  },
+  "overview": {
+    "title": "Operations overview",
+    "subtitle": "{{date}} · Live floor status",
+    "assignShift": "Assign shift",
+    "loadError": "Could not load the overview.",
+    "assign": {
+      "continue": "Choose shift"
+    },
+    "kpi": {
+      "onFloor": "Trainers on floor",
+      "activeRoster": "{{count}} active on roster",
+      "attendance": "Today's attendance",
+      "lateMissed": "{{late}} late · {{missed}} missed",
+      "coverage": "Weekly coverage",
+      "shortBlocks_one": "{{count}} block short",
+      "shortBlocks_other": "{{count}} blocks short",
+      "allCovered": "All blocks covered",
+      "pending": "Pending requests",
+      "swapsDayOff": "{{swaps}} swaps · {{dayOff}} day-off",
+      "flags": "Flags this week",
+      "flagsHint": "From the weekly roster"
+    },
+    "coverage": {
+      "title": "Weekly staffing coverage",
+      "subtitle": "On floor / needed, for each cover block",
+      "understaffedDays_one": "{{count}} day understaffed",
+      "understaffedDays_other": "{{count}} days understaffed",
+      "understaffed": "Understaffed",
+      "today": "Today",
+      "covered": "Covered",
+      "short": "Short"
+    },
+    "availability": {
+      "title": "Staff availability",
+      "subtitle": "Today's floor presence from check-ins",
+      "onFloor": "On floor",
+      "upcoming": "Upcoming",
+      "unavailable": "Unavailable",
+      "empty": "Nobody in this list right now.",
+      "badge": {
+        "onFloor": "On floor",
+        "late": "Late · {{count}}m",
+        "notYet": "Not yet",
+        "missed": "Missed",
+        "done": "Done",
+        "off": "Off"
+      }
+    },
+    "attention": {
+      "title": "Attention required",
+      "subtitle": "Exceptions and approvals that need you",
+      "none": "Nothing needs attention.",
+      "missed": "Missed shift",
+      "missedMeta": "{{name}} · {{time}}",
+      "late": "Late arrival",
+      "lateMeta": "{{name}} · {{count}} min late today",
+      "critical": "Critical",
+      "openAttendance": "Open attendance",
+      "openRoster": "Open in roster",
+      "shortCover": "Cover gap",
+      "over48": "Weekly hours cap exceeded",
+      "noWeeklyOff": "No weekly day off",
+      "gap": "Unassigned day",
+      "swap": "Shift swap request",
+      "dayOff": "Day-off request",
+      "requestMeta": "{{name}} · {{day}}",
+      "review": "Review request",
+      "badge": {
+        "shortCover": "Understaffed",
+        "over48": "> 48 h",
+        "noWeeklyOff": "Policy",
+        "gap": "Gap"
+      },
+      "showAll": "Show all ({{count}})",
+      "showLess": "Show fewer"
+    }
   }
 }

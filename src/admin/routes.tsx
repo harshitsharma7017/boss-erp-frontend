@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
+import { OverviewPage } from './overview/OverviewPage';
 import { AttendanceBoard } from './attendance/AttendanceBoard';
 import { RequestsPage } from './requests/RequestsPage';
 import { RosterPage } from './roster/RosterPage';
@@ -16,7 +17,7 @@ export function Component() {
   return (
     <Routes>
       <Route element={<AppShell />}>
-        <Route path="overview" element={<Placeholder titleKey="nav.overview" />} />
+        <Route path="overview" element={<OverviewPage />} />
         <Route path="roster" element={<RosterPage />} />
         <Route path="attendance" element={<AttendanceBoard />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
