@@ -97,7 +97,7 @@
     "CUSTOM": "Custom"
   },
   "roster": {
-    "title": "Roster",
+    "title": "Weekly Roster",
     "week": "Week of {{date}}",
     "prev": "Previous week",
     "thisWeek": "This week",
@@ -139,6 +139,31 @@
       "clear": "Clear day",
       "cancel": "Cancel",
       "error": "Could not save. Try again."
+    },
+    "subtitle": "{{range}} · Shift scheduling & compliance",
+    "assign": "+ Assign",
+    "clickToEdit": "Click any shift cell to edit or reassign",
+    "legend": "Shift legend",
+    "badge": {
+      "over": ">48h cap",
+      "noOff": "No day off"
+    },
+    "kpi": {
+      "total": "Total scheduled",
+      "over": "Over 48h cap",
+      "noOff": "No weekly off",
+      "missing": "Missing coverage",
+      "trainers_one": "{{count}} trainer",
+      "trainers_other": "{{count}} trainers",
+      "blocks_one": "{{count}} block short",
+      "blocks_other": "{{count}} blocks short",
+      "none": "None"
+    },
+    "filter": {
+      "trainers": "Filter by trainer",
+      "shiftTypes": "Filter by shift type",
+      "allTrainers": "All trainers",
+      "allShiftTypes": "All shift types"
     }
   },
   "shiftSettings": {

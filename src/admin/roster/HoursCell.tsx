@@ -21,7 +21,7 @@ export function HoursCell({
         <span title={t('roster.over')}>
           {' '}
           <span aria-hidden="true">!</span>
-          <span className={styles.srOnly}>{t('roster.over')}</span>
+          <span className="sr-only">{t('roster.over')}</span>
         </span>
       )}
       {!over && nearLimit && <span className={styles.nearText}>{t('roster.near')}</span>}

@@ -10,6 +10,8 @@ export interface RosterCellProps {
   date: string;
   entry: RosterEntryDto | undefined;
   busy?: boolean;
+  /** Dimmed by the shift-type filter (display only). */
+  dimmed?: boolean;
   /** Present only for the owner; admins get read-only cells. */
   onSelect?: (opener: HTMLButtonElement) => void;
 }
@@ -20,11 +22,18 @@ export function RosterCell({
   date,
   entry,
   busy,
+  dimmed,
   onSelect,
 }: RosterCellProps) {
   const { i18n, t } = useTranslation();
-  const label = <ShiftLabel code={entry?.shiftCode ?? null} segments={entry?.segments} />;
-  const className = `${styles.cell} ${entry ? '' : styles.gap}`;
+  const label = (
+    <ShiftLabel
+      code={entry?.shiftCode ?? null}
+      segments={entry?.segments}
+      extra={!entry && onSelect ? t('roster.assign') : undefined}
+    />
+  );
+  const className = `${styles.cell} ${dimmed ? styles.dimmed : ''}`;
   const id = `cell-${trainerId}-${date}`;
   return (
     <td className={styles.td}>

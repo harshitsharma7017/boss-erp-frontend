@@ -7,15 +7,20 @@ import styles from './ShiftLabel.module.css';
 export function ShiftLabel({
   code,
   segments = [],
+  extra,
 }: {
   code: RosterEntryCode | null;
   segments?: Segment[];
+  /** Extra line, e.g. "+ Assign" on an empty owner cell. */
+  extra?: string;
 }) {
   const { t } = useTranslation();
   return (
     <span className={`${styles.label} ${styles[code ?? 'NONE']}`}>
       <span className={styles.name}>{code ? t(`shift.${code}`) : t('roster.unassigned')}</span>
       {segments.length > 0 && <span className={styles.times}>{formatSegments(segments)}</span>}
+      {code === 'OFF' && segments.length === 0 && <span className={styles.times}>–</span>}
+      {extra && <span className={styles.times}>{extra}</span>}
     </span>
   );
 }

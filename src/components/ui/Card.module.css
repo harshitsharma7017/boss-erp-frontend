@@ -130,3 +130,19 @@
     line-height: var(--lh-display-mobile);
   }
 }
+
+.compact .statValue {
+  font-size: var(--fs-headline-md);
+  line-height: var(--lh-headline-md);
+  letter-spacing: -0.25px;
+}
+
+.compact .statBottom {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.compact .statHint {
+  text-align: start;
+}

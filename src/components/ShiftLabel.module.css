@@ -1,60 +1,61 @@
+/* Shift pill: tinted fill, 1 px border and name in the shift colour; the text label is always there. */
 .label {
-  display: inline-flex;
+  --c: var(--shift-off);
+  --bg: var(--shift-off-bg);
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding: 3px var(--gutter-sm);
-  border-left: 3px solid var(--shift-off);
+  min-width: 0;
+  padding: 6px var(--gutter-sm);
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
   border-radius: var(--radius-sm);
-  background: var(--shift-off-bg);
+  background: var(--bg);
   line-height: 1.2;
 }
 
 .name {
   font-size: var(--fs-label-md);
   font-weight: 600;
-  color: var(--on-surface);
+  color: var(--c);
 }
 
 .times {
   font-family: var(--font-mono);
   font-size: var(--fs-label-sm);
   font-variant-numeric: tabular-nums;
-  color: var(--on-surface-variant);
+  color: var(--on-surface);
+  overflow-wrap: anywhere;
 }
 
 .MORNING {
-  border-left-color: var(--shift-morning);
-  background: var(--shift-morning-bg);
+  --c: var(--shift-morning);
+  --bg: var(--shift-morning-bg);
 }
 
 .EVENING {
-  border-left-color: var(--shift-evening);
-  background: var(--shift-evening-bg);
+  --c: var(--shift-evening);
+  --bg: var(--shift-evening-bg);
 }
 
 .SPLIT {
-  border-left-color: var(--shift-split);
-  background: var(--shift-split-bg);
+  --c: var(--shift-split);
+  --bg: var(--shift-split-bg);
 }
 
 .OFF {
-  border-left-color: var(--shift-off);
+  --c: var(--on-surface-variant);
+  background: transparent;
+  border-color: var(--outline-variant);
 }
 
 .CUSTOM {
-  border-left-color: var(--secondary);
-  background: var(--secondary-container);
+  --c: var(--secondary);
+  --bg: color-mix(in srgb, var(--secondary-container) 60%, transparent);
 }
 
 .NONE {
-  border-left: 0;
-  padding-left: 0;
-  background: none;
-  color: var(--on-surface-variant);
-}
-
-.NONE .name {
-  color: var(--on-surface-variant);
-  font-weight: 500;
+  --c: var(--error);
+  background: transparent;
+  border: 1px dashed var(--error);
 }

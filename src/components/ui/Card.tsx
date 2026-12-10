@@ -42,6 +42,8 @@ interface StatCardProps {
   tone?: 'default' | 'success' | 'warning' | 'error';
   /** Alert variant: error-container fill, for something that needs action now. */
   alert?: boolean;
+  /** Smaller value type for toolbars/KPI rows with text values. */
+  compact?: boolean;
 }
 
 export function StatCard({
@@ -51,9 +53,10 @@ export function StatCard({
   hint,
   tone = 'default',
   alert,
+  compact,
 }: StatCardProps) {
   return (
-    <div className={`${styles.stat} ${alert ? styles.alert : ''}`}>
+    <div className={`${styles.stat} ${alert ? styles.alert : ''} ${compact ? styles.compact : ''}`}>
       <div className={styles.statTop}>
         <span className={styles.statLabel}>{label}</span>
         {Icon && <Icon size={16} aria-hidden="true" className={styles.statIcon} />}

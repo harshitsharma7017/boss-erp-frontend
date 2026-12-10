@@ -25,7 +25,7 @@ export function CoverRow({
   const { t } = useTranslation();
   return (
     <tr>
-      <th scope="row" className={styles.rowHead}>
+      <th scope="row" className={`${styles.rowHead} ${styles.coverHead}`}>
         {t('roster.cover.title')}: {t(`roster.cover.${block}`)}
       </th>
       {dates.map((date) => {

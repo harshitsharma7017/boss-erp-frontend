@@ -1,4 +1,5 @@
 .wrap {
+  position: relative;
   overflow-x: auto;
   background: var(--surface-container-low);
   border: 1px solid var(--outline-variant);
