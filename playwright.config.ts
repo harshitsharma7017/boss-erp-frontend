@@ -22,5 +22,7 @@ export default defineConfig({
     url: `http://localhost:${PORT}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,
+    // Exposes window.__bossE2E (scan page) to the specs; never set for a normal build.
+    env: { VITE_E2E_HOOKS: 'true' },
   },
 });

@@ -1,0 +1,95 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.page p {
+  margin: 0;
+}
+
+.viewport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.viewport[hidden] {
+  display: none;
+}
+
+.video {
+  width: 100%;
+  max-height: 60dvh;
+  background: #000;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.live {
+  min-height: 1.5em;
+}
+
+.ok,
+.late,
+.problem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-surface);
+  border-left: 4px solid currentColor;
+  border-radius: var(--radius-card);
+}
+
+.ok {
+  color: var(--color-success);
+}
+
+.late {
+  color: var(--color-warning);
+}
+
+.ok span,
+.late span {
+  color: var(--color-text);
+}
+
+.problem {
+  color: var(--color-danger);
+}
+
+.problem p {
+  color: var(--color-text);
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.primary,
+.secondary {
+  align-self: flex-start;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  font: inherit;
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.secondary {
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

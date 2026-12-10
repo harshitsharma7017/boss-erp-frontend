@@ -8,6 +8,7 @@ import { Login } from './pages/Login';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { NewRequest } from './pages/trainer/requests/NewRequest';
 import { RequestsTab } from './pages/trainer/requests/RequestsTab';
+import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
 
 const page = (path: string, titleKey: string): RouteObject => ({
@@ -39,7 +40,7 @@ export const routes: RouteObject[] = [
       { path: 'roster', element: <MyRoster /> },
       { path: 'requests', element: <RequestsTab /> },
       { path: 'requests/new', element: <NewRequest /> },
-      page('scan', 'nav.scan'),
+      { path: 'scan', element: <Scan /> },
       { path: 'notifications', element: <NotificationsPage /> },
       page('profile', 'nav.profile'),
     ],

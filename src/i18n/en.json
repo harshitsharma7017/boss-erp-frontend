@@ -268,7 +268,6 @@
     "submitting": "Checking in...",
     "again": "Scan again",
     "onTime": "Checked in, on time",
-    "late": "Checked in, {{count}} minutes late",
     "already": "You already checked in for this shift.",
     "shiftLine": "{{shift}} {{times}}",
     "offline": "Scans need a connection",
@@ -288,7 +287,9 @@
       "insecure": "The camera needs a secure (HTTPS) connection.",
       "unsupported": "This browser cannot scan. Try Chrome on Android or Safari on iPhone.",
       "failed": "Could not start the camera."
-    }
+    },
+    "late_one": "Checked in, {{count}} minute late",
+    "late_other": "Checked in, {{count}} minutes late"
   },
   "notifications": {
     "title": "Notifications",
