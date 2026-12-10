@@ -2,7 +2,7 @@ import { Outlet, type RouteObject } from 'react-router';
 import { Placeholder } from './components/Placeholder';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
-import { MemberLayout, TrainerLayout } from './layouts/RoleLayouts';
+import { AppShell } from './shell/AppShell';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
@@ -33,7 +33,7 @@ export const routes: RouteObject[] = [
     path: '/trainer',
     element: (
       <RequireRole roles={['trainer']}>
-        <TrainerLayout />
+        <AppShell />
       </RequireRole>
     ),
     children: [
@@ -49,13 +49,13 @@ export const routes: RouteObject[] = [
     path: '/member',
     element: (
       <RequireRole roles={['member']}>
-        <MemberLayout />
+        <AppShell />
       </RequireRole>
     ),
     children: [
-      page('feed', 'nav.feed'),
-      page('buddy', 'nav.buddy'),
-      page('book', 'nav.book'),
+      page('feed', 'nav.communityFeed'),
+      page('buddy', 'nav.partnerMatching'),
+      page('book', 'nav.jointBooking'),
       page('saved', 'nav.saved'),
       page('profile', 'nav.profile'),
       { path: 'notifications', element: <NotificationsPage /> },

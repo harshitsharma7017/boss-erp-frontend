@@ -1,12 +1,14 @@
 {
   "app": {
     "name": "BOSS Fitness",
-    "loading": "लोड हो रहा है"
+    "loading": "लोड हो रहा है",
+    "tagline": "ऑपरेशंस ERP"
   },
   "common": {
     "retry": "फिर कोशिश करें",
     "signOut": "साइन आउट",
-    "forbidden": "आपको इस पेज की अनुमति नहीं है।"
+    "forbidden": "आपको इस पेज की अनुमति नहीं है।",
+    "yes": "हां"
   },
   "login": {
     "title": "साइन इन",
@@ -30,7 +32,37 @@
     "feed": "फीड",
     "buddy": "बडी",
     "book": "बुक",
-    "saved": "सेव किए गए"
+    "saved": "सेव किए गए",
+    "primary": "मुख्य",
+    "tabBar": "मुख्य टैब",
+    "skipToContent": "सामग्री पर जाएं",
+    "more": "और",
+    "moreWithCount": "और, {{count}} प्रतीक्षा में",
+    "withPending": "{{label}}, {{count}} लंबित",
+    "withUnread": "{{label}}, {{count}} अपठित",
+    "sectionOperations": "ऑपरेशंस",
+    "sectionTrainer": "ट्रेनर",
+    "sectionCommunity": "कम्युनिटी",
+    "overview": "ओवरव्यू",
+    "staffDirectory": "स्टाफ डायरेक्टरी",
+    "weeklyRoster": "साप्ताहिक रोस्टर",
+    "shiftManagement": "शिफ्ट प्रबंधन",
+    "swapDayOff": "स्वैप और छुट्टी",
+    "trainerPortal": "ट्रेनर पोर्टल",
+    "communityFeed": "कम्युनिटी फ़ीड",
+    "partnerMatching": "पार्टनर मैचिंग",
+    "jointBooking": "जॉइंट बुकिंग",
+    "overviewShort": "ओवरव्यू",
+    "rosterShort": "रोस्टर",
+    "staffShort": "स्टाफ",
+    "shiftsShort": "शिफ्ट",
+    "attendShort": "उपस्थिति",
+    "requestsShort": "अनुरोध",
+    "scanShort": "स्कैन",
+    "alertsShort": "सूचनाएं",
+    "feedShort": "फ़ीड",
+    "partnersShort": "पार्टनर",
+    "bookShort": "बुक"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -321,5 +353,13 @@
   },
   "meta": {
     "hiReview": "अनुरोध, उपस्थिति, स्कैन, सूचना और पुश का हिंदी पाठ समीक्षा के लिए है; किसी हिंदी-भाषी से जँचवाएं।"
+  },
+  "theme": {
+    "switchToDark": "डार्क मोड चालू करें",
+    "switchToLight": "लाइट मोड चालू करें"
+  },
+  "placeholder": {
+    "title": "जल्द आ रहा है",
+    "body": "यह स्क्रीन बन रही है और आगामी रिलीज़ में आएगी।"
   }
 }

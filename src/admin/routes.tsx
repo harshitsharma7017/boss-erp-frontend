@@ -5,7 +5,7 @@ import { AttendanceBoard } from './attendance/AttendanceBoard';
 import { RequestsPage } from './requests/RequestsPage';
 import { RosterPage } from './roster/RosterPage';
 import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
-import { SidebarLayout } from './SidebarLayout';
+import { AppShell } from '../shell/AppShell';
 import { Users } from './Users';
 
 /**
@@ -15,7 +15,7 @@ import { Users } from './Users';
 export function Component() {
   return (
     <Routes>
-      <Route element={<SidebarLayout />}>
+      <Route element={<AppShell />}>
         <Route path="roster" element={<RosterPage />} />
         <Route path="attendance" element={<AttendanceBoard />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />

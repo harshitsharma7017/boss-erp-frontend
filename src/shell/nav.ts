@@ -1,0 +1,162 @@
+import {
+  Activity,
+  Bell,
+  CalendarCheck,
+  CalendarDays,
+  Clock,
+  LayoutDashboard,
+  MessageSquare,
+  QrCode,
+  ScanLine,
+  ArrowLeftRight,
+  UserPlus,
+  Users,
+  type LucideIcon,
+} from 'lucide-react';
+import type { Role } from '@contract';
+
+export type BadgeKey = 'pending' | 'unread';
+
+export interface NavItem {
+  to: string;
+  labelKey: string;
+  /** Short label for the phone bottom bar (Stitch uses one word). */
+  shortKey: string;
+  icon: LucideIcon;
+  badge?: BadgeKey;
+}
+
+export interface NavSection {
+  labelKey: string;
+  items: NavItem[];
+}
+
+/** Items per role: only screens that exist for that role. Screens with no backend yet are not listed. */
+export const OVERVIEW: NavItem = {
+  to: '/admin/overview',
+  labelKey: 'nav.overview',
+  shortKey: 'nav.overviewShort',
+  icon: LayoutDashboard,
+};
+const STAFF: NavItem = {
+  to: '/admin/users',
+  labelKey: 'nav.staffDirectory',
+  shortKey: 'nav.staffShort',
+  icon: Users,
+};
+const ROSTER: NavItem = {
+  to: '/admin/roster',
+  labelKey: 'nav.weeklyRoster',
+  shortKey: 'nav.rosterShort',
+  icon: CalendarDays,
+};
+const SHIFTS: NavItem = {
+  to: '/admin/shift-settings',
+  labelKey: 'nav.shiftManagement',
+  shortKey: 'nav.shiftsShort',
+  icon: Clock,
+};
+const ATTENDANCE: NavItem = {
+  to: '/admin/attendance',
+  labelKey: 'nav.attendance',
+  shortKey: 'nav.attendShort',
+  icon: ScanLine,
+};
+const REQUESTS: NavItem = {
+  to: '/admin/requests',
+  labelKey: 'nav.swapDayOff',
+  shortKey: 'nav.requestsShort',
+  icon: ArrowLeftRight,
+  badge: 'pending',
+};
+
+export const T_OVERVIEW: NavItem = {
+  to: '/trainer/overview',
+  labelKey: 'nav.trainerPortal',
+  shortKey: 'nav.overviewShort',
+  icon: Activity,
+};
+const T_ROSTER: NavItem = {
+  to: '/trainer/roster',
+  labelKey: 'nav.myRoster',
+  shortKey: 'nav.rosterShort',
+  icon: CalendarDays,
+};
+const T_REQUESTS: NavItem = {
+  to: '/trainer/requests',
+  labelKey: 'nav.requests',
+  shortKey: 'nav.requestsShort',
+  icon: ArrowLeftRight,
+};
+const T_SCAN: NavItem = {
+  to: '/trainer/scan',
+  labelKey: 'nav.scan',
+  shortKey: 'nav.scanShort',
+  icon: QrCode,
+};
+const NOTIFICATIONS = (base: string): NavItem => ({
+  to: `${base}/notifications`,
+  labelKey: 'nav.notifications',
+  shortKey: 'nav.alertsShort',
+  icon: Bell,
+  badge: 'unread',
+});
+
+const M_FEED: NavItem = {
+  to: '/member/feed',
+  labelKey: 'nav.communityFeed',
+  shortKey: 'nav.feedShort',
+  icon: MessageSquare,
+};
+const M_BUDDY: NavItem = {
+  to: '/member/buddy',
+  labelKey: 'nav.partnerMatching',
+  shortKey: 'nav.partnersShort',
+  icon: UserPlus,
+};
+const M_BOOK: NavItem = {
+  to: '/member/book',
+  labelKey: 'nav.jointBooking',
+  shortKey: 'nav.bookShort',
+  icon: CalendarCheck,
+};
+
+export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } {
+  switch (role) {
+    case 'owner':
+      return {
+        sections: [
+          {
+            labelKey: 'nav.sectionOperations',
+            items: [/* OVERVIEW (G2), */ STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
+          },
+        ],
+        tabs: [ROSTER, STAFF, ATTENDANCE],
+      };
+    case 'admin':
+      return {
+        sections: [{ labelKey: 'nav.sectionOperations', items: [STAFF, ROSTER, ATTENDANCE] }],
+        tabs: [ROSTER, STAFF, ATTENDANCE],
+      };
+    case 'trainer':
+      return {
+        sections: [
+          {
+            labelKey: 'nav.sectionTrainer',
+            items: [T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
+          },
+        ],
+        tabs: [T_ROSTER, T_REQUESTS, T_SCAN],
+      };
+    case 'member':
+      return {
+        sections: [
+          {
+            labelKey: 'nav.sectionCommunity',
+            items: [M_FEED, M_BUDDY, M_BOOK, NOTIFICATIONS('/member')],
+          },
+        ],
+        tabs: [M_FEED, M_BUDDY, M_BOOK, NOTIFICATIONS('/member')],
+      };
+  }
+}

@@ -1,12 +1,14 @@
 {
   "app": {
     "name": "BOSS Fitness",
-    "loading": "Loading"
+    "loading": "Loading",
+    "tagline": "Operations ERP"
   },
   "common": {
     "retry": "Retry",
     "signOut": "Sign out",
-    "forbidden": "You do not have access to this page."
+    "forbidden": "You do not have access to this page.",
+    "yes": "Yes"
   },
   "login": {
     "title": "Sign in",
@@ -30,7 +32,37 @@
     "feed": "Feed",
     "buddy": "Buddy",
     "book": "Book",
-    "saved": "Saved"
+    "saved": "Saved",
+    "primary": "Primary",
+    "tabBar": "Main tabs",
+    "skipToContent": "Skip to content",
+    "more": "More",
+    "moreWithCount": "More, {{count}} waiting",
+    "withPending": "{{label}}, {{count}} pending",
+    "withUnread": "{{label}}, {{count}} unread",
+    "sectionOperations": "Operations",
+    "sectionTrainer": "Trainer",
+    "sectionCommunity": "Community",
+    "overview": "Overview",
+    "staffDirectory": "Staff Directory",
+    "weeklyRoster": "Weekly Roster",
+    "shiftManagement": "Shift Management",
+    "swapDayOff": "Swap & Day-off",
+    "trainerPortal": "Trainer Portal",
+    "communityFeed": "Community Feed",
+    "partnerMatching": "Partner Matching",
+    "jointBooking": "Joint Booking",
+    "overviewShort": "Overview",
+    "rosterShort": "Roster",
+    "staffShort": "Staff",
+    "shiftsShort": "Shifts",
+    "attendShort": "Attend",
+    "requestsShort": "Requests",
+    "scanShort": "Scan",
+    "alertsShort": "Alerts",
+    "feedShort": "Feed",
+    "partnersShort": "Partners",
+    "bookShort": "Book"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -321,5 +353,13 @@
   },
   "meta": {
     "hiReview": "The Hindi text for requests, attendance, scan, notifications and push needs review by a native speaker."
+  },
+  "theme": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
+  },
+  "placeholder": {
+    "title": "Coming soon",
+    "body": "This screen is being built and will arrive in a later release."
   }
 }

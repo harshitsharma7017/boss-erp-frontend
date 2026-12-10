@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asRole, mockFetch, renderApp, signedOut } from './test/render';
@@ -10,7 +10,7 @@ describe('role landing pages', () => {
     ['owner', '/admin/roster', 'Roster'],
     ['admin', '/admin/roster', 'Roster'],
     ['trainer', '/trainer/roster', 'My roster'],
-    ['member', '/member/feed', 'Feed'],
+    ['member', '/member/feed', 'Community Feed'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
     const router = renderApp('/');
@@ -40,52 +40,68 @@ describe('route guards', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
   });
 
-  it('owner sees all six sidebar links; admin only the allowed ones (decision 5)', async () => {
+  it('owner sees every operations link; admin only the allowed ones (decision 5)', async () => {
     mockFetch(asRole('owner'));
     renderApp('/admin/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
-    expect(nav.querySelectorAll('a')).toHaveLength(6);
+    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
+      'Staff Directory',
+      'Weekly Roster',
+      'Shift Management',
+      'Attendance',
+      'Swap & Day-off',
+    ]);
   });
 
-  it('admin has no Requests or Shift settings and is redirected from them', async () => {
+  it('admin has no Requests or Shift Management and is redirected from them', async () => {
     mockFetch(asRole('admin'));
     const router = renderApp('/admin/shift-settings');
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin/roster'));
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     const labels = [...nav.querySelectorAll('a')].map((a) => a.textContent);
-    expect(labels).toEqual(['Roster', 'Attendance', 'Moderation', 'Users']);
+    expect(labels).toEqual(['Staff Directory', 'Weekly Roster', 'Attendance']);
   });
 });
 
-describe('tab layouts', () => {
-  it('trainer has the five tabs', async () => {
+describe('navigation', () => {
+  const links = (nav: HTMLElement) => [...nav.querySelectorAll('a')].map((a) => a.textContent);
+
+  it('trainer sidebar lists only screens that exist; the tab bar has at most five items', async () => {
     mockFetch(asRole('trainer'));
     renderApp('/trainer/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
-    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
-      'My roster',
-      'Requests',
-      'Scan',
-      'Notifications',
-      'Profile',
-    ]);
+    expect(links(nav)).toEqual(['My roster', 'Requests', 'Scan', 'Notifications']);
+    const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
+    expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
   });
 
-  it('member has five tabs plus a header bell, with no Notifications tab', async () => {
+  it('member sidebar leads only to the placeholder screens and notifications', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
-    expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
-      'Feed',
-      'Buddy',
-      'Book',
-      'Saved',
-      'Profile',
+    expect(links(nav)).toEqual([
+      'Community Feed',
+      'Partner Matching',
+      'Joint Booking',
+      'Notifications',
     ]);
-    expect(screen.getByRole('link', { name: 'Notifications' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Notifications' })).toHaveAttribute(
       'href',
       '/member/notifications',
     );
+    const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
+    expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
+  });
+
+  it('the More tab opens the remaining items, the theme toggle and sign out', async () => {
+    mockFetch(asRole('owner'));
+    const user = userEvent.setup();
+    renderApp('/admin/roster');
+    await user.click(await screen.findByRole('button', { name: 'More' }));
+    const dialog = await screen.findByRole('dialog', { name: 'More' });
+    expect(within(dialog).getByRole('link', { name: 'Shift Management' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: 'Swap & Day-off' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: /Switch to dark mode/ })).toBeInTheDocument();
   });
 });
 
@@ -181,26 +197,24 @@ describe('sign out', () => {
 });
 
 describe('unread badges', () => {
-  it('shows the unread count on the trainer tab and the member bell', async () => {
+  it('shows the unread count on the trainer Notifications link', async () => {
     mockFetch({
       ...asRole('trainer'),
       'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 3 } }),
     });
     renderApp('/trainer/roster');
+    const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect(
-      await screen.findByRole('link', { name: 'Notifications, 3 unread' }),
+      await within(nav).findByRole('link', { name: 'Notifications, 3 unread' }),
     ).toBeInTheDocument();
   });
 
-  it('puts the count in the member bell label', async () => {
+  it('puts the count in the member Notifications label (sidebar and tab bar)', async () => {
     mockFetch({
       ...asRole('member'),
       'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 2 } }),
     });
     renderApp('/member/feed');
-    expect(await screen.findByRole('link', { name: 'Notifications, 2 unread' })).toHaveAttribute(
-      'href',
-      '/member/notifications',
-    );
+    expect(await screen.findAllByRole('link', { name: 'Notifications, 2 unread' })).toHaveLength(2);
   });
 });

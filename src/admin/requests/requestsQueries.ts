@@ -7,9 +7,10 @@ import type {
   RequestImpact,
 } from '@contract';
 import { api } from '../../lib/api';
+import { PENDING_REQUESTS_KEY } from '../../lib/pendingCount';
 import { rosterKey } from '../roster/rosterQueries';
 
-export const PENDING_KEY = ['requests', 'pending'] as const;
+export const PENDING_KEY = PENDING_REQUESTS_KEY;
 
 export const usePendingRequests = () =>
   useQuery({
