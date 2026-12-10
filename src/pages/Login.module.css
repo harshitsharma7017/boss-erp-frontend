@@ -70,13 +70,14 @@
   min-height: 44px;
   padding: 0 var(--gutter-md);
   background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   color: var(--on-surface);
 }
 
 .input:focus-visible {
-  outline: 0;
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
   border-color: var(--primary);
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--primary) 40%, transparent);
 }

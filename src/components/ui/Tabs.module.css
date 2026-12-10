@@ -34,7 +34,7 @@
   color: var(--on-surface);
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .tab {
     min-height: 44px;
   }

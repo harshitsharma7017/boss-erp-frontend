@@ -41,7 +41,7 @@
   color: var(--on-surface-variant);
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .primary,
   .secondary {
     min-height: 44px;

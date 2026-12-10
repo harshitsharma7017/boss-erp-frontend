@@ -97,3 +97,15 @@ body.scroll-locked {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keyboard focus: a 2 px primary ring that meets 3:1 on both themes, on every control. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}

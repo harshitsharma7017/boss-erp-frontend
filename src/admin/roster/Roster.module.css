@@ -305,7 +305,7 @@ button.cell[aria-busy='true'] {
   min-height: 44px;
   padding: 0 var(--gutter-md);
   background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   accent-color: var(--primary);
 }
@@ -330,14 +330,15 @@ button.cell[aria-busy='true'] {
   padding: var(--gutter-sm) var(--gutter-md);
   color: var(--on-surface);
   background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   font: inherit;
   font-weight: 400;
 }
 
 .input:focus-visible {
-  outline: 0;
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
   border-color: var(--primary);
 }
 
@@ -421,7 +422,7 @@ button.cell[aria-busy='true'] {
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .weekChip {
     min-height: 44px;
   }

@@ -206,7 +206,7 @@
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .link {
     min-height: 48px;
   }

@@ -51,6 +51,7 @@
   --inverse-primary: #416900;
   --shadow: #000000;
   --scrim: #000000;
+  --field-border: var(--outline);
   --shadow-pop: 0 8px 24px rgb(0 0 0 / 0.45);
 }
 
@@ -72,7 +73,7 @@
   --on-error: #ffffff;
   --error-container: #ffdad6;
   --on-error-container: #410002;
-  --success: #15803d;
+  --success: #166534;
   --on-success: #ffffff;
   --success-container: #dcfce7;
   --on-success-container: #14532d;
@@ -104,6 +105,7 @@
   --inverse-primary: #9ee939;
   --shadow: #000000;
   --scrim: #000000;
+  --field-border: var(--outline);
   --shadow-pop: 0 8px 24px rgb(24 29 18 / 0.16);
 }
 

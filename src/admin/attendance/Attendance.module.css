@@ -14,7 +14,7 @@
   min-height: 36px;
   padding: 0 var(--gutter-md);
   background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   color: var(--on-surface);
   font-family: var(--font-mono);
@@ -175,7 +175,7 @@
   }
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .date {
     min-height: 44px;
   }

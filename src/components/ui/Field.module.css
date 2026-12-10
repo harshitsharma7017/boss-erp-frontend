@@ -7,7 +7,7 @@
   min-height: 36px;
   padding: 0 var(--gutter-md);
   background: var(--surface-container);
-  border: 1px solid var(--outline-variant);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
   color: var(--on-surface-variant);
 }
@@ -15,6 +15,8 @@
 .search:focus-within,
 .select:focus-within {
   border-color: var(--primary);
+  outline: 2px solid var(--primary);
+  outline-offset: 1px;
 }
 
 .search input,
@@ -59,7 +61,7 @@
   flex: none;
 }
 
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .search,
   .select {
     min-height: 44px;

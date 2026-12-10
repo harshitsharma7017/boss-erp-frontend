@@ -90,7 +90,7 @@
 }
 
 /* Touch devices: 44 px targets without changing desktop density. */
-@media (pointer: coarse) {
+@media (pointer: coarse), (max-width: 767px) {
   .md,
   .sm {
     min-height: 44px;
