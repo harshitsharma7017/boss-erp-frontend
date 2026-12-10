@@ -1,0 +1,52 @@
+.page {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.phoneRow {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.prefix {
+  display: flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-card);
+  color: var(--color-text-muted);
+}
+
+.input {
+  flex: 1;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  background: var(--color-surface-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+}
+
+.button {
+  min-height: var(--touch-target);
+  background: var(--color-primary);
+  color: #fff;
+  border: 0;
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button:disabled {
+  opacity: 0.6;
+}
+
+.error {
+  color: var(--color-danger);
+}

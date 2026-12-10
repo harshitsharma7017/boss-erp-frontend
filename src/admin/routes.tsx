@@ -1,0 +1,33 @@
+import { Navigate, Outlet, Route, Routes } from 'react-router';
+import { Placeholder } from '../components/Placeholder';
+import { RequireRole } from '../components/RequireRole';
+import { SidebarLayout } from './SidebarLayout';
+
+/**
+ * All owner/admin screens live behind this module, which the router loads with `lazy`,
+ * so trainers and members never download it. Mounted at /admin/*.
+ */
+export function Component() {
+  return (
+    <Routes>
+      <Route element={<SidebarLayout />}>
+        <Route path="roster" element={<Placeholder titleKey="nav.roster" />} />
+        <Route path="attendance" element={<Placeholder titleKey="nav.attendance" />} />
+        <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
+        <Route path="users" element={<Placeholder titleKey="nav.users" />} />
+        {/* Owner only (decision 5) */}
+        <Route
+          element={
+            <RequireRole roles={['owner']}>
+              <Outlet />
+            </RequireRole>
+          }
+        >
+          <Route path="requests" element={<Placeholder titleKey="nav.requests" />} />
+          <Route path="shift-settings" element={<Placeholder titleKey="nav.shiftSettings" />} />
+        </Route>
+        <Route path="*" element={<Navigate to="roster" replace />} />
+      </Route>
+    </Routes>
+  );
+}
