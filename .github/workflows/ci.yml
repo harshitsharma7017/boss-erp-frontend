@@ -25,6 +25,8 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # The Playwright scan hook must never ship in a normal build.
+      - run: '! grep -r __bossE2E dist'
 
   # The backend owns src/contract; fail if this repo's generated copy has drifted.
   # Needs secrets API_REPO (owner/boss-erp-backend) and API_REPO_TOKEN (fine-grained PAT,
