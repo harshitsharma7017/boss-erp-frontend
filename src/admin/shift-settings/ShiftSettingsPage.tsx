@@ -10,9 +10,13 @@ import {
   type Segment,
   type ShiftTypeDto,
 } from '@contract';
+import { Clock } from 'lucide-react';
 import { Loading } from '../../components/Loading';
 import { Sheet } from '../../components/Sheet';
+import { Page } from '../../components/ui/Page';
+import { Badge, Button, Card } from '../../components/ui/ui';
 import { TIME_OPTIONS, nextMonday, tomorrow } from '../../lib/dates';
+import { durationText } from './duration';
 import {
   useSettings,
   useShiftTypes,
@@ -103,23 +107,42 @@ function ShiftTypeCard({ type }: { type: ShiftTypeDto }) {
   };
 
   return (
-    <section className={styles.card} aria-label={type.name}>
-      <label className={styles.field}>
-        <span>{t('shiftSettings.name')}</span>
-        <input className={styles.input} value={name} onChange={(e) => setName(e.target.value)} />
+    <section className={styles.row} aria-label={type.name}>
+      <label className={styles.nameField}>
+        <span className={styles.colLabel}>{t('shiftSettings.name')}</span>
+        <span className={styles.nameWrap}>
+          <span className={`${styles.swatch} ${styles[type.code]}`} aria-hidden="true" />
+          <input className={styles.input} value={name} onChange={(e) => setName(e.target.value)} />
+        </span>
       </label>
-      {segments.map((seg, i) => (
-        <SegmentFields
-          key={i}
-          label={`${type.name} ${i + 1}`}
-          segment={seg}
-          onChange={(s) => setSegments((list) => list.map((x, j) => (j === i ? s : x)))}
-        />
-      ))}
-      {message && <p role="status">{message}</p>}
-      <button type="button" className={styles.primary} onClick={() => setConfirming(true)}>
-        {t('shiftSettings.save')}
-      </button>
+      <span className={styles.category}>
+        <span className={styles.colLabel}>{t('shiftSettings.category')}</span>
+        <Badge>{t(`shift.${type.code}`)}</Badge>
+      </span>
+      <div className={styles.segments}>
+        {segments.map((seg, i) => (
+          <SegmentFields
+            key={i}
+            label={`${type.name} ${i + 1}`}
+            segment={seg}
+            onChange={(s) => setSegments((list) => list.map((x, j) => (j === i ? s : x)))}
+          />
+        ))}
+      </div>
+      <span className={styles.duration}>
+        <span className={styles.colLabel}>{t('shiftSettings.duration')}</span>
+        <span className="mono">{durationText(segments)}</span>
+      </span>
+      <span className={styles.rowAction}>
+        <Button variant="dark" onClick={() => setConfirming(true)}>
+          {t('shiftSettings.save')}
+        </Button>
+      </span>
+      {message && (
+        <p role="status" className={styles.status}>
+          {message}
+        </p>
+      )}
 
       <Sheet open={confirming} onClose={() => setConfirming(false)} title={type.name}>
         <div className={styles.confirm}>
@@ -145,17 +168,10 @@ function ShiftTypeCard({ type }: { type: ShiftTypeDto }) {
             </p>
           )}
           <div className={styles.actions}>
-            <button
-              type="button"
-              className={styles.primary}
-              onClick={save}
-              disabled={update.isPending}
-            >
+            <Button variant="primary" onClick={save} disabled={update.isPending}>
               {t('shiftSettings.save')}
-            </button>
-            <button type="button" className={styles.secondary} onClick={() => setConfirming(false)}>
-              {t('roster.picker.cancel')}
-            </button>
+            </Button>
+            <Button onClick={() => setConfirming(false)}>{t('roster.picker.cancel')}</Button>
           </div>
         </div>
       </Sheet>
@@ -190,8 +206,9 @@ function SettingsForm({
   }
 
   return (
-    <form onSubmit={submit} className={styles.card} aria-label={t('shiftSettings.blocks')}>
+    <form onSubmit={submit} className={styles.form} aria-label={t('shiftSettings.blocks')}>
       <h2>{t('shiftSettings.blocks')}</h2>
+      <p className={styles.hint}>{t('shiftSettings.blocksHint')}</p>
       {COVER_BLOCKS.map((b) => (
         <SegmentFields
           key={b}
@@ -201,52 +218,56 @@ function SettingsForm({
         />
       ))}
       <h2>{t('shiftSettings.coverRules')}</h2>
-      {COVER_BLOCKS.map((b) =>
-        DAY_TYPES.map((d) => (
-          <label key={`${b}-${d}`} className={styles.field}>
-            <span>
-              {t(`roster.cover.${b}`)},{' '}
-              {t(d === 'SUNDAY' ? 'shiftSettings.sunday' : 'shiftSettings.weekday')}
-            </span>
-            <input
-              className={styles.input}
-              type="number"
-              min={0}
-              max={20}
-              value={required(b, d)}
-              onChange={(e) =>
-                setRules((cur) =>
-                  cur.map((r) =>
-                    r.block === b && r.dayType === d
-                      ? { ...r, requiredCount: Number(e.target.value) }
-                      : r,
-                  ),
-                )
-              }
-            />
-          </label>
-        )),
-      )}
-      <label className={styles.field}>
-        <span>{t('shiftSettings.grace')}</span>
-        <input
-          className={styles.input}
-          type="number"
-          min={0}
-          max={60}
-          value={grace}
-          onChange={(e) => setGrace(e.target.value)}
-        />
-      </label>
+      <div className={styles.fields}>
+        {COVER_BLOCKS.map((b) =>
+          DAY_TYPES.map((d) => (
+            <label key={`${b}-${d}`} className={styles.field}>
+              <span>
+                {t(`roster.cover.${b}`)},{' '}
+                {t(d === 'SUNDAY' ? 'shiftSettings.sunday' : 'shiftSettings.weekday')}
+              </span>
+              <input
+                className={styles.input}
+                type="number"
+                min={0}
+                max={20}
+                value={required(b, d)}
+                onChange={(e) =>
+                  setRules((cur) =>
+                    cur.map((r) =>
+                      r.block === b && r.dayType === d
+                        ? { ...r, requiredCount: Number(e.target.value) }
+                        : r,
+                    ),
+                  )
+                }
+              />
+            </label>
+          )),
+        )}
+        <label className={styles.field}>
+          <span>{t('shiftSettings.grace')}</span>
+          <input
+            className={styles.input}
+            type="number"
+            min={0}
+            max={60}
+            value={grace}
+            onChange={(e) => setGrace(e.target.value)}
+          />
+        </label>
+      </div>
       {saved && <p role="status">{t('shiftSettings.saved')}</p>}
       {update.isError && (
         <p role="alert" className={styles.error}>
           {t('shiftSettings.error')}
         </p>
       )}
-      <button type="submit" className={styles.primary} disabled={update.isPending}>
-        {t('shiftSettings.save')}
-      </button>
+      <div className={styles.actions}>
+        <Button type="submit" variant="primary" disabled={update.isPending}>
+          {t('shiftSettings.save')}
+        </Button>
+      </div>
     </form>
   );
 }
@@ -256,18 +277,44 @@ export function ShiftSettingsPage() {
   const { t } = useTranslation();
   const types = useShiftTypes();
   const settings = useSettings();
-  if (types.isError || settings.isError) return <p role="alert">{t('shiftSettings.loadError')}</p>;
-  if (!types.data || !settings.data) return <Loading />;
+  const timed = types.data?.shiftTypes.filter((s) => s.segments.length > 0) ?? [];
   return (
-    <div className={styles.page}>
-      <h1>{t('nav.shiftSettings')}</h1>
-      <h2>{t('shiftSettings.shiftTypes')}</h2>
-      {types.data.shiftTypes
-        .filter((s) => s.segments.length > 0)
-        .map((s) => (
-          <ShiftTypeCard key={s.code} type={s} />
-        ))}
-      <SettingsForm settings={settings.data.settings} coverRules={settings.data.coverRules} />
-    </div>
+    <Page icon={Clock} title={t('nav.shiftManagement')} subtitle={t('shiftSettings.subtitle')}>
+      {(types.isError || settings.isError) && <p role="alert">{t('shiftSettings.loadError')}</p>}
+      {(!types.data || !settings.data) && !types.isError && !settings.isError && <Loading />}
+      {types.data && settings.data && (
+        <>
+          <section className={styles.summary} aria-label={t('shiftSettings.shiftTypes')}>
+            {timed.map((s) => (
+              <Card key={s.code} className={styles.summaryCard}>
+                <span className={`${styles.bar} ${styles[s.code]}`} aria-hidden="true" />
+                <div className={styles.summaryText}>
+                  <strong>{s.name}</strong>
+                  <span className={styles.sub}>{t(`shift.${s.code}`)}</span>
+                  <span className="mono">
+                    {s.segments.map((x) => `${x.start}–${x.end}`).join(', ')}
+                  </span>
+                  <span className={`${styles.sub} mono`}>{durationText(s.segments)}</span>
+                </div>
+              </Card>
+            ))}
+          </section>
+          <Card as="section" aria-labelledby="templates-title" className={styles.panel}>
+            <div className={styles.panelHead}>
+              <h2 id="templates-title">{t('shiftSettings.shiftTypes')}</h2>
+              <p className={styles.hint}>{t('shiftSettings.templatesHint')}</p>
+            </div>
+            <div className={styles.rows}>
+              {timed.map((s) => (
+                <ShiftTypeCard key={s.code} type={s} />
+              ))}
+            </div>
+          </Card>
+          <Card className={styles.panel}>
+            <SettingsForm settings={settings.data.settings} coverRules={settings.data.coverRules} />
+          </Card>
+        </>
+      )}
+    </Page>
   );
 }

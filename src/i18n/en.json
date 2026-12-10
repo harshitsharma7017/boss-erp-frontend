@@ -200,7 +200,12 @@
     "weekday": "Weekday",
     "sunday": "Sunday",
     "updated": "{{count}} entries updated",
-    "loadError": "Could not load shift settings."
+    "loadError": "Could not load shift settings.",
+    "subtitle": "Set Morning, Evening and Split times, the cover blocks and the minimum trainers per block.",
+    "templatesHint": "Change the start and end times, then save each shift.",
+    "category": "Category",
+    "duration": "Duration",
+    "blocksHint": "Cover is counted per block. Minimum trainers are set per block for weekdays and for Sunday."
   },
   "myRoster": {
     "total": "Total this week",
