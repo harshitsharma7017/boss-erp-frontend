@@ -73,6 +73,13 @@
   outline-color: #c8f135;
 }
 
+.header .actions :global(input) {
+  background: #242629;
+  border-color: #3d4248;
+  color: #fff;
+  color-scheme: dark;
+}
+
 .content {
   display: flex;
   flex-direction: column;
@@ -117,6 +124,13 @@
 
   .header :focus-visible {
     outline-color: var(--focus);
+  }
+
+  .header .actions :global(input) {
+    background: var(--surface);
+    border-color: var(--field-border);
+    color: var(--text);
+    color-scheme: inherit;
   }
 
   .content {

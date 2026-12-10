@@ -306,14 +306,19 @@
     "lateBy": "{{count}} min late",
     "empty": "No trainers.",
     "qr": {
-      "open": "Gym QR code",
+      "open": "Show gym QR",
       "title": "Gym QR code",
       "hint": "Print this and put it up at the gym. Trainers scan it to check in.",
       "print": "Print",
       "close": "Close",
       "loadError": "Could not load the QR code."
     },
-    "status": "Status"
+    "status": "Status",
+    "summary": "Attendance summary",
+    "search": "Search trainer",
+    "filterStatus": "Filter by status",
+    "allStatuses": "All statuses",
+    "noMatch": "No trainer matches."
   },
   "scan": {
     "title": "Check in",

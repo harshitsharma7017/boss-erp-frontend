@@ -1,47 +1,49 @@
-.page {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-3);
+.date {
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
 }
 
-.toolbar {
+.kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  font-size: var(--text-12);
+  color: var(--text-2);
+}
+
+.tile strong {
+  color: var(--text);
+  font-size: var(--text-20);
+}
+
+.filters {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
   gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
 }
 
-.field {
+.person {
   display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-}
-
-.input {
-  min-height: var(--touch-target);
-  padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-surface-2);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
-  font: inherit;
-}
-
-.scroll {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.table th,
-.table td {
-  padding: var(--space-2) var(--space-3);
-  border-bottom: 1px solid var(--color-surface-2);
-  text-align: start;
-  vertical-align: top;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 600;
 }
 
 .segment {
@@ -52,34 +54,41 @@
   padding: var(--space-1) 0;
 }
 
-.times {
-  font-variant-numeric: tabular-nums;
-}
-
 .muted {
-  color: var(--color-text-muted);
-  font-size: var(--text-14);
+  color: var(--text-2);
+  font-size: var(--text-13);
 }
 
-.primary,
-.secondary {
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  font: inherit;
-  cursor: pointer;
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
+.personCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
 }
 
-.secondary {
-  background: var(--color-surface-2);
-  color: var(--color-text);
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.cardHead strong {
+  flex: 1;
+}
+
+@media (min-width: 1024px) {
+  .kpis {
+    gap: var(--space-4);
+  }
 }
 
 .qr {

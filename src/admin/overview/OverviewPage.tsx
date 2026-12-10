@@ -14,7 +14,6 @@ import {
 import {
   COVER_BLOCKS,
   type AttendanceBoard,
-  type AttendanceSegment,
   type BoardStatus,
   type RequestDto,
   type RosterFlag,
@@ -34,6 +33,7 @@ import {
   Table,
 } from '../../components/ui/ui';
 import { useAuth } from '../../lib/auth';
+import { rowStatus } from '../../lib/attendanceStatus';
 import { formatDay, formatHours, formatTime, thisWeekStart, todayIst } from '../../lib/dates';
 import { useBoard } from '../attendance/attendanceQueries';
 import { GymQrSheet } from '../attendance/GymQrSheet';
@@ -42,11 +42,6 @@ import { usePendingRequests } from '../requests/requestsQueries';
 import { useFlagText } from '../roster/flagText';
 import { useRosterWeek } from '../roster/rosterQueries';
 import styles from './Overview.module.css';
-
-/** Worst status first: a missed or late segment matters more than an on-time one. */
-const ORDER: BoardStatus[] = ['missed', 'late', 'on_time', 'not_yet'];
-const rowStatus = (segments: AttendanceSegment[]): BoardStatus =>
-  ORDER.find((s) => segments.some((seg) => seg.status === s)) ?? 'not_yet';
 
 /** Counting only: every figure below is a count of fields the API returned. */
 function attendanceCounts(board: AttendanceBoard) {

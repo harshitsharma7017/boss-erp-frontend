@@ -111,7 +111,7 @@ describe('A6 attendance board', () => {
     vi.stubGlobal('print', print);
     mockFetch(handlers('owner'));
     renderApp('/admin/attendance');
-    await userEvent.click(await screen.findByRole('button', { name: 'Gym QR code' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Show gym QR' }));
     const sheet = await screen.findByRole('dialog');
     expect(await within(sheet).findByRole('img', { name: 'Gym QR code' })).toHaveAttribute(
       'src',
@@ -125,6 +125,32 @@ describe('A6 attendance board', () => {
     mockFetch(handlers('admin'));
     renderApp('/admin/attendance');
     await screen.findByRole('rowheader', { name: 'Neha' });
-    expect(screen.queryByRole('button', { name: 'Gym QR code' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Show gym QR' })).not.toBeInTheDocument();
+  });
+});
+
+describe('G5 summary and filters', () => {
+  it('counts trainers per status and filters by name and status', async () => {
+    mockFetch(handlers('owner'));
+    const user = userEvent.setup();
+    renderApp('/admin/attendance');
+    const summary = await screen.findByRole('region', { name: 'Attendance summary' });
+    // Amit on time, Neha late, Rahul missed; Vikram has no shift and is not counted.
+    for (const [label, n] of [
+      ['On time', '1'],
+      ['Late', '1'],
+      ['Missed', '1'],
+      ['Not yet', '0'],
+    ] as const) {
+      const tile = within(summary).getByText(label).parentElement!.parentElement!;
+      expect(within(tile).getByText(n)).toBeInTheDocument();
+    }
+    await user.type(screen.getByRole('searchbox', { name: 'Search trainer' }), 'ne');
+    expect(screen.getByRole('rowheader', { name: 'Neha' })).toBeInTheDocument();
+    expect(screen.queryByRole('rowheader', { name: 'Amit' })).not.toBeInTheDocument();
+    await user.clear(screen.getByRole('searchbox', { name: 'Search trainer' }));
+    await user.selectOptions(screen.getByLabelText('Filter by status'), 'missed');
+    expect(screen.getByRole('rowheader', { name: 'Rahul' })).toBeInTheDocument();
+    expect(screen.queryByRole('rowheader', { name: 'Neha' })).not.toBeInTheDocument();
   });
 });
