@@ -96,7 +96,7 @@ describe('A5 requests', () => {
       }),
     });
     renderApp('/admin/requests');
-    await userEvent.click(await screen.findByRole('button', { name: /Review/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /^Approve:/ }));
 
     const sheet = await screen.findByRole('dialog');
     const approve = within(sheet).getByRole('button', { name: 'Approve request' });
@@ -137,7 +137,7 @@ describe('A5 requests', () => {
       }),
     });
     renderApp('/admin/requests');
-    await userEvent.click(await screen.findByRole('button', { name: /Review/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /^Approve:/ }));
     const sheet = await screen.findByRole('dialog');
     expect(within(sheet).queryByLabelText('Swap with')).not.toBeInTheDocument();
     await within(sheet).findByText('What changes');
@@ -159,7 +159,7 @@ describe('A5 requests', () => {
     });
     renderApp('/admin/requests');
     expect(await screen.findByText(/with Rahul/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: /Review/ }));
+    await userEvent.click(screen.getByRole('button', { name: /^Approve:/ }));
     const sheet = await screen.findByRole('dialog');
     await within(sheet).findByText('What changes');
     await userEvent.click(within(sheet).getByRole('button', { name: 'Approve request' }));
@@ -183,5 +183,48 @@ describe('A5 access', () => {
     });
     const router = renderApp('/admin/requests');
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
+  });
+});
+
+describe('G6 tabs and decision flow', () => {
+  it('Decline opens the decision sheet too; nothing is decided directly', async () => {
+    const fetchMock = mockFetch({
+      ...base([request({ type: 'day_off' })]),
+      'GET /api/requests/r1/preview': () => ({ body: impact() }),
+    });
+    renderApp('/admin/requests');
+    await userEvent.click(await screen.findByRole('button', { name: /^Decline:/ }));
+    expect(await screen.findByRole('dialog')).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([u]) => /\/(approve|decline)$/.test(String(u)))).toBe(false);
+  });
+
+  it('filters pending requests by type and shows decided ones under All history', async () => {
+    const fetchMock = mockFetch({
+      ...base([request(), request({ id: 'r2', type: 'day_off', trainerName: 'Rahul' })]),
+      'GET /api/requests?status=approved': () => ({
+        body: { requests: [request({ id: 'r3', status: 'approved', trainerName: 'Amit' })] },
+      }),
+      'GET /api/requests?status=declined': () => ({
+        body: {
+          requests: [
+            request({ id: 'r4', status: 'declined', trainerName: 'Sana', decisionNote: 'busy' }),
+          ],
+        },
+      }),
+      'GET /api/requests?status=cancelled': () => ({ body: { requests: [] } }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/requests');
+    await screen.findByText('Neha');
+    await user.click(screen.getByRole('tab', { name: 'Day-off requests' }));
+    expect(screen.queryByText('Neha')).not.toBeInTheDocument();
+    expect(screen.getByText('Rahul')).toBeInTheDocument();
+    // History is only fetched when opened, and decided requests have no action buttons.
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes('status=approved'))).toBe(false);
+    await user.click(screen.getByRole('tab', { name: 'All history' }));
+    expect(await screen.findByText('Amit')).toBeInTheDocument();
+    expect(screen.getByText('Sana')).toBeInTheDocument();
+    expect(screen.getByText(/Owner note: busy/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /^Approve:/ })).not.toBeInTheDocument();
   });
 });

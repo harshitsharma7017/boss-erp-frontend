@@ -253,7 +253,7 @@
       "generic": "Could not send the request. Try again."
     },
     "admin": {
-      "title": "Requests",
+      "title": "Swap & Day-off Requests",
       "none": "No pending requests.",
       "review": "Review",
       "approve": "Approve",
@@ -275,7 +275,14 @@
         "request_date_passed": "That day has passed. You can only decline it.",
         "swap_partner_required": "Choose who to swap with.",
         "generic": "Could not save the decision. Try again."
-      }
+      },
+      "subtitle": "Review trainer shift swaps and day-off requests before they change the roster.",
+      "pendingBadge": "{{count}} pending",
+      "tabPending": "Pending ({{count}})",
+      "tabSwap": "Shift swaps",
+      "tabDayOff": "Day-off requests",
+      "tabHistory": "All history",
+      "noHistory": "No decided requests yet."
     },
     "impact": {
       "title": "What changes",
@@ -292,7 +299,8 @@
         "EVENING": "Evening"
       },
       "floor": "{{before}} to {{after}} on floor (needs {{required}})"
-    }
+    },
+    "requestedOn": "Requested {{date}}"
   },
   "attendance": {
     "title": "Attendance",

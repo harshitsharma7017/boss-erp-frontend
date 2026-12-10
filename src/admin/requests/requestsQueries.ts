@@ -1,4 +1,4 @@
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueries, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   ApproveRequestRequest,
   ApproveRequestResponse,
@@ -19,6 +19,24 @@ export const usePendingRequests = (enabled = true) =>
     enabled,
     queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=pending'),
   });
+
+/** Decided requests (approved, declined, cancelled) for the History tab; fetched only when shown. */
+export function useHistory(enabled: boolean) {
+  const results = useQueries({
+    queries: (['approved', 'declined', 'cancelled'] as const).map((status) => ({
+      queryKey: ['requests', 'history', status],
+      queryFn: () => api<{ requests: RequestDto[] }>(`/requests?status=${status}`),
+      enabled,
+    })),
+  });
+  return {
+    isPending: results.some((r) => r.isPending),
+    isError: results.some((r) => r.isError),
+    requests: results
+      .flatMap((r) => r.data?.requests ?? [])
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
+  };
+}
 
 /** The impact of approving, recomputed by the server against the current roster. */
 export const useImpact = (id: string, swapWithId: string | null, enabled: boolean) =>

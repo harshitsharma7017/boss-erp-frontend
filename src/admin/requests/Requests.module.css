@@ -1,22 +1,16 @@
-.page {
+.message {
+  color: var(--success-text);
+  font-weight: 600;
+}
+
+.message:empty {
+  display: none;
+}
+
+.list {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  max-width: 720px;
-}
-
-.message {
-  min-height: 1.5em;
-  margin: 0;
-  color: var(--color-success);
-}
-
-.list,
-.plain,
-.chips {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -24,20 +18,57 @@
 
 .card {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-4);
+}
+
+.cardPending {
+  border-color: var(--primary-edge);
+  box-shadow: 2px 2px 0 var(--offset);
+}
+
+[data-theme='dark'] .cardPending {
+  border-color: var(--border-strong);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  min-width: 220px;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background: var(--color-surface);
-  border-radius: var(--radius-card);
+  gap: 4px;
+}
+
+.cardTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.cardTitle strong {
+  font-size: var(--text-15);
+}
+
+.cardActions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.what {
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
 }
 
 .muted,
 .hint {
-  color: var(--color-text-muted);
-  font-size: var(--text-14);
+  color: var(--text-2);
+  font-size: var(--text-13);
 }
 
+/* Decision sheet and impact preview */
 .form {
   display: flex;
   flex-direction: column;
@@ -48,16 +79,19 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
+  font-size: var(--text-13);
+  font-weight: 600;
 }
 
 .input {
   min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-surface-2);
-  border-radius: var(--radius-card);
-  color: var(--color-text);
+  background: var(--surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  color: var(--text);
   font: inherit;
+  font-weight: 400;
 }
 
 .actions {
@@ -66,43 +100,24 @@
   gap: var(--space-2);
 }
 
-.primary,
-.secondary,
-.danger {
-  min-height: var(--touch-target);
-  padding: 0 var(--space-4);
-  border: 0;
-  border-radius: var(--radius-card);
-  font: inherit;
-  cursor: pointer;
+.plain,
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.primary {
-  background: var(--color-primary);
-  color: #fff;
-  font-weight: 700;
-}
-
-.secondary {
-  background: var(--color-surface-2);
-  color: var(--color-text);
-}
-
-.danger {
-  background: none;
-  border: 1px solid var(--color-danger);
-  color: var(--color-danger);
-}
-
-.primary:disabled,
-.danger:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.impact {
+  overflow-x: auto;
 }
 
 .impact h3,
 .impact h4 {
-  margin: var(--space-2) 0 var(--space-1);
+  margin: var(--space-3) 0 var(--space-1);
+  font-weight: 600;
 }
 
 .table {
@@ -114,13 +129,13 @@
 .table th,
 .table td {
   padding: var(--space-2);
-  border-bottom: 1px solid var(--color-surface-2);
+  border-bottom: 1px solid var(--border);
   text-align: start;
   vertical-align: top;
 }
 
 .danger {
-  color: var(--color-danger);
+  color: var(--critical-text);
 }
 
 .chips {
@@ -131,17 +146,19 @@
 .chipAdded,
 .chipRemoved {
   padding: 2px var(--space-2);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-sm);
   font-size: var(--text-12);
+  font-weight: 600;
 }
 
 .chipAdded {
-  color: var(--color-warning);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
 }
 
 .chipRemoved {
-  color: var(--color-success);
+  background: var(--success-container);
+  color: var(--on-success-container);
 }
 
 .srOnly {
@@ -151,4 +168,18 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+@media (max-width: 767px) {
+  .card {
+    align-items: stretch;
+  }
+
+  .cardActions > button {
+    flex: 1;
+  }
+
+  .cardActions {
+    flex-basis: 100%;
+  }
 }
