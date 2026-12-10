@@ -84,3 +84,15 @@ export const formatWeekday = (date: string, lang: string): string =>
   new Intl.DateTimeFormat(lang, { timeZone: 'UTC', weekday: 'short' }).format(
     new Date(`${date}T00:00:00Z`),
   );
+
+/** "Dec 7 – Dec 13, 2026" */
+export function weekRange(weekStart: string, lang: string): string {
+  const fmt = (d: string, year: boolean) =>
+    new Intl.DateTimeFormat(lang, {
+      timeZone: 'UTC',
+      day: 'numeric',
+      month: 'short',
+      year: year ? 'numeric' : undefined,
+    }).format(new Date(`${d}T00:00:00Z`));
+  return `${fmt(weekStart, false)} – ${fmt(addDays(weekStart, 6), true)}`;
+}

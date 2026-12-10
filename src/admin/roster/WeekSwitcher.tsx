@@ -1,20 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { CalendarDays, ChevronLeft, ChevronRight } from 'lucide-react';
 import { IconButton } from '../../components/ui/Button';
-import { addDays, formatDay } from '../../lib/dates';
+import { addDays, formatDay, weekRange } from '../../lib/dates';
 import styles from './Roster.module.css';
-
-/** "Dec 7 – Dec 13, 2026" */
-export function weekRange(weekStart: string, lang: string): string {
-  const fmt = (d: string, year: boolean) =>
-    new Intl.DateTimeFormat(lang, {
-      timeZone: 'UTC',
-      day: 'numeric',
-      month: 'short',
-      year: year ? 'numeric' : undefined,
-    }).format(new Date(`${d}T00:00:00Z`));
-  return `${fmt(weekStart, false)} – ${fmt(addDays(weekStart, 6), true)}`;
-}
 
 export function WeekSwitcher({
   weekStart,

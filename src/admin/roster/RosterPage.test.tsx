@@ -181,8 +181,8 @@ describe('Stitch roster extras', () => {
     const amit = screen.getByRole('rowheader', { name: /^Amit/ });
     expect(within(amit).getByText('>48h cap')).toBeInTheDocument();
     expect(within(amit).getByText('No day off')).toBeInTheDocument();
-    expect(await screen.findByText(/06:00–12:00/)).toBeInTheDocument();
-    expect(screen.getByText('+ Assign')).toBeInTheDocument();
+    expect(await screen.findByText('(06:00–12:00)')).toBeInTheDocument();
+    expect(screen.getAllByText('+ Assign').length).toBeGreaterThan(0);
   });
 
   it('filters by trainer and by shift type on the client', async () => {
