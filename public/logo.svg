@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <!-- Placeholder BOSS Fitness mark: a dumbbell. Replace when the gym supplies its logo. -->
+  <rect x="96" y="236" width="320" height="40" rx="8" fill="#F4F4F5"/>
+  <rect x="64" y="156" width="56" height="200" rx="14" fill="#FF4D2E"/>
+  <rect x="392" y="156" width="56" height="200" rx="14" fill="#FF4D2E"/>
+  <rect x="120" y="188" width="40" height="136" rx="10" fill="#FFC857"/>
+  <rect x="352" y="188" width="40" height="136" rx="10" fill="#FFC857"/>
+</svg>

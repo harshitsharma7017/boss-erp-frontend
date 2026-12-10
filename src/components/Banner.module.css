@@ -1,0 +1,40 @@
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface-2);
+  font-size: var(--text-14);
+}
+
+.text {
+  flex: 1;
+  min-width: 200px;
+}
+
+.warning {
+  background: var(--color-warning);
+  color: #0e0e10;
+  font-weight: 700;
+}
+
+.primary,
+.secondary {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  cursor: pointer;
+}
+
+.primary {
+  background: var(--color-primary);
+  color: #fff;
+  font-weight: 700;
+}
+
+.secondary {
+  background: none;
+  color: var(--color-text-muted);
+}
