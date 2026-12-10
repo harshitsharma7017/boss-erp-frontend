@@ -63,6 +63,7 @@ test('owner creates a member who must change the temporary password at first log
   await sheet.getByLabel('Email').fill(email);
   await sheet.getByLabel('First name').fill('Nia');
   await sheet.getByLabel('Role').selectOption('member');
+  await sheet.getByLabel('Mobile number').fill(`9${String(Date.now()).slice(-9)}`);
   await sheet.getByRole('button', { name: 'Create user' }).click();
   const temporary = (await page.getByRole('status').locator('code').textContent())!.trim();
   expect(temporary).toMatch(/^[A-Za-z0-9]{14}$/);
