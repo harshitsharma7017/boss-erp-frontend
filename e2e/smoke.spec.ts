@@ -4,9 +4,9 @@ import { expect, test, type Page } from '@playwright/test';
 // API's SEED_PASSWORD.
 const PASSWORD = process.env.SEED_PASSWORD ?? 'BossFitness#2026';
 const USERS = {
-  owner: { email: 'owner@boss.local', home: /\/admin\/roster$/ },
-  admin: { email: 'admin@boss.local', home: /\/admin\/roster$/ },
-  trainer: { email: 'rahul@boss.local', home: /\/trainer\/roster$/ },
+  owner: { email: 'owner@boss.local', home: /\/admin\/overview$/ },
+  admin: { email: 'admin@boss.local', home: /\/admin\/overview$/ },
+  trainer: { email: 'rahul@boss.local', home: /\/trainer\/overview$/ },
   member: { email: 'aarav@boss.local', home: /\/member\/feed$/ },
 } as const;
 
@@ -25,20 +25,21 @@ for (const role of ['owner', 'admin'] as const) {
     await login(page, USERS[role].email);
     await expect(page).toHaveURL(USERS[role].home);
     await expect(sidebar(page)).toBeVisible();
-    await expect(sidebar(page).getByRole('link', { name: 'Users' })).toBeVisible();
+    await expect(sidebar(page).getByRole('link', { name: 'Staff Management' })).toBeVisible();
     // Owner-only entries (decision 5).
-    const shiftSettings = sidebar(page).getByRole('link', { name: 'Shift settings' });
+    const shiftSettings = sidebar(page).getByRole('link', { name: 'Shift Management' });
     if (role === 'owner') await expect(shiftSettings).toBeVisible();
     else await expect(shiftSettings).toHaveCount(0);
   });
 }
 
 for (const role of ['trainer', 'member'] as const) {
-  test(`${role} signs in and sees bottom tabs`, async ({ page }) => {
+  test(`${role} signs in and sees the same sidebar shell with six role links`, async ({ page }) => {
     await login(page, USERS[role].email);
     await expect(page).toHaveURL(USERS[role].home);
-    await expect(sidebar(page)).toHaveCount(0);
-    await expect(tabs(page).getByRole('link')).toHaveCount(5);
+    await expect(sidebar(page)).toBeVisible();
+    await expect(tabs(page).getByRole('link')).toHaveCount(6);
+    await expect(sidebar(page).getByRole('link', { name: 'Staff Management' })).toHaveCount(0);
   });
 }
 
@@ -47,7 +48,7 @@ test('a trainer is blocked from owner routes', async ({ page }) => {
   await expect(page).toHaveURL(USERS.trainer.home);
   await page.goto('/admin/shift-settings');
   await expect(page).toHaveURL(USERS.trainer.home);
-  await expect(sidebar(page)).toHaveCount(0);
+  await expect(sidebar(page).getByRole('link', { name: 'Shift Management' })).toHaveCount(0);
 });
 
 test('owner creates a member who must change the temporary password at first login', async ({
@@ -56,12 +57,14 @@ test('owner creates a member who must change the temporary password at first log
   const email = `e2e-${Date.now()}@boss.local`;
   await login(page, USERS.owner.email);
   await expect(page).toHaveURL(USERS.owner.home);
-  await sidebar(page).getByRole('link', { name: 'Users' }).click();
+  await sidebar(page).getByRole('link', { name: 'Staff Management' }).click();
 
-  await page.getByLabel('Email').fill(email);
-  await page.getByLabel('First name').fill('Nia');
-  await page.getByLabel('Role').selectOption('member');
-  await page.getByRole('button', { name: 'Create user' }).click();
+  await page.getByRole('button', { name: 'Add user' }).click();
+  const sheet = page.getByRole('dialog');
+  await sheet.getByLabel('Email').fill(email);
+  await sheet.getByLabel('First name').fill('Nia');
+  await sheet.getByLabel('Role').selectOption('member');
+  await sheet.getByRole('button', { name: 'Create user' }).click();
   const temporary = (await page.getByRole('status').locator('code').textContent())!.trim();
   expect(temporary).toMatch(/^[A-Za-z0-9]{14}$/);
 
@@ -80,5 +83,5 @@ test('owner creates a member who must change the temporary password at first log
   await page.getByLabel('Confirm new password').fill(next);
   await page.getByRole('button', { name: 'Change password' }).click();
   await expect(page).toHaveURL(/\/member\/feed$/);
-  await expect(tabs(page).getByRole('link')).toHaveCount(5);
+  await expect(tabs(page).getByRole('link')).toHaveCount(6);
 });
