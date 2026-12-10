@@ -90,32 +90,81 @@ describe('tab layouts', () => {
 });
 
 describe('login', () => {
-  it('requests a code, verifies it and lands on the role home', async () => {
+  const session = (role: string, mustChangePassword = false) => ({
+    body: { user: { id: '9', firstName: 'Rahul', role }, mustChangePassword },
+  });
+
+  it('posts email and password and lands on the role home', async () => {
     const fetchMock = mockFetch({
       ...signedOut,
-      'POST /api/auth/otp/request': () => ({ body: { ok: true } }),
-      'POST /api/auth/otp/verify': () => ({
-        body: { user: { id: '9', firstName: 'Rahul', role: 'trainer' } },
-      }),
+      'POST /api/auth/login': () => session('trainer'),
     });
     const user = userEvent.setup();
     const router = renderApp('/login');
-    await user.type(await screen.findByLabelText('Mobile number'), '9000000011');
-    await user.click(screen.getByRole('button', { name: 'Send code' }));
-    await user.type(await screen.findByLabelText('6-digit code'), '123456');
-    await user.click(screen.getByRole('button', { name: 'Verify' }));
+    const email = await screen.findByLabelText('Email');
+    expect(email).toHaveAttribute('autocomplete', 'username');
+    expect(screen.getByLabelText('Password')).toHaveAttribute('autocomplete', 'current-password');
+    await user.type(email, 'rahul@boss.local');
+    await user.type(screen.getByLabelText('Password'), 'BossFitness#2026');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/roster'));
-    const verify = fetchMock.mock.calls.find(([u]) => String(u).endsWith('/otp/verify'))!;
-    expect(JSON.parse(String(verify[1]!.body))).toEqual({ phone: '+919000000011', code: '123456' });
+    const call = fetchMock.mock.calls.find(([u]) => String(u).endsWith('/auth/login'))!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual({
+      email: 'rahul@boss.local',
+      password: 'BossFitness#2026',
+    });
   });
 
-  it('rejects a malformed phone before calling the API', async () => {
-    const fetchMock = mockFetch(signedOut);
+  it.each([
+    [401, 'Invalid email or password'],
+    [429, 'Too many attempts'],
+  ])('shows a generic message on %i', async (status, text) => {
+    mockFetch({
+      ...signedOut,
+      'POST /api/auth/login': () => ({ status, body: { error: { message: 'x' } } }),
+    });
     const user = userEvent.setup();
     renderApp('/login');
-    await user.type(await screen.findByLabelText('Mobile number'), '123');
-    await user.click(screen.getByRole('button', { name: 'Send code' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('valid 10-digit');
-    expect(fetchMock.mock.calls.some(([u]) => String(u).includes('otp/request'))).toBe(false);
+    await user.type(await screen.findByLabelText('Email'), 'a@boss.local');
+    await user.type(screen.getByLabelText('Password'), 'whatever-password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(text);
+  });
+
+  it('sends a user with a temporary password to change it before anything else', async () => {
+    mockFetch({
+      ...signedOut,
+      'POST /api/auth/login': () => session('member', true),
+      'POST /api/auth/change-password': () => session('member'),
+    });
+    const user = userEvent.setup();
+    const router = renderApp('/login');
+    await user.type(await screen.findByLabelText('Email'), 'new@boss.local');
+    await user.type(screen.getByLabelText('Password'), 'TempPass123456');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/change-password'));
+
+    // Other pages bounce back here while the flag is set.
+    await router.navigate('/member/feed');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/change-password'));
+
+    const newPw = screen.getByLabelText('New password');
+    expect(newPw).toHaveAttribute('autocomplete', 'new-password');
+    await user.type(screen.getByLabelText('Current (temporary) password'), 'TempPass123456');
+    await user.type(newPw, 'a-brand-new-passphrase');
+    await user.type(screen.getByLabelText('Confirm new password'), 'different-passphrase');
+    await user.click(screen.getByRole('button', { name: 'Change password' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('do not match');
+
+    await user.clear(screen.getByLabelText('Confirm new password'));
+    await user.type(screen.getByLabelText('Confirm new password'), 'a-brand-new-passphrase');
+    await user.click(screen.getByRole('button', { name: 'Change password' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
+  });
+
+  it('redirects a mustChangePassword session from any guarded route', async () => {
+    mockFetch(asRole('admin', true));
+    const router = renderApp('/admin/roster');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/change-password'));
   });
 });

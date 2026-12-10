@@ -1,5 +1,8 @@
 {
-  "app": { "name": "BOSS Fitness", "loading": "Loading" },
+  "app": {
+    "name": "BOSS Fitness",
+    "loading": "Loading"
+  },
   "common": {
     "retry": "Retry",
     "signOut": "Sign out",
@@ -7,14 +10,11 @@
   },
   "login": {
     "title": "Sign in",
-    "phone": "Mobile number",
-    "phoneHint": "10-digit Indian mobile number",
-    "sendCode": "Send code",
-    "code": "6-digit code",
-    "verify": "Verify",
-    "invalidPhone": "Enter a valid 10-digit mobile number",
-    "invalidCode": "Invalid or expired code",
-    "codeSent": "Code sent"
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "invalid": "Invalid email or password",
+    "tooMany": "Too many attempts. Try again in a few minutes."
   },
   "nav": {
     "roster": "Roster",
@@ -38,5 +38,15 @@
     "dismiss": "Not now",
     "iosSteps": "Tap Share, then Add to Home Screen.",
     "offline": "You are offline. Showing saved data."
+  },
+  "changePassword": {
+    "title": "Change password",
+    "intro": "Choose a new password before you continue.",
+    "current": "Current (temporary) password",
+    "new": "New password",
+    "confirm": "Confirm new password",
+    "submit": "Change password",
+    "tooShort": "Use 10 to 128 characters",
+    "mismatch": "The two passwords do not match"
   }
 }

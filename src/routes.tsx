@@ -3,6 +3,7 @@ import { Placeholder } from './components/Placeholder';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
 import { TabLayout, type Tab } from './layouts/TabLayout';
+import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 
 const trainerTabs: Tab[] = [
@@ -30,6 +31,7 @@ const page = (path: string, titleKey: string): RouteObject => ({
 export const routes: RouteObject[] = [
   { path: '/', element: <RootRedirect /> },
   { path: '/login', element: <Login /> },
+  { path: '/change-password', element: <ChangePassword /> },
   {
     // Owner and admin screens are one lazily loaded chunk.
     element: (

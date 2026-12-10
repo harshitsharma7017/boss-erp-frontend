@@ -10,20 +10,6 @@
   gap: var(--space-3);
 }
 
-.phoneRow {
-  display: flex;
-  gap: var(--space-2);
-}
-
-.prefix {
-  display: flex;
-  align-items: center;
-  padding: 0 var(--space-3);
-  background: var(--color-surface-2);
-  border-radius: var(--radius-card);
-  color: var(--color-text-muted);
-}
-
 .input {
   flex: 1;
   min-height: var(--touch-target);
@@ -45,6 +31,14 @@
 
 .button:disabled {
   opacity: 0.6;
+}
+
+.link {
+  min-height: var(--touch-target);
+  background: none;
+  border: 0;
+  color: var(--color-text-muted);
+  cursor: pointer;
 }
 
 .error {

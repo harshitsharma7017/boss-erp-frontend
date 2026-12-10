@@ -37,8 +37,13 @@ export function renderApp(path: string) {
   return router;
 }
 
-export const asRole = (role: 'owner' | 'admin' | 'trainer' | 'member') => ({
-  'GET /api/auth/me': () => ({ body: { user: { id: '1', firstName: 'Test', role } } }),
+export const asRole = (
+  role: 'owner' | 'admin' | 'trainer' | 'member',
+  mustChangePassword = false,
+) => ({
+  'GET /api/auth/me': () => ({
+    body: { user: { id: '1', firstName: 'Test', role }, mustChangePassword },
+  }),
 });
 export const signedOut = {
   'GET /api/auth/me': () => ({ status: 401, body: { error: { message: 'Not authenticated' } } }),

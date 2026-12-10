@@ -1,13 +1,15 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import type { PublicUser } from '@contract';
+import type { AuthSession, PublicUser } from '@contract';
 import { ApiError, api } from './api';
 
 interface AuthContextValue {
   user: PublicUser | null;
+  /** True right after a staff-issued temporary password: only change-password is allowed. */
+  mustChangePassword: boolean;
   loading: boolean;
-  requestCode: (phone: string) => Promise<void>;
-  login: (phone: string, code: string) => Promise<PublicUser>;
+  login: (email: string, password: string) => Promise<AuthSession>;
+  changePassword: (currentPassword: string, newPassword: string) => Promise<AuthSession>;
   logout: () => Promise<void>;
 }
 
@@ -21,7 +23,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     staleTime: Infinity,
     queryFn: async () => {
       try {
-        return (await api<{ user: PublicUser }>('/auth/me')).user;
+        return await api<AuthSession>('/auth/me');
       } catch (err) {
         if (err instanceof ApiError && err.status === 401) return null;
         throw err;
@@ -30,18 +32,24 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   });
 
   const value: AuthContextValue = {
-    user: data ?? null,
+    user: data?.user ?? null,
+    mustChangePassword: data?.mustChangePassword ?? false,
     loading: isPending,
-    requestCode: async (phone) => {
-      await api('/auth/otp/request', { method: 'POST', body: { phone } });
-    },
-    login: async (phone, code) => {
-      const { user } = await api<{ user: PublicUser }>('/auth/otp/verify', {
+    login: async (email, password) => {
+      const session = await api<AuthSession>('/auth/login', {
         method: 'POST',
-        body: { phone, code },
+        body: { email, password },
       });
-      queryClient.setQueryData(['me'], user);
-      return user;
+      queryClient.setQueryData(['me'], session);
+      return session;
+    },
+    changePassword: async (currentPassword, newPassword) => {
+      const session = await api<AuthSession>('/auth/change-password', {
+        method: 'POST',
+        body: { currentPassword, newPassword },
+      });
+      queryClient.setQueryData(['me'], session);
+      return session;
     },
     logout: async () => {
       await api('/auth/logout', { method: 'POST' });

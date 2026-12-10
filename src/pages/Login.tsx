@@ -1,50 +1,41 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { otpCodeSchema, phoneSchema } from '@contract';
+import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
 import styles from './Login.module.css';
 
 export function Login() {
   const { t } = useTranslation();
-  const { user, requestCode, login } = useAuth();
+  const { user, mustChangePassword, login } = useAuth();
   const navigate = useNavigate();
-  const [digits, setDigits] = useState('');
-  const [code, setCode] = useState('');
-  const [step, setStep] = useState<'phone' | 'code'>('phone');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  if (user) return <Navigate to={homePathFor(user.role)} replace />;
-
-  const phone = `+91${digits}`;
-
-  async function onSend(e: FormEvent) {
-    e.preventDefault();
-    if (!phoneSchema.safeParse(phone).success) return setError(t('login.invalidPhone'));
-    setBusy(true);
-    setError(null);
-    try {
-      await requestCode(phone);
-      setStep('code');
-    } catch {
-      setError(t('common.retry'));
-    } finally {
-      setBusy(false);
-    }
+  if (user) {
+    return (
+      <Navigate to={mustChangePassword ? '/change-password' : homePathFor(user.role)} replace />
+    );
   }
 
-  async function onVerify(e: FormEvent) {
+  async function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (!otpCodeSchema.safeParse(code).success) return setError(t('login.invalidCode'));
     setBusy(true);
     setError(null);
     try {
-      const signedIn = await login(phone, code);
-      void navigate(homePathFor(signedIn.role), { replace: true });
-    } catch {
-      setError(t('login.invalidCode'));
+      const session = await login(email.trim(), password);
+      void navigate(
+        session.mustChangePassword ? '/change-password' : homePathFor(session.user.role),
+        { replace: true },
+      );
+    } catch (err) {
+      // One generic message for any credential problem; never say which part was wrong.
+      if (err instanceof ApiError && err.status === 429) setError(t('login.tooMany'));
+      else if (err instanceof ApiError && err.status === 401) setError(t('login.invalid'));
+      else setError(t('common.retry'));
     } finally {
       setBusy(false);
     }
@@ -53,43 +44,32 @@ export function Login() {
   return (
     <main className={styles.page}>
       <h1>{t('login.title')}</h1>
-      {step === 'phone' ? (
-        <form onSubmit={(e) => void onSend(e)} className={styles.form}>
-          <label htmlFor="phone">{t('login.phone')}</label>
-          <div className={styles.phoneRow}>
-            <span className={styles.prefix}>+91</span>
-            <input
-              id="phone"
-              className={styles.input}
-              inputMode="numeric"
-              autoComplete="tel-national"
-              maxLength={10}
-              placeholder={t('login.phoneHint')}
-              value={digits}
-              onChange={(e) => setDigits(e.target.value.replace(/\D/g, ''))}
-            />
-          </div>
-          <button type="submit" className={styles.button} disabled={busy}>
-            {t('login.sendCode')}
-          </button>
-        </form>
-      ) : (
-        <form onSubmit={(e) => void onVerify(e)} className={styles.form}>
-          <label htmlFor="code">{t('login.code')}</label>
-          <input
-            id="code"
-            className={styles.input}
-            inputMode="numeric"
-            autoComplete="one-time-code"
-            maxLength={6}
-            value={code}
-            onChange={(e) => setCode(e.target.value.replace(/\D/g, ''))}
-          />
-          <button type="submit" className={styles.button} disabled={busy}>
-            {t('login.verify')}
-          </button>
-        </form>
-      )}
+      <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
+        <label htmlFor="email">{t('login.email')}</label>
+        <input
+          id="email"
+          className={styles.input}
+          type="email"
+          autoComplete="username"
+          inputMode="email"
+          required
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+        />
+        <label htmlFor="password">{t('login.password')}</label>
+        <input
+          id="password"
+          className={styles.input}
+          type="password"
+          autoComplete="current-password"
+          required
+          value={password}
+          onChange={(e) => setPassword(e.target.value)}
+        />
+        <button type="submit" className={styles.button} disabled={busy}>
+          {t('login.submit')}
+        </button>
+      </form>
       {error && (
         <p role="alert" className={styles.error}>
           {error}
