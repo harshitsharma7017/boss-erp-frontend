@@ -1,0 +1,28 @@
+/* Sits on the dark sidebar / dark top bar in both themes. */
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--sidebar-text);
+  font-size: var(--text-14);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--sidebar-active);
+  color: var(--sidebar-active-text);
+}
+
+@media (max-width: 767px), (pointer: coarse) {
+  .toggle {
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    justify-content: center;
+  }
+}

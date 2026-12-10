@@ -1,40 +1,44 @@
 .badge {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
+  gap: 6px;
   padding: 2px var(--space-2);
-  border: 1px solid currentColor;
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-sm);
   font-size: var(--text-12);
-  font-weight: 700;
-  line-height: 1.5;
+  font-weight: 600;
+  line-height: 16px;
   white-space: nowrap;
 }
 
 .badge::before {
   content: '';
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
   background: currentColor;
 }
 
 .approved,
 .on_time {
-  color: var(--color-success);
+  background: var(--success-container);
+  color: var(--on-success-container);
 }
 
 .pending,
 .late {
-  color: var(--color-warning);
+  background: var(--warning-container);
+  color: var(--on-warning-container);
 }
 
 .declined,
 .missed {
-  color: var(--color-danger);
+  background: var(--critical-container);
+  color: var(--on-critical-container);
 }
 
 .cancelled,
 .not_yet {
-  color: var(--color-text-muted);
+  background: var(--surface-2);
+  color: var(--text-2);
+  border: 1px solid var(--border);
 }

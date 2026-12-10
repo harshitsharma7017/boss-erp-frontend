@@ -1,45 +1,57 @@
+/* A shift pill: colour plus a text name and times, so colour is never the only signal. */
 .label {
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  padding-left: var(--space-2);
-  border-left: 4px solid var(--shift-off);
+  padding: 4px var(--space-2);
+  border: 1px solid var(--shift-off-bd);
+  border-radius: var(--radius);
+  background: var(--shift-off-bg);
+  color: var(--shift-off-fg);
   line-height: 1.2;
 }
 
 .name {
-  font-size: var(--text-14);
-  font-weight: 700;
+  font-size: var(--text-12);
+  font-weight: 600;
 }
 
 .times {
+  font-family: var(--font-mono);
   font-size: var(--text-12);
-  color: var(--color-text-muted);
 }
 
 .MORNING {
-  border-left-color: var(--shift-morning);
+  background: var(--shift-morning-bg);
+  color: var(--shift-morning-fg);
+  border-color: var(--shift-morning-bd);
 }
 
 .EVENING {
-  border-left-color: var(--shift-evening);
+  background: var(--shift-evening-bg);
+  color: var(--shift-evening-fg);
+  border-color: var(--shift-evening-bd);
 }
 
 .SPLIT {
-  border-left-color: var(--shift-split);
-}
-
-.OFF {
-  border-left-color: var(--shift-off);
+  background: var(--shift-split-bg);
+  color: var(--shift-split-fg);
+  border-color: var(--shift-split-bd);
 }
 
 .CUSTOM {
-  border-left-color: var(--color-accent);
+  background: var(--shift-custom-bg);
+  color: var(--shift-custom-fg);
+  border-color: var(--shift-custom-bd);
+}
+
+.OFF {
+  border-style: dashed;
 }
 
 .NONE {
-  border-left: 0;
-  padding-left: 0;
-  color: var(--color-text-muted);
+  border: 1px dashed var(--critical);
+  color: var(--critical-text);
+  background: var(--critical-container);
 }
