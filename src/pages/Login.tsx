@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { otpCodeSchema, phoneSchema } from '@boss/shared';
+import { otpCodeSchema, phoneSchema } from '@contract';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
 import styles from './Login.module.css';

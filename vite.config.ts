@@ -1,8 +1,12 @@
+import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  resolve: {
+    alias: { '@contract': fileURLToPath(new URL('./src/contract/index.ts', import.meta.url)) },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -49,6 +53,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    include: ['src/**/*.test.{ts,tsx}'],
+    exclude: ['e2e/**', 'node_modules/**'],
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
 });

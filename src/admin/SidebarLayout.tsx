@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import type { Role } from '@boss/shared';
+import type { Role } from '@contract';
 import { useAuth } from '../lib/auth';
 import styles from './SidebarLayout.module.css';
 

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Navigate } from 'react-router';
-import type { Role } from '@boss/shared';
+import type { Role } from '@contract';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
 import { Loading } from './Loading';

@@ -1,4 +1,4 @@
-import type { Role } from '@boss/shared';
+import type { Role } from '@contract';
 
 export function homePathFor(role: Role): string {
   switch (role) {
