@@ -17,6 +17,7 @@ import {
 } from '../components/ui/ui';
 import { ApiError, api } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import { formatPhone } from '../lib/phone';
 import { formatHours, thisWeekStart, todayIst } from '../lib/dates';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useRosterWeek } from './roster/rosterQueries';
@@ -69,7 +70,7 @@ export function Users() {
           email: email.trim(),
           firstName: firstName.trim(),
           role,
-          ...(phone ? { phone: `+91${phone}` } : {}),
+          phone: `+91${phone}`,
         },
       }),
     onSuccess: ({ user, temporaryPassword }) => {
@@ -110,8 +111,7 @@ export function Users() {
 
   function onSubmit(e: FormEvent) {
     e.preventDefault();
-    if (phone && !phoneSchema.safeParse(`+91${phone}`).success)
-      return setError(t('users.invalidPhone'));
+    if (!phoneSchema.safeParse(`+91${phone}`).success) return setError(t('users.invalidPhone'));
     setError(null);
     create.mutate();
   }
@@ -168,6 +168,8 @@ export function Users() {
         </Button>
       </>
     );
+  const phoneLink = (u: UserListItem) =>
+    u.phone ? <a href={`tel:${u.phone}`}>{formatPhone(u.phone)}</a> : '–';
   const person = (u: UserListItem) => (
     <span className={styles.person}>
       <Avatar name={u.firstName} large />
@@ -245,6 +247,7 @@ export function Users() {
             inputMode="numeric"
             autoComplete="off"
             maxLength={10}
+            required
             placeholder="9XXXXXXXXX"
             value={phone}
             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
@@ -322,6 +325,7 @@ export function Users() {
               <tr>
                 <th scope="col">{t('users.member')}</th>
                 <th scope="col">{t('users.role')}</th>
+                <th scope="col">{t('users.phoneShort')}</th>
                 <th scope="col">{t('users.shiftToday')}</th>
                 <th scope="col">{t('users.weeklyHours')}</th>
                 <th scope="col">{t('users.status')}</th>
@@ -335,6 +339,7 @@ export function Users() {
                 <tr key={u.id}>
                   <th scope="row">{person(u)}</th>
                   <td>{roleBadge(u)}</td>
+                  <td className="mono">{phoneLink(u)}</td>
                   <td>{shiftOf(u) ? t(`shift.${shiftOf(u)}`) : '–'}</td>
                   <td className="mono">{hoursOf(u) ?? '–'}</td>
                   <td>{statusBadge(u)}</td>
@@ -357,6 +362,7 @@ export function Users() {
               </div>
               <div className={styles.cardMeta}>
                 {roleBadge(u)}
+                {u.phone && <span className="mono">{phoneLink(u)}</span>}
                 <span className="mono">
                   {[shiftOf(u) ? t(`shift.${shiftOf(u)}`) : null, hoursOf(u)]
                     .filter(Boolean)

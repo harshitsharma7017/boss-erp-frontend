@@ -43,7 +43,7 @@ export const asRole = (
 ) => ({
   'GET /api/auth/me': () => ({
     body: {
-      user: { id: '1', firstName: 'Test', email: 'test@boss.local', role },
+      user: { id: '1', firstName: 'Test', email: 'test@boss.local', phone: '+919000000004', role },
       mustChangePassword,
     },
   }),

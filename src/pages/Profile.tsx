@@ -1,9 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Eye, EyeOff, UserRound } from 'lucide-react';
-import { passwordSchema } from '@contract';
+import { phoneSchema, passwordSchema } from '@contract';
 import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
+import { formatPhone } from '../lib/phone';
 import { Page } from '../components/ui/Page';
 import { Avatar, Badge, Button, Card, IconButton } from '../components/ui/ui';
 import styles from './Profile.module.css';
@@ -66,6 +67,95 @@ function PasswordField({
   );
 }
 
+/** Own contact number: shown, and editable. Visible only to the user and to owner/admin. */
+function PhoneCard() {
+  const { t } = useTranslation();
+  const { user, updatePhone } = useAuth();
+  const [editing, setEditing] = useState(false);
+  const [digits, setDigits] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [saved, setSaved] = useState(false);
+  const [busy, setBusy] = useState(false);
+  if (!user) return null;
+  const missing = !user.phone;
+  const open = editing || missing;
+
+  async function onSubmit(e: FormEvent) {
+    e.preventDefault();
+    setSaved(false);
+    if (!phoneSchema.safeParse(`+91${digits}`).success) return setError(t('users.invalidPhone'));
+    setBusy(true);
+    setError(null);
+    try {
+      await updatePhone(`+91${digits}`);
+      setEditing(false);
+      setDigits('');
+      setSaved(true);
+    } catch (err) {
+      setError(
+        err instanceof ApiError && err.status === 409 ? t('profile.phoneTaken') : t('common.retry'),
+      );
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <Card pad as="section" aria-labelledby="phone-title">
+      <div className={styles.section}>
+        <h2 id="phone-title">{t('profile.phoneTitle')}</h2>
+        {missing && <p className={styles.prompt}>{t('profile.phonePrompt')}</p>}
+        {!missing && !open && <p className={styles.phone}>{formatPhone(user.phone!)}</p>}
+        <p className={styles.note}>{t('profile.phoneNote')}</p>
+        {open ? (
+          <form className={styles.section} onSubmit={(e) => void onSubmit(e)} noValidate>
+            <div className={styles.field}>
+              <label htmlFor="pf-phone">{t('profile.phoneLabel')}</label>
+              <input
+                id="pf-phone"
+                className={styles.input}
+                inputMode="numeric"
+                autoComplete="tel-national"
+                maxLength={10}
+                placeholder="9XXXXXXXXX"
+                value={digits}
+                aria-invalid={error ? true : undefined}
+                aria-describedby="pf-phone-error"
+                onChange={(e) => setDigits(e.target.value.replace(/\D/g, ''))}
+              />
+              <p id="pf-phone-error" className={styles.error} aria-live="polite">
+                {error}
+              </p>
+            </div>
+            <div className={styles.actions}>
+              <Button type="submit" variant="primary" disabled={busy}>
+                {t('profile.phoneSave')}
+              </Button>
+              {!missing && (
+                <Button
+                  onClick={() => {
+                    setEditing(false);
+                    setError(null);
+                  }}
+                >
+                  {t('requests.admin.cancel')}
+                </Button>
+              )}
+            </div>
+          </form>
+        ) : (
+          <div className={styles.actions}>
+            <Button onClick={() => setEditing(true)}>{t('profile.phoneEdit')}</Button>
+          </div>
+        )}
+        <p role="status" className={styles.success}>
+          {saved ? t('profile.phoneSaved') : ''}
+        </p>
+      </div>
+    </Card>
+  );
+}
+
 /** The signed-in user's own profile (every role): initials avatar and a password change. */
 export function Profile() {
   const { t } = useTranslation();
@@ -122,6 +212,8 @@ export function Profile() {
             </div>
           </div>
         </Card>
+
+        <PhoneCard />
 
         <Card pad as="section" aria-labelledby="pw-title">
           <form className={styles.section} onSubmit={(e) => void onSubmit(e)} noValidate>

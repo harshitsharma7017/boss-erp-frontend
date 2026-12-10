@@ -70,7 +70,13 @@ describe('Profile page', () => {
     const { user, fetchMock, router } = await open({
       'POST /api/auth/change-password': () => ({
         body: {
-          user: { id: '1', firstName: 'Test', email: 'test@boss.local', role: 'trainer' },
+          user: {
+            id: '1',
+            firstName: 'Test',
+            email: 'test@boss.local',
+            phone: '+919000000004',
+            role: 'trainer',
+          },
           mustChangePassword: false,
         },
       }),
@@ -93,5 +99,70 @@ describe('Profile page', () => {
     expect(input).toHaveAttribute('type', 'password');
     await user.click(screen.getByRole('button', { name: 'Show New password' }));
     await waitFor(() => expect(input).toHaveAttribute('type', 'text'));
+  });
+
+  it('shows the phone number', async () => {
+    await open();
+    expect(screen.getByText('+91 90000 00004')).toBeInTheDocument();
+  });
+});
+
+describe('Profile phone', () => {
+  const noPhone = {
+    'GET /api/auth/me': () => ({
+      body: {
+        user: {
+          id: '1',
+          firstName: 'Test',
+          email: 'test@boss.local',
+          phone: null,
+          role: 'trainer',
+        },
+        mustChangePassword: false,
+      },
+    }),
+  };
+
+  it('asks for a missing number, validates, saves and shows it', async () => {
+    const { user, fetchMock } = await open({
+      ...noPhone,
+      'PATCH /api/auth/me': () => ({
+        body: {
+          user: {
+            id: '1',
+            firstName: 'Test',
+            email: 'test@boss.local',
+            phone: '+919876543210',
+            role: 'trainer',
+          },
+          mustChangePassword: false,
+        },
+      }),
+    });
+    expect(screen.getByText('Please add your mobile number.')).toBeInTheDocument();
+    const field = screen.getByLabelText('Mobile number (10 digits)');
+    await user.type(field, '12345');
+    await user.click(screen.getByRole('button', { name: 'Save number' }));
+    expect(await screen.findByText(/valid 10-digit/)).toBeInTheDocument();
+    expect(fetchMock.mock.calls.some(([, i]) => i?.method === 'PATCH')).toBe(false);
+
+    await user.clear(field);
+    await user.type(field, '9876543210');
+    await user.click(screen.getByRole('button', { name: 'Save number' }));
+    expect(await screen.findByText('Mobile number saved.')).toBeInTheDocument();
+    expect(screen.getByText('+91 98765 43210')).toBeInTheDocument();
+    expect(screen.queryByText('Please add your mobile number.')).not.toBeInTheDocument();
+    const call = fetchMock.mock.calls.find(([, i]) => i?.method === 'PATCH')!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual({ phone: '+919876543210' });
+  });
+
+  it('shows a duplicate number next to the field', async () => {
+    const { user } = await open({
+      ...noPhone,
+      'PATCH /api/auth/me': () => ({ status: 409, body: { error: { message: 'in use' } } }),
+    });
+    await user.type(screen.getByLabelText('Mobile number (10 digits)'), '9876543210');
+    await user.click(screen.getByRole('button', { name: 'Save number' }));
+    expect(await screen.findByText('That mobile number is already in use')).toBeInTheDocument();
   });
 });

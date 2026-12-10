@@ -10,6 +10,7 @@ const row = (id: string, firstName: string, role: string, status = 'active') => 
   id,
   firstName,
   email: `${firstName.toLowerCase()}@boss.local`,
+  phone: firstName === 'Boss' ? null : '+919000000003',
   role,
   status,
   mustChangePassword: false,
@@ -42,6 +43,15 @@ describe('Users screen', () => {
     expect(within(byName('Aarav')).getByRole('button', { name: 'Activate' })).toBeTruthy();
   });
 
+  it('shows phones as tel links to the owner, and a dash when missing', async () => {
+    mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
+    renderApp('/admin/users');
+    const link = (await screen.findAllByRole('link', { name: '+91 90000 00003' }))[0]!;
+    expect(link).toHaveAttribute('href', 'tel:+919000000003');
+    const boss = screen.getAllByRole('row').find((r) => within(r).queryByText('Boss'))!;
+    expect(within(boss).queryByRole('link', { name: /\+91/ })).toBeNull();
+  });
+
   it('owner can also add an admin', async () => {
     mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
     renderApp('/admin/users');
@@ -66,6 +76,13 @@ describe('Users screen', () => {
     await user.click(await screen.findByRole('button', { name: 'Add user' }));
     await user.type(await screen.findByLabelText('Email'), 'nia@boss.local');
     await user.type(screen.getByLabelText('First name'), 'Nia');
+    // Phone is required: a short number is refused client side, nothing is posted.
+    await user.type(screen.getByLabelText('Mobile number'), '12345');
+    await user.click(screen.getByRole('button', { name: 'Create user' }));
+    expect(await screen.findByText(/valid 10-digit/)).toBeTruthy();
+    expect(fetchMock.mock.calls.some(([, i]) => i?.method === 'POST')).toBe(false);
+    await user.clear(screen.getByLabelText('Mobile number'));
+    await user.type(screen.getByLabelText('Mobile number'), '9876543210');
     await user.click(screen.getByRole('button', { name: 'Create user' }));
 
     const reveal = await screen.findByRole('status');
@@ -78,6 +95,7 @@ describe('Users screen', () => {
       email: 'nia@boss.local',
       firstName: 'Nia',
       role: 'member',
+      phone: '+919876543210',
     });
 
     await user.click(within(reveal).getByRole('button', { name: 'Copy' }));

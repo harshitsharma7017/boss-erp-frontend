@@ -112,3 +112,14 @@
     font-size: 16px;
   }
 }
+
+.prompt {
+  color: var(--text);
+  font-weight: 600;
+  font-size: var(--text-14);
+}
+
+.phone {
+  font-family: var(--font-mono);
+  font-size: var(--text-16);
+}

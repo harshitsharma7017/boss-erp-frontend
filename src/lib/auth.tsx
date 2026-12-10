@@ -11,6 +11,7 @@ interface AuthContextValue {
   loading: boolean;
   login: (email: string, password: string) => Promise<AuthSession>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<AuthSession>;
+  updatePhone: (phone: string) => Promise<AuthSession>;
   logout: () => Promise<void>;
 }
 
@@ -49,6 +50,11 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: 'POST',
         body: { currentPassword, newPassword },
       });
+      queryClient.setQueryData(['me'], session);
+      return session;
+    },
+    updatePhone: async (phone) => {
+      const session = await api<AuthSession>('/auth/me', { method: 'PATCH', body: { phone } });
       queryClient.setQueryData(['me'], session);
       return session;
     },

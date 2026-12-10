@@ -137,7 +137,7 @@ describe('navigation', () => {
 describe('login', () => {
   const session = (role: string, mustChangePassword = false) => ({
     body: {
-      user: { id: '9', firstName: 'Rahul', email: 'rahul@boss.local', role },
+      user: { id: '9', firstName: 'Rahul', email: 'rahul@boss.local', phone: null, role },
       mustChangePassword,
     },
   });

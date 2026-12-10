@@ -86,7 +86,7 @@
     "add": "Add user",
     "firstName": "First name",
     "role": "Role",
-    "phone": "Mobile number (optional)",
+    "phone": "Mobile number",
     "create": "Create user",
     "status": "Status",
     "mustChange": "must change password",
@@ -122,7 +122,8 @@
     "member": "Staff member",
     "shiftToday": "Shift today",
     "weeklyHours": "Weekly hours",
-    "actions": "Actions"
+    "actions": "Actions",
+    "phoneShort": "Mobile"
   },
   "shift": {
     "MORNING": "Morning",
@@ -473,6 +474,14 @@
     "show": "Show {{field}}",
     "hide": "Hide {{field}}",
     "signOutOthers": "After you change it, you stay signed in here and every other device is signed out.",
-    "success": "Password changed. Other devices have been signed out."
+    "success": "Password changed. Other devices have been signed out.",
+    "phoneTitle": "Mobile number",
+    "phonePrompt": "Please add your mobile number.",
+    "phoneNote": "Only you, the owner and admins can see it.",
+    "phoneLabel": "Mobile number (10 digits)",
+    "phoneSave": "Save number",
+    "phoneEdit": "Change number",
+    "phoneSaved": "Mobile number saved.",
+    "phoneTaken": "That mobile number is already in use"
   }
 }
