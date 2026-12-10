@@ -7,8 +7,8 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('role landing pages', () => {
   it.each([
-    ['owner', '/admin/overview', 'Overview'],
-    ['admin', '/admin/overview', 'Overview'],
+    ['owner', '/admin/overview', 'Operations overview'],
+    ['admin', '/admin/overview', 'Operations overview'],
     ['trainer', '/trainer/overview', 'Overview'],
     ['member', '/member/feed', 'Feed'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
