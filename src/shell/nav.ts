@@ -128,15 +128,17 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [/* OVERVIEW (G2), */ STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
+            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
           },
         ],
-        tabs: [ROSTER, STAFF, ATTENDANCE],
+        tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };
     case 'admin':
       return {
-        sections: [{ labelKey: 'nav.sectionOperations', items: [STAFF, ROSTER, ATTENDANCE] }],
-        tabs: [ROSTER, STAFF, ATTENDANCE],
+        sections: [
+          { labelKey: 'nav.sectionOperations', items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE] },
+        ],
+        tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };
     case 'trainer':
       return {

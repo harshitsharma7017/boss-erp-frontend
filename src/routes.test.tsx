@@ -7,8 +7,8 @@ afterEach(() => vi.unstubAllGlobals());
 
 describe('role landing pages', () => {
   it.each([
-    ['owner', '/admin/roster', 'Roster'],
-    ['admin', '/admin/roster', 'Roster'],
+    ['owner', '/admin/overview', 'Operations overview'],
+    ['admin', '/admin/overview', 'Operations overview'],
     ['trainer', '/trainer/roster', 'My roster'],
     ['member', '/member/feed', 'Community Feed'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
@@ -45,6 +45,7 @@ describe('route guards', () => {
     renderApp('/admin/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
+      'Overview',
       'Staff Directory',
       'Weekly Roster',
       'Shift Management',
@@ -56,10 +57,10 @@ describe('route guards', () => {
   it('admin has no Requests or Shift Management and is redirected from them', async () => {
     mockFetch(asRole('admin'));
     const router = renderApp('/admin/shift-settings');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/roster'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     const labels = [...nav.querySelectorAll('a')].map((a) => a.textContent);
-    expect(labels).toEqual(['Staff Directory', 'Weekly Roster', 'Attendance']);
+    expect(labels).toEqual(['Overview', 'Staff Directory', 'Weekly Roster', 'Attendance']);
   });
 });
 

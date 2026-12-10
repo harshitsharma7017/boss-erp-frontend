@@ -2,6 +2,7 @@ import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
 import { AttendanceBoard } from './attendance/AttendanceBoard';
+import { OverviewPage } from './overview/OverviewPage';
 import { RequestsPage } from './requests/RequestsPage';
 import { RosterPage } from './roster/RosterPage';
 import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
@@ -16,6 +17,7 @@ export function Component() {
   return (
     <Routes>
       <Route element={<AppShell />}>
+        <Route path="overview" element={<OverviewPage />} />
         <Route path="roster" element={<RosterPage />} />
         <Route path="attendance" element={<AttendanceBoard />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
@@ -31,7 +33,7 @@ export function Component() {
           <Route path="requests" element={<RequestsPage />} />
           <Route path="shift-settings" element={<ShiftSettingsPage />} />
         </Route>
-        <Route path="*" element={<Navigate to="/admin/roster" replace />} />
+        <Route path="*" element={<Navigate to="/admin/overview" replace />} />
       </Route>
     </Routes>
   );

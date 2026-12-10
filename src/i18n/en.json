@@ -289,7 +289,8 @@
       "print": "Print",
       "close": "Close",
       "loadError": "Could not load the QR code."
-    }
+    },
+    "status": "Status"
   },
   "scan": {
     "title": "Check in",
@@ -361,5 +362,40 @@
   "placeholder": {
     "title": "Coming soon",
     "body": "This screen is being built and will arrive in a later release."
+  },
+  "overview": {
+    "title": "Operations overview",
+    "subtitle": "Live floor coverage, attendance exceptions and approvals",
+    "showQr": "Show gym QR",
+    "manageRoster": "Manage roster",
+    "viewRoster": "View roster",
+    "kpis": "Key figures",
+    "checkedIn": "Checked in today",
+    "today": "Today",
+    "attendance": "Today's attendance",
+    "lateMissed": "{{late}} late • {{missed}} missed",
+    "weeklyCoverage": "Weekly staffing coverage",
+    "hoursScheduled": "{{hours}} h scheduled",
+    "pendingTitle": "Pending swap & day-off",
+    "reviewQueue": "Review queue",
+    "coverageSub": "Floor trainers per block. Dashed line is the required number.",
+    "openRoster": "Open weekly roster",
+    "attention": "Attention required",
+    "alerts": "{{count}} alerts",
+    "allClear": "Nothing needs attention.",
+    "understaffed": "Understaffed {{day}} {{block}}",
+    "lateCheckIn": "Late check-in: {{name}}",
+    "missedShift": "Missed shift: {{name}}",
+    "pendingRequests": "{{count}} requests waiting for a decision",
+    "assignCoverage": "Assign coverage",
+    "open": "Open",
+    "availability": "Staff availability today",
+    "availabilitySub": "Shift check-ins as they happen",
+    "openAttendance": "Attendance",
+    "checkIn": "Check-in",
+    "approvals": "Pending approvals",
+    "approvalsSub": "Recent shift swap and day-off requests",
+    "viewAll": "View all ({{count}})",
+    "moreAlerts": "+{{count}} more in the roster"
   }
 }

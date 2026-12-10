@@ -12,9 +12,11 @@ import { rosterKey } from '../roster/rosterQueries';
 
 export const PENDING_KEY = PENDING_REQUESTS_KEY;
 
-export const usePendingRequests = () =>
+/** Owner only: the requests API is closed to admins, so callers pass `enabled: false` for them. */
+export const usePendingRequests = (enabled = true) =>
   useQuery({
     queryKey: PENDING_KEY,
+    enabled,
     queryFn: () => api<{ requests: RequestDto[] }>('/requests?status=pending'),
   });
 

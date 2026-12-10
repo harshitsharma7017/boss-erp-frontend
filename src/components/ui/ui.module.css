@@ -1,5 +1,6 @@
 /* Buttons */
 .btn {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -104,6 +105,22 @@
 
   .iconBtn {
     width: var(--touch-target);
+  }
+}
+
+@media (max-width: 767px) {
+  .compact {
+    width: var(--touch-target);
+    padding: 0;
+  }
+
+  .compactLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 
@@ -375,7 +392,16 @@
   white-space: nowrap;
 }
 
+.table tbody th {
+  background: none;
+  color: var(--text);
+  font-size: var(--text-14);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
 .table td {
+  white-space: nowrap;
   padding: var(--space-3) var(--space-4);
   border-bottom: 1px solid var(--border);
   vertical-align: middle;

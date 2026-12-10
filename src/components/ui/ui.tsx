@@ -17,12 +17,15 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;
   size?: 'md' | 'sm';
   icon?: LucideIcon;
+  /** On phones show only the icon (the text stays as the accessible name). Needs `icon`. */
+  compact?: boolean;
 }
 
 export function Button({
   variant = 'secondary',
   size = 'md',
   icon: Icon,
+  compact,
   className,
   children,
   type = 'button',
@@ -35,12 +38,13 @@ export function Button({
         styles.btn,
         variant !== 'secondary' && styles[variant],
         size === 'sm' && styles.sm,
+        compact && styles.compact,
         className,
       )}
       {...rest}
     >
       {Icon && <Icon size={16} aria-hidden="true" />}
-      {children}
+      {compact ? <span className={styles.compactLabel}>{children}</span> : children}
     </button>
   );
 }
@@ -50,22 +54,24 @@ export function LinkButton({
   variant = 'secondary',
   size = 'md',
   icon: Icon,
+  compact,
   children,
   className,
   ...rest
-}: LinkProps & { variant?: Variant; size?: 'md' | 'sm'; icon?: LucideIcon }) {
+}: LinkProps & { variant?: Variant; size?: 'md' | 'sm'; icon?: LucideIcon; compact?: boolean }) {
   return (
     <Link
       className={cx(
         styles.btn,
         variant !== 'secondary' && styles[variant],
         size === 'sm' && styles.sm,
+        compact && styles.compact,
         className,
       )}
       {...rest}
     >
       {Icon && <Icon size={16} aria-hidden="true" />}
-      {children}
+      {compact ? <span className={styles.compactLabel}>{children}</span> : children}
     </Link>
   );
 }

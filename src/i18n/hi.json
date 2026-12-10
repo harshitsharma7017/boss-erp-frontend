@@ -289,7 +289,8 @@
       "print": "प्रिंट",
       "close": "बंद करें",
       "loadError": "QR कोड लोड नहीं हो सका।"
-    }
+    },
+    "status": "स्थिति"
   },
   "scan": {
     "title": "चेक-इन",
@@ -361,5 +362,40 @@
   "placeholder": {
     "title": "जल्द आ रहा है",
     "body": "यह स्क्रीन बन रही है और आगामी रिलीज़ में आएगी।"
+  },
+  "overview": {
+    "title": "ऑपरेशंस ओवरव्यू",
+    "subtitle": "फ्लोर कवर, उपस्थिति अपवाद और स्वीकृतियां",
+    "showQr": "जिम QR दिखाएं",
+    "manageRoster": "रोस्टर संभालें",
+    "viewRoster": "रोस्टर देखें",
+    "kpis": "मुख्य आंकड़े",
+    "checkedIn": "आज चेक-इन",
+    "today": "आज",
+    "attendance": "आज की उपस्थिति",
+    "lateMissed": "{{late}} देर • {{missed}} छूटे",
+    "weeklyCoverage": "साप्ताहिक स्टाफ कवरेज",
+    "hoursScheduled": "{{hours}} घं. निर्धारित",
+    "pendingTitle": "लंबित स्वैप और छुट्टी",
+    "reviewQueue": "कतार देखें",
+    "coverageSub": "प्रति ब्लॉक फ्लोर ट्रेनर। बिंदीदार रेखा आवश्यक संख्या है।",
+    "openRoster": "साप्ताहिक रोस्टर खोलें",
+    "attention": "ध्यान चाहिए",
+    "alerts": "{{count}} अलर्ट",
+    "allClear": "किसी चीज़ पर ध्यान की ज़रूरत नहीं।",
+    "understaffed": "{{day}} {{block}} में स्टाफ कम",
+    "lateCheckIn": "देर से चेक-इन: {{name}}",
+    "missedShift": "शिफ्ट छूटी: {{name}}",
+    "pendingRequests": "{{count}} अनुरोध निर्णय के इंतज़ार में",
+    "assignCoverage": "कवर तय करें",
+    "open": "खोलें",
+    "availability": "आज स्टाफ उपलब्धता",
+    "availabilitySub": "शिफ्ट चेक-इन जैसे होते हैं",
+    "openAttendance": "उपस्थिति",
+    "checkIn": "चेक-इन",
+    "approvals": "लंबित स्वीकृतियां",
+    "approvalsSub": "हाल के शिफ्ट स्वैप और छुट्टी अनुरोध",
+    "viewAll": "सभी देखें ({{count}})",
+    "moreAlerts": "रोस्टर में +{{count}} और"
   }
 }
