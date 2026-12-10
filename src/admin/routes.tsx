@@ -2,6 +2,7 @@ import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
 import { RosterPage } from './roster/RosterPage';
+import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
 import { SidebarLayout } from './SidebarLayout';
 import { Users } from './Users';
 
@@ -26,7 +27,7 @@ export function Component() {
           }
         >
           <Route path="requests" element={<Placeholder titleKey="nav.requests" />} />
-          <Route path="shift-settings" element={<Placeholder titleKey="nav.shiftSettings" />} />
+          <Route path="shift-settings" element={<ShiftSettingsPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin/roster" replace />} />
       </Route>
