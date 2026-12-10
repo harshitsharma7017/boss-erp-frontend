@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
+import { RosterPage } from './roster/RosterPage';
 import { SidebarLayout } from './SidebarLayout';
 import { Users } from './Users';
 
@@ -12,7 +13,7 @@ export function Component() {
   return (
     <Routes>
       <Route element={<SidebarLayout />}>
-        <Route path="roster" element={<Placeholder titleKey="nav.roster" />} />
+        <Route path="roster" element={<RosterPage />} />
         <Route path="attendance" element={<Placeholder titleKey="nav.attendance" />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
         <Route path="users" element={<Users />} />

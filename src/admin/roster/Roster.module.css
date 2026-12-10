@@ -1,0 +1,154 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.weekLabel {
+  margin-left: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.button,
+.secondary {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--color-surface-2);
+  color: var(--color-text);
+}
+
+.primary {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-card);
+  font-weight: 700;
+  cursor: pointer;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.note {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.grid {
+  border-collapse: separate;
+  border-spacing: 0;
+  min-width: 860px;
+  width: 100%;
+}
+
+.grid th,
+.grid td {
+  padding: var(--space-1);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.rowHead {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  min-width: 96px;
+  background: var(--color-bg);
+  font-weight: 700;
+}
+
+.td {
+  min-width: 104px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  font: inherit;
+}
+
+button.cell {
+  cursor: pointer;
+}
+
+button.cell[aria-busy='true'] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.gap {
+  background: transparent;
+  border: 1px dashed var(--color-text-muted);
+}
+
+.hours {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.over {
+  color: var(--color-danger);
+}
+
+.near {
+  color: var(--color-warning);
+}
+
+.nearText {
+  margin-left: var(--space-1);
+  font-size: var(--text-12);
+  font-weight: 400;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.coverTd {
+  font-size: var(--text-12);
+}
+
+.pill {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-surface-2);
+  border-radius: var(--radius-chip);
+}
+
+.short {
+  color: #fff;
+  background: var(--color-danger);
+}
+
+.shortText {
+  text-transform: none;
+}
