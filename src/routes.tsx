@@ -5,6 +5,7 @@ import { RootRedirect } from './components/RootRedirect';
 import { MemberLayout, TrainerLayout } from './layouts/RoleLayouts';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
+import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { MyRoster } from './pages/trainer/MyRoster';
 
 const page = (path: string, titleKey: string): RouteObject => ({
@@ -36,7 +37,7 @@ export const routes: RouteObject[] = [
       { path: 'roster', element: <MyRoster /> },
       page('requests', 'nav.requests'),
       page('scan', 'nav.scan'),
-      page('notifications', 'nav.notifications'),
+      { path: 'notifications', element: <NotificationsPage /> },
       page('profile', 'nav.profile'),
     ],
   },
@@ -53,7 +54,7 @@ export const routes: RouteObject[] = [
       page('book', 'nav.book'),
       page('saved', 'nav.saved'),
       page('profile', 'nav.profile'),
-      page('notifications', 'nav.notifications'),
+      { path: 'notifications', element: <NotificationsPage /> },
     ],
   },
 ];
