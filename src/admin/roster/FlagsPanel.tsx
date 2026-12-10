@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import type { RosterFlag, RosterWeek } from '@contract';
-import { formatDay, formatHours } from '../../lib/dates';
 import { FlagIcon } from './FlagIcon';
+import { useFlagText } from './flagText';
 import styles from './Roster.module.css';
 
 function targetId(flag: RosterFlag, week: RosterWeek): string {
@@ -17,30 +17,8 @@ function targetId(flag: RosterFlag, week: RosterWeek): string {
 
 /** A4: every flag the API returned, each one jumping to and focusing the cell it is about. */
 export function FlagsPanel({ week }: { week: RosterWeek }) {
-  const { t, i18n } = useTranslation();
-  const name = (id: string) => week.trainers.find((x) => x.trainerId === id)?.firstName ?? '';
-  const day = (d: string) => formatDay(d, i18n.language);
-
-  function text(flag: RosterFlag): string {
-    switch (flag.type) {
-      case 'SHORT_COVER':
-        return t('roster.flags.SHORT_COVER', {
-          day: day(flag.date),
-          block: t(`roster.cover.${flag.block}`),
-          required: flag.required,
-          onFloor: flag.onFloor,
-        });
-      case 'OVER_48':
-        return t('roster.flags.OVER_48', {
-          name: name(flag.trainerId),
-          hours: formatHours(flag.minutes),
-        });
-      case 'NO_WEEKLY_OFF':
-        return t('roster.flags.NO_WEEKLY_OFF', { name: name(flag.trainerId) });
-      case 'GAP':
-        return t('roster.flags.GAP', { name: name(flag.trainerId), day: day(flag.date) });
-    }
-  }
+  const { t } = useTranslation();
+  const text = useFlagText((id) => week.trainers.find((x) => x.trainerId === id)?.firstName ?? '');
 
   function jump(flag: RosterFlag) {
     const el = document.getElementById(targetId(flag, week));
