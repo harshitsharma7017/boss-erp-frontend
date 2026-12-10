@@ -1,6 +1,7 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { thisWeekStart, todayIst } from '../lib/dates';
 import { asRole, mockFetch, renderApp } from '../test/render';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -25,6 +26,7 @@ describe('Users screen', () => {
   it('admin may only add trainer or member and cannot manage admin or owner rows', async () => {
     mockFetch({ ...asRole('admin'), 'GET /api/users': () => ({ body: { users } }) });
     renderApp('/admin/users');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add user' }));
     const roleSelect = await screen.findByLabelText('Role');
     expect(
       within(roleSelect)
@@ -43,6 +45,7 @@ describe('Users screen', () => {
   it('owner can also add an admin', async () => {
     mockFetch({ ...asRole('owner'), 'GET /api/users': () => ({ body: { users } }) });
     renderApp('/admin/users');
+    await userEvent.click(await screen.findByRole('button', { name: 'Add user' }));
     const roleSelect = await screen.findByLabelText('Role');
     expect(within(roleSelect).getAllByRole('option')).toHaveLength(3);
   });
@@ -60,6 +63,7 @@ describe('Users screen', () => {
     const user = userEvent.setup();
     Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
     renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
     await user.type(await screen.findByLabelText('Email'), 'nia@boss.local');
     await user.type(screen.getByLabelText('First name'), 'Nia');
     await user.click(screen.getByRole('button', { name: 'Create user' }));
@@ -94,5 +98,60 @@ describe('Users screen', () => {
     const rahul = screen.getAllByRole('row').find((r) => within(r).queryByText('Rahul'))!;
     await user.click(within(rahul).getByRole('button', { name: 'Reset password' }));
     await waitFor(() => expect(screen.getByText('ZzzzzYyyyy7777')).toBeTruthy());
+  });
+});
+
+describe('G7 search and filters', () => {
+  it('filters by name, role and status, and shows the real role for every row', async () => {
+    mockFetch({ ...asRole('admin'), 'GET /api/users': () => ({ body: { users } }) });
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await screen.findByText('Rahul');
+    await user.type(screen.getByRole('searchbox', { name: 'Search by name or email' }), 'aar');
+    expect(screen.getByText('Aarav')).toBeInTheDocument();
+    expect(screen.queryByText('Rahul')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
+    await user.selectOptions(screen.getByLabelText('Filter by role'), 'trainer');
+    expect(screen.getByText('Rahul')).toBeInTheDocument();
+    expect(screen.queryByText('Aarav')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: 'Reset' }));
+    await user.selectOptions(screen.getByLabelText('Filter by status'), 'suspended');
+    expect(screen.getByText('Aarav')).toBeInTheDocument();
+    expect(screen.queryByText('Priya')).not.toBeInTheDocument();
+  });
+
+  it("shows a trainer's shift today and weekly hours from the roster API", async () => {
+    const today = todayIst();
+    mockFetch({
+      ...asRole('owner'),
+      'GET /api/users': () => ({ body: { users } }),
+      [`GET /api/roster?week=${thisWeekStart()}`]: () => ({
+        body: {
+          weekStart: thisWeekStart(),
+          dates: [],
+          timezone: 'Asia/Kolkata',
+          trainers: [
+            { trainerId: '3', firstName: 'Rahul', active: true, minutes: 2400, nearLimit: false },
+          ],
+          entries: [
+            {
+              id: 'e',
+              trainerId: '3',
+              date: today,
+              shiftCode: 'EVENING',
+              segments: [],
+              note: null,
+              updatedAt: '',
+            },
+          ],
+          cover: [],
+          flags: [],
+        },
+      }),
+    });
+    renderApp('/admin/users');
+    const rahul = (await screen.findByText('Rahul')).closest('tr')!;
+    await within(rahul).findByText('Evening');
+    expect(within(rahul).getByText('40 h')).toBeInTheDocument();
   });
 });
