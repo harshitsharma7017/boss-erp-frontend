@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
+import { AttendanceBoard } from './attendance/AttendanceBoard';
 import { RequestsPage } from './requests/RequestsPage';
 import { RosterPage } from './roster/RosterPage';
 import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
@@ -16,7 +17,7 @@ export function Component() {
     <Routes>
       <Route element={<SidebarLayout />}>
         <Route path="roster" element={<RosterPage />} />
-        <Route path="attendance" element={<Placeholder titleKey="nav.attendance" />} />
+        <Route path="attendance" element={<AttendanceBoard />} />
         <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
         <Route path="users" element={<Users />} />
         {/* Owner only (decision 5) */}

@@ -51,3 +51,12 @@ export const TIME_OPTIONS: string[] = Array.from(
   { length: 48 },
   (_, i) => `${String(Math.floor(i / 2)).padStart(2, '0')}:${i % 2 ? '30' : '00'}`,
 );
+
+/** "06:05" for an ISO instant, in Asia/Kolkata. */
+export const formatTime = (iso: string, lang: string): string =>
+  new Intl.DateTimeFormat(lang, {
+    timeZone: TZ,
+    hour: '2-digit',
+    minute: '2-digit',
+    hourCycle: 'h23',
+  }).format(new Date(iso));
