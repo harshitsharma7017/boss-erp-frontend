@@ -53,7 +53,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     logout: async () => {
       await api('/auth/logout', { method: 'POST' });
-      queryClient.clear();
+      // Drop cached private data, but keep the mounted 'me' query so observers see the sign-out.
+      queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       queryClient.setQueryData(['me'], null);
     },
   };

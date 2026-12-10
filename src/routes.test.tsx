@@ -168,3 +168,14 @@ describe('login', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/change-password'));
   });
 });
+
+describe('sign out', () => {
+  it('returns to the login page', async () => {
+    mockFetch({ ...asRole('owner'), 'POST /api/auth/logout': () => ({ body: { ok: true } }) });
+    document.cookie = 'csrf=t';
+    const user = userEvent.setup();
+    const router = renderApp('/admin/roster');
+    await user.click(await screen.findByRole('button', { name: 'Sign out' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+  });
+});

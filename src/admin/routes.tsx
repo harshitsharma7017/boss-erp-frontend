@@ -27,7 +27,7 @@ export function Component() {
           <Route path="requests" element={<Placeholder titleKey="nav.requests" />} />
           <Route path="shift-settings" element={<Placeholder titleKey="nav.shiftSettings" />} />
         </Route>
-        <Route path="*" element={<Navigate to="roster" replace />} />
+        <Route path="*" element={<Navigate to="/admin/roster" replace />} />
       </Route>
     </Routes>
   );

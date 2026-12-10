@@ -32,7 +32,7 @@ export function SidebarLayout() {
           {ADMIN_NAV.filter((item) => user && item.roles.includes(user.role)).map((item) => (
             <NavLink
               key={item.to}
-              to={item.to}
+              to={`/admin/${item.to}`}
               className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
             >
               {t(item.labelKey)}
