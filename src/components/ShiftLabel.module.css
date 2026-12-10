@@ -1,0 +1,45 @@
+.label {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding-left: var(--space-2);
+  border-left: 4px solid var(--shift-off);
+  line-height: 1.2;
+}
+
+.name {
+  font-size: var(--text-14);
+  font-weight: 700;
+}
+
+.times {
+  font-size: var(--text-12);
+  color: var(--color-text-muted);
+}
+
+.MORNING {
+  border-left-color: var(--shift-morning);
+}
+
+.EVENING {
+  border-left-color: var(--shift-evening);
+}
+
+.SPLIT {
+  border-left-color: var(--shift-split);
+}
+
+.OFF {
+  border-left-color: var(--shift-off);
+}
+
+.CUSTOM {
+  border-left-color: var(--color-accent);
+}
+
+.NONE {
+  border-left: 0;
+  padding-left: 0;
+  color: var(--color-text-muted);
+}

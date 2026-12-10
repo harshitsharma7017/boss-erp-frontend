@@ -1,0 +1,26 @@
+.sheet {
+  width: min(480px, 100vw);
+  max-height: 90dvh;
+  margin: auto auto 0;
+  padding: var(--space-4);
+  color: var(--color-text);
+  background: var(--color-surface);
+  border: 0;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+}
+
+.sheet::backdrop {
+  background: rgb(0 0 0 / 60%);
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    margin: auto;
+    border-radius: var(--radius-card);
+  }
+}
+
+.title {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-20);
+}

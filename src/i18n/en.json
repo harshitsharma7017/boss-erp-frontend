@@ -78,5 +78,83 @@
       "active": "Active",
       "suspended": "Suspended"
     }
+  },
+  "shift": {
+    "MORNING": "Morning",
+    "EVENING": "Evening",
+    "SPLIT": "Split",
+    "OFF": "Off",
+    "CUSTOM": "Custom"
+  },
+  "roster": {
+    "title": "Roster",
+    "week": "Week of {{date}}",
+    "prev": "Previous week",
+    "thisWeek": "This week",
+    "next": "Next week",
+    "trainer": "Trainer",
+    "hours": "Hours",
+    "unassigned": "Unassigned",
+    "loadError": "Could not load the roster.",
+    "readOnly": "View only. The owner edits the roster.",
+    "hoursValue": "{{hours}} h",
+    "over": "Over 48 h",
+    "near": "near 48 h",
+    "cover": {
+      "title": "Cover",
+      "label": "{{required}} needed / {{onFloor}} on floor",
+      "short": "Short",
+      "MORNING": "Morning",
+      "EVENING": "Evening"
+    },
+    "flags": {
+      "title": "Flags",
+      "none": "No flags this week.",
+      "jump": "Go to cell",
+      "SHORT_COVER": "{{day}} {{block}}: {{required}} needed / {{onFloor}} on floor",
+      "OVER_48": "{{name}} is over 48 h ({{hours}} h)",
+      "NO_WEEKLY_OFF": "{{name}} has no weekly off",
+      "GAP": "{{name}} has no shift on {{day}}"
+    },
+    "picker": {
+      "title": "{{name}}, {{day}}",
+      "custom": "Custom times",
+      "start": "Start",
+      "end": "End",
+      "segment": "Segment {{n}}",
+      "addSegment": "Add second segment",
+      "removeSegment": "Remove second segment",
+      "note": "Note (up to 140 characters)",
+      "save": "Save",
+      "clear": "Clear day",
+      "cancel": "Cancel",
+      "error": "Could not save. Try again."
+    }
+  },
+  "shiftSettings": {
+    "title": "Shift settings",
+    "shiftTypes": "Shift types",
+    "blocks": "Cover blocks",
+    "coverRules": "Cover rules",
+    "grace": "Grace minutes",
+    "start": "Start",
+    "end": "End",
+    "name": "Name",
+    "save": "Save",
+    "saved": "Saved",
+    "error": "Could not save. Check the times and try again.",
+    "apply": "Apply to existing weeks",
+    "applyFrom": "Apply from",
+    "applyHint": "Entries of this shift from this date on get the new times. Earlier days and custom days never change.",
+    "required": "Required",
+    "weekday": "Weekday",
+    "sunday": "Sunday",
+    "updated": "{{count}} entries updated",
+    "loadError": "Could not load shift settings."
+  },
+  "myRoster": {
+    "total": "Total this week",
+    "off": "Off",
+    "loadError": "Could not load your roster."
   }
 }

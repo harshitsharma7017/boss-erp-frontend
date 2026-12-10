@@ -1,0 +1,47 @@
+import type { Segment } from '@contract';
+
+// Date and time formatting only. Hours, cover and flags are calculated by the API.
+const TZ = 'Asia/Kolkata';
+const DAY_MS = 86_400_000;
+
+/** Today as "YYYY-MM-DD" in Asia/Kolkata. */
+export function todayIst(now: Date = new Date()): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: TZ,
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
+export const addDays = (date: string, n: number): string =>
+  new Date(Date.parse(`${date}T00:00:00Z`) + n * DAY_MS).toISOString().slice(0, 10);
+
+const weekday = (date: string) => new Date(`${date}T00:00:00Z`).getUTCDay();
+
+/** Monday of the week containing `date`. */
+export const mondayOf = (date: string): string => addDays(date, -((weekday(date) + 6) % 7));
+
+export const thisWeekStart = (now: Date = new Date()): string => mondayOf(todayIst(now));
+
+/** The Monday after today (default "apply from" date). */
+export const nextMonday = (now: Date = new Date()): string => addDays(thisWeekStart(now), 7);
+
+export const tomorrow = (now: Date = new Date()): string => addDays(todayIst(now), 1);
+
+export function formatDay(date: string, lang: string, style: 'short' | 'long' = 'short'): string {
+  return new Intl.DateTimeFormat(lang, {
+    timeZone: 'UTC',
+    weekday: style,
+    day: 'numeric',
+    month: style === 'long' ? 'long' : undefined,
+  }).format(new Date(`${date}T00:00:00Z`));
+}
+
+/** "48", "48.5": minutes as hours for display. */
+export const formatHours = (minutes: number): string =>
+  String(Math.round((minutes / 60) * 100) / 100);
+
+/** "06:00-10:00, 17:00-21:00" */
+export const formatSegments = (segments: Segment[]): string =>
+  segments.map((s) => `${s.start}–${s.end}`).join(', ');
