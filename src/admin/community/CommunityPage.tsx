@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { MessagesSquare } from 'lucide-react';
+import { ImagePlus, MessagesSquare, Plus } from 'lucide-react';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState, Tabs } from '../../components/ui/ui';
+import { ChallengeStorySheet } from './ChallengeStorySheet';
 import { PostRow } from './PostRow';
+import { StaffComposer } from './StaffComposer';
 import { StoriesPanel } from './StoriesPanel';
 import { useAdminPosts, type PostTab } from './communityQueries';
 import styles from './Community.module.css';
@@ -15,9 +17,33 @@ export function CommunityPage() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<PostTab>('all');
   const query = useAdminPosts(tab);
+  const [composer, setComposer] = useState<'post' | 'challenge' | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const statusRef = useRef<HTMLParagraphElement>(null);
+  const done = (m: string) => {
+    setMessage(m);
+    requestAnimationFrame(() => statusRef.current?.focus());
+  };
   const posts = query.data?.pages.flatMap((p) => p.posts) ?? [];
   return (
-    <Page icon={MessagesSquare} title={t('community.title')} subtitle={t('community.subtitle')}>
+    <Page
+      icon={MessagesSquare}
+      title={t('community.title')}
+      subtitle={t('community.subtitle')}
+      actions={
+        <>
+          <Button icon={ImagePlus} onClick={() => setComposer('challenge')}>
+            {t('community.newChallenge')}
+          </Button>
+          <Button variant="primary" icon={Plus} onClick={() => setComposer('post')}>
+            {t('community.newPost')}
+          </Button>
+        </>
+      }
+    >
+      <p ref={statusRef} tabIndex={-1} role="status" className={styles.hint}>
+        {message}
+      </p>
       <Tabs<PostTab>
         label={t('community.tabsLabel')}
         idPrefix="community"
@@ -58,6 +84,12 @@ export function CommunityPage() {
         )}
       </div>
       <StoriesPanel />
+      <StaffComposer open={composer === 'post'} onClose={() => setComposer(null)} onDone={done} />
+      <ChallengeStorySheet
+        open={composer === 'challenge'}
+        onClose={() => setComposer(null)}
+        onDone={done}
+      />
     </Page>
   );
 }

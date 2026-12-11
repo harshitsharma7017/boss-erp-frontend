@@ -11,12 +11,14 @@ export async function xhrUpload(args: {
   blob: Blob;
   kind: Kind;
   clientId: string;
+  /** Defaults to the member endpoint; staff use `/admin/media/upload`. */
+  path?: string;
   onProgress: (percent: number) => void;
 }): Promise<{ mediaId: string }> {
   const token = await csrfToken();
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
-    xhr.open('POST', `${API_BASE}/media/upload`);
+    xhr.open('POST', `${API_BASE}${args.path ?? '/media/upload'}`);
     xhr.withCredentials = true;
     xhr.setRequestHeader('X-CSRF-Token', token);
     xhr.setRequestHeader('Accept', 'application/json');
