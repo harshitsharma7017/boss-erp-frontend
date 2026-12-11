@@ -63,6 +63,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await unsubscribePush(); // needs the session, so before sign-out
       await api('/auth/logout', { method: 'POST' });
       await uploadQueue.clear(); // queued photos belong to this sign-in (shared phones)
+      if (typeof caches !== 'undefined') await caches.delete('boss-media'); // private photos
       // Drop cached private data, but keep the mounted 'me' query so observers see the sign-out.
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       queryClient.setQueryData(['me'], null);

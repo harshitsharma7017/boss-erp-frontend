@@ -43,3 +43,10 @@ export async function focusExisting(clients: ClientLike[], url: string): Promise
   await client.focus();
   return true;
 }
+
+export const MEDIA_CACHE = 'boss-media';
+
+/** Immutable same-origin uploaded images (`/media/u/...`); everything else bypasses the media cache. */
+export function isMediaImage(url: URL, origin: string, destination: string): boolean {
+  return url.origin === origin && url.pathname.startsWith('/media/u/') && destination === 'image';
+}

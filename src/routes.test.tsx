@@ -231,10 +231,14 @@ describe('sign out', () => {
   it('returns to the login page', async () => {
     mockFetch({ ...asRole('owner'), 'POST /api/auth/logout': () => ({ body: { ok: true } }) });
     document.cookie = 'csrf=t';
+    const del = vi.fn(async () => true);
+    vi.stubGlobal('caches', { delete: del });
     const user = userEvent.setup();
     const router = renderApp('/admin/roster');
     await user.click(await screen.findByRole('button', { name: 'Sign out' }));
     await waitFor(() => expect(router.state.location.pathname).toBe('/login'));
+    expect(del).toHaveBeenCalledWith('boss-media');
+    vi.unstubAllGlobals();
   });
 });
 

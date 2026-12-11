@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import './i18n';
 import { InstallBanner } from './components/InstallBanner';
 import { OfflineBanner } from './components/OfflineBanner';
-import { focusExisting, parsePush } from './sw-handlers';
+import { focusExisting, isMediaImage, parsePush } from './sw-handlers';
 
 afterEach(() => {
   localStorage.clear();
@@ -84,5 +84,16 @@ describe('service worker helpers', () => {
     expect(navigate).toHaveBeenCalledWith('/trainer/roster');
     expect(focus).toHaveBeenCalled();
     expect(await focusExisting([], '/trainer/roster')).toBe(false);
+  });
+
+  it('the media cache matches only same-origin /media/u images', () => {
+    const o = 'https://app.example';
+    const m = (path: string, dest = 'image', origin = o) =>
+      isMediaImage(new URL(path, origin), o, dest);
+    expect(m('/media/u/x.webp')).toBe(true);
+    expect(m('/api/feed')).toBe(false);
+    expect(m('/media/u/x.webp', 'document')).toBe(false);
+    expect(m('/media/u/x.webp', 'image', 'https://cdn.example')).toBe(false);
+    expect(m('/media/other/x.webp')).toBe(false);
   });
 });

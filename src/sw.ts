@@ -5,8 +5,11 @@ import {
   createHandlerBoundToURL,
   precacheAndRoute,
 } from 'workbox-precaching';
+import { CacheableResponsePlugin } from 'workbox-cacheable-response';
+import { ExpirationPlugin } from 'workbox-expiration';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
-import { focusExisting, parsePush } from './sw-handlers';
+import { CacheFirst } from 'workbox-strategies';
+import { focusExisting, isMediaImage, MEDIA_CACHE, parsePush } from './sw-handlers';
 
 declare const self: ServiceWorkerGlobalScope;
 
@@ -17,6 +20,22 @@ cleanupOutdatedCaches();
 registerRoute(
   new NavigationRoute(createHandlerBoundToURL('index.html'), {
     denylist: [/^\/api\//, /^\/media\//],
+  }),
+);
+
+// Uploaded images have immutable keys, so CacheFirst is safe. Only 200s are cached (no opaque, no 401).
+registerRoute(
+  ({ url, request }) => isMediaImage(url, self.location.origin, request.destination),
+  new CacheFirst({
+    cacheName: MEDIA_CACHE,
+    plugins: [
+      new CacheableResponsePlugin({ statuses: [200] }),
+      new ExpirationPlugin({
+        maxEntries: 400,
+        maxAgeSeconds: 7 * 24 * 3600,
+        purgeOnQuotaError: true,
+      }),
+    ],
   }),
 );
 
