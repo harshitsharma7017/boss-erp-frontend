@@ -14,6 +14,7 @@ const adminPost = (over: Record<string, unknown> = {}) => ({
   removedAt: null,
   moderatedBy: null,
   openReports: 0,
+  authorFeedRestrictedAt: null,
   ...over,
 });
 const adminComment = (over: Record<string, unknown> = {}) => ({
@@ -212,6 +213,21 @@ describe('Admin post detail', () => {
     expect(await screen.findByText('Community access paused.')).toBeInTheDocument();
   });
 
+  it('shows Resume and the pause date instead of Pause when the author is paused', async () => {
+    mockFetch(
+      base('admin', {
+        'GET /api/admin/posts/p1': () => ({
+          body: { post: adminPost({ authorFeedRestrictedAt: '2026-12-01T10:00:00.000Z' }) },
+        }),
+        'GET /api/admin/posts/p1/comments': () => ({ body: { comments: [], nextCursor: null } }),
+      }),
+    );
+    renderApp('/admin/community/posts/p1');
+    expect(await screen.findByText(/Community paused since/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Resume Community' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pause Community access' })).toBeNull();
+  });
+
   it('shows not found for a missing post', async () => {
     mockFetch(
       base('admin', {
@@ -243,6 +259,7 @@ describe('Member details: Community', () => {
         womenOnlyVerified: false,
         buddyRestricted: false,
         buddyOptedIn: false,
+        feedRestrictedAt: '2026-12-01T10:00:00.000Z',
       },
     };
     const f = mockFetch({
@@ -255,6 +272,8 @@ describe('Member details: Community', () => {
     const user = userEvent.setup();
     renderApp('/admin/users');
     await user.click(await screen.findByRole('button', { name: /Member details/ }));
+    expect(await screen.findByText(/Community paused since .*1 Dec/)).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Pause Community access' })).toBeNull();
     await user.click(await screen.findByRole('button', { name: 'Resume Community' }));
     expect(await screen.findByText('Community access resumed.')).toBeInTheDocument();
     expect(sent(f, 'POST', '/api/admin/feed/a1/unrestrict')).toHaveLength(1);

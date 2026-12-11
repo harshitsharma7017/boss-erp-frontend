@@ -206,6 +206,7 @@ describe('Member details: unrestrict', () => {
         womenOnlyVerified: false,
         buddyRestricted: true,
         buddyOptedIn: false,
+        feedRestrictedAt: null,
       },
     };
     const f = mockFetch({

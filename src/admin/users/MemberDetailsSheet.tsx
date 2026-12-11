@@ -5,7 +5,7 @@ import type { UserListItem } from '@contract';
 import { Sheet } from '../../components/Sheet';
 import { Badge, Button } from '../../components/ui/ui';
 import { api } from '../../lib/api';
-import { todayIst } from '../../lib/dates';
+import { formatDate, todayIst } from '../../lib/dates';
 import { ConfirmSheet } from '../community/ConfirmSheet';
 import { useFeedRestriction } from '../community/communityQueries';
 import { useUnrestrict } from '../moderation/moderationQueries';
@@ -34,7 +34,7 @@ export function MemberDetailsSheet({
 }
 
 function Body({ user, onClose }: { user: UserListItem; onClose: () => void }) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const queryClient = useQueryClient();
   const d = user.memberDetails!;
   const [gender, setGender] = useState<string>(d.gender ?? '');
@@ -160,23 +160,32 @@ function Body({ user, onClose }: { user: UserListItem; onClose: () => void }) {
       )}
 
       <h3>{t('users.memberDetails.community')}</h3>
-      <p className={styles.note}>{t('community.pauseHint')}</p>
+      <p className={styles.note}>
+        {d.feedRestrictedAt
+          ? t('community.paused', {
+              date: formatDate(todayIst(new Date(d.feedRestrictedAt)), i18n.language),
+            })
+          : t('community.pauseHint')}
+      </p>
       <div className={styles.row}>
-        <Button onClick={() => setPausing(true)}>{t('community.pause')}</Button>
-        <Button
-          disabled={feed.isPending}
-          onClick={() =>
-            feed.mutate(
-              { memberId: user.id, restrict: false },
-              {
-                onSuccess: () => setMessage({ ok: true, text: t('community.resumeDone') }),
-                onError: () => setMessage({ ok: false, text: t('community.errors.generic') }),
-              },
-            )
-          }
-        >
-          {t('community.resume')}
-        </Button>
+        {d.feedRestrictedAt ? (
+          <Button
+            disabled={feed.isPending}
+            onClick={() =>
+              feed.mutate(
+                { memberId: user.id, restrict: false },
+                {
+                  onSuccess: () => setMessage({ ok: true, text: t('community.resumeDone') }),
+                  onError: () => setMessage({ ok: false, text: t('community.errors.generic') }),
+                },
+              )
+            }
+          >
+            {t('community.resume')}
+          </Button>
+        ) : (
+          <Button onClick={() => setPausing(true)}>{t('community.pause')}</Button>
+        )}
       </div>
       <ConfirmSheet
         open={pausing}

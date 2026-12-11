@@ -6,7 +6,7 @@ import { Page } from '../../components/ui/Page';
 import { Badge, Button, Card, EmptyState, LinkButton } from '../../components/ui/ui';
 import { PostMedia } from '../../pages/member/feed/PostMedia';
 import { ApiError } from '../../lib/api';
-import { formatRelative } from '../../lib/dates';
+import { formatDate, formatRelative, todayIst } from '../../lib/dates';
 import { AdminCommentList } from './AdminCommentList';
 import { ConfirmSheet } from './ConfirmSheet';
 import { ContentStatusBadge } from './ContentStatusBadge';
@@ -93,20 +93,32 @@ export function AdminPostDetail() {
           {post.author.role === 'member' && (
             <Card as="section" aria-label={t('community.authorBox')} className={styles.postBox}>
               <h2 className={styles.h2}>{post.author.firstName}</h2>
-              <p className={styles.hint}>{t('community.pauseHint')}</p>
+              <p className={styles.hint}>
+                {post.authorFeedRestrictedAt
+                  ? t('community.paused', {
+                      date: formatDate(
+                        todayIst(new Date(post.authorFeedRestrictedAt)),
+                        i18n.language,
+                      ),
+                    })
+                  : t('community.pauseHint')}
+              </p>
               <div className={styles.actions}>
-                <Button onClick={() => setPausing(true)}>{t('community.pause')}</Button>
-                <Button
-                  disabled={restriction.isPending}
-                  onClick={() =>
-                    restriction.mutate(
-                      { memberId: post.author.id, restrict: false },
-                      { onSuccess: () => setMessage(t('community.resumeDone')) },
-                    )
-                  }
-                >
-                  {t('community.resume')}
-                </Button>
+                {post.authorFeedRestrictedAt ? (
+                  <Button
+                    disabled={restriction.isPending}
+                    onClick={() =>
+                      restriction.mutate(
+                        { memberId: post.author.id, restrict: false },
+                        { onSuccess: () => setMessage(t('community.resumeDone')) },
+                      )
+                    }
+                  >
+                    {t('community.resume')}
+                  </Button>
+                ) : (
+                  <Button onClick={() => setPausing(true)}>{t('community.pause')}</Button>
+                )}
               </div>
               <p role="status" className={styles.hint}>
                 {message}

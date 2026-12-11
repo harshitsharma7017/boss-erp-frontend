@@ -264,6 +264,7 @@ describe('Staff Directory: member gender, DOB and women-only verification (Sprin
     womenOnlyVerified: false,
     buddyRestricted: false,
     buddyOptedIn: true,
+    feedRestrictedAt: null,
     ...over,
   });
   const asha = { ...row('5', 'Asha', 'member'), status: 'active', memberDetails: details() };
