@@ -1,3 +1,4 @@
+import { useCallback } from 'react';
 import {
   useInfiniteQuery,
   useMutation,
@@ -14,6 +15,7 @@ import type {
   SaveState,
   SavedPage,
   StoriesResponse,
+  StoryGroup,
 } from '@contract';
 import { api, ApiError } from '../../../lib/api';
 
@@ -210,4 +212,38 @@ export function useBlockAuthor() {
         ].map((queryKey) => qc.invalidateQueries({ queryKey })),
       ),
   });
+}
+
+/** Marks stories seen in the cached groups in place (no reordering while a viewer is open). */
+const markSeenInCache = (qc: QueryClient, ids: string[]) =>
+  qc.setQueryData<StoriesResponse>(STORIES_KEY, (d) => {
+    if (!d) return d;
+    const set = new Set(ids);
+    const groups: StoryGroup[] = d.groups.map((g) => {
+      const stories = g.stories.map((s) => (set.has(s.id) ? { ...s, seen: true } : s));
+      return { ...g, stories, allSeen: stories.every((s) => s.seen) };
+    });
+    return { ...d, groups };
+  });
+
+/**
+ * Returns a function that tells the API which stories were seen (at most 50 per call). A failure is
+ * ignored: the story is simply still unseen next time. Safe to call while the viewer unmounts.
+ */
+export function useStoriesSeen() {
+  const qc = useQueryClient();
+  return useCallback(
+    async (ids: string[]) => {
+      for (let i = 0; i < ids.length; i += 50) {
+        const batch = ids.slice(i, i + 50);
+        try {
+          await api<null>('/stories/seen', { method: 'POST', body: { storyIds: batch } });
+          markSeenInCache(qc, batch);
+        } catch {
+          /* best effort */
+        }
+      }
+    },
+    [qc],
+  );
 }

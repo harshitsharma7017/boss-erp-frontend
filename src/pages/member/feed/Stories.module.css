@@ -31,6 +31,7 @@
 
 .addCircle,
 .ring,
+.ringSeen,
 .ringChallenge,
 .skel {
   display: grid;
@@ -47,8 +48,13 @@
   border: 2px dashed var(--border-strong);
 }
 
+/* Unseen: a thick dark ring. Seen: a thin neutral one. The aria-label also says "seen". */
 .ring {
-  border: 2px solid var(--border-strong);
+  border: 3px solid var(--text);
+}
+
+.ringSeen {
+  border: 1px solid var(--border);
 }
 
 /* Lime ring outlined in charcoal; the "Challenge" label means colour is never the only signal. */
@@ -58,6 +64,7 @@
 }
 
 .ring img,
+.ringSeen img,
 .ringChallenge img {
   width: 100%;
   height: 100%;

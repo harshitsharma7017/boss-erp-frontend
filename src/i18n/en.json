@@ -1084,8 +1084,6 @@
       "adding": "Add a photo to your story",
       "shareBtn": "Share to story",
       "seen": "seen",
-      "seenLabel": "{{name}}, seen",
-      "unseenLabel": "{{name}}, new",
       "report": "Report story",
       "menu": "Story options"
     },

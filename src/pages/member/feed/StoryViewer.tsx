@@ -7,17 +7,19 @@ import {
   type PointerEvent,
 } from 'react';
 import { useTranslation } from 'react-i18next';
+import { useQueryClient } from '@tanstack/react-query';
 import { Pause, Play, Trash2, X } from 'lucide-react';
 import type { StoryGroup } from '@contract';
 import { Avatar, IconButton } from '../../../components/ui/ui';
 import { formatRelative } from '../../../lib/dates';
 import { useMediaQuery } from '../../../lib/useMediaQuery';
 import { StoryMenu } from './StoryMenu';
-import { useDeleteStory } from './feedQueries';
+import { useDeleteStory, useStoriesSeen, STORIES_KEY } from './feedQueries';
 import styles from './Stories.module.css';
 
 export const STORY_MS = 5000;
 const HOLD_MS = 200;
+const SEEN_FLUSH_MS = 2000;
 
 /**
  * Full-screen story viewer (a modal dialog: focus is trapped and returns to the bubble on close).
@@ -41,12 +43,20 @@ export default function StoryViewer({
     0,
     groups.findIndex((g) => g.author.id === authorId),
   );
-  const [pos, setPos] = useState({ g: startGroup, s: 0 });
+  // Open at the first story not yet seen (the first one when all are seen).
+  const [pos, setPos] = useState(() => {
+    const first = groups[startGroup]?.stories.findIndex((s) => !s.seen) ?? -1;
+    return { g: startGroup, s: Math.max(0, first) };
+  });
   const [userPaused, setUserPaused] = useState(false);
   const [holding, setHolding] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const group = groups[pos.g];
   const story = group?.stories[pos.s];
+  const qc = useQueryClient();
+  const markSeen = useStoriesSeen();
+  const queued = useRef<string[]>([]);
+  const queuedOnce = useRef(new Set<string>());
   const paused = userPaused || holding || reduced || menuOpen;
 
   useEffect(() => {
@@ -56,6 +66,31 @@ export default function StoryViewer({
       if (d?.open) d.close();
     };
   }, []);
+
+  // Each story id is queued once, sent every 2 s, and flushed when the viewer closes.
+  const storyId = story?.id;
+  const alreadySeen = story?.seen;
+  useEffect(() => {
+    if (!storyId || alreadySeen || queuedOnce.current.has(storyId)) return;
+    queuedOnce.current.add(storyId);
+    queued.current.push(storyId);
+  }, [storyId, alreadySeen]);
+  useEffect(() => {
+    const pendingIds = queued.current;
+    const once = queuedOnce.current;
+    const flush = () => {
+      if (pendingIds.length > 0) void markSeen(pendingIds.splice(0));
+    };
+    const timer = setInterval(flush, SEEN_FLUSH_MS);
+    return () => {
+      clearInterval(timer);
+      const ids = pendingIds.splice(0);
+      // Reorder the row (unseen first) only once the viewer is gone.
+      void (ids.length > 0 ? markSeen(ids) : Promise.resolve()).finally(() => {
+        if (once.size > 0) void qc.invalidateQueries({ queryKey: STORIES_KEY });
+      });
+    };
+  }, [markSeen, qc]);
 
   const next = useCallback(() => {
     setPos((p) => {

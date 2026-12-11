@@ -48,10 +48,18 @@ export function StoriesRow({ onOpen }: { onOpen: (authorId: string) => void }) {
             <button
               type="button"
               className={styles.bubble}
-              aria-label={t('feed.stories.viewer', { name: g.author.firstName })}
+              aria-label={
+                g.allSeen
+                  ? `${t('feed.stories.viewer', { name: g.author.firstName })}, ${t('feed.stories.seen')}`
+                  : t('feed.stories.viewer', { name: g.author.firstName })
+              }
               onClick={() => onOpen(g.author.id)}
             >
-              <span className={g.isChallenge ? styles.ringChallenge : styles.ring}>
+              <span
+                className={
+                  g.isChallenge ? styles.ringChallenge : g.allSeen ? styles.ringSeen : styles.ring
+                }
+              >
                 {g.stories[0] ? (
                   <img
                     src={g.stories[0].media.variants.thumb.url}

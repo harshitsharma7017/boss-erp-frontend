@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Story, StoryGroup } from '@contract';
 import { media } from '../../../test/feedFixtures';
+import { mockFetch } from '../../../test/render';
 import '../../../i18n';
 import StoryViewer, { STORY_MS } from './StoryViewer';
 
@@ -32,17 +33,19 @@ const groups: StoryGroup[] = [
   },
 ];
 
-function setup(onClose = vi.fn()) {
+function setup(onClose = vi.fn(), g: StoryGroup[] = groups) {
   const qc = new QueryClient();
   render(
     <QueryClientProvider client={qc}>
-      <StoryViewer groups={groups} authorId="a" onClose={onClose} />
+      <StoryViewer groups={g} authorId="a" onClose={onClose} />
     </QueryClientProvider>,
   );
   return onClose;
 }
 
 beforeEach(() => {
+  document.cookie = 'csrf=test';
+  mockFetch({ 'POST /api/stories/seen': () => ({ body: null }) });
   HTMLDialogElement.prototype.showModal ??= function (this: HTMLDialogElement) {
     this.setAttribute('open', '');
   };
@@ -140,5 +143,56 @@ describe('StoryViewer', () => {
       </QueryClientProvider>,
     );
     expect(screen.queryByRole('button', { name: 'Story options' })).toBeNull();
+  });
+
+  describe('seen', () => {
+    const seenCalls = () =>
+      (fetch as unknown as ReturnType<typeof vi.fn>).mock.calls
+        .filter(([u]) => String(u) === '/api/stories/seen')
+        .map(([, i]) => (JSON.parse(String(i?.body)) as { storyIds: string[] }).storyIds);
+
+    it('opens at the first unseen story of the group', () => {
+      const g: StoryGroup[] = [
+        {
+          ...groups[0]!,
+          stories: [{ ...story('s1', 'one'), seen: true }, story('s2', 'two')],
+        },
+      ];
+      setup(vi.fn(), g);
+      expect(screen.getByText('two')).toBeInTheDocument();
+    });
+
+    it('opens at the first story when every story was seen', () => {
+      const g: StoryGroup[] = [
+        {
+          ...groups[0]!,
+          allSeen: true,
+          stories: [
+            { ...story('s1', 'one'), seen: true },
+            { ...story('s2', 'two'), seen: true },
+          ],
+        },
+      ];
+      setup(vi.fn(), g);
+      expect(screen.getByText('one')).toBeInTheDocument();
+    });
+
+    it('batches seen ids every 2 s, once each, and flushes on close', async () => {
+      vi.useFakeTimers({ shouldAdvanceTime: true });
+      const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+      setup();
+      await user.click(screen.getByRole('button', { name: 'Next story' }));
+      await user.click(screen.getByRole('button', { name: 'Previous story' }));
+      expect(seenCalls()).toHaveLength(0);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(2100);
+      });
+      await vi.waitFor(() => expect(seenCalls()).toEqual([['s1', 's2']]));
+      // Already sent: going back and forth queues nothing new.
+      await user.click(screen.getByRole('button', { name: 'Next story' }));
+      await user.click(screen.getByRole('button', { name: 'Next story' }));
+      await user.click(screen.getByRole('button', { name: 'Close story' }));
+      await vi.waitFor(() => expect(seenCalls()).toEqual([['s1', 's2'], ['s3']]));
+    });
   });
 });
