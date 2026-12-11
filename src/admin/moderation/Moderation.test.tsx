@@ -9,6 +9,8 @@ const report = (over: Record<string, unknown> = {}) => ({
   id: 'r1',
   targetType: 'member',
   target: { id: 'a1', firstName: 'Aarav', role: 'member' },
+  actions: [],
+  targetContent: null,
   targetProfile: { usualSlot: '18:30', goal: 'muscle_gain', bio: 'Push pull legs' },
   reporter: { id: 'k1', firstName: 'Kabir', role: 'member' },
   reason: 'harassment',
@@ -29,7 +31,7 @@ const base = (role: 'owner' | 'admin', extra: Record<string, H> = {}) => ({
   ...asRole(role),
   'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
   'GET /api/admin/reports/open-count': () => ({ body: { count: 1 } }),
-  'GET /api/admin/reports?status=open&type=member': () => ({
+  'GET /api/admin/reports?status=open&type=all': () => ({
     body: { reports: [report()], nextCursor: null },
   }),
   ...extra,
@@ -139,7 +141,7 @@ describe('Moderation (B-09)', () => {
   it('actioned tab lists reviewed reports; empty and error states', async () => {
     mockFetch(
       base('admin', {
-        'GET /api/admin/reports?status=actioned&type=member': () => ({
+        'GET /api/admin/reports?status=actioned&type=all': () => ({
           body: {
             reports: [
               report({
@@ -152,7 +154,7 @@ describe('Moderation (B-09)', () => {
             nextCursor: null,
           },
         }),
-        'GET /api/admin/reports?status=dismissed&type=member': () => ({
+        'GET /api/admin/reports?status=dismissed&type=all': () => ({
           status: 500,
           body: {},
         }),
@@ -171,7 +173,7 @@ describe('Moderation (B-09)', () => {
   it('empty open queue', async () => {
     mockFetch(
       base('admin', {
-        'GET /api/admin/reports?status=open&type=member': () => ({
+        'GET /api/admin/reports?status=open&type=all': () => ({
           body: { reports: [], nextCursor: null },
         }),
       }),
@@ -217,5 +219,158 @@ describe('Member details: unrestrict', () => {
     await user.click(await screen.findByRole('button', { name: 'Allow Gym Buddy again' }));
     expect(await screen.findByText('Gym Buddy allowed again.')).toBeInTheDocument();
     expect(posted(f, '/api/admin/buddy/a1/unrestrict')).toHaveLength(1);
+  });
+});
+
+describe('Moderation: content reports (Sprint 6)', () => {
+  const contentReport = (over: Record<string, unknown> = {}) =>
+    report({
+      id: 'r2',
+      targetType: 'post',
+      target: { id: 'k2', firstName: 'Kabir', role: 'member' },
+      targetProfile: null,
+      context: 'feed',
+      reason: 'inappropriate',
+      targetContent: {
+        kind: 'post',
+        id: 'p9',
+        postId: null,
+        text: 'Check this out',
+        media: {
+          id: 'm1',
+          width: 800,
+          height: 1000,
+          blurhash: 'L6PZfSi_.AyE_3t7t7R**0o#DgR4',
+          variants: {
+            full: { url: '/media/f.webp', width: 800, height: 1000 },
+            medium: { url: '/media/m.webp', width: 512, height: 640 },
+            thumb: { url: '/media/t.webp', width: 400, height: 400 },
+          },
+        },
+        contentCreatedAt: '2026-12-10T06:00:00.000Z',
+        currentStatus: 'published',
+      },
+      openReportsOnTarget: 1,
+      ...over,
+    });
+  const handlers = (extra: Record<string, H> = {}) =>
+    base('admin', {
+      'GET /api/admin/reports?status=open&type=all': () => ({
+        body: { reports: [report(), contentReport()], nextCursor: null },
+      }),
+      'GET /api/admin/reports?status=open&type=content': () => ({
+        body: { reports: [contentReport()], nextCursor: null },
+      }),
+      ...extra,
+    });
+
+  it('renders evidence with status text and an Open post link, and filters by type', async () => {
+    const f = mockFetch(handlers());
+    const user = userEvent.setup();
+    renderApp('/admin/moderation');
+    const evidence = await screen.findByTestId('content-evidence');
+    expect(within(evidence).getByText('Live')).toBeInTheDocument();
+    expect(within(evidence).getByText('Check this out')).toBeInTheDocument();
+    expect(within(evidence).getByRole('img')).toHaveAttribute('src', '/media/m.webp');
+    expect(within(evidence).getByRole('link', { name: 'Open post' })).toHaveAttribute(
+      'href',
+      '/admin/community/posts/p9',
+    );
+    expect(document.body.textContent).not.toMatch(/@|\+91|\b[6-9]\d{9}\b/);
+    await user.click(screen.getByRole('tab', { name: 'Content' }));
+    await waitFor(() =>
+      expect(f.mock.calls.some(([u]) => String(u).includes('type=content'))).toBe(true),
+    );
+    await waitFor(() => expect(screen.queryByText('Push pull legs')).not.toBeInTheDocument());
+  });
+
+  it('a comment report links to its parent post', async () => {
+    mockFetch(
+      handlers({
+        'GET /api/admin/reports?status=open&type=all': () => ({
+          body: {
+            reports: [
+              contentReport({
+                targetType: 'comment',
+                targetContent: {
+                  ...(contentReport().targetContent as unknown as object),
+                  kind: 'comment',
+                  id: 'c1',
+                  postId: 'p7',
+                  media: null,
+                  currentStatus: 'hidden',
+                },
+              }),
+            ],
+            nextCursor: null,
+          },
+        }),
+      }),
+    );
+    renderApp('/admin/moderation');
+    expect(await screen.findByText('Hidden')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Open post' })).toHaveAttribute(
+      'href',
+      '/admin/community/posts/p7',
+    );
+  });
+
+  it('content action defaults to Hide, offers pausing, and names the actions taken', async () => {
+    const f = mockFetch(
+      handlers({
+        'POST /api/admin/reports/r2/action': () => ({
+          body: {
+            report: contentReport({
+              status: 'actioned',
+              actions: ['content_hidden', 'feed_restricted'],
+            }),
+          },
+        }),
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp('/admin/moderation');
+    const buttons = await screen.findAllByRole('button', { name: 'Take action' });
+    await user.click(buttons[1]!);
+    const dialog = await screen.findByRole('dialog', { name: 'Take action on Kabir' });
+    expect(within(dialog).getByRole('heading', { name: 'Take action on Kabir' })).toHaveFocus();
+    expect(within(dialog).getByRole('radio', { name: 'Hide (can be undone)' })).toBeChecked();
+    expect(
+      within(dialog).queryByRole('checkbox', { name: 'Remove from Gym Buddy' }),
+    ).not.toBeInTheDocument();
+    await user.click(
+      within(dialog).getByRole('checkbox', { name: "Pause Kabir's Community access" }),
+    );
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm' }));
+    await waitFor(() =>
+      expect(posted(f, '/api/admin/reports/r2/action')[0]).toEqual({
+        contentAction: 'hide',
+        restrictFeed: true,
+      }),
+    );
+    expect(
+      await screen.findByText('Report updated. · Content hidden · Community access paused'),
+    ).toBeInTheDocument();
+  });
+
+  it('Delete shows the permanence line; Keep sends no contentAction', async () => {
+    const f = mockFetch(
+      handlers({
+        'POST /api/admin/reports/r2/action': () => ({
+          body: { report: contentReport({ status: 'actioned', actions: ['none'] }) },
+        }),
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp('/admin/moderation');
+    await user.click((await screen.findAllByRole('button', { name: 'Take action' }))[1]!);
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('radio', { name: 'Delete (permanent)' }));
+    expect(
+      within(dialog).getByText('Deleting is permanent and cannot be undone.'),
+    ).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('radio', { name: 'Keep' }));
+    await user.click(within(dialog).getByRole('button', { name: 'Confirm' }));
+    await waitFor(() => expect(posted(f, '/api/admin/reports/r2/action')[0]).toEqual({}));
   });
 });

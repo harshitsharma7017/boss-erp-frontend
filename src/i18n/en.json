@@ -918,7 +918,8 @@
         "removed": "Removed by author",
         "expired": "Expired story",
         "gone": "Gone"
-      }
+      },
+      "photoAlt": "Photo in the report"
     },
     "contentAction": {
       "legend": "Content",
@@ -928,7 +929,9 @@
       "deleteConfirm": "Deleting is permanent and cannot be undone."
     },
     "restrictFeed": "Pause {{name}}'s Community access",
-    "restrictFeedHint": "They can't read or post until you resume it."
+    "restrictFeedHint": "They can't read or post until you resume it.",
+    "openCountContent_one": "{{count}} open report on this item",
+    "openCountContent_other": "{{count}} open reports on this item"
   },
   "feed": {
     "title": "Community",

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldAlert } from 'lucide-react';
 import type { AdminReport } from '@contract';
@@ -6,14 +6,16 @@ import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState, Tabs } from '../../components/ui/ui';
 import { ReportActionSheet, type ReviewMode } from './ReportActionSheet';
 import { ReportRow } from './ReportRow';
-import { useReports, type ReportTab } from './moderationQueries';
+import { useReports, type ReportTab, type ReportTypeFilter } from './moderationQueries';
 import styles from './Moderation.module.css';
 
-/** `/admin/moderation`: member reports for owner and admin. Open reports are oldest first. */
+/** `/admin/moderation`: member and content reports for owner and admin. Open reports are oldest first. */
 export function ModerationPage() {
   const { t } = useTranslation();
   const [tab, setTab] = useState<ReportTab>('open');
-  const query = useReports(tab);
+  const [type, setType] = useState<ReportTypeFilter>('all');
+  const query = useReports(tab, type);
+  const statusRef = useRef<HTMLParagraphElement>(null);
   const [selected, setSelected] = useState<{ report: AdminReport; mode: ReviewMode } | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const reports = query.data?.pages.flatMap((p) => p.reports) ?? [];
@@ -34,7 +36,20 @@ export function ModerationPage() {
           { id: 'dismissed', label: t('moderation.tabs.dismissed') },
         ]}
       />
-      <p role="status" className={styles.hint}>
+      <Tabs<ReportTypeFilter>
+        label={t('moderation.filter.label')}
+        value={type}
+        onChange={(v) => {
+          setMessage(null);
+          setType(v);
+        }}
+        items={[
+          { id: 'all', label: t('moderation.filter.all') },
+          { id: 'member', label: t('moderation.filter.member') },
+          { id: 'content', label: t('moderation.filter.content') },
+        ]}
+      />
+      <p ref={statusRef} tabIndex={-1} role="status" className={styles.hint}>
         {message}
       </p>
       <div role="tabpanel" id="moderation-panel" aria-labelledby={`moderation-tab-${tab}`}>
@@ -77,7 +92,11 @@ export function ModerationPage() {
         report={selected?.report ?? null}
         mode={selected?.mode ?? 'dismiss'}
         onClose={() => setSelected(null)}
-        onDone={setMessage}
+        onDone={(m) => {
+          setMessage(m);
+          // The reviewed row leaves the Open list, so the sheet has nowhere to return focus to.
+          requestAnimationFrame(() => statusRef.current?.focus());
+        }}
       />
     </Page>
   );

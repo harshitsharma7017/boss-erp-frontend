@@ -918,7 +918,8 @@
         "removed": "लेखक ने हटाई",
         "expired": "समाप्त स्टोरी",
         "gone": "उपलब्ध नहीं"
-      }
+      },
+      "photoAlt": "रिपोर्ट की फ़ोटो"
     },
     "contentAction": {
       "legend": "कंटेंट",
@@ -928,7 +929,9 @@
       "deleteConfirm": "हटाना स्थायी है और वापस नहीं हो सकता।"
     },
     "restrictFeed": "{{name}} की कम्युनिटी पहुँच रोकें",
-    "restrictFeedHint": "आप फिर से चालू करने तक वे पढ़ या पोस्ट नहीं कर सकेंगे।"
+    "restrictFeedHint": "आप फिर से चालू करने तक वे पढ़ या पोस्ट नहीं कर सकेंगे।",
+    "openCountContent_one": "इस आइटम पर {{count}} खुली रिपोर्ट",
+    "openCountContent_other": "इस आइटम पर {{count}} खुली रिपोर्टें"
   },
   "feed": {
     "title": "कम्युनिटी",

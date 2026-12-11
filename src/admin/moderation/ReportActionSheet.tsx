@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useMutation } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { AdminReport } from '@contract';
@@ -31,6 +31,7 @@ export function ReportActionSheet({
       title={
         mode === 'dismiss' ? t('moderation.dismissTitle') : t('moderation.actionTitle', { name })
       }
+      focusTitle
     >
       {report && <Body report={report} mode={mode} onClose={onClose} onDone={onDone} />}
     </Sheet>
@@ -52,6 +53,10 @@ function Body({
   const review = useReviewReport(mode);
   const [note, setNote] = useState('');
   const [remove, setRemove] = useState(false);
+  const isContent = !!report.targetContent;
+  const [contentAction, setContentAction] = useState<'keep' | 'hide' | 'delete'>('hide');
+  const [restrictFeed, setRestrictFeed] = useState(false);
+  const confirmRef = useRef<HTMLParagraphElement>(null);
   const [suspending, setSuspending] = useState(false);
   const name = report.target?.firstName ?? '';
   const suspend = useMutation({
@@ -68,11 +73,20 @@ function Body({
       {
         id: report.id,
         ...(note.trim() ? { note: note.trim() } : {}),
-        ...(mode === 'action' ? { restrictBuddy: remove } : {}),
+        ...(mode === 'action' && !isContent ? { restrictBuddy: remove } : {}),
+        ...(mode === 'action' && isContent
+          ? {
+              ...(contentAction !== 'keep' ? { contentAction } : {}),
+              ...(restrictFeed ? { restrictFeed: true } : {}),
+            }
+          : {}),
       },
       {
-        onSuccess: () => {
-          onDone(t('moderation.done'));
+        onSuccess: ({ report: done }) => {
+          const taken = done.actions
+            .filter((a) => a !== 'none')
+            .map((a) => t(`moderation.outcome.${a}`));
+          onDone([t('moderation.done'), ...taken].join(' · '));
           onClose();
         },
       },
@@ -80,10 +94,16 @@ function Body({
   };
   const code = review.error instanceof ApiError ? review.error.code : undefined;
 
+  useEffect(() => {
+    if (suspending) confirmRef.current?.focus();
+  }, [suspending]);
+
   if (suspending) {
     return (
       <div className={styles.form}>
-        <p>{t('moderation.suspendConfirm', { name })}</p>
+        <p ref={confirmRef} tabIndex={-1}>
+          {t('moderation.suspendConfirm', { name })}
+        </p>
         <p className={styles.hint}>{t('moderation.suspendHint')}</p>
         {suspend.isError && (
           <p role="alert" className={styles.error}>
@@ -113,7 +133,44 @@ function Body({
           onChange={(e) => setNote(e.target.value)}
         />
       </label>
-      {mode === 'action' && (
+      {mode === 'action' && isContent && (
+        <>
+          <fieldset className={styles.radios}>
+            <legend>{t('moderation.contentAction.legend')}</legend>
+            {(['keep', 'hide', 'delete'] as const).map((v) => (
+              <label key={v} className={styles.check}>
+                <input
+                  type="radio"
+                  name="content-action"
+                  value={v}
+                  checked={contentAction === v}
+                  onChange={() => setContentAction(v)}
+                />
+                {t(`moderation.contentAction.${v}`)}
+              </label>
+            ))}
+          </fieldset>
+          <p role="status" className={styles.hint}>
+            {contentAction === 'delete' ? t('moderation.contentAction.deleteConfirm') : ''}
+          </p>
+          <label className={styles.check}>
+            <input
+              type="checkbox"
+              checked={restrictFeed}
+              aria-describedby="mod-feed-hint"
+              onChange={(e) => setRestrictFeed(e.target.checked)}
+            />
+            {t('moderation.restrictFeed', { name })}
+          </label>
+          <p id="mod-feed-hint" className={styles.hint}>
+            {t('moderation.restrictFeedHint')}
+          </p>
+          <div>
+            <Button onClick={() => setSuspending(true)}>{t('moderation.suspend')}</Button>
+          </div>
+        </>
+      )}
+      {mode === 'action' && !isContent && (
         <>
           <label className={styles.check}>
             <input
