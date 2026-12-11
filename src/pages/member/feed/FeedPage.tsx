@@ -1,4 +1,4 @@
-import { useCallback, useMemo } from 'react';
+import { Suspense, lazy, useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Bookmark, ImageOff, MessageSquare, Plus, RefreshCw } from 'lucide-react';
@@ -10,7 +10,10 @@ import { FeedEligibilityNotice } from './FeedEligibilityNotice';
 import { UploadStatusBar } from './UploadStatusBar';
 import { FeedScroller } from './FeedScroller';
 import { channelLabel } from './feedLabels';
-import { useFeed, useFeedMe } from './feedQueries';
+import { StoriesRow } from './StoriesRow';
+import { useFeed, useFeedMe, useStories } from './feedQueries';
+
+const StoryViewer = lazy(() => import('./StoryViewer'));
 import styles from './Feed.module.css';
 
 function PostSkeleton() {
@@ -30,12 +33,21 @@ export function FeedPage() {
   const [params, setParams] = useSearchParams();
   const channel = params.get('channel') ?? undefined;
   const tag = params.get('tag') ?? undefined;
+  const storyAuthor = params.get('story') ?? undefined;
   const me = useFeedMe();
   const eligible = me.data?.eligibility.ok === true;
   const feed = useFeed({ ...(channel ? { channel } : {}), ...(tag ? { tag } : {}) }, eligible);
   const posts = useMemo(() => feed.data?.pages.flatMap((p) => p.posts) ?? [], [feed.data]);
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = feed;
   const loadMore = useCallback(() => void fetchNextPage(), [fetchNextPage]);
+
+  const stories = useStories(eligible);
+  const setStory = (authorId?: string) => {
+    const p = new URLSearchParams(params);
+    if (authorId) p.set('story', authorId);
+    else p.delete('story');
+    setParams(p);
+  };
 
   const setFilter = (next: { channel?: string | undefined; tag?: string | undefined }) => {
     const p = new URLSearchParams();
@@ -113,7 +125,17 @@ export function FeedPage() {
                 hasNext={!!hasNextPage}
                 loadingMore={isFetchingNextPage}
                 onLoadMore={loadMore}
+                topSlot={<StoriesRow onOpen={setStory} />}
               />
+            )}
+            {storyAuthor && stories.data && stories.data.groups.length > 0 && (
+              <Suspense fallback={null}>
+                <StoryViewer
+                  groups={stories.data.groups}
+                  authorId={storyAuthor}
+                  onClose={() => setStory()}
+                />
+              </Suspense>
             )}
           </>
         )}

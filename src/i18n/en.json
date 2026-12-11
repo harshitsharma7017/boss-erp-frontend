@@ -1027,7 +1027,10 @@
       "share": "Share story",
       "delete": "Delete story",
       "expires": "Disappears after 24 hours.",
-      "ago": "{{time}}"
+      "ago": "{{time}}",
+      "you": "You",
+      "adding": "Add a photo to your story",
+      "shareBtn": "Share to story"
     }
   },
   "saved": {
