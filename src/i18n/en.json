@@ -67,7 +67,8 @@
     "profileOf": "{{name}}, open profile",
     "withInvites": "{{label}}, {{count}} invites",
     "withReports": "{{label}}, {{count}} open",
-    "moderationShort": "Reports"
+    "moderationShort": "Reports",
+    "savedPosts": "Saved posts"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -476,7 +477,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting and moderation needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation and Community needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -877,5 +878,162 @@
       "report_not_open": "Someone already reviewed this report.",
       "suspend": "Could not suspend the account."
     }
+  },
+  "feed": {
+    "title": "Community",
+    "subtitle": "Photos from the BOSS floor",
+    "post": "Post",
+    "saved": "Saved",
+    "refresh": "Refresh",
+    "channelsLabel": "Channels",
+    "loading": "Loading posts",
+    "noMore": "You are all caught up",
+    "channel": {
+      "all": "All",
+      "general": "General",
+      "transformations": "Transformations",
+      "nutrition": "Nutrition",
+      "challenges": "Challenges"
+    },
+    "tagFilter": "#{{tag}}",
+    "clearFilter": "Clear filter {{tag}}",
+    "like": "Like",
+    "unlike": "Unlike",
+    "likes_one": "{{count}} like",
+    "likes_other": "{{count}} likes",
+    "save": "Save",
+    "unsave": "Remove from saved",
+    "share": "Share",
+    "copyLink": "Copy link",
+    "linkCopied": "Link copied",
+    "more": "more",
+    "less": "less",
+    "staff": "Staff",
+    "photoBy": "Photo by {{name}}",
+    "postBy": "Post by {{name}}",
+    "heart": "Liked",
+    "menu": {
+      "open": "More options",
+      "block": "Block {{name}}",
+      "delete": "Delete post"
+    },
+    "confirmDelete": {
+      "title": "Delete this post?",
+      "body": "It disappears for everyone and cannot be undone.",
+      "confirm": "Delete"
+    },
+    "confirmBlock": {
+      "title": "Block {{name}}?",
+      "body": "You won't see each other's posts, stories or Gym Buddy cards. They won't be told.",
+      "confirm": "Block"
+    },
+    "blocked": "{{name}} is blocked.",
+    "empty": {
+      "title": "No posts yet",
+      "body": "Share the first photo.",
+      "filtered": "No posts in {{channel}} yet.",
+      "filteredTag": "No posts with #{{tag}} yet.",
+      "cta": "Post a photo"
+    },
+    "loadError": "Could not load the feed.",
+    "notFound": "This post is no longer available.",
+    "back": "Back to Community",
+    "ineligible": {
+      "title": "Community is not available",
+      "age_unknown": "Ask the front desk to add your date of birth.",
+      "under_18": "Community is for members aged 18 and over.",
+      "restricted": "Your Community access is paused. Please speak to the front desk.",
+      "not_member": "Community is for gym members.",
+      "buddy": "Open Gym Buddy",
+      "profile": "Open profile"
+    },
+    "composer": {
+      "title": "New post",
+      "choose": "Choose photo",
+      "change": "Choose a different photo",
+      "photosOnly": "Photos only. Location data is removed.",
+      "locationRemoved": "Location data is removed before upload.",
+      "aspectLabel": "Crop",
+      "aspect": {
+        "original": "Original",
+        "square": "1:1",
+        "portrait": "4:5"
+      },
+      "preview": "Preview of your photo",
+      "caption": "Caption",
+      "captionHint": "Use #tags to help people find your post. No phone numbers, emails or links.",
+      "counter": "{{count}} of {{max}}",
+      "channel": "Channel",
+      "submit": "Post",
+      "offline": "Will post when you're back online.",
+      "preparing": "Preparing photo",
+      "cancel": "Cancel"
+    },
+    "upload": {
+      "region": "Uploads",
+      "queued": "Queued",
+      "uploading": "Uploading {{percent}}%",
+      "processing": "Processing",
+      "creating": "Posting",
+      "done": "Posted",
+      "failed": "Failed",
+      "retry": "Retry",
+      "discard": "Discard",
+      "waitingOnline": "Waiting for connection",
+      "story": "Story",
+      "post": "Post"
+    },
+    "reject": {
+      "video": "Only photos can be posted.",
+      "audio": "Only photos can be posted.",
+      "gif": "GIFs are not supported. Choose a JPEG, PNG or WebP photo.",
+      "animated_png": "Animated images are not supported.",
+      "animated_webp": "Animated images are not supported.",
+      "heic": "HEIC photos are not supported. Choose a JPEG or PNG photo.",
+      "avif": "AVIF photos are not supported. Choose a JPEG or PNG photo.",
+      "svg": "Only photos can be posted.",
+      "unknown": "Only photos can be posted.",
+      "corrupt": "This photo could not be read. Try another one."
+    },
+    "errors": {
+      "file_too_large": "The photo is too large (8 MB at most).",
+      "image_too_small": "The photo is too small. Use one at least 320 px on its short side.",
+      "image_too_large": "The photo has too many pixels. Choose a smaller one.",
+      "caption_contact_info": "Captions cannot contain phone numbers, emails or links.",
+      "caption_too_long": "The caption is too long.",
+      "unknown_channel": "That channel is not available.",
+      "media_already_used": "This photo is already used.",
+      "media_not_found": "The photo could not be found. Try again.",
+      "rate_limited": "Too many posts. Try again later.",
+      "media_busy": "Photo processing is busy. Trying again.",
+      "feed_not_eligible": "Community is not available for your account.",
+      "generic": "Something went wrong. Try again.",
+      "notPhoto": "Only photos can be posted."
+    },
+    "stories": {
+      "row": "Stories",
+      "yours": "Your story",
+      "add": "Add to your story",
+      "challenge": "Challenge",
+      "viewer": "Story from {{name}}",
+      "prev": "Previous story",
+      "next": "Next story",
+      "close": "Close story",
+      "pause": "Pause",
+      "play": "Play",
+      "progress": "Story {{n}} of {{total}}",
+      "newTitle": "New story",
+      "caption": "Caption (optional)",
+      "share": "Share story",
+      "delete": "Delete story",
+      "expires": "Disappears after 24 hours.",
+      "ago": "{{time}}"
+    }
+  },
+  "saved": {
+    "title": "Saved posts",
+    "subtitle": "Posts you kept",
+    "empty": "Tap the bookmark on a post to keep it here.",
+    "open": "Open saved post by {{name}}"
   }
 }

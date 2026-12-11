@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays,
   formatHours,
+  formatRelative,
   formatSlot,
   mondayOf,
   nextMonday,
@@ -38,5 +39,16 @@ describe('formatSlot', () => {
     expect(formatSlot('18:30', 'en')).toMatch(/^6:30\s?PM$/i);
     expect(formatSlot('05:00', 'en')).toMatch(/^5:00\s?AM$/i);
     expect(formatSlot('12:00', 'en')).toMatch(/^12:00\s?PM$/i);
+  });
+});
+
+describe('formatRelative', () => {
+  const now = new Date('2026-12-11T10:00:00Z');
+  it('speaks in seconds, minutes, hours, days, then a date', () => {
+    expect(formatRelative('2026-12-11T09:59:50Z', 'en', now)).toBe('now');
+    expect(formatRelative('2026-12-11T09:55:00Z', 'en', now)).toBe('5 minutes ago');
+    expect(formatRelative('2026-12-11T07:00:00Z', 'en', now)).toBe('3 hours ago');
+    expect(formatRelative('2026-12-10T09:00:00Z', 'en', now)).toBe('yesterday');
+    expect(formatRelative('2026-12-01T09:00:00Z', 'en', now)).toMatch(/Dec/);
   });
 });

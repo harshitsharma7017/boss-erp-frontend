@@ -67,7 +67,8 @@
     "profileOf": "{{name}}, प्रोफ़ाइल खोलें",
     "withInvites": "{{label}}, {{count}} निमंत्रण",
     "withReports": "{{label}}, {{count}} खुली",
-    "moderationShort": "रिपोर्ट"
+    "moderationShort": "रिपोर्ट",
+    "savedPosts": "सेव की गई पोस्ट"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -476,7 +477,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting and moderation needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation and Community needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -877,5 +878,162 @@
       "report_not_open": "इस रिपोर्ट की जाँच किसी ने पहले ही कर ली है।",
       "suspend": "खाता निलंबित नहीं हो सका।"
     }
+  },
+  "feed": {
+    "title": "कम्युनिटी",
+    "subtitle": "BOSS फ़्लोर की तस्वीरें",
+    "post": "पोस्ट",
+    "saved": "सेव किए",
+    "refresh": "रिफ़्रेश",
+    "channelsLabel": "चैनल",
+    "loading": "पोस्ट लोड हो रही हैं",
+    "noMore": "आप सब देख चुके हैं",
+    "channel": {
+      "all": "सभी",
+      "general": "सामान्य",
+      "transformations": "बदलाव",
+      "nutrition": "पोषण",
+      "challenges": "चैलेंज"
+    },
+    "tagFilter": "#{{tag}}",
+    "clearFilter": "{{tag}} फ़िल्टर हटाएं",
+    "like": "लाइक",
+    "unlike": "लाइक हटाएं",
+    "likes_one": "{{count}} लाइक",
+    "likes_other": "{{count}} लाइक",
+    "save": "सेव करें",
+    "unsave": "सेव से हटाएं",
+    "share": "शेयर",
+    "copyLink": "लिंक कॉपी करें",
+    "linkCopied": "लिंक कॉपी हुआ",
+    "more": "और",
+    "less": "कम",
+    "staff": "स्टाफ़",
+    "photoBy": "{{name}} की तस्वीर",
+    "postBy": "{{name}} की पोस्ट",
+    "heart": "लाइक किया",
+    "menu": {
+      "open": "और विकल्प",
+      "block": "{{name}} को ब्लॉक करें",
+      "delete": "पोस्ट हटाएं"
+    },
+    "confirmDelete": {
+      "title": "यह पोस्ट हटाएं?",
+      "body": "यह सबके लिए गायब हो जाएगी और वापस नहीं आएगी।",
+      "confirm": "हटाएं"
+    },
+    "confirmBlock": {
+      "title": "{{name}} को ब्लॉक करें?",
+      "body": "आप एक-दूसरे की पोस्ट, स्टोरी या जिम बडी कार्ड नहीं देखेंगे। उन्हें बताया नहीं जाएगा।",
+      "confirm": "ब्लॉक करें"
+    },
+    "blocked": "{{name}} ब्लॉक हो गया।",
+    "empty": {
+      "title": "अभी कोई पोस्ट नहीं",
+      "body": "पहली तस्वीर शेयर करें।",
+      "filtered": "{{channel}} में अभी कोई पोस्ट नहीं।",
+      "filteredTag": "#{{tag}} वाली कोई पोस्ट नहीं।",
+      "cta": "तस्वीर पोस्ट करें"
+    },
+    "loadError": "फ़ीड लोड नहीं हो सकी।",
+    "notFound": "यह पोस्ट अब उपलब्ध नहीं है।",
+    "back": "कम्युनिटी पर वापस",
+    "ineligible": {
+      "title": "कम्युनिटी उपलब्ध नहीं है",
+      "age_unknown": "फ़्रंट डेस्क से अपनी जन्मतिथि जुड़वाएं।",
+      "under_18": "कम्युनिटी 18 वर्ष और उससे अधिक उम्र के सदस्यों के लिए है।",
+      "restricted": "आपकी कम्युनिटी पहुंच रोकी गई है। कृपया फ़्रंट डेस्क से बात करें।",
+      "not_member": "कम्युनिटी जिम सदस्यों के लिए है।",
+      "buddy": "जिम बडी खोलें",
+      "profile": "प्रोफ़ाइल खोलें"
+    },
+    "composer": {
+      "title": "नई पोस्ट",
+      "choose": "तस्वीर चुनें",
+      "change": "दूसरी तस्वीर चुनें",
+      "photosOnly": "सिर्फ़ तस्वीरें। लोकेशन डेटा हटा दिया जाता है।",
+      "locationRemoved": "अपलोड से पहले लोकेशन डेटा हटा दिया जाता है।",
+      "aspectLabel": "क्रॉप",
+      "aspect": {
+        "original": "मूल",
+        "square": "1:1",
+        "portrait": "4:5"
+      },
+      "preview": "आपकी तस्वीर का प्रिव्यू",
+      "caption": "कैप्शन",
+      "captionHint": "लोग आपकी पोस्ट खोज सकें इसके लिए #टैग लगाएं। फ़ोन नंबर, ईमेल या लिंक नहीं।",
+      "counter": "{{max}} में से {{count}}",
+      "channel": "चैनल",
+      "submit": "पोस्ट करें",
+      "offline": "इंटरनेट आने पर पोस्ट हो जाएगी।",
+      "preparing": "तस्वीर तैयार हो रही है",
+      "cancel": "रद्द करें"
+    },
+    "upload": {
+      "region": "अपलोड",
+      "queued": "कतार में",
+      "uploading": "अपलोड हो रहा है {{percent}}%",
+      "processing": "प्रोसेस हो रहा है",
+      "creating": "पोस्ट हो रही है",
+      "done": "पोस्ट हो गई",
+      "failed": "विफल",
+      "retry": "फिर कोशिश करें",
+      "discard": "हटाएं",
+      "waitingOnline": "कनेक्शन का इंतज़ार",
+      "story": "स्टोरी",
+      "post": "पोस्ट"
+    },
+    "reject": {
+      "video": "सिर्फ़ तस्वीरें पोस्ट हो सकती हैं।",
+      "audio": "सिर्फ़ तस्वीरें पोस्ट हो सकती हैं।",
+      "gif": "GIF समर्थित नहीं हैं। JPEG, PNG या WebP तस्वीर चुनें।",
+      "animated_png": "एनिमेटेड तस्वीरें समर्थित नहीं हैं।",
+      "animated_webp": "एनिमेटेड तस्वीरें समर्थित नहीं हैं।",
+      "heic": "HEIC तस्वीरें समर्थित नहीं हैं। JPEG या PNG चुनें।",
+      "avif": "AVIF तस्वीरें समर्थित नहीं हैं। JPEG या PNG चुनें।",
+      "svg": "सिर्फ़ तस्वीरें पोस्ट हो सकती हैं।",
+      "unknown": "सिर्फ़ तस्वीरें पोस्ट हो सकती हैं।",
+      "corrupt": "यह तस्वीर पढ़ी नहीं जा सकी। दूसरी आज़माएं।"
+    },
+    "errors": {
+      "file_too_large": "तस्वीर बहुत बड़ी है (अधिकतम 8 MB)।",
+      "image_too_small": "तस्वीर बहुत छोटी है। छोटी तरफ़ कम से कम 320 px वाली चुनें।",
+      "image_too_large": "तस्वीर में बहुत ज़्यादा पिक्सल हैं। छोटी चुनें।",
+      "caption_contact_info": "कैप्शन में फ़ोन नंबर, ईमेल या लिंक नहीं हो सकते।",
+      "caption_too_long": "कैप्शन बहुत लंबा है।",
+      "unknown_channel": "वह चैनल उपलब्ध नहीं है।",
+      "media_already_used": "यह तस्वीर पहले से इस्तेमाल हो चुकी है।",
+      "media_not_found": "तस्वीर नहीं मिली। फिर कोशिश करें।",
+      "rate_limited": "बहुत ज़्यादा पोस्ट। बाद में कोशिश करें।",
+      "media_busy": "तस्वीर प्रोसेसिंग व्यस्त है। दोबारा कोशिश हो रही है।",
+      "feed_not_eligible": "आपके खाते के लिए कम्युनिटी उपलब्ध नहीं है।",
+      "generic": "कुछ गड़बड़ हुई। फिर कोशिश करें।",
+      "notPhoto": "सिर्फ़ तस्वीरें पोस्ट हो सकती हैं।"
+    },
+    "stories": {
+      "row": "स्टोरीज़",
+      "yours": "आपकी स्टोरी",
+      "add": "अपनी स्टोरी में जोड़ें",
+      "challenge": "चैलेंज",
+      "viewer": "{{name}} की स्टोरी",
+      "prev": "पिछली स्टोरी",
+      "next": "अगली स्टोरी",
+      "close": "स्टोरी बंद करें",
+      "pause": "रोकें",
+      "play": "चलाएं",
+      "progress": "स्टोरी {{n}} / {{total}}",
+      "newTitle": "नई स्टोरी",
+      "caption": "कैप्शन (वैकल्पिक)",
+      "share": "स्टोरी शेयर करें",
+      "delete": "स्टोरी हटाएं",
+      "expires": "24 घंटे बाद गायब हो जाएगी।",
+      "ago": "{{time}}"
+    }
+  },
+  "saved": {
+    "title": "सेव की गई पोस्ट",
+    "subtitle": "आपकी रखी हुई पोस्ट",
+    "empty": "पोस्ट पर बुकमार्क दबाएं, वह यहां रहेगी।",
+    "open": "{{name}} की सेव की गई पोस्ट खोलें"
   }
 }

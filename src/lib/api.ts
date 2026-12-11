@@ -3,6 +3,8 @@ export class ApiError extends Error {
     public readonly status: number,
     message: string,
     public readonly code?: string,
+    /** Extra machine-readable fields from the error body, e.g. { reason } on 415 and 403. */
+    public readonly details?: Record<string, unknown>,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -47,7 +49,7 @@ export async function api<T>(path: string, { method = 'GET', body }: ApiOptions 
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = (data as { error?: { message?: string; code?: string } } | null)?.error;
-    throw new ApiError(res.status, err?.message ?? res.statusText, err?.code);
+    throw new ApiError(res.status, err?.message ?? res.statusText, err?.code, err);
   }
   return data as T;
 }

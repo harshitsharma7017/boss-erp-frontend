@@ -78,3 +78,17 @@ export const formatSlot = (slot: string, lang: string): string =>
     minute: '2-digit',
     hourCycle: 'h12',
   }).format(new Date(`1970-01-01T${slot}:00Z`));
+
+/** "2 hours ago", "yesterday", then a short date. Display only. */
+export function formatRelative(iso: string, lang: string, now: Date = new Date()): string {
+  const diff = (new Date(iso).getTime() - now.getTime()) / 1000;
+  const abs = Math.abs(diff);
+  const rtf = new Intl.RelativeTimeFormat(lang, { numeric: 'auto' });
+  if (abs < 45) return rtf.format(0, 'second');
+  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute');
+  if (abs < 86_400) return rtf.format(Math.round(diff / 3600), 'hour');
+  if (abs < 7 * 86_400) return rtf.format(Math.round(diff / 86_400), 'day');
+  return new Intl.DateTimeFormat(lang, { day: 'numeric', month: 'short', timeZone: TZ }).format(
+    new Date(iso),
+  );
+}
