@@ -24,6 +24,7 @@ import { formatHours, thisWeekStart, todayIst } from '../lib/dates';
 import { useShiftName } from '../lib/shiftCatalog';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useRosterWeek } from './roster/rosterQueries';
+import { MemberDetailsSheet } from './users/MemberDetailsSheet';
 import styles from './Users.module.css';
 
 // Mirrors the API rules (the API enforces them): who the viewer may create or manage.
@@ -76,6 +77,9 @@ export function Users() {
         ? roleFilter
         : (manageable[manageable.length - 1] ?? 'member');
   const [phone, setPhone] = useState('');
+  const [gender, setGender] = useState('');
+  const [dob, setDob] = useState('');
+  const [detailsId, setDetailsId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   // The temporary password lives only in this state: shown once, gone on dismiss or reload.
   const [reveal, setReveal] = useState<Reveal | null>(null);
@@ -96,6 +100,7 @@ export function Users() {
           firstName: firstName.trim(),
           role,
           phone: `+91${phone}`,
+          ...(role === 'member' ? { gender, dateOfBirth: dob } : {}),
         },
       }),
     onSuccess: ({ user, temporaryPassword }) => {
@@ -104,6 +109,8 @@ export function Users() {
       setEmail('');
       setFirstName('');
       setPhone('');
+      setGender('');
+      setDob('');
       setError(null);
       setAddOpen(false);
       void refresh();
@@ -191,6 +198,15 @@ export function Users() {
   const actions = (u: UserListItem) =>
     manageable.includes(u.role) && (
       <>
+        {u.memberDetails && (
+          <Button
+            size="sm"
+            aria-label={t('users.memberDetails.title', { name: u.firstName })}
+            onClick={() => setDetailsId(u.id)}
+          >
+            {t('users.memberDetails.action')}
+          </Button>
+        )}
         <Button size="sm" onClick={() => reset.mutate(u)}>
           {t('users.reset')}
         </Button>
@@ -297,6 +313,39 @@ export function Users() {
             value={phone}
             onChange={(e) => setPhone(e.target.value.replace(/\D/g, ''))}
           />
+          {role === 'member' && (
+            <>
+              <label htmlFor="u-gender">{t('users.memberDetails.gender')}</label>
+              <select
+                id="u-gender"
+                className={styles.input}
+                required
+                value={gender}
+                onChange={(e) => setGender(e.target.value)}
+              >
+                <option value="">{t('buddy.form.genderPick')}</option>
+                {(['female', 'male', 'other'] as const).map((g) => (
+                  <option key={g} value={g}>
+                    {t(`buddy.gender.${g}`)}
+                  </option>
+                ))}
+              </select>
+              <label htmlFor="u-dob">{t('users.memberDetails.dob')}</label>
+              <input
+                id="u-dob"
+                type="date"
+                className={styles.input}
+                required
+                max={todayIst()}
+                value={dob}
+                aria-describedby="u-dob-hint"
+                onChange={(e) => setDob(e.target.value)}
+              />
+              <p id="u-dob-hint" className={styles.note}>
+                {t('users.memberDetails.createHint')}
+              </p>
+            </>
+          )}
           {error && (
             <p role="alert" className={styles.error}>
               {error}
@@ -310,6 +359,10 @@ export function Users() {
           </div>
         </form>
       </Sheet>
+      <MemberDetailsSheet
+        user={users.find((u) => u.id === detailsId) ?? null}
+        onClose={() => setDetailsId(null)}
+      />
       {error && !addOpen && (
         <p role="alert" className={styles.error}>
           {error}

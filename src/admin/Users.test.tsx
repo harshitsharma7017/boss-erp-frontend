@@ -15,6 +15,7 @@ const row = (id: string, firstName: string, role: string, status = 'active') => 
   status,
   mustChangePassword: false,
   createdAt: '2026-12-10T00:00:00.000Z',
+  memberDetails: null,
 });
 const users = [
   row('1', 'Boss', 'owner'),
@@ -76,6 +77,9 @@ describe('Users screen', () => {
     await user.click(await screen.findByRole('button', { name: 'Add user' }));
     await user.type(await screen.findByLabelText('Email'), 'nia@boss.local');
     await user.type(screen.getByLabelText('First name'), 'Nia');
+    // Members need gender and date of birth (Gym Buddy 18+ check).
+    await user.selectOptions(screen.getByLabelText('Gender'), 'female');
+    await user.type(screen.getByLabelText('Date of birth'), '1998-05-04');
     // Phone is required: a short number is refused client side, nothing is posted.
     await user.type(screen.getByLabelText('Mobile number'), '12345');
     await user.click(screen.getByRole('button', { name: 'Create user' }));
@@ -96,6 +100,8 @@ describe('Users screen', () => {
       firstName: 'Nia',
       role: 'member',
       phone: '+919876543210',
+      gender: 'female',
+      dateOfBirth: '1998-05-04',
     });
 
     await user.click(within(reveal).getByRole('button', { name: 'Copy' }));
@@ -248,5 +254,116 @@ describe('role tabs', () => {
     renderApp('/admin/users?role=owner');
     await user.click(await screen.findByRole('button', { name: 'Add user' }));
     expect(await screen.findByLabelText('Role')).toHaveValue('member');
+  });
+});
+
+describe('Staff Directory: member gender, DOB and women-only verification (Sprint 3)', () => {
+  const details = (over: object = {}) => ({
+    gender: 'female',
+    dateOfBirth: '1999-09-30',
+    womenOnlyVerified: false,
+    buddyRestricted: false,
+    buddyOptedIn: true,
+    ...over,
+  });
+  const asha = { ...row('5', 'Asha', 'member'), status: 'active', memberDetails: details() };
+  const csrf = { 'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }) };
+
+  it('the create form asks for gender and date of birth for members only, and sends them', async () => {
+    const fetchMock = mockFetch({
+      ...asRole('admin'),
+      ...csrf,
+      'GET /api/users': () => ({ body: { users } }),
+      'POST /api/users': () => ({
+        status: 201,
+        body: { user: row('9', 'Nia', 'member'), temporaryPassword: 'abcdefghijklmn' },
+      }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Add user' });
+    // Member is the default role for an admin.
+    expect(within(dialog).getByLabelText('Date of birth')).toBeRequired();
+    expect(within(dialog).getByText(/18\+ check/)).toBeInTheDocument();
+    await user.selectOptions(within(dialog).getByLabelText('Role'), 'trainer');
+    expect(within(dialog).queryByLabelText('Date of birth')).not.toBeInTheDocument();
+    await user.selectOptions(within(dialog).getByLabelText('Role'), 'member');
+    await user.type(within(dialog).getByLabelText('Email'), 'nia@boss.local');
+    await user.type(within(dialog).getByLabelText('First name'), 'Nia');
+    await user.type(within(dialog).getByLabelText('Mobile number'), '9800001234');
+    await user.selectOptions(within(dialog).getByLabelText('Gender'), 'female');
+    await user.type(within(dialog).getByLabelText('Date of birth'), '1998-05-04');
+    await user.click(within(dialog).getByRole('button', { name: 'Create user' }));
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([, i]) => i?.method === 'POST')).toBe(true),
+    );
+    const post = fetchMock.mock.calls.find(([, i]) => i?.method === 'POST')!;
+    expect(JSON.parse(String(post[1]!.body))).toMatchObject({
+      role: 'member',
+      gender: 'female',
+      dateOfBirth: '1998-05-04',
+    });
+  });
+
+  it('Member details edits gender and DOB with a PATCH of only the changed fields', async () => {
+    const fetchMock = mockFetch({
+      ...asRole('admin'),
+      ...csrf,
+      'GET /api/users': () => ({ body: { users: [...users, asha] } }),
+      'PATCH /api/users/5/member-details': () => ({ body: { user: asha } }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Member details for Asha' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Member details for Asha' });
+    expect(within(dialog).getByText('Opted in')).toBeInTheDocument();
+    const save = within(dialog).getByRole('button', { name: 'Save details' });
+    expect(save).toBeDisabled();
+    await user.clear(within(dialog).getByLabelText('Date of birth'));
+    await user.type(within(dialog).getByLabelText('Date of birth'), '1990-01-02');
+    await user.click(save);
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([, i]) => i?.method === 'PATCH')).toBe(true),
+    );
+    const patch = fetchMock.mock.calls.find(([, i]) => i?.method === 'PATCH')!;
+    expect(JSON.parse(String(patch[1]!.body))).toEqual({ dateOfBirth: '1990-01-02' });
+    expect(await within(dialog).findByText('Details saved.')).toBeInTheDocument();
+  });
+
+  it('verifies a woman in person, and only offers it when gender is female', async () => {
+    const man = { ...row('6', 'Raj', 'member'), memberDetails: details({ gender: 'male' }) };
+    const fetchMock = mockFetch({
+      ...asRole('owner'),
+      ...csrf,
+      'GET /api/users': () => ({ body: { users: [...users, asha, man] } }),
+      'POST /api/users/5/women-only-verification': () => ({ body: { user: asha } }),
+    });
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Member details for Raj' }));
+    let dialog = await screen.findByRole('dialog', { name: 'Member details for Raj' });
+    expect(within(dialog).getByText('Set gender to female to verify.')).toBeInTheDocument();
+    expect(within(dialog).queryByRole('button', { name: 'Mark as verified' })).toBeNull();
+    await user.click(within(dialog).getByRole('button', { name: 'Done' }));
+    await user.click(screen.getByRole('button', { name: 'Member details for Asha' }));
+    dialog = await screen.findByRole('dialog', { name: 'Member details for Asha' });
+    expect(within(dialog).getByText('Verified in person at the front desk')).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('button', { name: 'Mark as verified' }));
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.some(
+          ([u, i]) =>
+            i?.method === 'POST' && String(u).endsWith('/users/5/women-only-verification'),
+        ),
+      ).toBe(true),
+    );
+  });
+
+  it('shows no Member details action for trainers or staff', async () => {
+    mockFetch({ ...asRole('admin'), 'GET /api/users': () => ({ body: { users } }) });
+    renderApp('/admin/users');
+    await screen.findByText('Rahul');
+    expect(screen.queryByRole('button', { name: /Member details for/ })).not.toBeInTheDocument();
   });
 });
