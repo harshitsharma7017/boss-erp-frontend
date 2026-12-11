@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { CalendarClock } from 'lucide-react';
 import type { Booking } from '@contract';
+import { ReportBlockAction } from '../../../components/ReportBlockSheet';
 import { Sheet } from '../../../components/Sheet';
 import { Avatar, Badge, Button, Card } from '../../../components/ui/ui';
 import { useOnline } from '../../../lib/useOnline';
@@ -50,13 +51,14 @@ export function BookingCard({ b, canCancel }: { b: Booking; canCancel: boolean }
           {t([`booking.errors.${errorCode(cancel.error)}`, 'booking.errors.cancelGeneric'])}
         </p>
       )}
-      {canCancel && !cancelled && (
-        <div className={booking.row}>
+      <div className={booking.row}>
+        {canCancel && !cancelled && (
           <Button icon={CalendarClock} disabled={!online} onClick={() => setConfirming(true)}>
             {t('booking.cancel')}
           </Button>
-        </div>
-      )}
+        )}
+        <ReportBlockAction target={b.partner} context="booking" size="sm" />
+      </div>
       <Sheet
         open={confirming}
         onClose={() => setConfirming(false)}

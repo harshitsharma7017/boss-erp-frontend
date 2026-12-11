@@ -7,6 +7,7 @@ import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
 import { BuddyHome } from './pages/member/buddy/BuddyHome';
+import { BlockedList } from './pages/member/buddy/BlockedList';
 import { BookingsPage } from './pages/member/buddy/BookingsPage';
 import { MatchDetail } from './pages/member/buddy/MatchDetail';
 import { BuddyProfileForm } from './pages/member/buddy/BuddyProfileForm';
@@ -68,6 +69,7 @@ export const routes: RouteObject[] = [
       { path: 'buddy/matches/:id', element: <MatchDetail /> },
       { path: 'buddy/profile', element: <BuddyProfileForm /> },
       { path: 'buddy/privacy', element: <PrivacyNote /> },
+      { path: 'buddy/blocked', element: <BlockedList /> },
       { path: 'book', element: <BookingsPage /> },
       page('saved', 'nav.saved'),
       { path: 'profile', element: <Profile /> },

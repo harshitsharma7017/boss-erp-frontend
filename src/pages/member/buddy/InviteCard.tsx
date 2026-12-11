@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import type { BuddyInvite } from '@contract';
+import { ReportBlockAction } from '../../../components/ReportBlockSheet';
 import { Avatar, Badge, Button, Card } from '../../../components/ui/ui';
 import { formatDay, formatSlot } from '../../../lib/dates';
 import { ReasonChips } from './ReasonChips';
@@ -65,6 +66,7 @@ export function InviteCard({
           </Button>
         )}
       </div>
+      <ReportBlockAction target={invite.member} context="invite" size="sm" />
     </Card>
   );
 }

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { SearchX } from 'lucide-react';
+import { ReportBlockAction } from '../../../components/ReportBlockSheet';
 import { Avatar, Badge, Button, Card, EmptyState } from '../../../components/ui/ui';
 import { formatSlot } from '../../../lib/dates';
 import { useOnline } from '../../../lib/useOnline';
@@ -102,6 +103,7 @@ export function TopMatchCard() {
             {t('buddy.topMatch.invite')}
           </Button>
         </div>
+        <ReportBlockAction target={candidate.member} context="top_match" size="sm" />
       </Card>
       {live}
     </>

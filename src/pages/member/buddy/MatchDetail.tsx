@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { CalendarPlus, Users } from 'lucide-react';
+import { ReportBlockAction } from '../../../components/ReportBlockSheet';
 import { Page } from '../../../components/ui/Page';
 import { Avatar, Button, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
 import { formatSlot } from '../../../lib/dates';
@@ -133,6 +134,7 @@ export function MatchDetail() {
             onBooked={() => setBooked(true)}
           />
           <LinkButton to="/member/book">{t('booking.title')}</LinkButton>
+          <ReportBlockAction target={match.partner} context="match" />
           <LinkButton to="/member/buddy/matches">{t('buddy.match.back')}</LinkButton>
         </Card>
       )}
