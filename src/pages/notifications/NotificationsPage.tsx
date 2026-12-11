@@ -2,7 +2,16 @@ import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-q
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { NotificationDto, NotificationsResponse } from '@contract';
-import { Bell, CalendarCheck, CalendarClock, ArrowLeftRight, UserPlus, Users } from 'lucide-react';
+import {
+  ArrowLeftRight,
+  Bell,
+  CalendarCheck,
+  CalendarClock,
+  MessageCircle,
+  ShieldAlert,
+  UserPlus,
+  Users,
+} from 'lucide-react';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
@@ -58,6 +67,12 @@ function renderText(
       when: sessionWhen(n.payload.date, n.payload.startTime, lang),
     });
   }
+  if (n.type === 'comment_on_post') {
+    return t(`notifications.comment_on_post_${n.payload.kind}`, { name: n.payload.firstName });
+  }
+  if (n.type === 'content_moderated') {
+    return t(`notifications.content_moderated_${n.payload.targetType}`);
+  }
   return t('notifications.other');
 }
 
@@ -68,6 +83,16 @@ function buddyLink(n: NotificationDto): string | null {
   if (n.type.startsWith('booking_')) return '/member/book';
   return null;
 }
+
+/** Where a tap on a Community notification goes: the post, with the comments sheet open. */
+function communityLink(n: NotificationDto): string | null {
+  if (n.type !== 'comment_on_post') return null;
+  const { postId, commentId } = n.payload;
+  return `/member/feed/posts/${postId}?comments=1&focus=${commentId}`;
+}
+
+const isCommunity = (n: NotificationDto) =>
+  n.type === 'comment_on_post' || n.type === 'content_moderated';
 
 /** T5: notifications for trainers and members. Tapping an item marks it read. */
 export function NotificationsPage() {
@@ -135,8 +160,12 @@ export function NotificationsPage() {
                       ? Users
                       : n.type.startsWith('booking_')
                         ? CalendarCheck
-                        : ArrowLeftRight;
-              const link = buddyLink(n);
+                        : n.type === 'comment_on_post'
+                          ? MessageCircle
+                          : n.type === 'content_moderated'
+                            ? ShieldAlert
+                            : ArrowLeftRight;
+              const link = buddyLink(n) ?? communityLink(n);
               return (
                 <li key={n.id}>
                   <button
@@ -149,8 +178,12 @@ export function NotificationsPage() {
                   >
                     <Icon size={16} aria-hidden="true" className={styles.icon} />
                     <span className={styles.text}>
-                      {link && (
-                        <span className={styles.group}>{t('notifications.groupBuddy')}</span>
+                      {isCommunity(n) ? (
+                        <span className={styles.group}>{t('notifications.groupCommunity')}</span>
+                      ) : (
+                        link && (
+                          <span className={styles.group}>{t('notifications.groupBuddy')}</span>
+                        )
                       )}
                       {renderText(n, t, i18n.language, shiftName)}
                     </span>

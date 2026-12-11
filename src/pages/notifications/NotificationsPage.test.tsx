@@ -87,4 +87,69 @@ describe('T5 notifications', () => {
     renderApp('/trainer/notifications');
     expect(await screen.findByText('No notifications yet.')).toBeInTheDocument();
   });
+
+  describe('Community', () => {
+    const comment = item('4', 'comment_on_post', {
+      postId: 'p9',
+      commentId: 'c9',
+      memberId: 'u2',
+      firstName: 'Kabir',
+      kind: 'comment',
+    });
+    const reply = item('5', 'comment_on_post', {
+      postId: 'p9',
+      commentId: 'c8',
+      memberId: 'u3',
+      firstName: 'Diya',
+      kind: 'reply',
+    });
+    const removed = item('6', 'content_moderated', {
+      targetType: 'story',
+      targetId: 's1',
+      postId: null,
+      action: 'hidden',
+    });
+
+    it('renders comment, reply and moderation texts under the Community label', async () => {
+      mockFetch({ ...asRole('member'), ...list([comment, reply, removed], 3) });
+      renderApp('/member/notifications');
+      expect(await screen.findByText(/Kabir commented on your post/)).toBeInTheDocument();
+      expect(screen.getByText(/Diya replied to your comment/)).toBeInTheDocument();
+      expect(
+        screen.getByText(/Your story was removed for breaking the community guidelines/),
+      ).toBeInTheDocument();
+      expect(
+        screen.getByRole('button', { name: /^Community ?Kabir commented/ }),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: /^Community ?Your story/ })).toBeInTheDocument();
+    });
+
+    it('opens the post with the comments sheet from a comment notification', async () => {
+      mockFetch({
+        ...asRole('member'),
+        ...list([comment], 1),
+        'POST /api/notifications/4/read': () => ({ body: { unreadCount: 0 } }),
+        'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
+      });
+      const router = renderApp('/member/notifications');
+      await userEvent.click(await screen.findByRole('button', { name: /Kabir commented/ }));
+      await waitFor(() =>
+        expect(router.state.location.pathname + router.state.location.search).toBe(
+          '/member/feed/posts/p9?comments=1&focus=c9',
+        ),
+      );
+    });
+
+    it('does not navigate from a moderation notice', async () => {
+      mockFetch({
+        ...asRole('member'),
+        ...list([removed], 1),
+        'POST /api/notifications/6/read': () => ({ body: { unreadCount: 0 } }),
+        'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
+      });
+      const router = renderApp('/member/notifications');
+      await userEvent.click(await screen.findByRole('button', { name: /story was removed/ }));
+      expect(router.state.location.pathname).toBe('/member/notifications');
+    });
+  });
 });
