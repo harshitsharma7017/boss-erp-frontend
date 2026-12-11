@@ -1,0 +1,146 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 560px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.input {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+}
+
+.hint {
+  color: var(--text-2);
+  font-size: var(--text-13);
+  font-weight: 400;
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  font-weight: 400;
+}
+
+.check input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding-left: var(--space-5);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-20);
+  font-weight: 700;
+  letter-spacing: -0.3px;
+}
+
+.lead {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: var(--text-14);
+}
+
+.note {
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--info-container);
+  border-radius: var(--radius);
+  color: var(--on-info-container);
+  font-size: var(--text-14);
+}
+
+.error {
+  margin: 0;
+  color: var(--critical-text);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.danger {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.bar {
+  height: 14px;
+  background: var(--border);
+  border-radius: var(--radius-sm);
+  animation: pulse 1.4s var(--ease) infinite;
+}
+
+.bar:nth-child(2) {
+  width: 70%;
+}
+
+.bar:nth-child(3) {
+  width: 45%;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+  }
+}

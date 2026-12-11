@@ -10,7 +10,7 @@ describe('role landing pages', () => {
     ['owner', '/admin/overview', 'Operations overview'],
     ['admin', '/admin/overview', 'Operations overview'],
     ['trainer', '/trainer/overview', 'Trainer portal'],
-    ['member', '/member/buddy', 'Partner Matching'],
+    ['member', '/member/buddy', 'Gym Buddy'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
     const router = renderApp('/');

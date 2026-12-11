@@ -6,6 +6,9 @@ import { AppShell } from './shell/AppShell';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
+import { BuddyHome } from './pages/member/buddy/BuddyHome';
+import { BuddyProfileForm } from './pages/member/buddy/BuddyProfileForm';
+import { PrivacyNote } from './pages/member/buddy/PrivacyNote';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
 import { NewRequest } from './pages/trainer/requests/NewRequest';
 import { RequestsTab } from './pages/trainer/requests/RequestsTab';
@@ -57,7 +60,9 @@ export const routes: RouteObject[] = [
     ),
     children: [
       page('feed', 'nav.communityFeed'),
-      page('buddy', 'nav.partnerMatching'),
+      { path: 'buddy', element: <BuddyHome /> },
+      { path: 'buddy/profile', element: <BuddyProfileForm /> },
+      { path: 'buddy/privacy', element: <PrivacyNote /> },
       page('book', 'nav.jointBooking'),
       page('saved', 'nav.saved'),
       { path: 'profile', element: <Profile /> },

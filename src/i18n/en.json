@@ -571,7 +571,8 @@
     },
     "privacy": {
       "title": "Privacy note",
-      "body": "The privacy note and grievance contact will be published here by the gym."
+      "body": "The privacy note and grievance contact will be published here by the gym.",
+      "back": "Back to Gym Buddy"
     },
     "form": {
       "titleNew": "Set up Gym Buddy",
