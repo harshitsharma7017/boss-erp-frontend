@@ -223,3 +223,116 @@
   margin: 0;
   color: var(--critical-text);
 }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.tagChip {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  background: var(--info-container);
+  border: 1px solid var(--info);
+  border-radius: var(--radius-chip);
+  color: var(--on-info-container);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.noticeLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  justify-content: center;
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.scroller {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-snap-type: y mandatory;
+}
+
+.scroller:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.scrollerInner {
+  position: relative;
+  width: 100%;
+}
+
+.snapItem {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding-bottom: var(--space-3);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroller {
+    scroll-behavior: auto;
+    scroll-snap-type: y proximity;
+  }
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 420px;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.skelHead,
+.skelLine {
+  display: block;
+  height: 32px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.skelMedia {
+  display: block;
+  flex: 1;
+  min-height: 280px;
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.skelLine {
+  height: 16px;
+  width: 60%;
+}

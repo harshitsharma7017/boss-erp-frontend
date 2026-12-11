@@ -1,0 +1,118 @@
+import { useCallback, useMemo } from 'react';
+import { useSearchParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { Bookmark, ImageOff, MessageSquare, RefreshCw } from 'lucide-react';
+import { Page } from '../../../components/ui/Page';
+import { Card, EmptyState, IconButton, LinkButton } from '../../../components/ui/ui';
+import { LoadError } from '../buddy/QueryState';
+import { ChannelChips } from './ChannelChips';
+import { FeedEligibilityNotice } from './FeedEligibilityNotice';
+import { FeedScroller } from './FeedScroller';
+import { channelLabel } from './feedLabels';
+import { useFeed, useFeedMe } from './feedQueries';
+import styles from './Feed.module.css';
+
+function PostSkeleton() {
+  const { t } = useTranslation();
+  return (
+    <div className={styles.skeleton} role="status" aria-label={t('feed.loading')}>
+      <span className={styles.skelHead} />
+      <span className={styles.skelMedia} />
+      <span className={styles.skelLine} />
+    </div>
+  );
+}
+
+/** M8: the Community feed. Eligibility, channel chips, tag filter, and the snap scroller. */
+export function FeedPage() {
+  const { t } = useTranslation();
+  const [params, setParams] = useSearchParams();
+  const channel = params.get('channel') ?? undefined;
+  const tag = params.get('tag') ?? undefined;
+  const me = useFeedMe();
+  const eligible = me.data?.eligibility.ok === true;
+  const feed = useFeed({ ...(channel ? { channel } : {}), ...(tag ? { tag } : {}) }, eligible);
+  const posts = useMemo(() => feed.data?.pages.flatMap((p) => p.posts) ?? [], [feed.data]);
+  const { hasNextPage, isFetchingNextPage, fetchNextPage } = feed;
+  const loadMore = useCallback(() => void fetchNextPage(), [fetchNextPage]);
+
+  const setFilter = (next: { channel?: string | undefined; tag?: string | undefined }) => {
+    const p = new URLSearchParams();
+    if (next.channel) p.set('channel', next.channel);
+    if (next.tag) p.set('tag', next.tag);
+    setParams(p);
+  };
+  const channels = me.data?.channels ?? [];
+  const activeChannel = channels.find((c) => c.slug === channel);
+
+  return (
+    <Page
+      icon={MessageSquare}
+      title={t('feed.title')}
+      subtitle={t('feed.subtitle')}
+      actions={
+        eligible && (
+          <>
+            <IconButton
+              icon={RefreshCw}
+              label={t('feed.refresh')}
+              onClick={() => void feed.refetch()}
+            />
+            <LinkButton to="/member/saved" icon={Bookmark} compact size="sm">
+              {t('feed.saved')}
+            </LinkButton>
+          </>
+        )
+      }
+    >
+      <div className={styles.page}>
+        {me.isPending && <PostSkeleton />}
+        {me.isError && (
+          <LoadError onRetry={() => void me.refetch()} message={t('feed.loadError')} />
+        )}
+        {me.data && !me.data.eligibility.ok && me.data.eligibility.reason && (
+          <FeedEligibilityNotice reason={me.data.eligibility.reason} />
+        )}
+        {eligible && (
+          <>
+            <ChannelChips
+              channels={channels}
+              value={channel}
+              onChange={(c) => setFilter({ channel: c, tag })}
+              tag={tag}
+              onClearTag={() => setFilter({ channel })}
+            />
+            {feed.isPending && <PostSkeleton />}
+            {feed.isError && (
+              <LoadError onRetry={() => void feed.refetch()} message={t('feed.loadError')} />
+            )}
+            {feed.data && posts.length === 0 && (
+              <Card>
+                <EmptyState
+                  icon={ImageOff}
+                  title={
+                    tag
+                      ? t('feed.empty.filteredTag', { tag })
+                      : activeChannel
+                        ? t('feed.empty.filtered', { channel: channelLabel(t, activeChannel) })
+                        : t('feed.empty.title')
+                  }
+                >
+                  {!tag && !activeChannel && t('feed.empty.body')}
+                </EmptyState>
+              </Card>
+            )}
+            {posts.length > 0 && (
+              <FeedScroller
+                posts={posts}
+                hasNext={!!hasNextPage}
+                loadingMore={isFetchingNextPage}
+                onLoadMore={loadMore}
+              />
+            )}
+          </>
+        )}
+      </div>
+    </Page>
+  );
+}

@@ -6,6 +6,8 @@ import { AppShell } from './shell/AppShell';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
+import { FeedPage } from './pages/member/feed/FeedPage';
+import { PostDetailPage } from './pages/member/feed/PostDetailPage';
 import { BuddyHome } from './pages/member/buddy/BuddyHome';
 import { BlockedList } from './pages/member/buddy/BlockedList';
 import { BookingsPage } from './pages/member/buddy/BookingsPage';
@@ -62,7 +64,8 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
-      page('feed', 'nav.communityFeed'),
+      { path: 'feed', element: <FeedPage /> },
+      { path: 'feed/posts/:id', element: <PostDetailPage /> },
       { path: 'buddy', element: <BuddyHome /> },
       { path: 'buddy/invites', element: <BuddyHome view="invites" /> },
       { path: 'buddy/matches', element: <BuddyHome view="matches" /> },
