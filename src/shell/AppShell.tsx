@@ -6,6 +6,7 @@ import { useAuth } from '../lib/auth';
 import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
 import { usePendingCount } from '../lib/pendingCount';
+import { useOpenReportCount } from '../admin/moderation/moderationQueries';
 import { useInviteCount } from '../pages/member/buddy/buddyQueries';
 import { Sheet } from '../components/Sheet';
 import { Avatar } from '../components/ui/ui';
@@ -17,6 +18,7 @@ const BADGE_LABEL = {
   pending: 'nav.withPending',
   unread: 'nav.withUnread',
   invites: 'nav.withInvites',
+  reports: 'nav.withReports',
 } as const;
 
 function Count({ n }: { n: number }) {
@@ -36,11 +38,13 @@ export function AppShell() {
   const unread = useUnreadCount();
   const pending = usePendingCount(user?.role === 'owner');
   const invites = useInviteCount(user?.role === 'member');
+  const staff = user?.role === 'owner' || user?.role === 'admin';
+  const reports = useOpenReportCount(staff).data ?? 0;
   const location = useLocation();
   if (!user) return null;
 
   const { sections, tabs } = navFor(user.role);
-  const badges = { pending, unread, invites };
+  const badges = { pending, unread, invites, reports: staff ? reports : 0 };
   const countFor = (item: NavItem) => (item.badge ? badges[item.badge] : 0);
   const label = (item: NavItem) =>
     countFor(item)

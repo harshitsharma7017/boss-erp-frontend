@@ -66,7 +66,8 @@
     "bookShort": "बुक",
     "profileOf": "{{name}}, प्रोफ़ाइल खोलें",
     "withInvites": "{{label}}, {{count}} निमंत्रण",
-    "withReports": "{{label}}, {{count}} खुली"
+    "withReports": "{{label}}, {{count}} खुली",
+    "moderationShort": "रिपोर्ट"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",

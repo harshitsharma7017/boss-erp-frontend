@@ -7,6 +7,7 @@ import {
   LayoutDashboard,
   MessageSquare,
   QrCode,
+  ShieldAlert,
   ScanLine,
   ArrowLeftRight,
   UserPlus,
@@ -15,7 +16,7 @@ import {
 } from 'lucide-react';
 import type { Role } from '@contract';
 
-export type BadgeKey = 'pending' | 'unread' | 'invites';
+export type BadgeKey = 'pending' | 'unread' | 'invites' | 'reports';
 
 export interface NavItem {
   to: string;
@@ -68,6 +69,14 @@ const REQUESTS: NavItem = {
   shortKey: 'nav.requestsShort',
   icon: ArrowLeftRight,
   badge: 'pending',
+};
+
+const MODERATION: NavItem = {
+  to: '/admin/moderation',
+  labelKey: 'nav.moderation',
+  shortKey: 'nav.moderationShort',
+  icon: ShieldAlert,
+  badge: 'reports',
 };
 
 export const T_OVERVIEW: NavItem = {
@@ -129,7 +138,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
+            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS, MODERATION],
           },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
@@ -137,7 +146,10 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
     case 'admin':
       return {
         sections: [
-          { labelKey: 'nav.sectionOperations', items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE] },
+          {
+            labelKey: 'nav.sectionOperations',
+            items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE, MODERATION],
+          },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };

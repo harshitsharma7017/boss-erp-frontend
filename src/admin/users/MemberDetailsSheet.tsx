@@ -6,6 +6,7 @@ import { Sheet } from '../../components/Sheet';
 import { Badge, Button } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { todayIst } from '../../lib/dates';
+import { useUnrestrict } from '../moderation/moderationQueries';
 import styles from '../Users.module.css';
 
 const GENDERS = ['female', 'male', 'other'] as const;
@@ -62,6 +63,7 @@ function Body({ user, onClose }: { user: UserListItem; onClose: () => void }) {
     onError: failed,
   });
 
+  const unrestrict = useUnrestrict();
   const changed = (gender && gender !== d.gender) || (dob && dob !== d.dateOfBirth);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -135,6 +137,23 @@ function Body({ user, onClose }: { user: UserListItem; onClose: () => void }) {
             ? t('users.memberDetails.optedIn')
             : t('users.memberDetails.notOptedIn')}
       </p>
+      {d.buddyRestricted && (
+        <div className={styles.row}>
+          <Button
+            disabled={unrestrict.isPending}
+            onClick={() =>
+              unrestrict.mutate(user.id, {
+                onSuccess: () =>
+                  setMessage({ ok: true, text: t('users.memberDetails.unrestricted') }),
+                onError: () =>
+                  setMessage({ ok: false, text: t('users.memberDetails.unrestrictError') }),
+              })
+            }
+          >
+            {t('users.memberDetails.unrestrict')}
+          </Button>
+        </div>
+      )}
 
       {message && (
         <p

@@ -1,7 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
-import { Placeholder } from '../components/Placeholder';
 import { RequireRole } from '../components/RequireRole';
 import { AttendanceBoard } from './attendance/AttendanceBoard';
+import { ModerationPage } from './moderation/ModerationPage';
 import { OverviewPage } from './overview/OverviewPage';
 import { RequestsPage } from './requests/RequestsPage';
 import { RosterPage } from './roster/RosterPage';
@@ -21,7 +21,7 @@ export function Component() {
         <Route path="overview" element={<OverviewPage />} />
         <Route path="roster" element={<RosterPage />} />
         <Route path="attendance" element={<AttendanceBoard />} />
-        <Route path="moderation" element={<Placeholder titleKey="nav.moderation" />} />
+        <Route path="moderation" element={<ModerationPage />} />
         <Route path="users" element={<Users />} />
         <Route path="profile" element={<Profile />} />
         {/* Owner only (decision 5) */}

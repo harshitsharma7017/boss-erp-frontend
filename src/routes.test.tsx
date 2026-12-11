@@ -51,6 +51,7 @@ describe('route guards', () => {
       'Shift Management',
       'Attendance',
       'Swap & Day-off',
+      'Moderation',
     ]);
   });
 
@@ -60,7 +61,13 @@ describe('route guards', () => {
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     const labels = [...nav.querySelectorAll('a')].map((a) => a.textContent);
-    expect(labels).toEqual(['Overview', 'Staff Directory', 'Weekly Roster', 'Attendance']);
+    expect(labels).toEqual([
+      'Overview',
+      'Staff Directory',
+      'Weekly Roster',
+      'Attendance',
+      'Moderation',
+    ]);
   });
 });
 
