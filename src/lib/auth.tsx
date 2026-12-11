@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AuthSession } from '@contract';
 import { ApiError, api } from './api';
 import { unsubscribePush } from './push';
+import { uploadQueue } from './uploads/uploadQueue';
 
 interface AuthContextValue {
   user: AuthSession['user'] | null;
@@ -61,6 +62,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     logout: async () => {
       await unsubscribePush(); // needs the session, so before sign-out
       await api('/auth/logout', { method: 'POST' });
+      await uploadQueue.clear(); // queued photos belong to this sign-in (shared phones)
       // Drop cached private data, but keep the mounted 'me' query so observers see the sign-out.
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       queryClient.setQueryData(['me'], null);

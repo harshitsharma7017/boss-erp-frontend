@@ -12,7 +12,7 @@ export class ApiError extends Error {
 }
 
 /** Base URL of the API. "/api" works with the dev proxy or a reverse proxy; set a full URL for a sibling subdomain. */
-const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/+$/, '');
+export const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '/api').replace(/\/+$/, '');
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
 
@@ -21,7 +21,7 @@ export function readCookie(name: string): string | undefined {
   return match ? decodeURIComponent(match.slice(name.length + 1)) : undefined;
 }
 
-async function csrfToken(): Promise<string> {
+export async function csrfToken(): Promise<string> {
   const existing = readCookie('csrf');
   if (existing) return existing;
   const res = await fetch(`${API_BASE}/auth/csrf`, { credentials: 'include' });
