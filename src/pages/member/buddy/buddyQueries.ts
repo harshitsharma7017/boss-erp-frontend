@@ -39,10 +39,11 @@ export const useInvites = (enabled = true) =>
     refetchOnWindowFocus: true,
   });
 
-export const useMatches = () =>
+export const useMatches = (enabled = true) =>
   useQuery({
     queryKey: MATCHES_KEY,
     queryFn: () => api<{ matches: BuddyMatch[] }>('/buddy/matches'),
+    enabled,
     retry: false,
   });
 

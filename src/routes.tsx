@@ -7,6 +7,7 @@ import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
 import { BuddyHome } from './pages/member/buddy/BuddyHome';
+import { MatchDetail } from './pages/member/buddy/MatchDetail';
 import { BuddyProfileForm } from './pages/member/buddy/BuddyProfileForm';
 import { PrivacyNote } from './pages/member/buddy/PrivacyNote';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
@@ -61,6 +62,9 @@ export const routes: RouteObject[] = [
     children: [
       page('feed', 'nav.communityFeed'),
       { path: 'buddy', element: <BuddyHome /> },
+      { path: 'buddy/invites', element: <BuddyHome view="invites" /> },
+      { path: 'buddy/matches', element: <BuddyHome view="matches" /> },
+      { path: 'buddy/matches/:id', element: <MatchDetail /> },
       { path: 'buddy/profile', element: <BuddyProfileForm /> },
       { path: 'buddy/privacy', element: <PrivacyNote /> },
       page('book', 'nav.jointBooking'),

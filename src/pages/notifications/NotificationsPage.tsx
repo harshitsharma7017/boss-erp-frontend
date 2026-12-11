@@ -1,7 +1,8 @@
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { NotificationDto, NotificationsResponse } from '@contract';
-import { Bell, CalendarClock, ArrowLeftRight } from 'lucide-react';
+import { Bell, CalendarClock, ArrowLeftRight, UserPlus, Users } from 'lucide-react';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
@@ -41,7 +42,17 @@ function renderText(
     });
     return p.note ? `${base} ${t('notifications.withNote', { note: p.note })}` : base;
   }
+  if (n.type === 'buddy_invite' || n.type === 'buddy_match') {
+    return t(`notifications.${n.type}`, { name: n.payload.firstName });
+  }
   return t('notifications.other');
+}
+
+/** Where a tap on a Gym Buddy notification goes. Other types stay in the list. */
+function buddyLink(n: NotificationDto): string | null {
+  if (n.type === 'buddy_invite') return '/member/buddy/invites';
+  if (n.type === 'buddy_match') return `/member/buddy/matches/${n.payload.matchId}`;
+  return null;
 }
 
 /** T5: notifications for trainers and members. Tapping an item marks it read. */
@@ -49,6 +60,7 @@ export function NotificationsPage() {
   const { t, i18n } = useTranslation();
   const shiftName = useShiftName();
   const queryClient = useQueryClient();
+  const navigate = useNavigate();
   const query = useInfiniteQuery({
     queryKey: LIST_KEY,
     initialPageParam: undefined as string | undefined,
@@ -100,16 +112,30 @@ export function NotificationsPage() {
           )}
           <ul className={styles.list}>
             {items.map((n) => {
-              const Icon = n.type === 'shift_changed' ? CalendarClock : ArrowLeftRight;
+              const Icon =
+                n.type === 'shift_changed'
+                  ? CalendarClock
+                  : n.type === 'buddy_invite'
+                    ? UserPlus
+                    : n.type === 'buddy_match'
+                      ? Users
+                      : ArrowLeftRight;
+              const link = buddyLink(n);
               return (
                 <li key={n.id}>
                   <button
                     type="button"
                     className={`${styles.item} ${n.readAt ? '' : styles.unread}`}
-                    onClick={() => !n.readAt && markRead.mutate(n.id)}
+                    onClick={() => {
+                      if (!n.readAt) markRead.mutate(n.id);
+                      if (link) void navigate(link);
+                    }}
                   >
                     <Icon size={16} aria-hidden="true" className={styles.icon} />
                     <span className={styles.text}>
+                      {link && (
+                        <span className={styles.group}>{t('notifications.groupBuddy')}</span>
+                      )}
                       {renderText(n, t, i18n.language, shiftName)}
                     </span>
                     <span className={styles.when}>

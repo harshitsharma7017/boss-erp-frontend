@@ -1,0 +1,39 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  text-align: center;
+}
+
+.pair {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.swap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  background: var(--primary);
+  border: 1px solid var(--primary-edge);
+  border-radius: var(--radius);
+  box-shadow: 3px 3px 0 var(--offset);
+  color: var(--on-primary);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pair {
+    animation: pop 320ms var(--ease);
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+  }
+}
