@@ -20,6 +20,7 @@ export function homePathFor(role: Role): string {
     case 'trainer':
       return '/trainer/overview';
     case 'member':
-      return '/member/feed';
+      // Partner Matching until the Community feed ships.
+      return '/member/buddy';
   }
 }

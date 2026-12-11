@@ -15,7 +15,7 @@ import {
 } from 'lucide-react';
 import type { Role } from '@contract';
 
-export type BadgeKey = 'pending' | 'unread';
+export type BadgeKey = 'pending' | 'unread' | 'invites';
 
 export interface NavItem {
   to: string;
@@ -113,6 +113,7 @@ const M_BUDDY: NavItem = {
   labelKey: 'nav.partnerMatching',
   shortKey: 'nav.partnersShort',
   icon: UserPlus,
+  badge: 'invites',
 };
 const M_BOOK: NavItem = {
   to: '/member/book',

@@ -63,7 +63,8 @@
     "feedShort": "Feed",
     "partnersShort": "Partners",
     "bookShort": "Book",
-    "profileOf": "{{name}}, open profile"
+    "profileOf": "{{name}}, open profile",
+    "withInvites": "{{label}}, {{count}} invites"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -136,6 +137,28 @@
       "admin": "No admins yet",
       "trainer": "No trainers yet",
       "member": "No members yet"
+    },
+    "memberDetails": {
+      "action": "Member details",
+      "title": "Member details for {{name}}",
+      "gender": "Gender",
+      "genderNone": "Not recorded",
+      "dob": "Date of birth",
+      "dobHint": "Used for the Gym Buddy 18+ check. Never shown to other members.",
+      "dobRequired": "Date of birth is required for members.",
+      "save": "Save details",
+      "saved": "Details saved.",
+      "womenOnly": "Women-only verification",
+      "verifiedHint": "Verified in person at the front desk",
+      "verify": "Mark as verified",
+      "unverify": "Remove verification",
+      "needsFemale": "Set gender to female to verify.",
+      "buddy": "Gym Buddy",
+      "optedIn": "Opted in",
+      "notOptedIn": "Not opted in",
+      "restricted": "Restricted",
+      "createHint": "Gender and date of birth are used for Gym Buddy (18+ check and women-only matching).",
+      "error": "Could not save. Try again."
     }
   },
   "shift": {
@@ -426,7 +449,10 @@
     "withNote": "Note: {{note}}",
     "other": "You have a new notification.",
     "tabUnread": "{{label}}, {{count}} unread",
-    "subtitle": "Shift changes and request decisions"
+    "subtitle": "Shift changes and request decisions",
+    "buddy_invite": "{{name}} invited you to train together.",
+    "buddy_match": "You and {{name}} are a match.",
+    "groupBuddy": "Gym Buddy"
   },
   "push": {
     "title": "Notifications on this phone",
@@ -439,7 +465,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications and push needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push and Gym Buddy needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -517,5 +543,167 @@
     "phoneEdit": "Change number",
     "phoneSaved": "Mobile number saved.",
     "phoneTaken": "That mobile number is already in use"
+  },
+  "buddy": {
+    "title": "Gym Buddy",
+    "subtitle": "Train with someone who fits your time, goal and level.",
+    "loadError": "Could not load Gym Buddy.",
+    "offline": "Needs a connection",
+    "sections": "Gym Buddy sections",
+    "tabs": {
+      "discover": "Discover",
+      "invites": "Invites",
+      "matches": "Matches"
+    },
+    "intro": {
+      "title": "Train with a buddy",
+      "lead": "Gym Buddy suggests one member whose usual time, goal and level fit yours. You choose whether to invite them.",
+      "shareTitle": "What other members see",
+      "share1": "Before you match: your first name, usual time and goal.",
+      "share2": "After you both agree: your level, workout type and short note.",
+      "share3": "Never your phone number, email, last name or age.",
+      "womenOnly": "Women-only matching is for women verified in person at the front desk.",
+      "age": "Gym Buddy is for members aged 18 and over.",
+      "safety": "You can report or block anyone at any time. Blocked members are not told.",
+      "consent": "I agree to share these details with members I match with.",
+      "privacy": "Read the privacy note",
+      "cta": "Set up my profile"
+    },
+    "privacy": {
+      "title": "Privacy note",
+      "body": "The privacy note and grievance contact will be published here by the gym."
+    },
+    "form": {
+      "titleNew": "Set up Gym Buddy",
+      "titleEdit": "Your Gym Buddy profile",
+      "goal": "Goal",
+      "usualSlot": "Usual start time",
+      "workoutType": "Workout type",
+      "level": "Level",
+      "bio": "Short note (optional)",
+      "bioCount": "{{count}} of {{max}}",
+      "bioHint": "Do not add phone numbers, emails or links.",
+      "womenOnly": "Women-only matching",
+      "womenOnlyHint": "You will only be matched with other verified women who chose this.",
+      "gender": "Gender",
+      "genderHint": "Used for women-only matching. It cannot be changed here later.",
+      "genderPick": "Choose",
+      "consent": "I agree to share these details with members I match with.",
+      "save": "Save profile",
+      "join": "Join Gym Buddy",
+      "saved": "Profile saved.",
+      "blocked": "Blocked members"
+    },
+    "goal": {
+      "fat_loss": "Fat loss",
+      "muscle_gain": "Muscle gain",
+      "strength": "Strength",
+      "general_fitness": "General fitness"
+    },
+    "workout": {
+      "weights": "Weights",
+      "cardio": "Cardio",
+      "functional": "Functional",
+      "yoga": "Yoga"
+    },
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate",
+      "advanced": "Advanced"
+    },
+    "gender": {
+      "female": "Female",
+      "male": "Male",
+      "other": "Other"
+    },
+    "reason": {
+      "same_slot": "Same {{slot}} slot",
+      "adjacent_slot": "Close slot: {{slot}}",
+      "same_goal": "Same goal: {{goal}}",
+      "same_level": "Similar level",
+      "adjacent_level": "Similar level",
+      "same_workout": "Same workout type: {{workout}}"
+    },
+    "womenOnly": {
+      "not_female": "Women-only matching is for women members.",
+      "not_verified": "Ask the front desk to verify you."
+    },
+    "ineligible": {
+      "title": "Gym Buddy is not available yet",
+      "not_member": "Gym Buddy is for active members.",
+      "age_unknown": "Ask the front desk to add your date of birth.",
+      "under_18": "Gym Buddy is for members aged 18 and over.",
+      "restricted": "Gym Buddy is not available on your account. Ask the front desk."
+    },
+    "topMatch": {
+      "title": "Your top match",
+      "score": "{{score}}% match",
+      "slot": "Usual time",
+      "goal": "Goal",
+      "skip": "Skip",
+      "invite": "Send invite",
+      "sent": "Invite sent to {{name}}.",
+      "remaining": "{{count}} more members also fit your profile.",
+      "reasons": "Why this match"
+    },
+    "empty": {
+      "discover": "No match right now. Check back later, or try a different usual time.",
+      "invites": "No invites waiting.",
+      "sent": "You have not sent any invites.",
+      "matches": "No matches yet. Send an invite from Discover."
+    },
+    "invite": {
+      "received": "Received",
+      "sent": "Sent",
+      "accept": "Accept",
+      "decline": "Decline",
+      "withdraw": "Withdraw",
+      "expires": "Expires {{day}}",
+      "from": "{{name}} wants to train with you",
+      "to": "Invite to {{name}}",
+      "pending": "Pending"
+    },
+    "match": {
+      "celebrate": "It's a match",
+      "celebrateBody": "You and {{name}} can now train together.",
+      "close": "Continue",
+      "view": "View match",
+      "with": "Match with {{name}}",
+      "slot": "Usual time",
+      "goal": "Goal",
+      "level": "Level",
+      "workout": "Workout type",
+      "bio": "Their note",
+      "noBio": "No note.",
+      "nextSession": "Next session",
+      "noSession": "No session booked yet. Booking together is coming soon.",
+      "back": "Back to matches",
+      "notFound": "This match is no longer available."
+    },
+    "optOut": {
+      "open": "Opt out and delete my Gym Buddy profile",
+      "title": "Delete your Gym Buddy profile?",
+      "body": "This removes your profile, cancels your invites and ends your matches. Blocks and reports are kept for safety.",
+      "confirm": "Opt out and delete",
+      "cancel": "Keep my profile"
+    },
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "not_opted_in": "Set up your Gym Buddy profile first.",
+      "candidate_unavailable": "That member is not available.",
+      "invite_pending": "An invite is already pending.",
+      "already_matched": "You are already matched.",
+      "invite_cooldown": "You cannot invite this member again for now.",
+      "invite_limit": "You have reached today's invite limit. Try again tomorrow.",
+      "too_many_pending": "You have too many pending invites. Wait for replies or withdraw some.",
+      "invite_not_found": "That invite no longer exists.",
+      "invite_not_pending": "That invite is no longer pending.",
+      "women_only_unavailable": "Women-only matching is not available for you.",
+      "gender_locked": "Your gender is already recorded.",
+      "bio_contact_info": "Remove phone numbers, emails and links from your note.",
+      "buddy_not_eligible": "Gym Buddy is not available for you.",
+      "rate_limited": "Too many requests. Wait a moment.",
+      "validation_error": "Check the form and try again."
+    }
   }
 }

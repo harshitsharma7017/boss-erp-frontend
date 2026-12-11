@@ -60,3 +60,12 @@ export const formatTime = (iso: string, lang: string): string =>
     minute: '2-digit',
     hourCycle: 'h23',
   }).format(new Date(iso));
+
+/** "18:30" as a 12-hour clock label ("6:30 PM"). Display only. */
+export const formatSlot = (slot: string, lang: string): string =>
+  new Intl.DateTimeFormat(lang, {
+    timeZone: 'UTC',
+    hour: 'numeric',
+    minute: '2-digit',
+    hourCycle: 'h12',
+  }).format(new Date(`1970-01-01T${slot}:00Z`));

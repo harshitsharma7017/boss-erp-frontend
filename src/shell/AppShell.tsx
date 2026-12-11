@@ -6,11 +6,18 @@ import { useAuth } from '../lib/auth';
 import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
 import { usePendingCount } from '../lib/pendingCount';
+import { useInviteCount } from '../pages/member/buddy/buddyQueries';
 import { Sheet } from '../components/Sheet';
 import { Avatar } from '../components/ui/ui';
 import { ThemeToggle } from '../components/ui/ThemeToggle';
 import { navFor, type NavItem } from './nav';
 import styles from './AppShell.module.css';
+
+const BADGE_LABEL = {
+  pending: 'nav.withPending',
+  unread: 'nav.withUnread',
+  invites: 'nav.withInvites',
+} as const;
 
 function Count({ n }: { n: number }) {
   if (!n) return null;
@@ -28,15 +35,16 @@ export function AppShell() {
   const [moreOpen, setMoreOpen] = useState(false);
   const unread = useUnreadCount();
   const pending = usePendingCount(user?.role === 'owner');
+  const invites = useInviteCount(user?.role === 'member');
   const location = useLocation();
   if (!user) return null;
 
   const { sections, tabs } = navFor(user.role);
-  const badges = { pending, unread };
+  const badges = { pending, unread, invites };
   const countFor = (item: NavItem) => (item.badge ? badges[item.badge] : 0);
   const label = (item: NavItem) =>
     countFor(item)
-      ? t(item.badge === 'pending' ? 'nav.withPending' : 'nav.withUnread', {
+      ? t(BADGE_LABEL[item.badge!], {
           label: t(item.labelKey),
           count: countFor(item),
         })

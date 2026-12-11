@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   addDays,
   formatHours,
+  formatSlot,
   mondayOf,
   nextMonday,
   thisWeekStart,
@@ -29,5 +30,13 @@ describe('dates', () => {
   it('formats minutes as hours', () => {
     expect(formatHours(3360)).toBe('56');
     expect(formatHours(2910)).toBe('48.5');
+  });
+});
+
+describe('formatSlot', () => {
+  it('shows a 12-hour label', () => {
+    expect(formatSlot('18:30', 'en')).toMatch(/^6:30\s?PM$/i);
+    expect(formatSlot('05:00', 'en')).toMatch(/^5:00\s?AM$/i);
+    expect(formatSlot('12:00', 'en')).toMatch(/^12:00\s?PM$/i);
   });
 });

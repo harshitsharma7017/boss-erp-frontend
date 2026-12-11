@@ -82,6 +82,6 @@ test('owner creates a member who must change the temporary password at first log
   await page.getByLabel('New password', { exact: true }).fill(next);
   await page.getByLabel('Confirm new password').fill(next);
   await page.getByRole('button', { name: 'Change password' }).click();
-  await expect(page).toHaveURL(/\/member\/feed$/);
+  await expect(page).toHaveURL(/\/member\/buddy$/);
   await expect(tabs(page).getByRole('link')).toHaveCount(4);
 });

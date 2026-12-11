@@ -10,7 +10,7 @@ describe('role landing pages', () => {
     ['owner', '/admin/overview', 'Operations overview'],
     ['admin', '/admin/overview', 'Operations overview'],
     ['trainer', '/trainer/overview', 'Trainer portal'],
-    ['member', '/member/feed', 'Community Feed'],
+    ['member', '/member/buddy', 'Partner Matching'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
     const router = renderApp('/');
@@ -37,7 +37,7 @@ describe('route guards', () => {
   it('members cannot open trainer screens and trainers cannot open member screens', async () => {
     mockFetch(asRole('member'));
     const router = renderApp('/trainer/scan');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/buddy'));
   });
 
   it('owner sees every operations link; admin only the allowed ones (decision 5)', async () => {
@@ -207,7 +207,7 @@ describe('login', () => {
     await user.clear(screen.getByLabelText('Confirm new password'));
     await user.type(screen.getByLabelText('Confirm new password'), 'a-brand-new-passphrase');
     await user.click(screen.getByRole('button', { name: 'Change password' }));
-    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/buddy'));
   });
 
   it('redirects a mustChangePassword session from any guarded route', async () => {
@@ -248,5 +248,47 @@ describe('unread badges', () => {
     });
     renderApp('/member/feed');
     expect(await screen.findAllByRole('link', { name: 'Notifications, 2 unread' })).toHaveLength(2);
+  });
+
+  it('puts the waiting invites in the member Partners label', async () => {
+    const person = { id: 'k', firstName: 'Kabir', role: 'member' };
+    const invite = (id: string) => ({
+      id,
+      direction: 'received',
+      member: person,
+      usualSlot: '18:30',
+      goal: 'muscle_gain',
+      reasons: [],
+      status: 'pending',
+      createdAt: '2026-12-11T05:00:00.000Z',
+      expiresAt: '2026-12-18T05:00:00.000Z',
+    });
+    mockFetch({
+      ...asRole('member'),
+      'GET /api/buddy/me': () => ({
+        body: {
+          eligibility: { ok: true, reason: null },
+          gender: null,
+          womenOnly: { available: false, reason: 'not_female' },
+          profile: {
+            goal: 'muscle_gain',
+            usualSlot: '18:30',
+            workoutType: 'weights',
+            level: 'intermediate',
+            bio: '',
+            womenOnly: false,
+            consentAt: '2026-12-01T00:00:00.000Z',
+            updatedAt: '2026-12-01T00:00:00.000Z',
+          },
+        },
+      }),
+      'GET /api/buddy/invites': () => ({
+        body: { received: [invite('a'), invite('b')], sent: [] },
+      }),
+    });
+    renderApp('/member/profile');
+    expect(
+      await screen.findAllByRole('link', { name: 'Partner Matching, 2 invites' }),
+    ).toHaveLength(2);
   });
 });
