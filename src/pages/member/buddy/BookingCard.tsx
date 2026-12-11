@@ -1,0 +1,79 @@
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { CalendarClock } from 'lucide-react';
+import type { Booking } from '@contract';
+import { Sheet } from '../../../components/Sheet';
+import { Avatar, Badge, Button, Card } from '../../../components/ui/ui';
+import { useOnline } from '../../../lib/useOnline';
+import { errorCode } from './buddyQueries';
+import { useCancelBooking } from './bookingQueries';
+import { sessionWhen } from './buddyLabels';
+import booking from './Booking.module.css';
+import cards from './Cards.module.css';
+
+/** One session with the partner's first name, the reminder state and a confirmed Cancel. */
+export function BookingCard({ b, canCancel }: { b: Booking; canCancel: boolean }) {
+  const { t, i18n } = useTranslation();
+  const online = useOnline();
+  const cancel = useCancelBooking();
+  const [confirming, setConfirming] = useState(false);
+  const cancelled = b.status === 'cancelled';
+  const when = sessionWhen(b.date, b.startTime, i18n.language);
+
+  return (
+    <Card
+      as="article"
+      className={cards.card}
+      aria-label={t('booking.with', { name: b.partner.firstName })}
+    >
+      <div className={booking.cardTop}>
+        <div className={cards.head}>
+          <Avatar name={b.partner.firstName} />
+          <div className={cards.who}>
+            <h3 className={cards.name}>{b.partner.firstName}</h3>
+            <p className={`${booking.when} ${cancelled ? booking.cancelled : ''}`}>{when}</p>
+          </div>
+        </div>
+        {cancelled && <Badge tone="neutral">{t('booking.cancelled')}</Badge>}
+      </div>
+      <dl className={booking.meta}>
+        <div>{t('booking.duration')}</div>
+        {!cancelled &&
+          b.reminders.map((r) => (
+            <div key={r.kind}>
+              {t(`booking.reminder.${r.kind}`)}: {t(`booking.reminder.${r.status}`)}
+            </div>
+          ))}
+      </dl>
+      {cancel.isError && (
+        <p role="alert" className={booking.error}>
+          {t([`booking.errors.${errorCode(cancel.error)}`, 'booking.errors.cancelGeneric'])}
+        </p>
+      )}
+      {canCancel && !cancelled && (
+        <div className={booking.row}>
+          <Button icon={CalendarClock} disabled={!online} onClick={() => setConfirming(true)}>
+            {t('booking.cancel')}
+          </Button>
+        </div>
+      )}
+      <Sheet
+        open={confirming}
+        onClose={() => setConfirming(false)}
+        title={t('booking.cancelTitle')}
+      >
+        <p>{t('booking.cancelBody', { name: b.partner.firstName })}</p>
+        <div className={booking.sheetActions}>
+          <Button onClick={() => setConfirming(false)}>{t('booking.keep')}</Button>
+          <Button
+            variant="danger"
+            disabled={cancel.isPending}
+            onClick={() => cancel.mutate(b.id, { onSettled: () => setConfirming(false) })}
+          >
+            {t('booking.cancel')}
+          </Button>
+        </div>
+      </Sheet>
+    </Card>
+  );
+}

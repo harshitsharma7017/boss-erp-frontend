@@ -38,6 +38,15 @@ export function formatDay(date: string, lang: string, style: 'short' | 'long' = 
   }).format(new Date(`${date}T00:00:00Z`));
 }
 
+/** "Sat 12 Dec": weekday, day and month, for a one-off session. */
+export const formatDate = (date: string, lang: string): string =>
+  new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
+    timeZone: 'UTC',
+    weekday: 'short',
+    day: 'numeric',
+    month: 'short',
+  }).format(new Date(`${date}T00:00:00Z`));
+
 /** "48", "48.5": minutes as hours for display. */
 export const formatHours = (minutes: number): string =>
   String(Math.round((minutes / 60) * 100) / 100);

@@ -8,7 +8,8 @@
     "retry": "Retry",
     "signOut": "Sign out",
     "forbidden": "You do not have access to this page.",
-    "yes": "Yes"
+    "yes": "Yes",
+    "cancel": "Cancel"
   },
   "login": {
     "title": "Sign in",
@@ -686,7 +687,7 @@
       "bio": "Their note",
       "noBio": "No note.",
       "nextSession": "Next session",
-      "noSession": "No session booked yet. Booking together is coming soon.",
+      "noSession": "No session booked yet.",
       "back": "Back to matches",
       "notFound": "This match is no longer available."
     },

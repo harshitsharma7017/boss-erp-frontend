@@ -2,12 +2,13 @@ import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-q
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import type { NotificationDto, NotificationsResponse } from '@contract';
-import { Bell, CalendarClock, ArrowLeftRight, UserPlus, Users } from 'lucide-react';
+import { Bell, CalendarCheck, CalendarClock, ArrowLeftRight, UserPlus, Users } from 'lucide-react';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { formatDay, formatSegments } from '../../lib/dates';
+import { sessionWhen } from '../member/buddy/buddyLabels';
 import { useShiftName } from '../../lib/shiftCatalog';
 import { UNREAD_KEY } from '../../lib/notifications';
 import styles from './Notifications.module.css';
@@ -45,6 +46,18 @@ function renderText(
   if (n.type === 'buddy_invite' || n.type === 'buddy_match') {
     return t(`notifications.${n.type}`, { name: n.payload.firstName });
   }
+  if (n.type === 'booking_created' || n.type === 'booking_cancelled') {
+    return t(`notifications.${n.type}`, {
+      name: n.payload.firstName,
+      when: sessionWhen(n.payload.date, n.payload.startTime, lang),
+    });
+  }
+  if (n.type === 'booking_reminder') {
+    return t(`notifications.booking_reminder_${n.payload.kind}`, {
+      name: n.payload.firstName,
+      when: sessionWhen(n.payload.date, n.payload.startTime, lang),
+    });
+  }
   return t('notifications.other');
 }
 
@@ -52,6 +65,7 @@ function renderText(
 function buddyLink(n: NotificationDto): string | null {
   if (n.type === 'buddy_invite') return '/member/buddy/invites';
   if (n.type === 'buddy_match') return `/member/buddy/matches/${n.payload.matchId}`;
+  if (n.type.startsWith('booking_')) return '/member/book';
   return null;
 }
 
@@ -119,7 +133,9 @@ export function NotificationsPage() {
                     ? UserPlus
                     : n.type === 'buddy_match'
                       ? Users
-                      : ArrowLeftRight;
+                      : n.type.startsWith('booking_')
+                        ? CalendarCheck
+                        : ArrowLeftRight;
               const link = buddyLink(n);
               return (
                 <li key={n.id}>

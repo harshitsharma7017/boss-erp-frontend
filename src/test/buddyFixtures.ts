@@ -62,3 +62,20 @@ export const match = (over: Record<string, unknown> = {}) => ({
   nextBooking: null,
   ...over,
 });
+
+export const booking = (over: Record<string, unknown> = {}) => ({
+  id: 'b1',
+  matchId: 'm1',
+  partner: person(),
+  date: '2026-12-12',
+  startTime: '18:30',
+  durationMin: 60,
+  startsAt: '2026-12-12T13:00:00.000Z',
+  status: 'booked',
+  reminders: [
+    { kind: '2h', sendAt: '2026-12-12T11:00:00.000Z', status: 'pending' },
+    { kind: '15m', sendAt: '2026-12-12T12:45:00.000Z', status: 'pending' },
+  ],
+  createdAt: '2026-12-11T05:00:00.000Z',
+  ...over,
+});

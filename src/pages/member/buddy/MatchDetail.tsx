@@ -1,15 +1,20 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Users } from 'lucide-react';
+import { CalendarPlus, Users } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
-import { Avatar, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
+import { Avatar, Button, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
 import { formatSlot } from '../../../lib/dates';
 import { useAuth } from '../../../lib/auth';
+import { useOnline } from '../../../lib/useOnline';
 import { ReasonChips } from './ReasonChips';
 import { LoadError, Skeleton } from './QueryState';
-import { useMarkSeen, useMatches } from './buddyQueries';
+import { BookTogetherSheet } from './BookTogetherSheet';
+import { errorCode, useMarkSeen, useMatches } from './buddyQueries';
+import { useBook, useBookingSuggestion } from './bookingQueries';
+import { sessionWhen } from './buddyLabels';
 import styles from './Cards.module.css';
+import bookingStyles from './Booking.module.css';
 
 /** M5: match detail. Level, workout type and bio are shown here because both members agreed. */
 export function MatchDetail() {
@@ -20,6 +25,9 @@ export function MatchDetail() {
   const matches = useMatches();
   const seen = useMarkSeen();
   const marked = useRef(false);
+  const online = useOnline();
+  const [picking, setPicking] = useState(false);
+  const [booked, setBooked] = useState(false);
   const match = matches.data?.matches.find((m) => m.id === id);
   const hero =
     !!match &&
@@ -31,6 +39,10 @@ export function MatchDetail() {
       seen.mutate(match.id);
     }
   }, [match, seen]);
+
+  const matchId = match?.id ?? '';
+  const suggestion = useBookingSuggestion(matchId, !!match && !match.nextBooking);
+  const book = useBook(matchId);
 
   return (
     <Page
@@ -74,8 +86,53 @@ export function MatchDetail() {
             <dt>{t('buddy.match.bio')}</dt>
             <dd>{match.bio || t('buddy.match.noBio')}</dd>
             <dt>{t('buddy.match.nextSession')}</dt>
-            <dd>{t('buddy.match.noSession')}</dd>
+            <dd>
+              {match.nextBooking
+                ? sessionWhen(match.nextBooking.date, match.nextBooking.startTime, i18n.language)
+                : t('buddy.match.noSession')}
+            </dd>
           </dl>
+          {booked && (
+            <p role="status" className={bookingStyles.note}>
+              {t('booking.booked')}
+            </p>
+          )}
+          {book.isError && (
+            <p role="alert" className={bookingStyles.error}>
+              {t([`booking.errors.${errorCode(book.error)}`, 'booking.errors.generic'])}
+            </p>
+          )}
+          {suggestion.data && (
+            <p className={bookingStyles.note}>
+              {t('booking.suggested', {
+                when: sessionWhen(suggestion.data.date, suggestion.data.startTime, i18n.language),
+              })}
+            </p>
+          )}
+          <div className={bookingStyles.row}>
+            <Button
+              variant="primary"
+              icon={CalendarPlus}
+              disabled={!online || book.isPending || !suggestion.data}
+              onClick={() => {
+                setBooked(false);
+                book.mutate({}, { onSuccess: () => setBooked(true) });
+              }}
+            >
+              {t('booking.book')}
+            </Button>
+            <Button disabled={!online} onClick={() => setPicking(true)}>
+              {t('booking.pickAnother')}
+            </Button>
+          </div>
+          <BookTogetherSheet
+            open={picking}
+            onClose={() => setPicking(false)}
+            matchId={match.id}
+            partnerName={match.partner.firstName}
+            onBooked={() => setBooked(true)}
+          />
+          <LinkButton to="/member/book">{t('booking.title')}</LinkButton>
           <LinkButton to="/member/buddy/matches">{t('buddy.match.back')}</LinkButton>
         </Card>
       )}
