@@ -1,6 +1,6 @@
 import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { RouterProvider, createMemoryRouter } from 'react-router';
+import { MemoryRouter, RouterProvider, createMemoryRouter } from 'react-router';
 import { vi } from 'vitest';
 import '../i18n';
 import { AuthProvider } from '../lib/auth';
@@ -51,3 +51,14 @@ export const asRole = (
 export const signedOut = {
   'GET /api/auth/me': () => ({ status: 401, body: { error: { message: 'Not authenticated' } } }),
 };
+
+/** Renders one component with a query client, a memory router and i18n, without the whole app. */
+export function renderWithProviders(ui: React.ReactElement, path = '/') {
+  const queryClient = new QueryClient({ defaultOptions: { queries: { retry: false } } });
+  const utils = render(
+    <QueryClientProvider client={queryClient}>
+      <MemoryRouter initialEntries={[path]}>{ui}</MemoryRouter>
+    </QueryClientProvider>,
+  );
+  return { ...utils, queryClient };
+}

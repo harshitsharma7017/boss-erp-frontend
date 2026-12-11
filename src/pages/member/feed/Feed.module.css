@@ -1,0 +1,225 @@
+/* Community feed. Stitch v2 tokens only; no lime on the heart (fails 3:1 on white). */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.cardSnap {
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.who {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.staff {
+  flex: none;
+}
+
+.time {
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.mediaSlot {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.mediaSlotFlow {
+  min-width: 0;
+}
+
+.tapZone {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+  user-select: none;
+}
+
+.mediaBox,
+.mediaFill {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--surface-2);
+  background-position: center;
+  background-size: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.mediaFill {
+  height: 100%;
+}
+
+.img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity var(--t-fast) var(--ease);
+}
+
+.imgLoaded {
+  opacity: 1;
+}
+
+.burst {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--surface);
+  filter: drop-shadow(0 1px 6px rgb(0 0 0 / 45%));
+  pointer-events: none;
+  animation: burst 350ms var(--ease) both;
+}
+
+@keyframes burst {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+
+  40% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+
+  to {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .img {
+    transition: none;
+  }
+
+  .burst {
+    display: none;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.spacer {
+  flex: 1;
+}
+
+.actionBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  padding: 0;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  background: var(--surface-2);
+}
+
+.liked {
+  color: var(--critical);
+}
+
+.count {
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.caption {
+  font-size: var(--text-15);
+}
+
+.caption p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.captionClamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.captionOpen {
+  max-height: 30dvh;
+  overflow-y: auto;
+}
+
+.moreBtn {
+  min-height: var(--touch-target);
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--text-2);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tagLink {
+  color: var(--info-text);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.notice {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.error {
+  margin: 0;
+  color: var(--critical-text);
+}
