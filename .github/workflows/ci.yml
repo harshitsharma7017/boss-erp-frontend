@@ -118,6 +118,11 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
 
+      # Signed-in feed audit (plan 7.3): non-blocking until 3 green runs on main, then drop continue-on-error.
+      - name: Lighthouse (signed-in feed)
+        continue-on-error: true
+        run: npm run build && npm run lighthouse:feed
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
@@ -127,3 +132,10 @@ jobs:
             test-results
             api.log
             dev-db.log
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lighthouse-feed
+          path: .lighthouseci
+          if-no-files-found: ignore
