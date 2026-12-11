@@ -216,4 +216,36 @@ describe('UploadQueue', () => {
     await settle();
     expect(order).toEqual(['up:a', 'create:a', 'up:b', 'create:b']);
   });
+
+  it('asks for a Background Sync on enqueue and when a job waits for the network', async () => {
+    const registerSync = vi.fn();
+    const q = make({ registerSync, upload: async () => ({ mediaId: 'm' }) });
+    await q.enqueue(input('a'));
+    await settle();
+    expect(registerSync).toHaveBeenCalledTimes(1);
+    online = false;
+    await q.enqueue(input('b'));
+    await settle();
+    expect(statusOf(q, 'b')).toBe('waiting_online');
+    expect(registerSync.mock.calls.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('leaves a job to the service worker while it holds the Web Lock', async () => {
+    vi.stubGlobal('navigator', {
+      ...navigator,
+      locks: {
+        request: async (_n: string, _o: unknown, cb: (l: null) => Promise<boolean>) => cb(null),
+      },
+    });
+    try {
+      const upload = vi.fn(async () => ({ mediaId: 'm' }));
+      const q = make({ upload });
+      await q.enqueue(input('a'));
+      await settle();
+      expect(upload).not.toHaveBeenCalled();
+      expect(statusOf(q, 'a')).toBe('queued');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });

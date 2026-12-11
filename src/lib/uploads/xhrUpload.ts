@@ -1,5 +1,6 @@
 import { API_BASE, ApiError, csrfToken } from '../api';
 import type { Kind } from '../media/prepareImage';
+import { uploadForm } from './runJob';
 
 interface Body {
   media?: { id?: string };
@@ -47,11 +48,7 @@ export async function xhrUpload(args: {
         ),
       );
     };
-    const form = new FormData();
-    form.append('kind', args.kind);
-    form.append('clientId', args.clientId);
-    // The file name is generic on purpose: the original name never leaves the device.
-    form.append('file', args.blob, args.blob.type === 'image/webp' ? 'photo.webp' : 'photo.jpg');
+    const form = uploadForm(args);
     xhr.send(form);
   });
 }

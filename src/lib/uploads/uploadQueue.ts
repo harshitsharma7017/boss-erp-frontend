@@ -1,11 +1,15 @@
-import { ApiError, api } from '../api';
+import { api } from '../api';
+import { ApiError } from '../apiError';
 import type { Kind } from '../media/prepareImage';
 import { JobStore, type UploadJob } from './idb';
+import { startBackgroundSync, registerUploadSync } from './backgroundSync';
+import { MAX_ATTEMPTS, createRequest, isRetryable, runJobSteps, withJobLock } from './runJob';
 import { xhrUpload } from './xhrUpload';
+
+export { MAX_ATTEMPTS, isRetryable };
 
 /** Wait before retry n (1-based), in ms: 2, 5, 15, 30, 60 s, then 60 s. */
 export const BACKOFF_MS = [2000, 5000, 15_000, 30_000, 60_000];
-export const MAX_ATTEMPTS = 8;
 /** Shown for 3 s after posting, then removed. */
 export const DONE_VISIBLE_MS = 3000;
 
@@ -16,34 +20,16 @@ export interface QueueDeps {
   isOnline?: () => boolean;
   setTimer?: (fn: () => void, ms: number) => unknown;
   clearTimer?: (id: unknown) => void;
+  /** Asks the browser for a Background Sync (no-op where unsupported). */
+  registerSync?: () => void;
 }
 
 type Listener = () => void;
 
 const defaultCreate = async (job: UploadJob): Promise<void> => {
-  if (job.kind === 'post') {
-    await api('/posts', {
-      method: 'POST',
-      body: {
-        clientId: job.clientId,
-        mediaId: job.mediaId,
-        caption: job.caption,
-        channel: job.channel,
-      },
-    });
-  } else {
-    await api('/stories', {
-      method: 'POST',
-      body: { clientId: job.clientId, mediaId: job.mediaId, caption: job.caption },
-    });
-  }
+  const { path, body } = createRequest(job);
+  await api(path, { method: 'POST', body });
 };
-
-/** Errors worth retrying: no network, rate limit or busy server, and 5xx. Other 4xx are final. */
-export function isRetryable(err: unknown): boolean {
-  if (!(err instanceof ApiError)) return true;
-  return err.status === 0 || err.status === 429 || err.status === 503 || err.status >= 500;
-}
 
 /**
  * Sequential photo upload queue backed by IndexedDB. A job uploads the photo (once: its mediaId is
@@ -63,6 +49,10 @@ export class UploadQueue {
   private readonly isOnline: () => boolean;
   private readonly setTimer: (fn: () => void, ms: number) => unknown;
   private readonly clearTimer: (id: unknown) => void;
+  private readonly registerSync: () => void;
+  private stopSync?: () => void;
+  /** Jobs another context (the service worker) holds the lock for, skipped by this pump round. */
+  private skipped = new Set<string>();
   private readonly onOnline = () => {
     for (const j of this.jobs)
       if (j.status === 'waiting_online') this.update(j, { status: 'queued', nextAttemptAt: 0 });
@@ -77,6 +67,7 @@ export class UploadQueue {
     this.setTimer = deps.setTimer ?? ((fn, ms) => setTimeout(fn, ms));
     this.clearTimer =
       deps.clearTimer ?? ((id) => clearTimeout(id as ReturnType<typeof setTimeout>));
+    this.registerSync = deps.registerSync ?? (() => void registerUploadSync());
   }
 
   /** Loads saved jobs and resumes; call once when the signed-in app starts. */
@@ -92,6 +83,28 @@ export class UploadQueue {
       this.jobs.push({ ...job, status, progress: 0 });
     }
     if (typeof window !== 'undefined') window.addEventListener('online', this.onOnline);
+    this.stopSync = startBackgroundSync(this.store, () => void this.reload());
+    this.emit();
+    void this.pump();
+  }
+
+  /** The service worker ran jobs: take its results from IndexedDB. */
+  private async reload(): Promise<void> {
+    const saved = new Map((await this.store.all()).map((j) => [j.clientId, j]));
+    for (const job of [...this.jobs]) {
+      if (this.running && job.status !== 'queued' && job.status !== 'waiting_online') continue;
+      const fresh = saved.get(job.clientId);
+      if (fresh) {
+        if (job.status === 'queued' || job.status === 'waiting_online') {
+          Object.assign(job, { ...fresh, blob: job.blob });
+        }
+      } else if (job.status !== 'done' && job.status !== 'failed') {
+        // Gone from storage: the service worker finished it.
+        this.update(job, { status: 'done', progress: 100 });
+        for (const cb of this.completed) cb(job);
+        this.setTimer(() => void this.discard(job.clientId), DONE_VISIBLE_MS);
+      }
+    }
     this.emit();
     void this.pump();
   }
@@ -100,6 +113,8 @@ export class UploadQueue {
     if (typeof window !== 'undefined') window.removeEventListener('online', this.onOnline);
     if (this.timer !== undefined) this.clearTimer(this.timer);
     this.timer = undefined;
+    this.stopSync?.();
+    this.stopSync = undefined;
     this.started = false;
   }
 
@@ -133,6 +148,7 @@ export class UploadQueue {
     this.jobs.push(job);
     await this.store.put(job);
     this.emit();
+    this.registerSync();
     void this.pump();
   }
 
@@ -174,6 +190,7 @@ export class UploadQueue {
 
   private update(job: UploadJob, patch: Partial<UploadJob>): void {
     Object.assign(job, patch);
+    if (patch.status === 'waiting_online') this.registerSync();
     this.emit();
     if (job.status !== 'done') void this.store.put({ ...job });
   }
@@ -181,10 +198,14 @@ export class UploadQueue {
   private async pump(): Promise<void> {
     if (this.running) return;
     this.running = true;
+    this.skipped.clear();
     try {
       for (;;) {
         const job = this.jobs.find(
-          (j) => j.status === 'queued' && (j.nextAttemptAt ?? 0) <= Date.now(),
+          (j) =>
+            j.status === 'queued' &&
+            (j.nextAttemptAt ?? 0) <= Date.now() &&
+            !this.skipped.has(j.clientId),
         );
         if (!job) break;
         await this.runJob(job);
@@ -199,25 +220,30 @@ export class UploadQueue {
       this.update(job, { status: 'waiting_online' });
       return;
     }
+    // The service worker may be running this job (Background Sync); then it reports back to us.
+    const ran = await withJobLock(job.clientId, () => this.execute(job));
+    if (!ran) this.skipped.add(job.clientId);
+  }
+
+  private async execute(job: UploadJob): Promise<void> {
     try {
-      if (!job.mediaId) {
-        this.update(job, { status: 'uploading', progress: 0 });
-        const { mediaId } = await this.upload({
-          blob: job.blob,
-          kind: job.kind,
-          clientId: job.clientId,
-          onProgress: (p) => {
-            // Cheap in-memory progress; not written to IndexedDB on every tick.
-            job.progress = p;
-            if (p >= 100) job.status = 'processing';
-            this.emit();
-          },
-        });
-        this.update(job, { mediaId, progress: 100 });
-      }
-      this.update(job, { status: 'creating' });
-      await this.create(job);
-      this.update(job, { status: 'done', progress: 100 });
+      const final = await runJobSteps(job, {
+        upload: async (j) =>
+          this.upload({
+            blob: j.blob,
+            kind: j.kind,
+            clientId: j.clientId,
+            onProgress: (p) => {
+              // Cheap in-memory progress; not written to IndexedDB on every tick.
+              job.progress = p;
+              if (p >= 100) job.status = 'processing';
+              this.emit();
+            },
+          }),
+        create: () => this.create(job),
+        onPatch: (patch) => this.update(job, patch),
+      });
+      this.update(job, final);
       await this.store.delete(job.clientId);
       for (const cb of this.completed) cb(job);
       this.setTimer(() => void this.discard(job.clientId), DONE_VISIBLE_MS);

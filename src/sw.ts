@@ -9,6 +9,8 @@ import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { ExpirationPlugin } from 'workbox-expiration';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { CacheFirst } from 'workbox-strategies';
+import { SYNC_TAG } from './lib/uploads/runJob';
+import { runPendingUploads } from './lib/uploads/swSync';
 import { focusExisting, isMediaImage, MEDIA_CACHE, parsePush } from './sw-handlers';
 
 declare const self: ServiceWorkerGlobalScope;
@@ -57,5 +59,22 @@ self.addEventListener('notificationclick', (event) => {
         await self.clients.openWindow(url);
       }
     })(),
+  );
+});
+
+// Background Sync: finish queued photo uploads while the app is closed (Chrome only).
+interface SyncEvent extends ExtendableEvent {
+  tag: string;
+}
+self.addEventListener('sync', (e) => {
+  const event = e as SyncEvent;
+  if (event.tag !== SYNC_TAG) return;
+  event.waitUntil(
+    runPendingUploads({
+      notify: async () => {
+        const windows = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+        for (const w of windows) w.postMessage({ type: 'uploads-changed' });
+      },
+    }),
   );
 });
