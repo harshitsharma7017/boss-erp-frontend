@@ -1,6 +1,7 @@
 import {
   Activity,
   Bell,
+  Bookmark,
   CalendarCheck,
   CalendarDays,
   Clock,
@@ -131,6 +132,13 @@ const M_BOOK: NavItem = {
   icon: CalendarCheck,
 };
 
+const M_SAVED: NavItem = {
+  to: '/member/saved',
+  labelKey: 'nav.savedPosts',
+  shortKey: 'nav.saved',
+  icon: Bookmark,
+};
+
 export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } {
   switch (role) {
     case 'owner':
@@ -168,7 +176,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionCommunity',
-            items: [M_FEED, M_BUDDY, M_BOOK, NOTIFICATIONS('/member')],
+            items: [M_FEED, M_BUDDY, M_BOOK, M_SAVED, NOTIFICATIONS('/member')],
           },
         ],
         tabs: [M_FEED, M_BUDDY, M_BOOK, NOTIFICATIONS('/member')],

@@ -1,5 +1,4 @@
 import { Outlet, type RouteObject } from 'react-router';
-import { Placeholder } from './components/Placeholder';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
 import { AppShell } from './shell/AppShell';
@@ -7,6 +6,7 @@ import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
 import { FeedPage } from './pages/member/feed/FeedPage';
+import { SavedPage } from './pages/member/feed/SavedPage';
 import { PostDetailPage } from './pages/member/feed/PostDetailPage';
 import { BuddyHome } from './pages/member/buddy/BuddyHome';
 import { BlockedList } from './pages/member/buddy/BlockedList';
@@ -20,11 +20,6 @@ import { RequestsTab } from './pages/trainer/requests/RequestsTab';
 import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
 import { TrainerOverview } from './pages/trainer/Overview';
-
-const page = (path: string, titleKey: string): RouteObject => ({
-  path,
-  element: <Placeholder titleKey={titleKey} />,
-});
 
 export const routes: RouteObject[] = [
   { path: '/', element: <RootRedirect /> },
@@ -79,7 +74,7 @@ export const routes: RouteObject[] = [
       { path: 'buddy/privacy', element: <PrivacyNote /> },
       { path: 'buddy/blocked', element: <BlockedList /> },
       { path: 'book', element: <BookingsPage /> },
-      page('saved', 'nav.saved'),
+      { path: 'saved', element: <SavedPage /> },
       { path: 'profile', element: <Profile /> },
       { path: 'notifications', element: <NotificationsPage /> },
     ],

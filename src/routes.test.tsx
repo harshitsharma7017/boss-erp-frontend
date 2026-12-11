@@ -89,7 +89,7 @@ describe('navigation', () => {
     expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
   });
 
-  it('member sidebar leads only to the placeholder screens and notifications', async () => {
+  it('member sidebar: Community first, then Gym Buddy, booking, saved posts and notifications', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
@@ -97,6 +97,7 @@ describe('navigation', () => {
       'Community Feed',
       'Partner Matching',
       'Joint Booking',
+      'Saved posts',
       'Notifications',
     ]);
     expect(within(nav).getByRole('link', { name: 'Notifications' })).toHaveAttribute(
