@@ -18,6 +18,7 @@ test.afterAll(async ({ baseURL }) => resetBuddyPair(baseURL!));
 
 test('Kabir reports Aarav and the admin sees it in Moderation', async ({ page, browser }) => {
   await login(page, 'kabir@boss.local');
+  await page.goto('/member/buddy');
   const card = page.getByRole('article', { name: 'Your top match' });
   await expect(card.getByRole('heading', { name: 'Aarav' })).toBeVisible();
   await card.getByRole('button', { name: 'Report or block Aarav' }).click();

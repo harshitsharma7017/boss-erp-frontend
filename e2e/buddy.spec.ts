@@ -21,6 +21,7 @@ test('Aarav invites Kabir, Kabir is notified and accepts, both see "It\'s a matc
   browser,
 }) => {
   await login(page, 'aarav@boss.local');
+  await page.goto('/member/buddy'); // the member home is Community now
   await expect(page).toHaveURL(/\/member\/buddy$/);
   const card = page.getByRole('article', { name: 'Your top match' });
   await expect(card.getByRole('heading', { name: 'Kabir' })).toBeVisible();
@@ -34,6 +35,7 @@ test('Aarav invites Kabir, Kabir is notified and accepts, both see "It\'s a matc
   const kabirCtx = await browser.newContext();
   const kabir = await kabirCtx.newPage();
   await login(kabir, 'kabir@boss.local');
+  await kabir.goto('/member/buddy'); // the member home is Community now
   await expect(kabir).toHaveURL(/\/member\/buddy$/);
   await kabir.goto('/member/notifications');
   await expect(kabir.getByText('Aarav invited you to train together.')).toBeVisible();
@@ -104,6 +106,7 @@ test('Aarav blocks Kabir: both Discover screens are empty and the session is gon
   const kabirCtx = await browser.newContext();
   const kabir = await kabirCtx.newPage();
   await login(kabir, 'kabir@boss.local');
+  await kabir.goto('/member/buddy');
   await expect(kabir.getByRole('article', { name: 'Your top match' })).toBeHidden();
   await expect(
     kabir.getByText('No match right now. Check back later, or try a different usual time.'),
@@ -123,6 +126,7 @@ test('Aarav blocks Kabir: both Discover screens are empty and the session is gon
 
 test('Diya (verified, women-only) sees Meera as her top match', async ({ page }) => {
   await login(page, 'diya@boss.local');
+  await page.goto('/member/buddy'); // the member home is Community now
   await expect(page).toHaveURL(/\/member\/buddy$/);
   const card = page.getByRole('article', { name: 'Your top match' });
   await expect(card.getByRole('heading', { name: 'Meera' })).toBeVisible();

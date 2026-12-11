@@ -37,7 +37,7 @@ for (const role of ['trainer', 'member'] as const) {
   test(`${role} signs in and sees only their own navigation`, async ({ page }) => {
     await login(page, USERS[role].email);
     await expect(page).toHaveURL(USERS[role].home);
-    await expect(tabs(page).getByRole('link')).toHaveCount(role === 'trainer' ? 5 : 4);
+    await expect(tabs(page).getByRole('link')).toHaveCount(5);
     await expect(sidebar(page).getByRole('link', { name: 'Staff Directory' })).toHaveCount(0);
   });
 }
@@ -84,6 +84,6 @@ test('owner creates a member who must change the temporary password at first log
   await page.getByLabel('New password', { exact: true }).fill(next);
   await page.getByLabel('Confirm new password').fill(next);
   await page.getByRole('button', { name: 'Change password' }).click();
-  await expect(page).toHaveURL(/\/member\/buddy$/);
-  await expect(tabs(page).getByRole('link')).toHaveCount(4);
+  await expect(page).toHaveURL(/\/member\/feed$/);
+  await expect(tabs(page).getByRole('link')).toHaveCount(5);
 });
