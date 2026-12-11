@@ -1,32 +1,47 @@
 import { useTranslation } from 'react-i18next';
 import { UserPlus } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
-import { LinkButton, Card } from '../../../components/ui/ui';
+import { LinkButton } from '../../../components/ui/ui';
 import { BuddyIntro } from './BuddyIntro';
+import { BuddyTabs, type BuddyView } from './BuddyTabs';
 import { EligibilityNotice } from './EligibilityNotice';
 import { LoadError, Skeleton } from './QueryState';
-import { useBuddyMe } from './buddyQueries';
-import styles from './Buddy.module.css';
+import { TopMatchCard } from './TopMatchCard';
+import { useBuddyMe, useInvites } from './buddyQueries';
 
-/** M1/M3 entry: eligibility, intro, or the opted-in hub. */
-export function BuddyHome() {
+/** M1/M3 entry: eligibility, intro, or the opted-in hub with its three tabs. */
+export function BuddyHome({ view = 'discover' }: { view?: BuddyView }) {
   const { t } = useTranslation();
   const me = useBuddyMe();
   const data = me.data;
+  const optedIn = !!data?.eligibility.ok && !!data.profile;
+  const invites = useInvites(optedIn);
   return (
-    <Page icon={UserPlus} title={t('buddy.title')} subtitle={t('buddy.subtitle')}>
+    <Page
+      icon={UserPlus}
+      title={t('buddy.title')}
+      subtitle={t('buddy.subtitle')}
+      actions={
+        optedIn && (
+          <LinkButton to="/member/buddy/profile" size="sm">
+            {t('buddy.form.titleEdit')}
+          </LinkButton>
+        )
+      }
+    >
       {me.isPending && <Skeleton />}
       {me.isError && <LoadError onRetry={() => void me.refetch()} />}
       {data && !data.eligibility.ok && data.eligibility.reason && (
         <EligibilityNotice reason={data.eligibility.reason} />
       )}
       {data?.eligibility.ok && !data.profile && <BuddyIntro />}
-      {data?.eligibility.ok && data.profile && (
-        <Card pad>
-          <div className={styles.actions}>
-            <LinkButton to="/member/buddy/profile">{t('buddy.form.titleEdit')}</LinkButton>
+      {optedIn && (
+        <>
+          <BuddyTabs view={view} invites={invites.data?.received.length ?? 0} />
+          <div role="tabpanel" id="buddy-panel" aria-labelledby={`buddy-tab-${view}`}>
+            {view === 'discover' && <TopMatchCard />}
           </div>
-        </Card>
+        </>
       )}
     </Page>
   );
