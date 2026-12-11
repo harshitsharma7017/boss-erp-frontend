@@ -101,8 +101,8 @@ const SEED_PAIR_PROFILE = {
 
 /**
  * Puts Aarav and Kabir back to the seeded state through the member API: opting out cancels every
- * invite and ends every match between them (and clears skips); opting in recreates the profile.
- * There is no block endpoint before Sprint 4, so this is the reset hook.
+ * invite and ends every match between them (and clears skips) and cancels their sessions; blocks
+ * are removed through the block list; opting in recreates the profile. This is the reset hook.
  */
 export async function resetBuddyPair(baseURL: string) {
   for (const [email, bio] of [
@@ -111,6 +111,13 @@ export async function resetBuddyPair(baseURL: string) {
   ] as const) {
     const api = await apiLogin(baseURL, email);
     try {
+      const { blocks } = await api.get<{ blocks: { user: { id: string } }[] }>('/blocks');
+      for (const b of blocks) {
+        await api.ctx.fetch(`/api/blocks/${b.user.id}`, {
+          method: 'DELETE',
+          headers: { 'X-CSRF-Token': await csrfOf(api) },
+        });
+      }
       await api.ctx.fetch('/api/buddy/profile', {
         method: 'DELETE',
         headers: { 'X-CSRF-Token': await csrfOf(api) },

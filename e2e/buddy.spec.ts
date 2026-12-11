@@ -10,6 +10,7 @@ async function login(page: Page, email: string) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith('/login'));
 }
 
 test.beforeAll(async ({ baseURL }) => resetBuddyPair(baseURL!));
@@ -52,6 +53,72 @@ test('Aarav invites Kabir, Kabir is notified and accepts, both see "It\'s a matc
   await page.goto('/member/buddy/matches');
   await expect(page.getByRole('heading', { name: 'Kabir' })).toBeVisible();
   await kabirCtx.close();
+});
+
+test('Aarav books a session with one tap; both see it and the reminder text', async ({
+  page,
+  browser,
+}) => {
+  await login(page, 'aarav@boss.local');
+  await page.goto('/member/buddy/matches');
+  await page.getByRole('link', { name: 'View match' }).first().click();
+  await expect(page.getByText(/Suggested: /)).toBeVisible();
+  await page.getByRole('button', { name: 'Book together' }).click();
+  await expect(page.getByText('Session booked.')).toBeVisible();
+
+  await page.goto('/member/book');
+  const mine = page.getByRole('article', { name: 'With Kabir' });
+  await expect(mine.getByText('2 h before: Reminder due')).toBeVisible();
+  await expect(mine.getByText('15 min before: Reminder due')).toBeVisible();
+
+  const kabirCtx = await browser.newContext();
+  const kabir = await kabirCtx.newPage();
+  await login(kabir, 'kabir@boss.local');
+  await kabir.goto('/member/notifications');
+  await expect(kabir.getByText(/Aarav booked .* for you both\./)).toBeVisible();
+  await kabir.goto('/member/book');
+  const theirs = kabir.getByRole('article', { name: 'With Aarav' });
+  await expect(theirs).toBeVisible();
+  await expect(theirs.getByText('2 h before: Reminder due')).toBeVisible();
+  await kabirCtx.close();
+});
+
+test('Aarav blocks Kabir: both Discover screens are empty and the session is gone', async ({
+  page,
+  browser,
+}) => {
+  await login(page, 'aarav@boss.local');
+  await page.goto('/member/buddy/matches');
+  await page.getByRole('link', { name: 'View match' }).first().click();
+  await page.getByRole('button', { name: 'Report or block Kabir' }).click();
+  const dialog = page.getByRole('dialog', { name: 'Report or block Kabir' });
+  await dialog.getByRole('button', { name: 'Block only' }).click();
+  await dialog.getByRole('button', { name: 'Block', exact: true }).click();
+  await expect(page).toHaveURL(/\/member\/buddy$/);
+  await expect(page.getByText('Kabir blocked.')).toBeVisible();
+  await expect(page.getByRole('article', { name: 'Your top match' })).toBeHidden();
+  await expect(
+    page.getByText('No match right now. Check back later, or try a different usual time.'),
+  ).toBeVisible();
+
+  const kabirCtx = await browser.newContext();
+  const kabir = await kabirCtx.newPage();
+  await login(kabir, 'kabir@boss.local');
+  await expect(kabir.getByRole('article', { name: 'Your top match' })).toBeHidden();
+  await expect(
+    kabir.getByText('No match right now. Check back later, or try a different usual time.'),
+  ).toBeVisible();
+  await kabir.goto('/member/book');
+  await expect(kabir.getByText('No sessions booked yet.')).toBeVisible();
+  // Kabir was not told about the block, and his notifications about Aarav are gone.
+  await kabir.goto('/member/notifications');
+  await expect(kabir.getByText('No notifications yet.')).toBeVisible();
+  await kabirCtx.close();
+
+  await page.goto('/member/buddy/blocked');
+  await expect(page.getByRole('heading', { name: 'Kabir' })).toBeVisible();
+  await page.getByRole('button', { name: 'Unblock Kabir' }).click();
+  await expect(page.getByText('Kabir unblocked.')).toBeVisible();
 });
 
 test('Diya (verified, women-only) sees Meera as her top match', async ({ page }) => {
