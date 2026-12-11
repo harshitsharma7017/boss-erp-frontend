@@ -176,6 +176,16 @@ describe('CommentsSheet', () => {
     vi.restoreAllMocks();
   });
 
+  it("offers Report comment and Block on another member's comment", async () => {
+    mockFetch(base());
+    open();
+    await userEvent.click(await screen.findByRole('button', { name: 'Comment options' }));
+    expect(screen.getByRole('button', { name: 'Report comment' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Block Kabir' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Report comment' }));
+    expect(await screen.findByRole('dialog', { name: 'Report comment' })).toBeInTheDocument();
+  });
+
   it('offers Delete on my comment and nothing on a staff comment', async () => {
     mockFetch(
       base([

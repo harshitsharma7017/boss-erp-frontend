@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { EllipsisVertical } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Comment } from '@contract';
+import { ReportBlockSheet } from '../../../../components/ReportBlockSheet';
 import { Sheet } from '../../../../components/Sheet';
 import { Button, IconButton } from '../../../../components/ui/ui';
 import { feedErrorMessage } from '../feedLabels';
-import { useBlockAuthor } from '../feedQueries';
+import { useAfterReport, useBlockAuthor } from '../feedQueries';
 import { useDeleteComment } from './commentQueries';
 import styles from '../Feed.module.css';
 
@@ -15,11 +16,13 @@ type Step = 'closed' | 'menu' | 'delete' | 'block';
 export function CommentMenu({ comment }: { comment: Comment }) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>('closed');
+  const [reporting, setReporting] = useState(false);
+  const afterReport = useAfterReport();
   const del = useDeleteComment(comment.postId);
   const block = useBlockAuthor();
   const name = comment.author.firstName;
   const canBlock = !comment.mine && comment.author.role === 'member';
-  if (!comment.canDelete && !canBlock) return null;
+  if (!comment.canDelete && !canBlock) return null; // staff comments have no menu
   const close = () => setStep('closed');
   const error = del.error ?? block.error;
   return (
@@ -46,6 +49,16 @@ export function CommentMenu({ comment }: { comment: Comment }) {
               {comment.canDelete && (
                 <Button variant="danger" onClick={() => setStep('delete')}>
                   {t('comments.menu.delete')}
+                </Button>
+              )}
+              {canBlock && (
+                <Button
+                  onClick={() => {
+                    close();
+                    setReporting(true);
+                  }}
+                >
+                  {t('comments.menu.report')}
                 </Button>
               )}
               {canBlock && (
@@ -89,6 +102,15 @@ export function CommentMenu({ comment }: { comment: Comment }) {
           )}
         </div>
       </Sheet>
+      {canBlock && (
+        <ReportBlockSheet
+          open={reporting}
+          onClose={() => setReporting(false)}
+          target={{ type: 'comment', id: comment.id, author: comment.author }}
+          context="feed"
+          onDone={() => afterReport('comment', comment.id)}
+        />
+      )}
     </>
   );
 }

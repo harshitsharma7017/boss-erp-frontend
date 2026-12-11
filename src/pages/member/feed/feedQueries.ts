@@ -15,7 +15,7 @@ import type {
   SavedPage,
   StoriesResponse,
 } from '@contract';
-import { api } from '../../../lib/api';
+import { api, ApiError } from '../../../lib/api';
 
 export const FEED_ME_KEY = ['feed', 'me'] as const;
 export const feedKey = (channel?: string, tag?: string) =>
@@ -98,6 +98,33 @@ export function patchPost(qc: QueryClient, id: string, fn: PostFn): Snapshot {
   return snapshot;
 }
 
+/** The post is gone (reported, hidden, deleted): drop it from every list and cache. */
+export function removePostEverywhere(qc: QueryClient, id: string) {
+  const drop = <T extends { posts: Post[] }>(data: InfiniteData<T> | undefined) =>
+    data && {
+      ...data,
+      pages: data.pages.map((pg) => ({ ...pg, posts: pg.posts.filter((p) => p.id !== id) })),
+    };
+  qc.setQueriesData<InfiniteData<FeedPage>>({ queryKey: ['feed', 'list'] }, drop);
+  qc.setQueriesData<InfiniteData<SavedPage>>({ queryKey: SAVED_KEY }, drop);
+  qc.removeQueries({ queryKey: postKey(id) });
+  qc.removeQueries({ queryKey: ['comments', id] });
+}
+
+const isPostGone = (e: unknown) =>
+  e instanceof ApiError && e.status === 404 && e.code === 'post_not_found';
+
+/** After a report sheet closes: refresh whatever the reported thing lived in. */
+export function useAfterReport() {
+  const qc = useQueryClient();
+  return (type: 'member' | 'post' | 'story' | 'comment', id: string) => {
+    if (type === 'post') removePostEverywhere(qc, id);
+    else if (type === 'story') void qc.invalidateQueries({ queryKey: STORIES_KEY });
+    else if (type === 'comment')
+      for (const k of ['comments', 'replies', 'post']) void qc.invalidateQueries({ queryKey: [k] });
+  };
+}
+
 const rollback = (qc: QueryClient, snapshot: Snapshot) => {
   for (const [key, data] of snapshot) qc.setQueryData(key, data);
 };
@@ -119,7 +146,10 @@ export function useLike() {
           : { ...p, likedByMe: liked, likeCount: Math.max(0, p.likeCount + (liked ? 1 : -1)) },
       );
     },
-    onError: (_e, _v, snapshot) => snapshot && rollback(qc, snapshot),
+    onError: (e, { id }, snapshot) => {
+      if (snapshot) rollback(qc, snapshot);
+      if (isPostGone(e)) removePostEverywhere(qc, id);
+    },
     onSuccess: (res, { id }) =>
       patchPost(qc, id, (p) => ({ ...p, likedByMe: res.liked, likeCount: res.likeCount })),
   });
@@ -131,7 +161,10 @@ export function useSave() {
     mutationFn: ({ id, saved }: { id: string; saved: boolean }) =>
       api<SaveState>(`/posts/${id}/save`, { method: saved ? 'POST' : 'DELETE' }),
     onMutate: ({ id, saved }) => patchPost(qc, id, (p) => ({ ...p, savedByMe: saved })),
-    onError: (_e, _v, snapshot) => snapshot && rollback(qc, snapshot),
+    onError: (e, { id }, snapshot) => {
+      if (snapshot) rollback(qc, snapshot);
+      if (isPostGone(e)) removePostEverywhere(qc, id);
+    },
     // A change in what is saved changes the Saved list itself.
     onSettled: () => qc.invalidateQueries({ queryKey: SAVED_KEY }),
   });

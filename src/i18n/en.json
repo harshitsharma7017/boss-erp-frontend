@@ -9,7 +9,8 @@
     "signOut": "Sign out",
     "forbidden": "You do not have access to this page.",
     "yes": "Yes",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "close": "Close"
   },
   "login": {
     "title": "Sign in",
@@ -822,7 +823,10 @@
       "rate_limited": "You have sent too many reports. Try again later.",
       "report_self": "You cannot report yourself.",
       "user_not_found": "This member is no longer available.",
-      "blockGeneric": "Could not block. Try again."
+      "blockGeneric": "Could not block. Try again.",
+      "post_not_found": "This post is no longer available.",
+      "story_not_found": "This story is no longer available.",
+      "comment_not_found": "This comment is no longer available."
     },
     "titlePost": "Report post",
     "titleStory": "Report story",

@@ -2,10 +2,11 @@ import { useState } from 'react';
 import { EllipsisVertical } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import type { Post } from '@contract';
+import { ReportBlockSheet } from '../../../components/ReportBlockSheet';
 import { Sheet } from '../../../components/Sheet';
 import { Button, IconButton } from '../../../components/ui/ui';
 import { feedErrorMessage } from './feedLabels';
-import { useBlockAuthor, useDeletePost } from './feedQueries';
+import { useAfterReport, useBlockAuthor, useDeletePost } from './feedQueries';
 import styles from './Feed.module.css';
 
 type Step = 'closed' | 'menu' | 'delete' | 'block';
@@ -14,6 +15,8 @@ type Step = 'closed' | 'menu' | 'delete' | 'block';
 export function PostMenu({ post, onDeleted }: { post: Post; onDeleted?: () => void }) {
   const { t } = useTranslation();
   const [step, setStep] = useState<Step>('closed');
+  const [reporting, setReporting] = useState(false);
+  const afterReport = useAfterReport();
   const del = useDeletePost();
   const block = useBlockAuthor();
   const name = post.author.firstName;
@@ -41,6 +44,16 @@ export function PostMenu({ post, onDeleted }: { post: Post; onDeleted?: () => vo
         <div className={styles.sheetBody}>
           {step === 'menu' && (
             <>
+              {!post.mine && (
+                <Button
+                  onClick={() => {
+                    close();
+                    setReporting(true);
+                  }}
+                >
+                  {t('feed.menu.report')}
+                </Button>
+              )}
               <Button
                 variant={post.mine ? 'danger' : 'secondary'}
                 onClick={() => setStep(post.mine ? 'delete' : 'block')}
@@ -90,6 +103,18 @@ export function PostMenu({ post, onDeleted }: { post: Post; onDeleted?: () => vo
           )}
         </div>
       </Sheet>
+      {!post.mine && (
+        <ReportBlockSheet
+          open={reporting}
+          onClose={() => setReporting(false)}
+          target={{ type: 'post', id: post.id, author: post.author }}
+          context="feed"
+          onDone={() => {
+            afterReport('post', post.id);
+            onDeleted?.();
+          }}
+        />
+      )}
     </>
   );
 }

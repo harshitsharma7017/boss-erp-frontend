@@ -115,4 +115,30 @@ describe('StoryViewer', () => {
     await user.click(screen.getByRole('button', { name: 'Close story' }));
     expect(onClose).toHaveBeenCalled();
   });
+
+  it("offers Report story and Block on a member's story and pauses while the menu is open", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    setup();
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime });
+    await user.click(screen.getByRole('button', { name: 'Story options' }));
+    expect(screen.getByRole('button', { name: 'Report story' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Block Asha' })).toBeInTheDocument();
+    act(() => {
+      vi.advanceTimersByTime(STORY_MS * 3);
+    });
+    expect(screen.getByText('one')).toBeInTheDocument(); // timer paused
+    await user.click(screen.getByRole('button', { name: 'Report story' }));
+    expect(await screen.findByRole('dialog', { name: 'Report story' })).toBeInTheDocument();
+  });
+
+  it('has no menu on a challenge story or a staff story', () => {
+    const challenge: StoryGroup[] = [{ ...groups[0]!, isChallenge: true }];
+    const qc = new QueryClient();
+    render(
+      <QueryClientProvider client={qc}>
+        <StoryViewer groups={challenge} authorId="a" onClose={vi.fn()} />
+      </QueryClientProvider>,
+    );
+    expect(screen.queryByRole('button', { name: 'Story options' })).toBeNull();
+  });
 });

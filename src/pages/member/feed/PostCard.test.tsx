@@ -223,4 +223,38 @@ describe('PostMenu', () => {
       );
     });
   });
+
+  it("a member's post: Report post opens the report sheet with feed context", async () => {
+    const user = userEvent.setup();
+    HTMLDialogElement.prototype.showModal = function (this: HTMLDialogElement) {
+      this.setAttribute('open', '');
+    };
+    HTMLDialogElement.prototype.close = function (this: HTMLDialogElement) {
+      this.removeAttribute('open');
+    };
+    const fetchMock = mockFetch({
+      ...handlers(),
+      'POST /api/reports': () => ({ status: 201, body: { reportId: 'r', blocked: false } }),
+    });
+    renderWithProviders(<Host />);
+    await user.click(await screen.findByRole('button', { name: 'More options' }));
+    await user.click(screen.getByRole('button', { name: 'Report post' }));
+    await user.click(await screen.findByRole('radio', { name: 'Spam' }));
+    await user.click(screen.getByRole('button', { name: 'Send report' }));
+    await screen.findByText("Thanks. We'll review it. You won't see it again.");
+    const call = fetchMock.mock.calls.find(([u]) => String(u) === '/api/reports');
+    expect(JSON.parse(String(call![1]!.body))).toMatchObject({
+      targetType: 'post',
+      targetId: 'p1',
+      context: 'feed',
+    });
+  });
+
+  it('my own post has no Report item', async () => {
+    state = makePost({ mine: true, author: { id: 'me', firstName: 'Aarav', role: 'member' } });
+    mockFetch(handlers());
+    renderWithProviders(<Host />);
+    await userEvent.click(await screen.findByRole('button', { name: 'More options' }));
+    expect(screen.queryByRole('button', { name: 'Report post' })).toBeNull();
+  });
 });

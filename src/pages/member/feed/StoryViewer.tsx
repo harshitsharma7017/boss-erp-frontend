@@ -12,6 +12,7 @@ import type { StoryGroup } from '@contract';
 import { Avatar, IconButton } from '../../../components/ui/ui';
 import { formatRelative } from '../../../lib/dates';
 import { useMediaQuery } from '../../../lib/useMediaQuery';
+import { StoryMenu } from './StoryMenu';
 import { useDeleteStory } from './feedQueries';
 import styles from './Stories.module.css';
 
@@ -43,9 +44,10 @@ export default function StoryViewer({
   const [pos, setPos] = useState({ g: startGroup, s: 0 });
   const [userPaused, setUserPaused] = useState(false);
   const [holding, setHolding] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const group = groups[pos.g];
   const story = group?.stories[pos.s];
-  const paused = userPaused || holding || reduced;
+  const paused = userPaused || holding || reduced || menuOpen;
 
   useEffect(() => {
     const d = dialog.current;
@@ -170,6 +172,14 @@ export default function StoryViewer({
             icon={Trash2}
             label={t('feed.stories.delete')}
             onClick={() => del.mutate(story.id, { onSuccess: next })}
+          />
+        )}
+        {!story.mine && !group.isChallenge && group.author.role === 'member' && (
+          <StoryMenu
+            storyId={story.id}
+            author={group.author}
+            onOpenChange={setMenuOpen}
+            onGone={onClose}
           />
         )}
         <IconButton
