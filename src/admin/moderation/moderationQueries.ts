@@ -12,7 +12,7 @@ export const useReports = (status: ReportTab) =>
     initialPageParam: undefined as string | undefined,
     queryFn: ({ pageParam }) =>
       api<{ reports: AdminReport[]; nextCursor: string | null }>(
-        `/admin/reports?status=${status}&targetType=member${pageParam ? `&cursor=${pageParam}` : ''}`,
+        `/admin/reports?status=${status}&type=member${pageParam ? `&cursor=${pageParam}` : ''}`,
       ),
     getNextPageParam: (last) => last.nextCursor ?? undefined,
     retry: false,

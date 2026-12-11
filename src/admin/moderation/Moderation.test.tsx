@@ -29,7 +29,7 @@ const base = (role: 'owner' | 'admin', extra: Record<string, H> = {}) => ({
   ...asRole(role),
   'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
   'GET /api/admin/reports/open-count': () => ({ body: { count: 1 } }),
-  'GET /api/admin/reports?status=open&targetType=member': () => ({
+  'GET /api/admin/reports?status=open&type=member': () => ({
     body: { reports: [report()], nextCursor: null },
   }),
   ...extra,
@@ -139,7 +139,7 @@ describe('Moderation (B-09)', () => {
   it('actioned tab lists reviewed reports; empty and error states', async () => {
     mockFetch(
       base('admin', {
-        'GET /api/admin/reports?status=actioned&targetType=member': () => ({
+        'GET /api/admin/reports?status=actioned&type=member': () => ({
           body: {
             reports: [
               report({
@@ -152,7 +152,7 @@ describe('Moderation (B-09)', () => {
             nextCursor: null,
           },
         }),
-        'GET /api/admin/reports?status=dismissed&targetType=member': () => ({
+        'GET /api/admin/reports?status=dismissed&type=member': () => ({
           status: 500,
           body: {},
         }),
@@ -171,7 +171,7 @@ describe('Moderation (B-09)', () => {
   it('empty open queue', async () => {
     mockFetch(
       base('admin', {
-        'GET /api/admin/reports?status=open&targetType=member': () => ({
+        'GET /api/admin/reports?status=open&type=member': () => ({
           body: { reports: [], nextCursor: null },
         }),
       }),

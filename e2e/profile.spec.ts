@@ -10,6 +10,8 @@ test('a member opens Profile and changes the password using the temporary one', 
   const owner = await apiLogin(baseURL!, 'owner@boss.local');
   const phone = `+919${String(Date.now()).slice(-9)}`;
   const email = `e2e-profile-${Date.now()}@boss.local`;
+  // Starts with 8 so it can never equal the +919... number above; unique per run (phones are unique).
+  const newLocal = '8' + String(Date.now()).slice(-9);
   const created = await owner.send<{ user: { id: string }; temporaryPassword: string }>(
     'POST',
     '/users',
@@ -34,9 +36,9 @@ test('a member opens Profile and changes the password using the temporary one', 
     await expect(page.getByText(email)).toBeVisible();
     await expect(page.getByText(phone.replace(/^\+91(\d{5})(\d{5})$/, '+91 $1 $2'))).toBeVisible();
     await page.getByRole('button', { name: 'Change number' }).click();
-    await page.getByLabel('Mobile number (10 digits)').fill('9123456780');
+    await page.getByLabel('Mobile number (10 digits)').fill(newLocal);
     await page.getByRole('button', { name: 'Save number' }).click();
-    await expect(page.getByText('+91 91234 56780')).toBeVisible();
+    await expect(page.getByText(`+91 ${newLocal.slice(0, 5)} ${newLocal.slice(5)}`)).toBeVisible();
 
     await page.getByLabel('Current password', { exact: true }).fill('wrong-password-here');
     await page.getByLabel('New password', { exact: true }).fill(next);

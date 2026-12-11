@@ -27,4 +27,4 @@ Rules:
 - `npm run dev` Vite on :5173, proxies `/api` and `/media` to http://localhost:4000
 - `npm run sync-contract` copy the contract from the backend repo (or `$CONTRACT_SRC`)
 - `npm run lint`, `format:check`, `typecheck`, `test`, `build` are the CI gates
-- `npm run test:e2e` Playwright smoke and roster specs; needs the backend seeded today and running on :4000 (logins like owner@boss.local, password `SEED_PASSWORD`). Set `E2E_PORT` to use a port other than 5173. For a separate stack set `API_PROXY_TARGET` (e.g. `http://localhost:4010`) and seed a different database (`boss_e2e`) with its own `MEDIA_DIR`; `profile.spec.ts` is not re-runnable on one seed.
+- `npm run test:e2e` Playwright smoke and roster specs; needs the backend seeded today and running on :4000 (logins like owner@boss.local, password `SEED_PASSWORD`). Set `E2E_PORT` to use a port other than 5173. For a separate stack set `API_PROXY_TARGET` (e.g. `http://localhost:4010`) and seed a different database (`boss_e2e`) with its own `MEDIA_DIR`.

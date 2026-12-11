@@ -68,7 +68,8 @@
     "withInvites": "{{label}}, {{count}} निमंत्रण",
     "withReports": "{{label}}, {{count}} खुली",
     "moderationShort": "रिपोर्ट",
-    "savedPosts": "सेव की गई पोस्ट"
+    "savedPosts": "सेव की गई पोस्ट",
+    "community": "कम्युनिटी"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -464,7 +465,13 @@
     "booking_created": "{{name}} ने आप दोनों के लिए {{when}} बुक किया।",
     "booking_cancelled": "{{name}} ने {{when}} का सत्र रद्द कर दिया।",
     "booking_reminder_2h": "{{name}} के साथ आपका सत्र 2 घंटे में है ({{when}})।",
-    "booking_reminder_15m": "{{name}} के साथ आपका सत्र 15 मिनट में शुरू होता है ({{when}})।"
+    "booking_reminder_15m": "{{name}} के साथ आपका सत्र 15 मिनट में शुरू होता है ({{when}})।",
+    "comment_on_post_comment": "{{name}} ने आपकी पोस्ट पर टिप्पणी की।",
+    "comment_on_post_reply": "{{name}} ने आपकी टिप्पणी का जवाब दिया।",
+    "content_moderated_post": "सामुदायिक नियम तोड़ने के कारण आपकी पोस्ट हटा दी गई।",
+    "content_moderated_story": "सामुदायिक नियम तोड़ने के कारण आपकी स्टोरी हटा दी गई।",
+    "content_moderated_comment": "सामुदायिक नियम तोड़ने के कारण आपकी टिप्पणी हटा दी गई।",
+    "groupCommunity": "कम्युनिटी"
   },
   "push": {
     "title": "इस फ़ोन पर सूचनाएं",
@@ -477,7 +484,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation and Community needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments and Community needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -816,7 +823,11 @@
       "report_self": "आप खुद को रिपोर्ट नहीं कर सकते।",
       "user_not_found": "यह सदस्य अब उपलब्ध नहीं है।",
       "blockGeneric": "ब्लॉक नहीं हो सका। फिर कोशिश करें।"
-    }
+    },
+    "titlePost": "पोस्ट रिपोर्ट करें",
+    "titleStory": "स्टोरी रिपोर्ट करें",
+    "titleComment": "टिप्पणी रिपोर्ट करें",
+    "leadContent": "बताइए क्या गलत है। आपकी रिपोर्ट सिर्फ जिम टीम देखती है, और {{name}} को नहीं बताया जाता।"
   },
   "moderation": {
     "title": "मॉडरेशन",
@@ -841,7 +852,8 @@
       "top_match": "टॉप मैच से",
       "invite": "निमंत्रण से",
       "match": "मैच से",
-      "booking": "सत्र से"
+      "booking": "सत्र से",
+      "feed": "कम्युनिटी से"
     },
     "openCount_one": "इस सदस्य पर {{count}} खुली रिपोर्ट",
     "openCount_other": "इस सदस्य पर {{count}} खुली रिपोर्ट",
@@ -870,14 +882,49 @@
     "reviewed": "{{name}} ने जाँची",
     "outcome": {
       "none": "दर्ज, कोई प्रतिबंध नहीं",
-      "buddy_restricted": "जिम बडी से हटाया गया"
+      "buddy_restricted": "जिम बडी से हटाया गया",
+      "content_hidden": "कंटेंट छिपाया गया",
+      "content_deleted": "कंटेंट हटाया गया",
+      "feed_restricted": "कम्युनिटी पहुँच रोकी गई"
     },
     "badge": "{{label}}, {{count}} खुली",
     "errors": {
       "generic": "रिपोर्ट अपडेट नहीं हो सकी।",
       "report_not_open": "इस रिपोर्ट की जाँच किसी ने पहले ही कर ली है।",
       "suspend": "खाता निलंबित नहीं हो सका।"
-    }
+    },
+    "filter": {
+      "label": "रिपोर्ट का प्रकार",
+      "all": "सभी",
+      "member": "सदस्य",
+      "content": "कंटेंट"
+    },
+    "content": {
+      "post": "पोस्ट",
+      "story": "स्टोरी",
+      "comment": "पोस्ट पर टिप्पणी",
+      "openPost": "पोस्ट खोलें",
+      "by": "{{name}} द्वारा",
+      "staff": "स्टाफ",
+      "noText": "कोई टेक्स्ट नहीं",
+      "status": {
+        "published": "लाइव",
+        "hidden": "छिपी हुई",
+        "deleted": "हटाई गई",
+        "removed": "लेखक ने हटाई",
+        "expired": "समाप्त स्टोरी",
+        "gone": "उपलब्ध नहीं"
+      }
+    },
+    "contentAction": {
+      "legend": "कंटेंट",
+      "keep": "रहने दें",
+      "hide": "छिपाएँ (वापस हो सकता है)",
+      "delete": "हटाएँ (स्थायी)",
+      "deleteConfirm": "हटाना स्थायी है और वापस नहीं हो सकता।"
+    },
+    "restrictFeed": "{{name}} की कम्युनिटी पहुँच रोकें",
+    "restrictFeedHint": "आप फिर से चालू करने तक वे पढ़ या पोस्ट नहीं कर सकेंगे।"
   },
   "feed": {
     "title": "कम्युनिटी",
@@ -915,7 +962,8 @@
     "menu": {
       "open": "और विकल्प",
       "block": "{{name}} को ब्लॉक करें",
-      "delete": "पोस्ट हटाएं"
+      "delete": "पोस्ट हटाएं",
+      "report": "पोस्ट रिपोर्ट करें"
     },
     "confirmDelete": {
       "title": "यह पोस्ट हटाएं?",
@@ -1030,7 +1078,21 @@
       "ago": "{{time}}",
       "you": "आप",
       "adding": "अपनी स्टोरी में तस्वीर जोड़ें",
-      "shareBtn": "स्टोरी में डालें"
+      "shareBtn": "स्टोरी में डालें",
+      "seen": "देखी गई",
+      "seenLabel": "{{name}}, देखी गई",
+      "unseenLabel": "{{name}}, नई",
+      "report": "स्टोरी रिपोर्ट करें",
+      "menu": "स्टोरी विकल्प"
+    },
+    "commentsAria": "टिप्पणियाँ, {{count}}",
+    "comments": "टिप्पणियाँ",
+    "gone": "यह पोस्ट अब उपलब्ध नहीं है।",
+    "report": {
+      "post": "पोस्ट रिपोर्ट करें",
+      "story": "स्टोरी रिपोर्ट करें",
+      "comment": "टिप्पणी रिपोर्ट करें",
+      "done": "धन्यवाद। हम इसकी समीक्षा करेंगे। आप इसे दोबारा नहीं देखेंगे।"
     }
   },
   "saved": {
@@ -1038,5 +1100,133 @@
     "subtitle": "आपकी रखी हुई पोस्ट",
     "empty": "पोस्ट पर बुकमार्क दबाएं, वह यहां रहेगी।",
     "open": "{{name}} की सेव की गई पोस्ट खोलें"
+  },
+  "comments": {
+    "title": "टिप्पणियाँ",
+    "count_one": "{{count}} टिप्पणी",
+    "count_other": "{{count}} टिप्पणियाँ",
+    "list": "टिप्पणियाँ",
+    "itemBy": "{{name}} की टिप्पणी",
+    "staff": "स्टाफ",
+    "reply": "जवाब दें",
+    "replyTo": "{{name}} को जवाब दें",
+    "replyingTo": "{{name}} को जवाब दे रहे हैं",
+    "cancelReply": "जवाब रद्द करें",
+    "viewReplies_one": "{{count}} जवाब देखें",
+    "viewReplies_other": "{{count}} जवाब देखें",
+    "hideReplies": "जवाब छिपाएँ",
+    "repliesTo": "{{name}} को जवाब",
+    "placeholder": "टिप्पणी जोड़ें",
+    "composerLabel": "टिप्पणी लिखें",
+    "counter": "{{max}} में से {{count}}",
+    "send": "भेजें",
+    "sending": "भेजा जा रहा है…",
+    "notSent": "नहीं भेजा गया",
+    "retry": "फिर कोशिश करें",
+    "empty": "अभी कोई टिप्पणी नहीं। बातचीत शुरू करें।",
+    "loadError": "टिप्पणियाँ लोड नहीं हो सकीं।",
+    "loadMore": "और टिप्पणियाँ लोड करें",
+    "gone": "यह पोस्ट अब उपलब्ध नहीं है।",
+    "offline": "आप ऑफ़लाइन हैं। टिप्पणी के लिए कनेक्शन चाहिए।",
+    "deleted": "टिप्पणी हटाई गई",
+    "posted": "टिप्पणी पोस्ट हो गई",
+    "close": "टिप्पणियाँ बंद करें",
+    "menu": {
+      "open": "टिप्पणी विकल्प",
+      "delete": "टिप्पणी हटाएँ",
+      "report": "टिप्पणी रिपोर्ट करें",
+      "block": "{{name}} को ब्लॉक करें"
+    },
+    "confirmDelete": {
+      "title": "यह टिप्पणी हटाएँ?",
+      "body": "यह जवाबों के साथ सभी के लिए गायब हो जाएगी।",
+      "confirm": "हटाएँ"
+    },
+    "errors": {
+      "comment_empty": "पहले कुछ लिखें।",
+      "comment_too_long": "टिप्पणी बहुत लंबी है।",
+      "comment_contact_info": "टिप्पणी में फ़ोन नंबर, ईमेल या लिंक नहीं हो सकते।",
+      "invalid_parent": "आप इस टिप्पणी का जवाब नहीं दे सकते।",
+      "rate_limited": "बहुत ज़्यादा टिप्पणियाँ। एक मिनट बाद कोशिश करें।",
+      "comment_not_found": "यह टिप्पणी अब उपलब्ध नहीं है।",
+      "generic": "भेज नहीं सके। फिर कोशिश करें।"
+    }
+  },
+  "community": {
+    "title": "कम्युनिटी",
+    "subtitle": "सदस्यों की पोस्ट, स्टोरी और टिप्पणियाँ",
+    "newPost": "नई पोस्ट",
+    "newChallenge": "नई चैलेंज स्टोरी",
+    "challengeHint": "24 घंटे के लिए सबसे पहले पिन रहेगी। मौजूदा चैलेंज की जगह लेगी।",
+    "tabsLabel": "पोस्ट की स्थिति",
+    "tabs": {
+      "all": "सभी",
+      "published": "लाइव",
+      "hidden": "छिपी हुई",
+      "deleted": "हटाई गई",
+      "removed": "लेखक ने हटाई"
+    },
+    "status": {
+      "published": "लाइव",
+      "hidden": "छिपी हुई",
+      "deleted": "हटाई गई",
+      "removed": "लेखक ने हटाई"
+    },
+    "stories": "सक्रिय स्टोरी",
+    "challenge": "चैलेंज",
+    "noStories": "कोई सक्रिय स्टोरी नहीं।",
+    "hide": "छिपाएँ",
+    "unhide": "दिखाएँ",
+    "delete": "हटाएँ",
+    "open": "खोलें",
+    "confirmDelete": {
+      "title": "स्थायी रूप से हटाएँ?",
+      "body": "यह वापस नहीं हो सकता। फ़ोटो सिर्फ जिम टीम के सबूत के रूप में रखी जाती है।",
+      "confirm": "हटाएँ"
+    },
+    "pause": "कम्युनिटी पहुँच रोकें",
+    "resume": "कम्युनिटी फिर चालू करें",
+    "paused": "कम्युनिटी {{date}} से रुकी है",
+    "confirmPause": {
+      "title": "{{name}} की कम्युनिटी पहुँच रोकें?",
+      "body": "वे पढ़ या पोस्ट नहीं कर सकेंगे, और उनकी पोस्ट, स्टोरी और टिप्पणियाँ दूसरों से छिप जाएँगी।",
+      "confirm": "रोकें"
+    },
+    "empty": "अभी कोई पोस्ट नहीं",
+    "loadError": "कम्युनिटी लोड नहीं हो सकी।",
+    "loadMore": "और लोड करें",
+    "likes": "{{count}} लाइक",
+    "commentsCount": "{{count}} टिप्पणियाँ",
+    "openReports": "{{count}} खुली रिपोर्ट",
+    "by": "{{name}} द्वारा",
+    "thumb": "फ़ोटो का थंबनेल",
+    "postBanner": {
+      "hidden": "यह पोस्ट सदस्यों से छिपी है।",
+      "deleted": "यह पोस्ट हटाई गई।",
+      "removed": "लेखक ने यह पोस्ट हटा दी।"
+    },
+    "comments": "टिप्पणियाँ",
+    "noComments": "कोई टिप्पणी नहीं।",
+    "backToList": "कम्युनिटी पर वापस",
+    "notFound": "यह पोस्ट नहीं मिली।",
+    "errors": {
+      "generic": "यह नहीं हो सका। फिर कोशिश करें।",
+      "content_deleted": "यह पहले ही हटाई जा चुकी है।"
+    },
+    "composer": {
+      "title": "नई स्टाफ पोस्ट",
+      "challengeTitle": "नई चैलेंज स्टोरी",
+      "choose": "फ़ोटो चुनें",
+      "change": "दूसरी फ़ोटो चुनें",
+      "photosOnly": "सिर्फ फ़ोटो। लोकेशन डेटा हटा दिया जाता है।",
+      "caption": "कैप्शन",
+      "channel": "चैनल",
+      "submit": "प्रकाशित करें",
+      "uploading": "अपलोड हो रहा है {{percent}}%",
+      "retry": "फिर कोशिश करें",
+      "cancel": "रद्द करें",
+      "done": "प्रकाशित हो गया।",
+      "failed": "प्रकाशित नहीं हो सका। फिर कोशिश करें।"
+    }
   }
 }

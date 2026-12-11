@@ -68,7 +68,8 @@
     "withInvites": "{{label}}, {{count}} invites",
     "withReports": "{{label}}, {{count}} open",
     "moderationShort": "Reports",
-    "savedPosts": "Saved posts"
+    "savedPosts": "Saved posts",
+    "community": "Community"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -464,7 +465,13 @@
     "booking_created": "{{name}} booked {{when}} for you both.",
     "booking_cancelled": "{{name}} cancelled the session on {{when}}.",
     "booking_reminder_2h": "Your session with {{name}} is in 2 hours ({{when}}).",
-    "booking_reminder_15m": "Your session with {{name}} starts in 15 minutes ({{when}})."
+    "booking_reminder_15m": "Your session with {{name}} starts in 15 minutes ({{when}}).",
+    "comment_on_post_comment": "{{name}} commented on your post.",
+    "comment_on_post_reply": "{{name}} replied to your comment.",
+    "content_moderated_post": "Your post was removed for breaking the community guidelines.",
+    "content_moderated_story": "Your story was removed for breaking the community guidelines.",
+    "content_moderated_comment": "Your comment was removed for breaking the community guidelines.",
+    "groupCommunity": "Community"
   },
   "push": {
     "title": "Notifications on this phone",
@@ -477,7 +484,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation and Community needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments and Community needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -816,7 +823,11 @@
       "report_self": "You cannot report yourself.",
       "user_not_found": "This member is no longer available.",
       "blockGeneric": "Could not block. Try again."
-    }
+    },
+    "titlePost": "Report post",
+    "titleStory": "Report story",
+    "titleComment": "Report comment",
+    "leadContent": "Tell us what's wrong. Only the gym team sees your report, and {{name}} is not told."
   },
   "moderation": {
     "title": "Moderation",
@@ -841,7 +852,8 @@
       "top_match": "From a top match",
       "invite": "From an invite",
       "match": "From a match",
-      "booking": "From a session"
+      "booking": "From a session",
+      "feed": "From Community"
     },
     "openCount_one": "{{count}} open report on this member",
     "openCount_other": "{{count}} open reports on this member",
@@ -870,14 +882,49 @@
     "reviewed": "Reviewed by {{name}}",
     "outcome": {
       "none": "Recorded, no restriction",
-      "buddy_restricted": "Removed from Gym Buddy"
+      "buddy_restricted": "Removed from Gym Buddy",
+      "content_hidden": "Content hidden",
+      "content_deleted": "Content deleted",
+      "feed_restricted": "Community access paused"
     },
     "badge": "{{label}}, {{count}} open",
     "errors": {
       "generic": "Could not update the report.",
       "report_not_open": "Someone already reviewed this report.",
       "suspend": "Could not suspend the account."
-    }
+    },
+    "filter": {
+      "label": "Report type",
+      "all": "All",
+      "member": "Members",
+      "content": "Content"
+    },
+    "content": {
+      "post": "Post",
+      "story": "Story",
+      "comment": "Comment on a post",
+      "openPost": "Open post",
+      "by": "By {{name}}",
+      "staff": "Staff",
+      "noText": "No text",
+      "status": {
+        "published": "Live",
+        "hidden": "Hidden",
+        "deleted": "Deleted",
+        "removed": "Removed by author",
+        "expired": "Expired story",
+        "gone": "Gone"
+      }
+    },
+    "contentAction": {
+      "legend": "Content",
+      "keep": "Keep",
+      "hide": "Hide (can be undone)",
+      "delete": "Delete (permanent)",
+      "deleteConfirm": "Deleting is permanent and cannot be undone."
+    },
+    "restrictFeed": "Pause {{name}}'s Community access",
+    "restrictFeedHint": "They can't read or post until you resume it."
   },
   "feed": {
     "title": "Community",
@@ -915,7 +962,8 @@
     "menu": {
       "open": "More options",
       "block": "Block {{name}}",
-      "delete": "Delete post"
+      "delete": "Delete post",
+      "report": "Report post"
     },
     "confirmDelete": {
       "title": "Delete this post?",
@@ -1030,7 +1078,21 @@
       "ago": "{{time}}",
       "you": "You",
       "adding": "Add a photo to your story",
-      "shareBtn": "Share to story"
+      "shareBtn": "Share to story",
+      "seen": "seen",
+      "seenLabel": "{{name}}, seen",
+      "unseenLabel": "{{name}}, new",
+      "report": "Report story",
+      "menu": "Story options"
+    },
+    "commentsAria": "Comments, {{count}}",
+    "comments": "Comments",
+    "gone": "This post is no longer available.",
+    "report": {
+      "post": "Report post",
+      "story": "Report story",
+      "comment": "Report comment",
+      "done": "Thanks. We'll review it. You won't see it again."
     }
   },
   "saved": {
@@ -1038,5 +1100,133 @@
     "subtitle": "Posts you kept",
     "empty": "Tap the bookmark on a post to keep it here.",
     "open": "Open saved post by {{name}}"
+  },
+  "comments": {
+    "title": "Comments",
+    "count_one": "{{count}} comment",
+    "count_other": "{{count}} comments",
+    "list": "Comments",
+    "itemBy": "Comment by {{name}}",
+    "staff": "Staff",
+    "reply": "Reply",
+    "replyTo": "Reply to {{name}}",
+    "replyingTo": "Replying to {{name}}",
+    "cancelReply": "Cancel reply",
+    "viewReplies_one": "View {{count}} reply",
+    "viewReplies_other": "View {{count}} replies",
+    "hideReplies": "Hide replies",
+    "repliesTo": "Replies to {{name}}",
+    "placeholder": "Add a comment",
+    "composerLabel": "Write a comment",
+    "counter": "{{count}} of {{max}}",
+    "send": "Send",
+    "sending": "Sending…",
+    "notSent": "Not sent",
+    "retry": "Retry",
+    "empty": "No comments yet. Start the conversation.",
+    "loadError": "Could not load comments.",
+    "loadMore": "Load more comments",
+    "gone": "This post is no longer available.",
+    "offline": "You're offline. Comments need a connection.",
+    "deleted": "Comment deleted",
+    "posted": "Comment posted",
+    "close": "Close comments",
+    "menu": {
+      "open": "Comment options",
+      "delete": "Delete comment",
+      "report": "Report comment",
+      "block": "Block {{name}}"
+    },
+    "confirmDelete": {
+      "title": "Delete this comment?",
+      "body": "It disappears for everyone, along with its replies.",
+      "confirm": "Delete"
+    },
+    "errors": {
+      "comment_empty": "Write something first.",
+      "comment_too_long": "The comment is too long.",
+      "comment_contact_info": "Comments cannot contain phone numbers, emails or links.",
+      "invalid_parent": "You can't reply to that comment.",
+      "rate_limited": "Too many comments. Try again in a minute.",
+      "comment_not_found": "This comment is no longer available.",
+      "generic": "Could not send. Try again."
+    }
+  },
+  "community": {
+    "title": "Community",
+    "subtitle": "Posts, stories and comments from members",
+    "newPost": "New post",
+    "newChallenge": "New challenge story",
+    "challengeHint": "Pinned first for 24 hours. Replaces the current challenge.",
+    "tabsLabel": "Post status",
+    "tabs": {
+      "all": "All",
+      "published": "Live",
+      "hidden": "Hidden",
+      "deleted": "Deleted",
+      "removed": "Removed by author"
+    },
+    "status": {
+      "published": "Live",
+      "hidden": "Hidden",
+      "deleted": "Deleted",
+      "removed": "Removed by author"
+    },
+    "stories": "Active stories",
+    "challenge": "Challenge",
+    "noStories": "No active stories.",
+    "hide": "Hide",
+    "unhide": "Unhide",
+    "delete": "Delete",
+    "open": "Open",
+    "confirmDelete": {
+      "title": "Delete permanently?",
+      "body": "This cannot be undone. The photo is kept only as evidence for the gym team.",
+      "confirm": "Delete"
+    },
+    "pause": "Pause Community access",
+    "resume": "Resume Community",
+    "paused": "Community paused since {{date}}",
+    "confirmPause": {
+      "title": "Pause {{name}}'s Community access?",
+      "body": "They can't read or post, and their posts, stories and comments are hidden from others.",
+      "confirm": "Pause"
+    },
+    "empty": "No posts yet",
+    "loadError": "Could not load Community.",
+    "loadMore": "Load more",
+    "likes": "{{count}} likes",
+    "commentsCount": "{{count}} comments",
+    "openReports": "{{count}} open reports",
+    "by": "By {{name}}",
+    "thumb": "Photo thumbnail",
+    "postBanner": {
+      "hidden": "This post is hidden from members.",
+      "deleted": "This post was deleted.",
+      "removed": "The author removed this post."
+    },
+    "comments": "Comments",
+    "noComments": "No comments.",
+    "backToList": "Back to Community",
+    "notFound": "This post was not found.",
+    "errors": {
+      "generic": "Could not complete that. Try again.",
+      "content_deleted": "This was already deleted."
+    },
+    "composer": {
+      "title": "New staff post",
+      "challengeTitle": "New challenge story",
+      "choose": "Choose photo",
+      "change": "Choose a different photo",
+      "photosOnly": "Photos only. Location data is removed.",
+      "caption": "Caption",
+      "channel": "Channel",
+      "submit": "Publish",
+      "uploading": "Uploading {{percent}}%",
+      "retry": "Retry",
+      "cancel": "Cancel",
+      "done": "Published.",
+      "failed": "Could not publish. Try again."
+    }
   }
 }

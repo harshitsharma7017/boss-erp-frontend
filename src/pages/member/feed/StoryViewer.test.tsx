@@ -15,16 +15,19 @@ const story = (id: string, caption: string): Story => ({
   expiresAt: new Date(Date.now() + 3600_000).toISOString(),
   isChallenge: false,
   mine: false,
+  seen: false,
 });
 const groups: StoryGroup[] = [
   {
     author: { id: 'a', firstName: 'Asha', role: 'member' },
     isChallenge: false,
+    allSeen: false,
     stories: [story('s1', 'one'), story('s2', 'two')],
   },
   {
     author: { id: 'b', firstName: 'Bela', role: 'member' },
     isChallenge: false,
+    allSeen: false,
     stories: [story('s3', 'three')],
   },
 ];
