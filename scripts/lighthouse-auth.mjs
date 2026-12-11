@@ -1,12 +1,14 @@
 // Signed-in Lighthouse run for /member/feed (lighthouserc.feed.json).
-// Logs in as a seeded member through the API, then passes the session cookies to Lighthouse as an
-// extra header on every request. `vite preview` proxies /api and /media to the API.
+// Logs in as a seeded member through the API, then sets the session cookies in the Chrome that
+// Lighthouse drives (an LHCI puppeteerScript). A Cookie extraHeader reached the API calls but not the
+// image requests (/media/* gave 401, so the feed painted text instead of photos). `vite preview`
+// proxies /api and /media to the API.
 // Needs the API seeded and running (default http://localhost:4000) and SEED_PASSWORD in the environment.
-// The cookie header goes into a temporary config file (mode 600, deleted afterwards), not argv.
+// The cookies go into a temporary script file (mode 600, deleted afterwards), not argv.
 import { spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { join, relative } from 'node:path';
 
 const api = (process.env.LHCI_API_URL ?? 'http://localhost:4000').replace(/\/+$/, '');
 const email = process.env.LHCI_EMAIL ?? 'aarav@boss.local';
@@ -26,6 +28,9 @@ if (!csrfRes.ok) {
 const { csrfToken } = await csrfRes.json();
 const jar = new Map(cookiesOf(csrfRes).map((c) => c.split(/=(.*)/s).slice(0, 2)));
 const header = () => [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
+const previewUrl = new URL(
+  JSON.parse(readFileSync('lighthouserc.feed.json', 'utf8')).ci.collect.url[0],
+).origin;
 
 const login = await fetch(`${api}/api/auth/login`, {
   method: 'POST',
@@ -42,8 +47,21 @@ for (const c of cookiesOf(login)) {
 }
 
 const config = JSON.parse(readFileSync('lighthouserc.feed.json', 'utf8'));
-config.ci.collect.settings.extraHeaders = { Cookie: header() };
 const dir = mkdtempSync(join(tmpdir(), 'lhci-'));
+const script = join(dir, 'login.cjs');
+const cookies = [...jar].map(([name, value]) => ({ name, value, url: previewUrl }));
+writeFileSync(
+  script,
+  `module.exports = async (browser) => {
+  const page = await browser.newPage();
+  await page.setCookie(...${JSON.stringify(cookies)});
+  await page.close();
+};
+`,
+  { mode: 0o600 },
+);
+// LHCI joins this path to the working directory, so it must be relative.
+config.ci.collect.puppeteerScript = relative(process.cwd(), script);
 const file = join(dir, 'lighthouserc.feed.json');
 writeFileSync(file, JSON.stringify(config), { mode: 0o600 });
 
