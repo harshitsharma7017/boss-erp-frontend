@@ -27,7 +27,7 @@ test('a member opens Profile and changes the password using the temporary one', 
     await page.getByLabel('New password', { exact: true }).fill('e2e-first-passphrase');
     await page.getByLabel('Confirm new password', { exact: true }).fill('e2e-first-passphrase');
     await page.getByRole('button', { name: 'Change password' }).click();
-    await expect(page).toHaveURL(/\/member\/feed$/);
+    await expect(page).toHaveURL(/\/member\/buddy$/);
 
     await page.getByRole('link', { name: 'Zed, open profile' }).click();
     await expect(page).toHaveURL(/\/member\/profile$/);

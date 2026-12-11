@@ -3,6 +3,9 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
+// API_PROXY_TARGET points the dev proxy at another API (e.g. a separate e2e stack on its own database).
+const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:4000';
+
 export default defineConfig({
   resolve: {
     alias: { '@contract': fileURLToPath(new URL('./src/contract/index.ts', import.meta.url)) },
@@ -44,8 +47,8 @@ export default defineConfig({
   server: {
     port: 5173,
     proxy: {
-      '/api': 'http://localhost:4000',
-      '/media': 'http://localhost:4000',
+      '/api': apiTarget,
+      '/media': apiTarget,
     },
   },
   test: {

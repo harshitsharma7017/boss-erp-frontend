@@ -88,3 +88,41 @@ export function restoreEntry(owner: ApiClient, e: WeekEntry) {
     ...(e.shiftCode === 'CUSTOM' ? { segments: e.segments } : {}),
   });
 }
+
+/** The seeded Gym Buddy profile for Aarav and Kabir (same slot, goal and level: a 100% match). */
+const SEED_PAIR_PROFILE = {
+  goal: 'muscle_gain',
+  usualSlot: '18:30',
+  workoutType: 'weights',
+  level: 'intermediate',
+  womenOnly: false,
+  consent: true,
+};
+
+/**
+ * Puts Aarav and Kabir back to the seeded state through the member API: opting out cancels every
+ * invite and ends every match between them (and clears skips); opting in recreates the profile.
+ * There is no block endpoint before Sprint 4, so this is the reset hook.
+ */
+export async function resetBuddyPair(baseURL: string) {
+  for (const [email, bio] of [
+    ['aarav@boss.local', 'Push pull legs, always up for a spot.'],
+    ['kabir@boss.local', 'Powerlifting basics.'],
+  ] as const) {
+    const api = await apiLogin(baseURL, email);
+    try {
+      await api.ctx.fetch('/api/buddy/profile', {
+        method: 'DELETE',
+        headers: { 'X-CSRF-Token': await csrfOf(api) },
+      });
+      await api.send('PUT', '/buddy/profile', { ...SEED_PAIR_PROFILE, bio });
+    } finally {
+      await api.dispose();
+    }
+  }
+}
+
+async function csrfOf(api: ApiClient): Promise<string> {
+  const jar = await api.ctx.storageState();
+  return jar.cookies.find((c) => c.name === 'csrf')?.value ?? '';
+}
