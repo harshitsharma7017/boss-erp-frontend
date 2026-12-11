@@ -1,6 +1,6 @@
 import type { useTranslation } from 'react-i18next';
 import type { BuddyReasonDto } from '@contract';
-import { formatSlot } from '../../../lib/dates';
+import { formatDay, formatSlot } from '../../../lib/dates';
 
 type Translate = ReturnType<typeof useTranslation>['t'];
 
@@ -24,3 +24,7 @@ export function reasonLabel(t: Translate, r: BuddyReasonDto, lang: string): stri
       return t(`buddy.reason.${r.code}`);
   }
 }
+
+/** "Fri 11 Dec, 6:30 PM" for a session. */
+export const sessionWhen = (date: string, startTime: string, lang: string) =>
+  `${formatDay(date, lang)}, ${formatSlot(startTime, lang)}`;

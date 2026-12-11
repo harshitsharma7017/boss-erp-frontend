@@ -64,7 +64,8 @@
     "partnersShort": "Partners",
     "bookShort": "Book",
     "profileOf": "{{name}}, open profile",
-    "withInvites": "{{label}}, {{count}} invites"
+    "withInvites": "{{label}}, {{count}} invites",
+    "withReports": "{{label}}, {{count}} open"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -158,7 +159,11 @@
       "notOptedIn": "Not opted in",
       "restricted": "Restricted",
       "createHint": "Gender and date of birth are used for Gym Buddy (18+ check and women-only matching).",
-      "error": "Could not save. Try again."
+      "error": "Could not save. Try again.",
+      "unrestrict": "Allow Gym Buddy again",
+      "restrictedNote": "Restricted from Gym Buddy by the gym team.",
+      "unrestricted": "Gym Buddy allowed again.",
+      "unrestrictError": "Could not update."
     }
   },
   "shift": {
@@ -452,7 +457,11 @@
     "subtitle": "Shift changes and request decisions",
     "buddy_invite": "{{name}} invited you to train together.",
     "buddy_match": "You and {{name}} are a match.",
-    "groupBuddy": "Gym Buddy"
+    "groupBuddy": "Gym Buddy",
+    "booking_created": "{{name}} booked {{when}} for you both.",
+    "booking_cancelled": "{{name}} cancelled the session on {{when}}.",
+    "booking_reminder_2h": "Your session with {{name}} is in 2 hours ({{when}}).",
+    "booking_reminder_15m": "Your session with {{name}} starts in 15 minutes ({{when}})."
   },
   "push": {
     "title": "Notifications on this phone",
@@ -465,7 +474,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push and Gym Buddy needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting and moderation needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -705,6 +714,166 @@
       "buddy_not_eligible": "Gym Buddy is not available for you.",
       "rate_limited": "Too many requests. Wait a moment.",
       "validation_error": "Check the form and try again."
+    }
+  },
+  "booking": {
+    "title": "Book together",
+    "subtitle": "Sessions you and your buddies have booked at the gym.",
+    "loadError": "Could not load your sessions.",
+    "book": "Book together",
+    "bookAt": "Book {{when}}",
+    "pickAnother": "Pick another time",
+    "suggested": "Suggested: {{when}}",
+    "sheetTitle": "Book with {{name}}",
+    "date": "Date",
+    "time": "Start time",
+    "duration": "60 minutes at the gym",
+    "reminderNote": "We'll remind you both 2 hours and 15 minutes before.",
+    "confirm": "Book session",
+    "booked": "Session booked.",
+    "upcoming": "Upcoming",
+    "past": "Past",
+    "empty": "No sessions booked yet.",
+    "emptyPast": "No past sessions.",
+    "emptyBody": "Open a match and tap Book together.",
+    "goToMatches": "Go to matches",
+    "with": "With {{name}}",
+    "reminders": "Reminders 2 h and 15 min before",
+    "reminder": {
+      "pending": "Reminder due",
+      "sent": "Reminder sent",
+      "skipped": "Reminder skipped",
+      "cancelled": "Reminder cancelled",
+      "2h": "2 h before",
+      "15m": "15 min before"
+    },
+    "cancelled": "Cancelled",
+    "cancel": "Cancel session",
+    "cancelTitle": "Cancel this session?",
+    "cancelBody": "{{name}} will be told the session was cancelled.",
+    "keep": "Keep session",
+    "cancelDone": "Session cancelled.",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "errors": {
+      "generic": "Could not book the session. Try again.",
+      "invalid_slot": "Pick a start time on the half hour, between 5:00 AM and 10:00 PM.",
+      "session_too_soon": "That time is too soon. Pick a time at least 2 hours 15 minutes from now.",
+      "session_too_far": "Pick a day within the next 14 days.",
+      "booking_exists": "You already booked that time with this buddy.",
+      "booking_conflict": "One of you already has a session that overlaps.",
+      "booking_limit": "You can have up to 3 upcoming sessions with one buddy.",
+      "match_not_found": "This match is no longer available.",
+      "cancelGeneric": "Could not cancel the session. Try again."
+    }
+  },
+  "blocks": {
+    "title": "Blocked members",
+    "subtitle": "People you blocked cannot be matched with you.",
+    "manage": "Blocked members",
+    "empty": "You have not blocked anyone.",
+    "loadError": "Could not load blocked members.",
+    "unblock": "Unblock",
+    "unblockLabel": "Unblock {{name}}",
+    "unblocked": "{{name}} unblocked.",
+    "note": "Blocked members are not told. Unblocking does not bring back old matches, invites or sessions.",
+    "back": "Back to Gym Buddy"
+  },
+  "reports": {
+    "action": "Report or block",
+    "actionLabel": "Report or block {{name}}",
+    "title": "Report or block {{name}}",
+    "lead": "Tell us what happened. Only the gym team sees your report, and {{name}} is not told.",
+    "reasonLegend": "Reason",
+    "reason": {
+      "inappropriate": "Inappropriate behaviour",
+      "harassment": "Harassment",
+      "fake_profile": "Fake profile",
+      "spam": "Spam",
+      "unsafe": "Feels unsafe",
+      "other": "Something else"
+    },
+    "note": "Add a note (optional)",
+    "noteHint": "Up to 280 characters. No phone numbers, emails or links.",
+    "alsoBlock": "Also block {{name}}",
+    "alsoBlockHint": "You will not see each other. Matches, invites and sessions end.",
+    "submit": "Send report",
+    "sent": "Report sent. The gym team will review it.",
+    "sentBlocked": "Report sent and {{name}} blocked.",
+    "blockOnly": "Block only",
+    "blockTitle": "Block {{name}}?",
+    "blockBody": "You will not see each other. Matches, invites and sessions end, and {{name}} is not told. You can unblock later, but that does not bring them back.",
+    "blockConfirm": "Block",
+    "blocked": "{{name}} blocked.",
+    "cancel": "Cancel",
+    "errors": {
+      "generic": "Could not send. Try again.",
+      "note_contact_info": "Remove phone numbers, emails and links from your note.",
+      "rate_limited": "You have sent too many reports. Try again later.",
+      "report_self": "You cannot report yourself.",
+      "user_not_found": "This member is no longer available.",
+      "blockGeneric": "Could not block. Try again."
+    }
+  },
+  "moderation": {
+    "title": "Moderation",
+    "subtitle": "Member reports to review.",
+    "tabsLabel": "Report status",
+    "tabs": {
+      "open": "Open",
+      "actioned": "Actioned",
+      "dismissed": "Dismissed"
+    },
+    "empty": {
+      "open": "No open reports.",
+      "actioned": "No actioned reports.",
+      "dismissed": "No dismissed reports."
+    },
+    "loadError": "Could not load reports.",
+    "loadMore": "Load more",
+    "reported": "{{name}}",
+    "reportedBy": "Reported by {{name}}",
+    "when": "Reported {{date}}",
+    "context": {
+      "top_match": "From a top match",
+      "invite": "From an invite",
+      "match": "From a match",
+      "booking": "From a session"
+    },
+    "openCount_one": "{{count}} open report on this member",
+    "openCount_other": "{{count}} open reports on this member",
+    "profile": "Gym Buddy profile",
+    "noProfile": "No Gym Buddy profile.",
+    "slot": "Usual time",
+    "goal": "Goal",
+    "bio": "Note",
+    "noNote": "No note from the reporter.",
+    "reporterNote": "Reporter's note",
+    "dismiss": "Dismiss",
+    "takeAction": "Take action",
+    "dismissTitle": "Dismiss report",
+    "dismissBody": "No action is taken. The reporter is not told.",
+    "actionTitle": "Take action on {{name}}",
+    "reviewNote": "Note for the record (optional)",
+    "removeFromBuddy": "Remove from Gym Buddy",
+    "removeHint": "Deletes their profile, ends their matches and sessions, and stops them opting in again.",
+    "suspend": "Suspend account",
+    "suspendHint": "Suspending signs them out everywhere.",
+    "suspendConfirm": "Suspend {{name}}'s account?",
+    "suspendDone": "Account suspended.",
+    "confirm": "Confirm",
+    "cancel": "Cancel",
+    "done": "Report updated.",
+    "reviewed": "Reviewed by {{name}}",
+    "outcome": {
+      "none": "Recorded, no restriction",
+      "buddy_restricted": "Removed from Gym Buddy"
+    },
+    "badge": "{{label}}, {{count}} open",
+    "errors": {
+      "generic": "Could not update the report.",
+      "report_not_open": "Someone already reviewed this report.",
+      "suspend": "Could not suspend the account."
     }
   }
 }
