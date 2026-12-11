@@ -168,7 +168,8 @@
       "unrestrict": "Allow Gym Buddy again",
       "restrictedNote": "Restricted from Gym Buddy by the gym team.",
       "unrestricted": "Gym Buddy allowed again.",
-      "unrestrictError": "Could not update."
+      "unrestrictError": "Could not update.",
+      "community": "Community"
     }
   },
   "shift": {
@@ -1232,6 +1233,16 @@
       "cancel": "Cancel",
       "done": "Published.",
       "failed": "Could not publish. Try again."
-    }
+    },
+    "hideFor": "Hide, {{name}}",
+    "unhideFor": "Unhide, {{name}}",
+    "deleteFor": "Delete, {{name}}",
+    "openFor": "Open, {{name}}",
+    "commentBy": "Comment by {{name}}",
+    "replies": "Replies",
+    "authorBox": "Author",
+    "pauseHint": "Pausing hides all of this member's posts, stories and comments and stops them posting. Resume restores access.",
+    "pauseDone": "Community access paused.",
+    "resumeDone": "Community access resumed."
   }
 }

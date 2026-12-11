@@ -52,6 +52,7 @@ describe('route guards', () => {
       'Attendance',
       'Swap & Day-off',
       'Moderation',
+      'Community',
     ]);
   });
 
@@ -67,6 +68,7 @@ describe('route guards', () => {
       'Weekly Roster',
       'Attendance',
       'Moderation',
+      'Community',
     ]);
   });
 });

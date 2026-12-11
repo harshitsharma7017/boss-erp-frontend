@@ -6,6 +6,8 @@ import { Sheet } from '../../components/Sheet';
 import { Badge, Button } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { todayIst } from '../../lib/dates';
+import { ConfirmSheet } from '../community/ConfirmSheet';
+import { useFeedRestriction } from '../community/communityQueries';
 import { useUnrestrict } from '../moderation/moderationQueries';
 import styles from '../Users.module.css';
 
@@ -64,6 +66,8 @@ function Body({ user, onClose }: { user: UserListItem; onClose: () => void }) {
   });
 
   const unrestrict = useUnrestrict();
+  const feed = useFeedRestriction();
+  const [pausing, setPausing] = useState(false);
   const changed = (gender && gender !== d.gender) || (dob && dob !== d.dateOfBirth);
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
@@ -154,6 +158,47 @@ function Body({ user, onClose }: { user: UserListItem; onClose: () => void }) {
           </Button>
         </div>
       )}
+
+      <h3>{t('users.memberDetails.community')}</h3>
+      <p className={styles.note}>{t('community.pauseHint')}</p>
+      <div className={styles.row}>
+        <Button onClick={() => setPausing(true)}>{t('community.pause')}</Button>
+        <Button
+          disabled={feed.isPending}
+          onClick={() =>
+            feed.mutate(
+              { memberId: user.id, restrict: false },
+              {
+                onSuccess: () => setMessage({ ok: true, text: t('community.resumeDone') }),
+                onError: () => setMessage({ ok: false, text: t('community.errors.generic') }),
+              },
+            )
+          }
+        >
+          {t('community.resume')}
+        </Button>
+      </div>
+      <ConfirmSheet
+        open={pausing}
+        title={t('community.confirmPause.title', { name: user.firstName })}
+        body={t('community.confirmPause.body')}
+        confirmLabel={t('community.confirmPause.confirm')}
+        danger
+        pending={feed.isPending}
+        error={feed.isError ? t('community.errors.generic') : null}
+        onClose={() => setPausing(false)}
+        onConfirm={() =>
+          feed.mutate(
+            { memberId: user.id, restrict: true },
+            {
+              onSuccess: () => {
+                setPausing(false);
+                setMessage({ ok: true, text: t('community.pauseDone') });
+              },
+            },
+          )
+        }
+      />
 
       {message && (
         <p

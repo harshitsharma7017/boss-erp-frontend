@@ -1,6 +1,8 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { RequireRole } from '../components/RequireRole';
 import { AttendanceBoard } from './attendance/AttendanceBoard';
+import { AdminPostDetail } from './community/AdminPostDetail';
+import { CommunityPage } from './community/CommunityPage';
 import { ModerationPage } from './moderation/ModerationPage';
 import { OverviewPage } from './overview/OverviewPage';
 import { RequestsPage } from './requests/RequestsPage';
@@ -22,6 +24,8 @@ export function Component() {
         <Route path="roster" element={<RosterPage />} />
         <Route path="attendance" element={<AttendanceBoard />} />
         <Route path="moderation" element={<ModerationPage />} />
+        <Route path="community" element={<CommunityPage />} />
+        <Route path="community/posts/:id" element={<AdminPostDetail />} />
         <Route path="users" element={<Users />} />
         <Route path="profile" element={<Profile />} />
         {/* Owner only (decision 5) */}

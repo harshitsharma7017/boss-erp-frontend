@@ -7,6 +7,7 @@ import {
   Clock,
   LayoutDashboard,
   MessageSquare,
+  MessagesSquare,
   QrCode,
   ShieldAlert,
   ScanLine,
@@ -80,6 +81,13 @@ const MODERATION: NavItem = {
   badge: 'reports',
 };
 
+const A_COMMUNITY: NavItem = {
+  to: '/admin/community',
+  labelKey: 'nav.community',
+  shortKey: 'nav.community',
+  icon: MessagesSquare,
+};
+
 export const T_OVERVIEW: NavItem = {
   to: '/trainer/overview',
   labelKey: 'nav.trainerPortal',
@@ -146,7 +154,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS, MODERATION],
+            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS, MODERATION, A_COMMUNITY],
           },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
@@ -156,7 +164,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE, MODERATION],
+            items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE, MODERATION, A_COMMUNITY],
           },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
