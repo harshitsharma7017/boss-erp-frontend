@@ -336,3 +336,141 @@
   height: 16px;
   width: 60%;
 }
+
+.uploads {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.upRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  height: 48px;
+  padding: 0 var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  font-size: var(--text-14);
+}
+
+.upRow[data-status='failed'] {
+  border-color: var(--critical);
+}
+
+.upThumb {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.upText {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upProgress {
+  flex: none;
+  width: 56px;
+  height: 6px;
+  accent-color: var(--text);
+}
+
+.composer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 560px;
+  margin-inline: auto;
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.preview {
+  width: 100%;
+  max-height: 60dvh;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.aspects {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.aspectOn,
+.aspectOff {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-chip);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.aspectOff {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.aspectOn {
+  background: var(--sidebar-bg);
+  border-color: var(--sidebar-bg);
+  color: #fff;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  font-weight: 600;
+}
+
+.formField :global(select) {
+  font-weight: 400;
+}
+
+.textarea {
+  padding: var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  color: var(--text);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.counter {
+  align-self: flex-end;
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--text-13);
+}

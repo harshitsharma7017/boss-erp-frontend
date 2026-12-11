@@ -65,6 +65,11 @@ export const routes: RouteObject[] = [
     ),
     children: [
       { path: 'feed', element: <FeedPage /> },
+      {
+        path: 'feed/new',
+        lazy: () =>
+          import('./pages/member/feed/NewPostPage').then((m) => ({ Component: m.default })),
+      },
       { path: 'feed/posts/:id', element: <PostDetailPage /> },
       { path: 'buddy', element: <BuddyHome /> },
       { path: 'buddy/invites', element: <BuddyHome view="invites" /> },

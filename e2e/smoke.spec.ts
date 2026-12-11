@@ -7,7 +7,7 @@ const USERS = {
   owner: { email: 'owner@boss.local', home: /\/admin\/overview$/ },
   admin: { email: 'admin@boss.local', home: /\/admin\/overview$/ },
   trainer: { email: 'rahul@boss.local', home: /\/trainer\/overview$/ },
-  member: { email: 'aarav@boss.local', home: /\/member\/buddy$/ },
+  member: { email: 'aarav@boss.local', home: /\/member\/feed$/ },
 } as const;
 
 async function login(page: Page, email: string, password = PASSWORD) {

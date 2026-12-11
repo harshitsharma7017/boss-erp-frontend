@@ -10,7 +10,7 @@ describe('role landing pages', () => {
     ['owner', '/admin/overview', 'Operations overview'],
     ['admin', '/admin/overview', 'Operations overview'],
     ['trainer', '/trainer/overview', 'Trainer portal'],
-    ['member', '/member/buddy', 'Gym Buddy'],
+    ['member', '/member/feed', 'Community'],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
     const router = renderApp('/');
@@ -37,7 +37,7 @@ describe('route guards', () => {
   it('members cannot open trainer screens and trainers cannot open member screens', async () => {
     mockFetch(asRole('member'));
     const router = renderApp('/trainer/scan');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/member/buddy'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
   });
 
   it('owner sees every operations link; admin only the allowed ones (decision 5)', async () => {
@@ -214,7 +214,7 @@ describe('login', () => {
     await user.clear(screen.getByLabelText('Confirm new password'));
     await user.type(screen.getByLabelText('Confirm new password'), 'a-brand-new-passphrase');
     await user.click(screen.getByRole('button', { name: 'Change password' }));
-    await waitFor(() => expect(router.state.location.pathname).toBe('/member/buddy'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
   });
 
   it('redirects a mustChangePassword session from any guarded route', async () => {

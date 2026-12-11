@@ -1,12 +1,13 @@
 import { useCallback, useMemo } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Bookmark, ImageOff, MessageSquare, RefreshCw } from 'lucide-react';
+import { Bookmark, ImageOff, MessageSquare, Plus, RefreshCw } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
 import { Card, EmptyState, IconButton, LinkButton } from '../../../components/ui/ui';
 import { LoadError } from '../buddy/QueryState';
 import { ChannelChips } from './ChannelChips';
 import { FeedEligibilityNotice } from './FeedEligibilityNotice';
+import { UploadStatusBar } from './UploadStatusBar';
 import { FeedScroller } from './FeedScroller';
 import { channelLabel } from './feedLabels';
 import { useFeed, useFeedMe } from './feedQueries';
@@ -61,6 +62,9 @@ export function FeedPage() {
             <LinkButton to="/member/saved" icon={Bookmark} compact size="sm">
               {t('feed.saved')}
             </LinkButton>
+            <LinkButton to="/member/feed/new" icon={Plus} variant="primary" size="sm">
+              {t('feed.post')}
+            </LinkButton>
           </>
         )
       }
@@ -75,6 +79,7 @@ export function FeedPage() {
         )}
         {eligible && (
           <>
+            <UploadStatusBar />
             <ChannelChips
               channels={channels}
               value={channel}

@@ -7,6 +7,7 @@ import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
 import { usePendingCount } from '../lib/pendingCount';
 import { useOpenReportCount } from '../admin/moderation/moderationQueries';
+import { useUploadQueueBoot } from '../lib/uploads/useUploads';
 import { useInviteCount } from '../pages/member/buddy/buddyQueries';
 import { Sheet } from '../components/Sheet';
 import { Avatar } from '../components/ui/ui';
@@ -41,6 +42,7 @@ export function AppShell() {
   const staff = user?.role === 'owner' || user?.role === 'admin';
   const reports = useOpenReportCount(staff).data ?? 0;
   const location = useLocation();
+  useUploadQueueBoot(user?.role === 'member');
   if (!user) return null;
 
   const { sections, tabs } = navFor(user.role);
