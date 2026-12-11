@@ -47,11 +47,12 @@ export const useFeed = (opts: { channel?: string; tag?: string }, enabled = true
     enabled,
   });
 
-export const usePost = (id: string) =>
+export const usePost = (id: string, enabled = true) =>
   useQuery({
     queryKey: postKey(id),
     queryFn: () => api<{ post: Post }>(`/posts/${id}`),
     retry: false,
+    enabled,
   });
 
 export const useSaved = () =>
@@ -164,9 +165,16 @@ export function useBlockAuthor() {
     mutationFn: (userId: string) => api('/blocks', { method: 'POST', body: { userId } }),
     onSuccess: () =>
       Promise.all(
-        [['feed', 'list'], STORIES_KEY, SAVED_KEY, ['post'], ['buddy'], ['notifications']].map(
-          (queryKey) => qc.invalidateQueries({ queryKey }),
-        ),
+        [
+          ['feed', 'list'],
+          STORIES_KEY,
+          SAVED_KEY,
+          ['post'],
+          ['comments'],
+          ['replies'],
+          ['buddy'],
+          ['notifications'],
+        ].map((queryKey) => qc.invalidateQueries({ queryKey })),
       ),
   });
 }

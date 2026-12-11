@@ -27,3 +27,25 @@
   font-weight: 600;
   letter-spacing: -0.3px;
 }
+
+.title:focus-visible {
+  outline: none;
+}
+
+/* Long scrolling content (comments): the sheet is a flex column, the body scrolls. */
+.tall[open] {
+  display: flex;
+  flex-direction: column;
+  height: 85dvh;
+  padding-bottom: calc(var(--space-4) + var(--kb-inset, 0px));
+}
+
+@media (min-width: 1024px) {
+  .tall[open] {
+    width: 480px;
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+  }
+}

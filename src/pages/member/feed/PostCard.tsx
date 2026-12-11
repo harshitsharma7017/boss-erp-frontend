@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Bookmark, Heart, Share2 } from 'lucide-react';
+import { useSearchParams } from 'react-router';
+import { Bookmark, Heart, MessageCircle, Share2 } from 'lucide-react';
 import type { Post } from '@contract';
 import { Avatar, Badge } from '../../../components/ui/ui';
 import { formatRelative } from '../../../lib/dates';
@@ -32,6 +33,7 @@ export function PostCard({
   const { t, i18n } = useTranslation();
   const like = useLike();
   const save = useSave();
+  const [params, setParams] = useSearchParams();
   const [burst, setBurst] = useState(0);
   const [notice, setNotice] = useState('');
   const name = post.author.firstName;
@@ -115,6 +117,19 @@ export function PostCard({
         <span className={styles.count} aria-live="polite">
           {t('feed.likes', { count: post.likeCount })}
         </span>
+        <button
+          type="button"
+          className={styles.actionBtn}
+          aria-label={t('feed.commentsAria', { count: post.commentCount })}
+          onClick={() => {
+            const p = new URLSearchParams(params);
+            p.set('comments', post.id);
+            setParams(p);
+          }}
+        >
+          <MessageCircle size={20} aria-hidden="true" />
+        </button>
+        <span className={styles.count}>{post.commentCount}</span>
         <span className={styles.spacer} />
         <button
           type="button"

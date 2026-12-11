@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useMemo } from 'react';
+import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Bookmark, ImageOff, MessageSquare, Plus, RefreshCw } from 'lucide-react';
@@ -14,6 +14,7 @@ import { StoriesRow } from './StoriesRow';
 import { useFeed, useFeedMe, useStories } from './feedQueries';
 
 const StoryViewer = lazy(() => import('./StoryViewer'));
+const CommentsSheet = lazy(() => import('./comments/CommentsSheet'));
 import styles from './Feed.module.css';
 
 function PostSkeleton() {
@@ -34,6 +35,16 @@ export function FeedPage() {
   const channel = params.get('channel') ?? undefined;
   const tag = params.get('tag') ?? undefined;
   const storyAuthor = params.get('story') ?? undefined;
+  const commentsPost = params.get('comments') ?? undefined;
+  // Once opened, the sheet stays mounted (closed) so focus returns to the Comments button.
+  const [lastComments, setLastComments] = useState<string>();
+  if (commentsPost && commentsPost !== lastComments) setLastComments(commentsPost);
+  const closeComments = () => {
+    const p = new URLSearchParams(params);
+    p.delete('comments');
+    p.delete('focus');
+    setParams(p, { replace: true });
+  };
   const me = useFeedMe();
   const eligible = me.data?.eligibility.ok === true;
   const feed = useFeed({ ...(channel ? { channel } : {}), ...(tag ? { tag } : {}) }, eligible);
@@ -127,6 +138,16 @@ export function FeedPage() {
                 onLoadMore={loadMore}
                 topSlot={<StoriesRow onOpen={setStory} />}
               />
+            )}
+            {lastComments && (
+              <Suspense fallback={null}>
+                <CommentsSheet
+                  postId={lastComments}
+                  open={!!commentsPost}
+                  onClose={closeComments}
+                  focusId={params.get('focus') ?? undefined}
+                />
+              </Suspense>
             )}
             {storyAuthor && stories.data && stories.data.groups.length > 0 && (
               <Suspense fallback={null}>
