@@ -1,4 +1,6 @@
-import { request, type APIRequestContext } from '@playwright/test';
+import { readFileSync } from 'node:fs';
+import path from 'node:path';
+import { request, type APIRequestContext, type Page } from '@playwright/test';
 
 export const PASSWORD = process.env.SEED_PASSWORD ?? 'BossFitness#2026';
 
@@ -132,4 +134,44 @@ export async function resetBuddyPair(baseURL: string) {
 async function csrfOf(api: ApiClient): Promise<string> {
   const jar = await api.ctx.storageState();
   return jar.cookies.find((c) => c.name === 'csrf')?.value ?? '';
+}
+
+/** Creates a fresh post through the member API (uploads e2e/fixtures/photo.jpg first), so a spec never depends on the seed. */
+export async function createPostViaApi(api: ApiClient, caption: string): Promise<string> {
+  const jar = await api.ctx.storageState();
+  const csrf = jar.cookies.find((c) => c.name === 'csrf')?.value ?? '';
+  const up = await api.ctx.post('/api/media/upload', {
+    headers: { 'X-CSRF-Token': csrf },
+    multipart: {
+      kind: 'post',
+      clientId: crypto.randomUUID(),
+      file: {
+        name: 'photo.jpg',
+        mimeType: 'image/jpeg',
+        buffer: readFileSync(path.join(import.meta.dirname, 'fixtures', 'photo.jpg')),
+      },
+    },
+  });
+  if (!up.ok()) throw new Error(`upload: ${up.status()} ${await up.text()}`);
+  const { media } = (await up.json()) as { media: { id: string } };
+  const { channels } = await api.get<{ channels: { slug: string }[] }>('/feed/me');
+  const { post } = await api.send<{ post: { id: string } }>('POST', '/posts', {
+    clientId: crypto.randomUUID(),
+    mediaId: media.id,
+    channel: channels[0]!.slug,
+    caption,
+  });
+  return post.id;
+}
+
+/** A caption with no long digit runs (the server rejects those as phone numbers). */
+export const uniqueCaption = (label: string) =>
+  `${label} ${Math.random().toString(36).slice(2, 8)}`.replace(/\d{5,}/g, 'x');
+
+export async function loginPage(page: Page, email: string) {
+  await page.goto('/login');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await page.waitForURL((url) => !url.pathname.startsWith('/login'));
 }

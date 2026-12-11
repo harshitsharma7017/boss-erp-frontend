@@ -34,6 +34,8 @@ test('Kabir reports Aarav and the admin sees it in Moderation', async ({ page, b
   const admin = await adminCtx.newPage();
   await login(admin, 'admin@boss.local');
   await admin.goto('/admin/moderation');
+  // The seed also holds open content reports about Aarav; this spec is about the member report.
+  await admin.getByRole('tab', { name: 'Members' }).click();
   const row = admin
     .getByRole('listitem')
     .filter({ has: admin.getByRole('heading', { name: 'Aarav' }) });
