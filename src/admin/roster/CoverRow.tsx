@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { AlertTriangle } from 'lucide-react';
 import type { CoverBlock, CoverCell } from '@contract';
 import styles from './Roster.module.css';
 
@@ -8,7 +9,12 @@ export function CoverPill({ cell }: { cell: CoverCell }) {
   return (
     <span className={`${styles.pill} ${cell.short ? styles.short : ''}`}>
       {t('roster.cover.label', { required: cell.required, onFloor: cell.onFloor })}
-      {cell.short && <strong className={styles.shortText}>{t('roster.cover.short')}</strong>}
+      {cell.short && (
+        <strong className={styles.shortText}>
+          <AlertTriangle size={12} aria-hidden="true" />
+          {t('roster.cover.short')}
+        </strong>
+      )}
     </span>
   );
 }

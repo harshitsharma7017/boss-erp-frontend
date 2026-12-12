@@ -81,9 +81,9 @@
 .range {
   display: flex;
   align-items: center;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: transparent;
   overflow: hidden;
 }
 
@@ -245,6 +245,7 @@ button.cell[aria-busy='true'] {
   font-size: var(--text-12);
 }
 
+/* Cover: plain mono text when met (v3), a critical tint plus icon and "Short" when not. */
 .pill {
   display: inline-flex;
   flex-wrap: wrap;
@@ -255,16 +256,19 @@ button.cell[aria-busy='true'] {
   font-size: var(--text-12);
   font-weight: 500;
   color: var(--success-text);
-  background: var(--success-container);
+  background: transparent;
 }
 
 .short {
-  color: var(--on-warning-container);
-  background: var(--warning-container);
-  box-shadow: inset 0 0 0 1px var(--warning);
+  color: var(--on-critical-container);
+  background: var(--critical-container);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--critical) 45%, transparent);
 }
 
 .shortText {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-family: var(--font-sans);
 }
 
@@ -274,6 +278,9 @@ button.cell[aria-busy='true'] {
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 2px;
   padding: var(--space-2);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
 }
 
 .dayBtn {
@@ -330,13 +337,13 @@ button.cell[aria-busy='true'] {
 }
 
 .dayCoverShort {
-  background: var(--warning-container) !important;
-  border-color: var(--primary-edge) !important;
-  color: var(--on-warning-container) !important;
+  background: var(--critical-container) !important;
+  border-color: color-mix(in srgb, var(--critical) 45%, transparent) !important;
+  color: var(--on-critical-container) !important;
 }
 
 .dayCoverShort strong {
-  color: var(--on-warning-container);
+  color: var(--on-critical-container);
 }
 
 .dayList {
@@ -462,6 +469,14 @@ button.dayRow[aria-busy='true'] {
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+/* Selected radio card: gold edge and tint (the radio dot also shows the state). */
+.option:has(input:checked) {
+  border-color: var(--primary-edge);
+  background: color-mix(in srgb, var(--primary) 12%, var(--surface-2));
 }
 
 .segment {
@@ -483,11 +498,15 @@ button.dayRow[aria-busy='true'] {
   min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
   color: var(--text);
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
   font: inherit;
   font-weight: 400;
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .actions {
