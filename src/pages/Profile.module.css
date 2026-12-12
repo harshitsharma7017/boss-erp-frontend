@@ -5,33 +5,56 @@
   max-width: 560px;
 }
 
+/* Mood-board profile header: XL initials avatar with a gold ring, the name below. */
 .head {
   display: flex;
-  align-items: center;
-  gap: var(--space-4);
-}
-
-.who {
-  display: flex;
-  min-width: 0;
   flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) 0 var(--space-4);
 }
 
 .name {
   font-size: var(--text-20);
   font-weight: 700;
+  line-height: var(--lh-20);
+  letter-spacing: -0.3px;
+}
+
+.strip {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  border-top: 1px solid var(--border);
+}
+
+.strip > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-2) 0;
+  text-align: center;
+}
+
+.strip > div + div {
+  border-left: 1px solid var(--border);
+}
+
+.strip dt {
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+.strip dd {
+  margin: 0;
 }
 
 .email {
-  color: var(--text-2);
   font-size: var(--text-14);
+  font-weight: 600;
   overflow-wrap: anywhere;
-}
-
-.role {
-  align-self: flex-start;
-  margin-top: var(--space-1);
 }
 
 .section {
@@ -77,10 +100,15 @@
   min-width: 0;
   min-height: var(--touch-target);
   padding: 0 var(--space-3);
-  background: var(--surface);
+  background: var(--surface-2);
+  transition: border-color var(--t-fast) var(--ease);
   color: var(--text);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .input[aria-invalid='true'] {

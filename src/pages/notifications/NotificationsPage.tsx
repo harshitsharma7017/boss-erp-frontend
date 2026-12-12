@@ -9,6 +9,7 @@ import {
   CalendarClock,
   MessageCircle,
   ShieldAlert,
+  ChevronRight,
   UserPlus,
   Users,
 } from 'lucide-react';
@@ -95,6 +96,13 @@ const isCommunity = (n: NotificationDto) =>
   n.type === 'comment_on_post' || n.type === 'content_moderated';
 
 /** T5: notifications for trainers and members. Tapping an item marks it read. */
+/** Unread dot colour by category (v3): shift changes amber, requests blue, buddy and community gold. */
+function categoryOf(type: NotificationDto['type']): 'catShift' | 'catRequest' | 'catSocial' {
+  if (type === 'shift_changed') return 'catShift';
+  if (type === 'request_approved' || type === 'request_declined') return 'catRequest';
+  return 'catSocial';
+}
+
 export function NotificationsPage() {
   const { t, i18n } = useTranslation();
   const shiftName = useShiftName();
@@ -176,7 +184,15 @@ export function NotificationsPage() {
                       if (link) void navigate(link);
                     }}
                   >
-                    <Icon size={16} aria-hidden="true" className={styles.icon} />
+                    <span className={styles.icon}>
+                      <Icon size={16} aria-hidden="true" />
+                      {!n.readAt && (
+                        <span
+                          className={`${styles.catDot} ${styles[categoryOf(n.type)]}`}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </span>
                     <span className={styles.text}>
                       {isCommunity(n) ? (
                         <span className={styles.group}>{t('notifications.groupCommunity')}</span>
@@ -190,7 +206,10 @@ export function NotificationsPage() {
                     <span className={styles.when}>
                       {formatDay(n.createdAt.slice(0, 10), i18n.language)}
                     </span>
-                    {!n.readAt && <span className={styles.dot}>{t('notifications.unread')}</span>}
+                    {!n.readAt && <span className="sr-only">{t('notifications.unread')}</span>}
+                    {link && (
+                      <ChevronRight size={16} aria-hidden="true" className={styles.chevron} />
+                    )}
                   </button>
                 </li>
               );

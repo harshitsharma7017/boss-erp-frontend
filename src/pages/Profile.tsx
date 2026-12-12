@@ -204,13 +204,22 @@ export function Profile() {
       <div className={styles.stack}>
         <Card pad as="section" aria-label={t('profile.account')}>
           <div className={styles.head}>
-            <Avatar name={user.firstName} xl />
-            <div className={styles.who}>
-              <span className={styles.name}>{user.firstName}</span>
-              <span className={styles.email}>{user.email}</span>
-              <Badge className={styles.role}>{t(`users.roles.${user.role}`)}</Badge>
-            </div>
+            <Avatar name={user.firstName} xl ring />
+            <span className={styles.name}>{user.firstName}</span>
           </div>
+          {/* Stat strip (mood board), real fields only. The phone has its own card below. */}
+          <dl className={styles.strip}>
+            <div>
+              <dt>{t('users.role')}</dt>
+              <dd>
+                <Badge tone="dark">{t(`users.roles.${user.role}`)}</Badge>
+              </dd>
+            </div>
+            <div>
+              <dt>{t('login.email')}</dt>
+              <dd className={styles.email}>{user.email}</dd>
+            </div>
+          </dl>
         </Card>
 
         <PhoneCard />
