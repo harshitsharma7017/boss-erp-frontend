@@ -96,3 +96,36 @@ test('a click outside closes a sheet, but a click on it or a drag out of it does
   await expect(sheet).toBeHidden();
   await expect(opener).toBeFocused();
 });
+
+test('a story opens from its bubble, stays open, moves on and closes', async ({ page }) => {
+  await login(page, 'aarav@boss.local');
+  const bubbles = page
+    .getByRole('region', { name: 'Stories' })
+    .getByRole('button', { name: /^Story from/ });
+  await expect(bubbles.first()).toBeVisible();
+  // The row reorders once stories are seen, so pick two people up front and find them by name.
+  const names = await bubbles.evaluateAll((l) =>
+    l.map((b) => b.getAttribute('aria-label')!.replace(', seen', '')),
+  );
+  const viewer = page.getByRole('dialog', { name: /^Story from/ });
+
+  for (const name of [names[0]!, names[names.length - 1]!]) {
+    await bubbles.and(page.getByLabel(name)).click();
+    await viewer.getByRole('button', { name: 'Pause' }).click();
+    // The dev server runs StrictMode: a late close event or a refetch must not close or swap it.
+    await page.waitForTimeout(500);
+    await expect(viewer).toHaveAccessibleName(name);
+    await expect(page).toHaveURL(/[?&]story=/);
+    await page.keyboard.press('Escape');
+    await expect(viewer).toBeHidden();
+    await expect(page).not.toHaveURL(/story=/);
+  }
+
+  // Next runs through every story and closes after the last one.
+  await bubbles.and(page.getByLabel(names[0]!)).click();
+  await expect(viewer).toBeVisible();
+  await expect(async () => {
+    await viewer.getByRole('button', { name: 'Next story' }).click({ timeout: 500 });
+    await expect(viewer).toBeHidden({ timeout: 50 });
+  }).toPass({ intervals: [50], timeout: 15_000 });
+});

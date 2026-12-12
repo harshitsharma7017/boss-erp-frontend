@@ -68,14 +68,6 @@ const MEMBER: Shot[] = [
     // Captured as soon as the viewer opens: stories auto-advance and close after the last one.
     quick: true,
     action: async (p) => {
-      // Dev server only: StrictMode's effect re-run closes the dialog once and its 'close' event
-      // would dismiss the viewer. Swallow that first event (production builds are unaffected).
-      await p.evaluate(() =>
-        document.addEventListener('close', (e) => e.stopPropagation(), {
-          capture: true,
-          once: true,
-        }),
-      );
       const row = p.getByRole('region', { name: 'Stories' });
       await row
         .getByRole('button', { name: /^Story from/ })

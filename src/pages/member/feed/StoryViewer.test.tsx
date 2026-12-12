@@ -1,3 +1,4 @@
+import { StrictMode } from 'react';
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -62,6 +63,7 @@ beforeEach(() => {
 afterEach(() => {
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
 });
 
 describe('StoryViewer', () => {
@@ -143,6 +145,60 @@ describe('StoryViewer', () => {
       </QueryClientProvider>,
     );
     expect(screen.queryByRole('button', { name: 'Story options' })).toBeNull();
+  });
+
+  it('stays open under StrictMode, where the effect closes and reopens the dialog', async () => {
+    // Browsers queue the close event, so it fires after the reopen (the jsdom stub is synchronous).
+    vi.spyOn(HTMLDialogElement.prototype, 'close').mockImplementation(function (
+      this: HTMLDialogElement,
+    ) {
+      if (!this.open) return;
+      this.removeAttribute('open');
+      setTimeout(() => this.dispatchEvent(new Event('close')));
+    });
+    const onClose = vi.fn();
+    render(
+      <StrictMode>
+        <QueryClientProvider client={new QueryClient()}>
+          <StoryViewer groups={groups} authorId="a" onClose={onClose} />
+        </QueryClientProvider>
+      </StrictMode>,
+    );
+    const dialog = screen.getByRole<HTMLDialogElement>('dialog', { name: 'Story from Asha' });
+    await act(() => new Promise((r) => setTimeout(r, 20)));
+    expect(HTMLDialogElement.prototype.close).toHaveBeenCalledTimes(1); // StrictMode did re-run it
+    expect(onClose).not.toHaveBeenCalled();
+    // A real close still gets through.
+    dialog.close();
+    await vi.waitFor(() => expect(onClose).toHaveBeenCalledTimes(1));
+  });
+
+  it('stays on the same story when a refetch reorders the groups', () => {
+    const ui = (g: StoryGroup[]) => (
+      <QueryClientProvider client={qc}>
+        <StoryViewer groups={g} authorId="a" onClose={vi.fn()} />
+      </QueryClientProvider>
+    );
+    const qc = new QueryClient();
+    const { rerender } = render(ui(groups));
+    expect(screen.getByText('one')).toBeInTheDocument();
+    rerender(ui([...groups].reverse()));
+    expect(screen.getByText('one')).toBeInTheDocument();
+  });
+
+  it('stays open when the story menu inside it is dismissed', async () => {
+    const onClose = setup();
+    const user = userEvent.setup();
+    await user.click(screen.getByRole('button', { name: 'Story options' }));
+    const menu = screen.getByRole<HTMLDialogElement>('dialog', { name: 'Story options' });
+    // Escape: the browser fires cancel, then closes the dialog.
+    act(() => {
+      menu.dispatchEvent(new Event('cancel', { cancelable: true }));
+      menu.close();
+    });
+    expect(screen.queryByRole('dialog', { name: 'Story options' })).toBeNull();
+    expect(onClose).not.toHaveBeenCalled();
+    expect(screen.getByText('one')).toBeInTheDocument();
   });
 
   describe('seen', () => {

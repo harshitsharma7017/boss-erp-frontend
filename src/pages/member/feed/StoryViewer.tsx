@@ -27,7 +27,7 @@ const SEEN_FLUSH_MS = 2000;
  * Pause button. Keys: left, right, space, Escape. Under reduced motion it never advances by itself.
  */
 export default function StoryViewer({
-  groups,
+  groups: latestGroups,
   authorId,
   onClose,
 }: {
@@ -39,6 +39,8 @@ export default function StoryViewer({
   const reduced = useMediaQuery('(prefers-reduced-motion: reduce)');
   const dialog = useRef<HTMLDialogElement>(null);
   const del = useDeleteStory();
+  // Frozen while open: `pos` is an index, and a refetch reorders the groups (unseen first).
+  const [groups] = useState(latestGroups);
   const startGroup = Math.max(
     0,
     groups.findIndex((g) => g.author.id === authorId),
@@ -160,8 +162,11 @@ export default function StoryViewer({
       ref={dialog}
       className={styles.viewer}
       aria-label={t('feed.stories.viewer', { name: group.author.firstName })}
-      onClose={onClose}
+      // `close` fires late: after StrictMode's close and reopen the dialog is open again. It is also
+      // open when the event came from the StoryMenu sheet inside it (React bubbles close and cancel).
+      onClose={(e) => !e.currentTarget.open && onClose()}
       onCancel={(e) => {
+        if (e.target !== e.currentTarget) return;
         e.preventDefault();
         onClose();
       }}
