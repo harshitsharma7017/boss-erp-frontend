@@ -6,6 +6,7 @@ import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
 import { Loading } from '../components/Loading';
+import { AuthBrand } from './Login';
 import styles from './Login.module.css';
 
 /** Shown before anything else when staff issued a temporary password. */
@@ -42,51 +43,54 @@ export function ChangePassword() {
 
   return (
     <main className={styles.page}>
-      <h1>{t('changePassword.title')}</h1>
-      <p>{t('changePassword.intro')}</p>
-      <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
-        <label htmlFor="current">{t('changePassword.current')}</label>
-        <input
-          id="current"
-          className={styles.input}
-          type="password"
-          autoComplete="current-password"
-          required
-          value={current}
-          onChange={(e) => setCurrent(e.target.value)}
-        />
-        <label htmlFor="new">{t('changePassword.new')}</label>
-        <input
-          id="new"
-          className={styles.input}
-          type="password"
-          autoComplete="new-password"
-          required
-          value={next}
-          onChange={(e) => setNext(e.target.value)}
-        />
-        <label htmlFor="confirm">{t('changePassword.confirm')}</label>
-        <input
-          id="confirm"
-          className={styles.input}
-          type="password"
-          autoComplete="new-password"
-          required
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-        />
-        <button type="submit" className={styles.button} disabled={busy}>
-          {t('changePassword.submit')}
-        </button>
-        <button type="button" className={styles.link} onClick={() => void logout()}>
-          {t('common.signOut')}
-        </button>
-      </form>
-      {error && (
-        <p role="alert" className={styles.error}>
-          {error}
-        </p>
-      )}
+      <AuthBrand />
+      <div className={styles.panel}>
+        <h1>{t('changePassword.title')}</h1>
+        <p className={styles.intro}>{t('changePassword.intro')}</p>
+        <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
+          <label htmlFor="current">{t('changePassword.current')}</label>
+          <input
+            id="current"
+            className={styles.input}
+            type="password"
+            autoComplete="current-password"
+            required
+            value={current}
+            onChange={(e) => setCurrent(e.target.value)}
+          />
+          <label htmlFor="new">{t('changePassword.new')}</label>
+          <input
+            id="new"
+            className={styles.input}
+            type="password"
+            autoComplete="new-password"
+            required
+            value={next}
+            onChange={(e) => setNext(e.target.value)}
+          />
+          <label htmlFor="confirm">{t('changePassword.confirm')}</label>
+          <input
+            id="confirm"
+            className={styles.input}
+            type="password"
+            autoComplete="new-password"
+            required
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+          />
+          <button type="submit" className={styles.button} disabled={busy}>
+            {t('changePassword.submit')}
+          </button>
+          <button type="button" className={styles.link} onClick={() => void logout()}>
+            {t('common.signOut')}
+          </button>
+        </form>
+        {error && (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        )}
+      </div>
     </main>
   );
 }

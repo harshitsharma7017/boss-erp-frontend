@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { Navigate, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import { Dumbbell } from 'lucide-react';
 import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
@@ -43,38 +44,54 @@ export function Login() {
 
   return (
     <main className={styles.page}>
-      <h1>{t('login.title')}</h1>
-      <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
-        <label htmlFor="email">{t('login.email')}</label>
-        <input
-          id="email"
-          className={styles.input}
-          type="email"
-          autoComplete="username"
-          inputMode="email"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-        />
-        <label htmlFor="password">{t('login.password')}</label>
-        <input
-          id="password"
-          className={styles.input}
-          type="password"
-          autoComplete="current-password"
-          required
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-        <button type="submit" className={styles.button} disabled={busy}>
-          {t('login.submit')}
-        </button>
-      </form>
-      {error && (
-        <p role="alert" className={styles.error}>
-          {error}
-        </p>
-      )}
+      <AuthBrand />
+      <div className={styles.panel}>
+        <h1>{t('login.title')}</h1>
+        <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
+          <label htmlFor="email">{t('login.email')}</label>
+          <input
+            id="email"
+            className={styles.input}
+            type="email"
+            autoComplete="username"
+            inputMode="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          />
+          <label htmlFor="password">{t('login.password')}</label>
+          <input
+            id="password"
+            className={styles.input}
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+          <button type="submit" className={styles.button} disabled={busy}>
+            {t('login.submit')}
+          </button>
+        </form>
+        {error && (
+          <p role="alert" className={styles.error}>
+            {error}
+          </p>
+        )}
+      </div>
     </main>
+  );
+}
+
+/** Typographic splash (mood board, no photo): gold logo tile and the app name as a wordmark. */
+export function AuthBrand() {
+  const { t } = useTranslation();
+  return (
+    <div className={styles.brand}>
+      <span className={styles.logo}>
+        <Dumbbell size={22} aria-hidden="true" />
+      </span>
+      <p className={styles.wordmark}>{t('app.name')}</p>
+    </div>
   );
 }

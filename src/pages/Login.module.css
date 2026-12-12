@@ -1,24 +1,78 @@
+/* Sign-in and change-password: an obsidian splash in both themes, the form on a surface card. */
 .page {
-  max-width: 400px;
-  margin: 0 auto;
-  padding: var(--space-6) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+  min-height: 100dvh;
+  padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-4) var(--space-6);
+  background: var(--sidebar-bg);
 }
 
-.page h1 {
-  margin-bottom: var(--space-4);
+.page :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.panel :focus-visible {
+  outline-color: var(--focus);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: var(--radius-card);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.wordmark {
+  color: var(--sidebar-active-text);
+  font-size: var(--text-24);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  line-height: var(--lh-24);
+  text-transform: uppercase;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 400px;
+  padding: var(--space-5);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  color: var(--text);
+}
+
+.panel h1 {
   font-size: var(--text-24);
   font-weight: 600;
   letter-spacing: -0.4px;
+  line-height: var(--lh-24);
+}
+
+.intro {
+  color: var(--text-2);
 }
 
 .form {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-5);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-card);
 }
 
 .form label {
@@ -28,22 +82,34 @@
 
 .input {
   flex: 1;
-  min-height: var(--touch-target);
+  min-height: max(36px, var(--touch-target));
   padding: 0 var(--space-3);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .button {
-  min-height: var(--touch-target);
+  min-height: max(36px, var(--touch-target));
+  margin-top: var(--space-2);
   background: var(--primary);
   color: var(--on-primary);
   border: 1px solid var(--primary-edge);
-  border-radius: var(--radius);
+  border-radius: var(--radius-control);
+  font-size: var(--text-13);
   font-weight: 600;
   cursor: pointer;
+  transition: background var(--t-fast) var(--ease);
+}
+
+.button:hover:not(:disabled) {
+  background: var(--primary-hover);
 }
 
 .button:disabled {
@@ -51,11 +117,16 @@
 }
 
 .link {
-  min-height: var(--touch-target);
+  min-height: max(36px, var(--touch-target));
   background: none;
   border: 0;
+  border-radius: var(--radius-control);
   color: var(--text-2);
   cursor: pointer;
+}
+
+.link:hover {
+  color: var(--text);
 }
 
 .error {
