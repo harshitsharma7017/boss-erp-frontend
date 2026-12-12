@@ -69,3 +69,30 @@ test('a blocked pair never sees each other in the feed', async ({ page }) => {
   expect(body.posts.some((p) => p.author.firstName === 'Rohan')).toBe(false);
   await expect(page.getByRole('feed')).not.toContainText('Rohan');
 });
+
+test('a click outside closes a sheet, but a click on it or a drag out of it does not', async ({
+  page,
+}) => {
+  await login(page, 'aarav@boss.local');
+  const opener = page.getByRole('button', { name: 'Add to your story' });
+  await opener.click();
+  const sheet = page.getByRole('dialog', { name: 'New story' });
+  const caption = sheet.getByRole('textbox');
+  await caption.fill('select me');
+  const box = (await sheet.boundingBox())!;
+
+  await page.mouse.click(box.x + 5, box.y + 5); // the sheet's own padding
+  await expect(sheet).toBeVisible();
+
+  const text = (await caption.boundingBox())!;
+  await page.mouse.move(text.x + 40, text.y + 15);
+  await page.mouse.down();
+  await page.mouse.move(20, 300, { steps: 5 });
+  await page.mouse.up();
+  await expect(sheet).toBeVisible();
+  await expect(caption).toHaveValue('select me');
+
+  await page.mouse.click(20, 300);
+  await expect(sheet).toBeHidden();
+  await expect(opener).toBeFocused();
+});

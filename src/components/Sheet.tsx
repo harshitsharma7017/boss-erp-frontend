@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
 import styles from './Sheet.module.css';
 
 interface SheetProps {
@@ -12,11 +12,20 @@ interface SheetProps {
   focusTitle?: boolean;
 }
 
-/** Native <dialog>: Escape closes it, and focus returns to whatever opened it. */
+/** A press on ::backdrop targets the dialog itself, and so does its padding: the box tells them apart. */
+function onBackdrop(e: MouseEvent<HTMLDialogElement>) {
+  if (e.target !== e.currentTarget) return false;
+  const r = e.currentTarget.getBoundingClientRect();
+  return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+}
+
+/** Native <dialog>: Escape or a click outside closes it, and focus returns to whatever opened it. */
 export function Sheet({ open, onClose, title, children, tall, focusTitle }: SheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
+  // Where the press began: dragging a text selection out of an input must not close the sheet.
+  const pressedBackdrop = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
@@ -44,7 +53,10 @@ export function Sheet({ open, onClose, title, children, tall, focusTitle }: Shee
       ref={ref}
       className={tall ? `${styles.sheet} ${styles.tall}` : styles.sheet}
       aria-label={title}
-      onClose={onClose}
+      // React bubbles `close` up the component tree: ignore the one from a sheet nested in this one.
+      onClose={(e) => e.target === e.currentTarget && onClose()}
+      onPointerDown={(e) => (pressedBackdrop.current = onBackdrop(e))}
+      onClick={(e) => pressedBackdrop.current && onBackdrop(e) && e.currentTarget.close()}
     >
       {open && (
         <>
