@@ -1,12 +1,17 @@
 .date {
   min-height: 32px;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   font-family: var(--font-mono);
   font-size: var(--text-13);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.date:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .kpis {
@@ -30,6 +35,7 @@
 .tile strong {
   color: var(--text);
   font-size: var(--text-20);
+  font-variant-numeric: tabular-nums;
 }
 
 .filters {
@@ -99,8 +105,31 @@
   text-align: center;
 }
 
+.qrHint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  color: var(--text-2);
+  text-align: left;
+}
+
+.qrIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--primary-text);
+}
+
+/* The white QR tile sits in a card frame inside the dark sheet (D12). */
+.qrFrame {
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface-2);
+}
+
 .qrImage {
-  width: min(320px, 80vw);
+  display: block;
+  width: min(300px, 72vw);
   height: auto;
   /* hex-ok: the QR keeps a white quiet zone in both themes, for scanner reliability (D12) */
   background: #fff;
@@ -137,6 +166,20 @@
 
   .qrImage {
     width: 14cm;
+  }
+
+  .qrFrame {
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .qrHint {
+    color: inherit;
+  }
+
+  .qrIcon {
+    display: none;
   }
 }
 
