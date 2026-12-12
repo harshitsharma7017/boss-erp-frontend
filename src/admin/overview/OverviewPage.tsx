@@ -302,7 +302,10 @@ export function OverviewPage() {
             <ul className={styles.attention}>
               {shown.map((a) => (
                 <li key={a.key} className={`${styles.alert} ${styles[`alert-${a.tone}`]}`}>
-                  <strong>{a.title}</strong>
+                  <strong className={styles.alertTitle}>
+                    {a.tone === 'warning' && <AlertTriangle size={14} aria-hidden="true" />}
+                    {a.title}
+                  </strong>
                   {a.text && <span>{a.text}</span>}
                   {a.link && (
                     <Link to={a.link} className={styles.alertLink}>
@@ -361,8 +364,10 @@ export function OverviewPage() {
                   const first = r.segments.find((s) => s.scannedAt);
                   return (
                     <tr key={r.trainerId}>
-                      <th scope="row" className={styles.name}>
-                        <Avatar name={r.firstName} /> {r.firstName}
+                      <th scope="row">
+                        <span className={styles.name}>
+                          <Avatar name={r.firstName} /> {r.firstName}
+                        </span>
                       </th>
                       <td className="mono">
                         {r.segments.length

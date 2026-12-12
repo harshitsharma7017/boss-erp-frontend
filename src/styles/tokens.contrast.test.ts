@@ -83,6 +83,7 @@ const both: Pair[] = [
   ['--success-text', '--surface-2', TEXT],
   ['--on-success-container', '--success-container', TEXT],
   ['--warning', '--surface', UI],
+  ['--on-warning', '--warning', TEXT], // count badges and the Review queue link
   ['--warning-text', '--surface', TEXT],
   ['--warning-text', '--surface-2', TEXT],
   ['--on-warning-container', '--warning-container', TEXT],
@@ -116,7 +117,6 @@ const darkOnly: Pair[] = [
   ['--text-3', '--secondary', TEXT],
   ['--primary-text', '--sidebar-bg', TEXT],
   ['--focus', '--sidebar-bg', UI],
-  ['--on-warning', '--warning', TEXT],
 ];
 
 describe.each([
