@@ -12,15 +12,31 @@
 .input {
   min-height: var(--touch-target);
   padding: 0 var(--space-3);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
+}
+
+/* Row "Suspend": a soft destructive action (outline, critical text), as on the v3 directory. */
+.suspend {
+  border-color: color-mix(in srgb, var(--critical) 55%, transparent);
+  background: var(--critical-container);
+  color: var(--on-critical-container);
+}
+
+.suspend:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--critical) 22%, var(--critical-container));
 }
 
 .reveal {
   padding: var(--space-4);
-  background: var(--surface);
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
   border: 1px solid var(--highlight-border);
   border-radius: var(--radius-card);
 }

@@ -212,7 +212,7 @@ export function Users() {
         </Button>
         <Button
           size="sm"
-          variant={u.status === 'active' ? 'danger' : 'secondary'}
+          className={u.status === 'active' ? styles.suspend : undefined}
           onClick={() =>
             setStatus.mutate({ u, action: u.status === 'active' ? 'suspend' : 'activate' })
           }
