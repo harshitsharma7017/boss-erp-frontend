@@ -10,7 +10,7 @@
   padding: var(--space-2) var(--space-4);
   padding-top: calc(var(--space-2) + env(safe-area-inset-top));
   background: var(--sidebar-bg);
-  color: #fff;
+  color: var(--sidebar-active-text);
 }
 
 .logo {
@@ -21,8 +21,8 @@
   width: 28px;
   height: 28px;
   border-radius: var(--radius);
-  background: #c8f135;
-  color: #17191b;
+  background: var(--primary);
+  color: var(--on-primary);
 }
 
 .titles {
@@ -64,19 +64,19 @@
 /* Secondary controls on the dark bar */
 .header .actions :global(button:not([class*='primary']):not([class*='dark'])),
 .header .actions :global(a:not([class*='primary']):not([class*='dark'])) {
-  background: #242629;
-  border-color: #3d4248;
-  color: #fff;
+  background: var(--sidebar-active);
+  border-color: var(--sidebar-ring);
+  color: var(--primary);
 }
 
 .header :focus-visible {
-  outline-color: #c8f135;
+  outline-color: var(--focus-on-dark);
 }
 
 .header .actions :global(input) {
-  background: #242629;
-  border-color: #3d4248;
-  color: #fff;
+  background: var(--sidebar-active);
+  border-color: var(--sidebar-ring);
+  color: var(--sidebar-active-text);
   color-scheme: dark;
 }
 

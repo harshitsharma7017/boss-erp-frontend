@@ -25,12 +25,7 @@
 }
 
 .cardPending {
-  border-color: var(--primary-edge);
-  box-shadow: 2px 2px 0 var(--offset);
-}
-
-[data-theme='dark'] .cardPending {
-  border-color: var(--border-strong);
+  border-color: var(--highlight-border);
 }
 
 .cardBody {

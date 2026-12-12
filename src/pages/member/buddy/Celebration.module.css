@@ -21,7 +21,6 @@
   background: var(--primary);
   border: 1px solid var(--primary-edge);
   border-radius: var(--radius);
-  box-shadow: 3px 3px 0 var(--offset);
   color: var(--on-primary);
 }
 

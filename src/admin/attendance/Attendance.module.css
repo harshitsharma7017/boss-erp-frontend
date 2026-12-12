@@ -102,6 +102,7 @@
 .qrImage {
   width: min(320px, 80vw);
   height: auto;
+  /* hex-ok: the QR keeps a white quiet zone in both themes, for scanner reliability (D12) */
   background: #fff;
   border-radius: var(--radius-card);
 }
@@ -126,6 +127,7 @@
     position: fixed;
     inset: 0;
     justify-content: center;
+    /* hex-ok: the printed poster is black on white paper */
     color: #000;
   }
 

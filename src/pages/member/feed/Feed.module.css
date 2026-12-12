@@ -443,7 +443,7 @@
 .aspectOn {
   background: var(--sidebar-bg);
   border-color: var(--sidebar-bg);
-  color: #fff;
+  color: var(--sidebar-active-text);
 }
 
 .formField {

@@ -42,7 +42,6 @@
   color: var(--on-primary);
   border: 1px solid var(--primary-edge);
   border-radius: var(--radius);
-  box-shadow: 2px 2px 0 var(--offset);
   font-weight: 600;
   cursor: pointer;
 }

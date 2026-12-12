@@ -21,13 +21,8 @@
 .reveal {
   padding: var(--space-4);
   background: var(--surface);
-  border: 1px solid var(--primary-edge);
+  border: 1px solid var(--highlight-border);
   border-radius: var(--radius-card);
-  box-shadow: 2px 2px 0 var(--offset);
-}
-
-[data-theme='dark'] .reveal {
-  border-color: var(--border-strong);
 }
 
 .reveal h2 {

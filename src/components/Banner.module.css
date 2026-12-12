@@ -16,7 +16,7 @@
 
 .warning {
   background: var(--warning);
-  color: #17191b;
+  color: var(--on-warning);
   font-weight: 600;
 }
 

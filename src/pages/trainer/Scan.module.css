@@ -11,6 +11,7 @@
 .video {
   width: 100%;
   max-height: 60dvh;
+  /* hex-ok: the camera viewport is black by design */
   background: #000;
   border-radius: var(--radius-card);
   object-fit: cover;

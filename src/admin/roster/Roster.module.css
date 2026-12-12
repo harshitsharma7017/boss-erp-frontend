@@ -332,7 +332,6 @@ button.cell[aria-busy='true'] {
 .dayCoverShort {
   background: var(--warning-container) !important;
   border-color: var(--primary-edge) !important;
-  box-shadow: 2px 2px 0 var(--offset);
   color: var(--on-warning-container) !important;
 }
 
@@ -509,7 +508,7 @@ button.dayRow[aria-busy='true'] {
   }
 
   .range > button {
-    border: 1px solid #3d4248;
+    border: 1px solid var(--sidebar-ring);
     border-radius: var(--radius);
   }
 }

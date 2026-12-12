@@ -17,12 +17,7 @@
 }
 
 .today {
-  border-color: var(--primary-edge);
-  box-shadow: 2px 2px 0 var(--offset);
-}
-
-[data-theme='dark'] .today {
-  border-color: var(--border-strong);
+  border-color: var(--highlight-border);
 }
 
 .date {

@@ -35,7 +35,6 @@
   background: var(--primary);
   color: var(--on-primary);
   border-color: var(--primary-edge);
-  box-shadow: 2px 2px 0 var(--offset);
 }
 
 .primary:hover:not(:disabled) {
@@ -43,17 +42,13 @@
 }
 
 .dark {
-  background: #17191b;
-  color: #fff;
-  border-color: #17191b;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: var(--border-strong);
 }
 
 .dark:hover:not(:disabled) {
-  background: #2b2e31;
-}
-
-[data-theme='dark'] .dark {
-  border-color: var(--border-strong);
+  background: color-mix(in srgb, var(--secondary) 88%, var(--on-secondary));
 }
 
 .danger {
@@ -133,12 +128,7 @@
 }
 
 .cardAlert {
-  border-color: var(--primary-edge);
-  box-shadow: 2px 2px 0 var(--offset);
-}
-
-[data-theme='dark'] .cardAlert {
-  border-color: var(--border-strong);
+  border-color: var(--highlight-border);
 }
 
 .cardPad {
@@ -231,14 +221,9 @@
 }
 
 .t-dark {
-  background: #17191b;
-  color: #fff;
-  border-color: #17191b;
-}
-
-[data-theme='dark'] .t-dark {
-  background: #eceef0;
-  color: #17191b;
+  background: var(--secondary);
+  color: var(--on-secondary);
+  border-color: transparent;
 }
 
 /* Avatar (initials only: no photo API) */
@@ -291,7 +276,7 @@
   margin-inline-start: var(--space-2);
   padding: 0 6px;
   border-radius: 999px;
-  background: rgb(127 127 127 / 0.2);
+  background: color-mix(in srgb, currentColor 18%, transparent);
   font-size: var(--text-12, 12px);
   font-variant-numeric: tabular-nums;
 }
@@ -311,14 +296,8 @@
 }
 
 .tab[aria-selected='true'] {
-  background: #17191b;
-  border-color: #17191b;
-  color: #fff;
-}
-
-[data-theme='dark'] .tab[aria-selected='true'] {
   background: var(--primary);
-  border-color: var(--primary);
+  border-color: var(--primary-edge);
   color: var(--on-primary);
 }
 

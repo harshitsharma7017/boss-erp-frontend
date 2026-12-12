@@ -94,7 +94,7 @@
   padding: 0 5px;
   border-radius: var(--radius-chip);
   background: var(--warning);
-  color: #17191b;
+  color: var(--on-warning);
   font-size: var(--text-12);
   font-weight: 700;
   line-height: 18px;
@@ -184,7 +184,7 @@
 
   .sidebar :focus-visible,
   .skip:focus-visible {
-    outline-color: #c8f135;
+    outline-color: var(--focus-on-dark);
   }
 
   .brand {
@@ -203,13 +203,13 @@
     width: 32px;
     height: 32px;
     border-radius: var(--radius);
-    background: #c8f135;
-    color: #17191b;
+    background: var(--primary);
+    color: var(--on-primary);
   }
 
   .brandName {
     display: block;
-    color: #fff;
+    color: var(--sidebar-active-text);
     font-size: var(--text-14);
     font-weight: 700;
     letter-spacing: 0.2px;
@@ -257,7 +257,7 @@
 
   .link:hover {
     background: var(--sidebar-active);
-    color: #fff;
+    color: var(--sidebar-active-text);
   }
 
   .active {
@@ -270,7 +270,7 @@
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: #c8f135;
+    background: var(--primary);
   }
 
   .footer {
@@ -302,9 +302,9 @@
   }
 
   .userLink > :first-child {
-    background: #111315;
-    border-color: #3d4248;
-    color: #fff;
+    background: var(--sidebar-bg);
+    border-color: var(--sidebar-ring);
+    color: var(--sidebar-active-text);
   }
 
   .userText {
@@ -316,7 +316,7 @@
 
   .userName {
     overflow: hidden;
-    color: #fff;
+    color: var(--sidebar-active-text);
     font-size: var(--text-14);
     font-weight: 600;
     text-overflow: ellipsis;
@@ -343,6 +343,6 @@
   }
 
   .signOut:hover {
-    color: #fff;
+    color: var(--sidebar-active-text);
   }
 }

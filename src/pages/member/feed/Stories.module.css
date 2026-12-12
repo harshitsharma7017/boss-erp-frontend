@@ -96,7 +96,7 @@
   overflow: hidden;
   background: var(--sidebar-bg);
   border: 0;
-  color: #fff;
+  color: var(--on-media);
 }
 
 .viewer[open] {
@@ -118,7 +118,7 @@
   flex: 1;
   height: 3px;
   overflow: hidden;
-  background: #242629;
+  background: var(--sidebar-active);
   border-radius: 2px;
 }
 
@@ -157,14 +157,14 @@
 }
 
 .vhead :global(button) {
-  background: #242629;
-  border-color: #3d4248;
-  color: #fff;
+  background: var(--sidebar-active);
+  border-color: var(--sidebar-ring);
+  color: var(--on-media);
 }
 
 .vhead :focus-visible,
 .vnav :focus-visible {
-  outline: 2px solid var(--primary);
+  outline: 2px solid var(--focus-on-dark);
   outline-offset: 2px;
 }
 
@@ -212,10 +212,10 @@
 .navBtn {
   min-height: var(--touch-target);
   padding: 0 var(--space-4);
-  background: #242629;
-  border: 1px solid #3d4248;
+  background: var(--sidebar-active);
+  border: 1px solid var(--sidebar-ring);
   border-radius: var(--radius);
-  color: #fff;
+  color: var(--on-media);
   font: inherit;
   cursor: pointer;
 }

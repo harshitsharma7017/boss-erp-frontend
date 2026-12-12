@@ -35,6 +35,7 @@
   --sidebar-text: #9c9284;
   --sidebar-active-text: #f5f0e8;
   --sidebar-border: #231f1a;
+  --sidebar-ring: #4a4032; /* control edges and avatar rings on the obsidian bars */
 
   /* Brand: champagne gold */
   --primary: #d4b88c;
@@ -42,7 +43,6 @@
   --on-primary: #12100e;
   --primary-text: #d4b88c;
   --primary-edge: #d4b88c;
-  --offset: transparent; /* v2 legacy: kills the hard offset shadows until they are removed */
   --highlight-border: color-mix(in srgb, var(--primary) 40%, transparent);
 
   /* Semantics: solid, standalone text, container, text on container */
