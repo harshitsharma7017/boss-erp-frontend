@@ -142,7 +142,11 @@ export function StatCard({
     <Card alert={alert} className={styles.stat}>
       <div className={styles.statHead}>
         <span>{label}</span>
-        {Icon && <Icon size={14} aria-hidden="true" />}
+        {Icon && (
+          <span className={styles.statIcon}>
+            <Icon size={16} aria-hidden="true" />
+          </span>
+        )}
       </div>
       <div className={styles.statBody}>
         <span className={title ? styles.statTitle : styles.statValue}>{value}</span>
@@ -173,11 +177,29 @@ export function Badge({
   );
 }
 
-/** Initials avatar; there is no photo API. Decorative: the name is always next to it. */
-export function Avatar({ name, large, xl }: { name: string; large?: boolean; xl?: boolean }) {
+/**
+ * Initials avatar; there is no photo API. Decorative: the name is always next to it.
+ * `ring` draws the gold ring (unseen story, matched partner); it never carries meaning alone.
+ */
+export function Avatar({
+  name,
+  large,
+  xl,
+  ring,
+}: {
+  name: string;
+  large?: boolean;
+  xl?: boolean;
+  ring?: boolean;
+}) {
   return (
     <span
-      className={cx(styles.avatar, large && styles.avatarLg, xl && styles.avatarXl)}
+      className={cx(
+        styles.avatar,
+        large && styles.avatarLg,
+        xl && styles.avatarXl,
+        ring && styles.avatarRing,
+      )}
       aria-hidden="true"
     >
       {initials(name)}
@@ -298,7 +320,11 @@ export function EmptyState({
 }) {
   return (
     <div className={styles.empty}>
-      {Icon && <Icon size={22} className={styles.emptyIcon} aria-hidden="true" />}
+      {Icon && (
+        <span className={styles.emptyIcon}>
+          <Icon size={20} aria-hidden="true" />
+        </span>
+      )}
       <p className={styles.emptyTitle}>{title}</p>
       {children && <p>{children}</p>}
     </div>

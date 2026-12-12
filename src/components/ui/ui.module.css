@@ -1,4 +1,4 @@
-/* Buttons */
+/* Buttons: pills by default (--radius-control, D1). Secondary is the outline style. */
 .btn {
   position: relative;
   display: inline-flex;
@@ -6,10 +6,10 @@
   justify-content: center;
   gap: var(--space-2);
   min-height: 32px;
-  padding: 0 var(--space-3);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  background: transparent;
   color: var(--text);
   font-size: var(--text-13);
   font-weight: 600;
@@ -19,11 +19,16 @@
   cursor: pointer;
   transition:
     background var(--t-fast) var(--ease),
-    box-shadow var(--t-fast) var(--ease);
+    border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .btn:hover:not(:disabled) {
   background: var(--surface-2);
+}
+
+.btn:active:not(:disabled) {
+  opacity: 0.9;
 }
 
 .btn:disabled {
@@ -41,6 +46,7 @@
   background: var(--primary-hover);
 }
 
+/* v3 "filled secondary": the same in both themes. */
 .dark {
   background: var(--secondary);
   color: var(--on-secondary);
@@ -51,15 +57,18 @@
   background: color-mix(in srgb, var(--secondary) 88%, var(--on-secondary));
 }
 
+.dark > svg {
+  color: var(--primary);
+}
+
 .danger {
-  background: var(--critical-container);
-  color: var(--on-critical-container);
+  background: var(--critical);
+  color: var(--on-critical);
   border-color: var(--critical);
 }
 
 .danger:hover:not(:disabled) {
-  background: var(--critical-container);
-  filter: brightness(0.97);
+  background: color-mix(in srgb, var(--critical) 88%, var(--on-critical));
 }
 
 .ghost {
@@ -69,7 +78,7 @@
 
 .sm {
   min-height: 28px;
-  padding: 0 var(--space-2);
+  padding: 0 var(--space-3);
   font-size: var(--text-12);
 }
 
@@ -80,12 +89,13 @@
   width: 32px;
   height: 32px;
   padding: 0;
-  border: 1px solid var(--border-strong);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
   background: var(--surface);
   color: var(--text);
   cursor: pointer;
   position: relative;
+  transition: background var(--t-fast) var(--ease);
 }
 
 .iconBtn:hover {
@@ -104,9 +114,11 @@
 }
 
 @media (max-width: 767px) {
+  /* Icon-only on phones: a rounded square like IconButton (v3 top-bar actions), not a circle. */
   .compact {
     width: var(--touch-target);
     padding: 0;
+    border-radius: var(--radius);
   }
 
   .compactLabel {
@@ -119,12 +131,22 @@
   }
 }
 
-/* Card */
+/* Card: no shadows in v3; highlighted cards get a gold hairline at 40%. */
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
   min-width: 0;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+a.card:hover {
+  border-color: var(--border-strong);
+}
+
+/* A table inside a card is clipped to the card's corners. */
+.card:has(> .tableWrap) {
+  overflow: hidden;
 }
 
 .cardAlert {
@@ -135,11 +157,12 @@
   padding: var(--space-4);
 }
 
-/* Stat card */
+/* Stat card (KPI) */
 .stat {
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  justify-content: space-between;
+  gap: var(--space-3);
   padding: var(--space-4);
 }
 
@@ -149,7 +172,27 @@
   justify-content: space-between;
   gap: var(--space-2);
   color: var(--text-2);
-  font-size: var(--text-13);
+  font-size: var(--text-12);
+  font-weight: 500;
+}
+
+.statIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+}
+
+.cardAlert .statIcon {
+  border-color: transparent;
+  background: var(--warning-container);
+  color: var(--on-warning-container);
 }
 
 .statBody {
@@ -163,14 +206,16 @@
 .statValue {
   font-size: var(--text-32);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: var(--lh-32);
   letter-spacing: -0.75px;
+  font-variant-numeric: tabular-nums;
 }
 
 .statTitle {
   font-size: var(--text-24);
   font-weight: 700;
-  line-height: 1.2;
+  line-height: var(--lh-24);
+  letter-spacing: -0.4px;
 }
 
 /* Badge */
@@ -178,7 +223,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 2px var(--space-2);
+  padding: 2px 8px;
   border-radius: var(--radius-sm);
   background: var(--surface-2);
   color: var(--text-2);
@@ -202,10 +247,18 @@
   border-color: transparent;
 }
 
+.t-success .dot {
+  background: var(--success);
+}
+
 .t-warning {
   background: var(--warning-container);
   color: var(--on-warning-container);
   border-color: transparent;
+}
+
+.t-warning .dot {
+  background: var(--warning);
 }
 
 .t-critical {
@@ -214,10 +267,18 @@
   border-color: transparent;
 }
 
+.t-critical .dot {
+  background: var(--critical);
+}
+
 .t-info {
   background: var(--info-container);
   color: var(--on-info-container);
   border-color: transparent;
+}
+
+.t-info .dot {
+  background: var(--info);
 }
 
 .t-dark {
@@ -254,6 +315,14 @@
   font-size: var(--text-24);
 }
 
+/* Gold ring: unseen story, matched partner. A surface gap keeps it apart from the initials disc. */
+.avatarRing {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 2px var(--surface),
+    0 0 0 4px var(--primary-edge);
+}
+
 /* Segmented tabs */
 .tabs {
   display: flex;
@@ -275,24 +344,33 @@
 .tabCount {
   margin-inline-start: var(--space-2);
   padding: 0 6px;
-  border-radius: 999px;
-  background: color-mix(in srgb, currentColor 18%, transparent);
-  font-size: var(--text-12, 12px);
+  border-radius: var(--radius-chip);
+  background: var(--surface-2);
+  font-size: var(--text-12);
   font-variant-numeric: tabular-nums;
 }
 
+/* Pill tabs (segmented and filter). Keyboard behaviour lives in ui.tsx. */
 .tab {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 0 var(--space-3);
+  padding: 0 var(--space-4);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
-  color: var(--text);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-2);
   font-size: var(--text-13);
   font-weight: 600;
   cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.tab:hover:not([aria-selected='true']) {
+  background: var(--surface-2);
+  color: var(--text);
 }
 
 .tab[aria-selected='true'] {
@@ -301,8 +379,14 @@
   color: var(--on-primary);
 }
 
+.tab[aria-selected='true'] .tabCount {
+  background: color-mix(in srgb, var(--on-primary) 18%, transparent);
+}
+
 @media (max-width: 767px), (pointer: coarse) {
   .tab {
+    justify-content: center;
+    min-width: var(--touch-target);
     min-height: var(--touch-target);
   }
 }
@@ -330,9 +414,19 @@
   padding: 0 var(--space-3);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
-  background: var(--surface);
+  background: var(--surface-2);
   color: var(--text);
   font-size: var(--text-14);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.input:focus-visible,
+.select:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .search {
@@ -363,7 +457,15 @@
 }
 
 .emptyIcon {
-  color: var(--text-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-1);
+  border-radius: 50%;
+  background: var(--surface-2);
+  color: var(--primary-text);
 }
 
 .emptyTitle {
@@ -392,7 +494,7 @@
   color: var(--text-2);
   font-size: var(--text-12);
   font-weight: 600;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.04em;
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
@@ -413,6 +515,15 @@
   vertical-align: middle;
 }
 
-.table tbody tr:last-child td {
+.table tbody tr:last-child td,
+.table tbody tr:last-child th {
   border-bottom: 0;
+}
+
+.table tbody tr {
+  transition: background var(--t-fast) var(--ease);
+}
+
+.table tbody tr:hover {
+  background: color-mix(in srgb, var(--surface-2) 60%, transparent);
 }

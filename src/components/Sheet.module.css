@@ -7,17 +7,56 @@
   color: var(--text);
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  opacity: 0;
+  transform: translateY(12px);
+  /* Exit: 150ms, accelerating. The global reduced-motion rule shortens both to ~0. */
+  transition:
+    opacity var(--t-exit) var(--ease-exit),
+    transform var(--t-exit) var(--ease-exit),
+    overlay var(--t-exit) allow-discrete,
+    display var(--t-exit) allow-discrete;
+}
+
+.sheet[open] {
+  opacity: 1;
+  transform: none;
+  /* Enter: 200ms, decelerating. */
+  transition-duration: var(--t-surface);
+  transition-timing-function: var(--ease);
+}
+
+@starting-style {
+  .sheet[open] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
 }
 
 .sheet::backdrop {
   background: var(--scrim);
 }
 
+/* Decorative grabber on phones. */
+.sheet::before {
+  content: '';
+  display: block;
+  flex: none;
+  width: 36px;
+  height: 4px;
+  margin: calc(var(--space-1) * -1) auto var(--space-3);
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
 @media (min-width: 768px) {
   .sheet {
     margin: auto;
-    border-radius: var(--radius-card);
+    border-radius: var(--radius-lg);
+  }
+
+  .sheet::before {
+    display: none;
   }
 }
 
@@ -25,6 +64,7 @@
   margin: 0 0 var(--space-3);
   font-size: var(--text-20);
   font-weight: 600;
+  line-height: var(--lh-20);
   letter-spacing: -0.3px;
 }
 

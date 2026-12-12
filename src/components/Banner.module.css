@@ -15,8 +15,9 @@
 }
 
 .warning {
-  background: var(--warning);
-  color: var(--on-warning);
+  background: var(--warning-container);
+  border-bottom-color: transparent;
+  color: var(--on-warning-container);
   font-weight: 600;
 }
 
@@ -24,15 +25,25 @@
 .secondary {
   min-height: var(--touch-target);
   padding: 0 var(--space-4);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  font-size: var(--text-13);
   font-weight: 600;
   cursor: pointer;
+}
+
+.secondary:hover {
+  background: var(--surface-2);
 }
 
 .primary {
   background: var(--primary);
   color: var(--on-primary);
   border-color: var(--primary-edge);
+}
+
+.primary:hover {
+  background: var(--primary-hover);
 }

@@ -6,7 +6,7 @@
   gap: 2px;
   padding: 4px var(--space-2);
   border: 1px solid var(--shift-off-bd);
-  border-radius: var(--radius);
+  border-radius: var(--radius-sm);
   background: var(--shift-off-bg);
   color: var(--shift-off-fg);
   line-height: 1.2;

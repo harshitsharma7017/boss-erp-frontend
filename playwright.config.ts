@@ -7,6 +7,8 @@ const PORT = Number(process.env.E2E_PORT ?? 5173);
 
 export default defineConfig({
   testDir: './e2e',
+  // The Stitch v3 screenshot capture (e2e/visual-v3.spec.ts) runs only with VISUAL_RUN=1.
+  grepInvert: process.env.VISUAL_RUN ? undefined : /@visual/,
   fullyParallel: false,
   workers: 1,
   retries: process.env.CI ? 1 : 0,

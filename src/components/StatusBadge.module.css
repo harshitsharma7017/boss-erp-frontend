@@ -4,6 +4,7 @@
   gap: 6px;
   padding: 2px var(--space-2);
   border-radius: var(--radius-sm);
+  border: 1px solid transparent;
   font-size: var(--text-12);
   font-weight: 600;
   line-height: 16px;
@@ -24,10 +25,20 @@
   color: var(--on-success-container);
 }
 
+.approved::before,
+.on_time::before {
+  background: var(--success);
+}
+
 .pending,
 .late {
   background: var(--warning-container);
   color: var(--on-warning-container);
+}
+
+.pending::before,
+.late::before {
+  background: var(--warning);
 }
 
 .declined,
@@ -36,9 +47,14 @@
   color: var(--on-critical-container);
 }
 
+.declined::before,
+.missed::before {
+  background: var(--critical);
+}
+
 .cancelled,
 .not_yet {
   background: var(--surface-2);
   color: var(--text-2);
-  border: 1px solid var(--border);
+  border-color: var(--border);
 }

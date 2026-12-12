@@ -53,13 +53,21 @@
 
 .input {
   padding: var(--space-2) var(--space-3);
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
   color: var(--text);
   font: inherit;
   font-weight: 400;
   resize: vertical;
+}
+
+.input::placeholder {
+  color: var(--text-3);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .error {

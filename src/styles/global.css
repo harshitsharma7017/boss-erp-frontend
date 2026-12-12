@@ -22,6 +22,7 @@ body {
   -webkit-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  accent-color: var(--primary-text);
 }
 
 html {
@@ -50,6 +51,11 @@ h2,
 h3,
 p {
   margin: 0;
+}
+
+::placeholder {
+  color: var(--text-3);
+  opacity: 1;
 }
 
 /*

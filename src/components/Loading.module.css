@@ -1,0 +1,39 @@
+/* Loading: the status text plus a decorative skeleton bar with a shimmer (off under reduced motion). */
+.loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.bar {
+  position: relative;
+  width: min(240px, 60%);
+  height: 10px;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+
+.bar::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  transform: translateX(-100%);
+  animation: shimmer 1.2s var(--ease) infinite;
+}
+
+@keyframes shimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar::after {
+    display: none;
+  }
+}
