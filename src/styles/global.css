@@ -20,6 +20,17 @@ body {
   font-variant-numeric: tabular-nums;
   overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+
+::selection {
+  background: color-mix(in srgb, var(--primary) 35%, transparent);
+  color: var(--text);
 }
 
 a {
@@ -41,7 +52,11 @@ p {
   margin: 0;
 }
 
-/* One shared focus ring for every interactive element. */
+/*
+ * One shared focus ring for every interactive element: gold on obsidian, bronze on ivory.
+ * The 2px offset keeps the ring visible on gold fills (gold ring over the page background).
+ * Obsidian areas (sidebar, phone top bar, story viewer) override it with --focus-on-dark.
+ */
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
