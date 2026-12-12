@@ -118,7 +118,9 @@ describe('navigation', () => {
     const dialog = await screen.findByRole('dialog', { name: 'More' });
     expect(within(dialog).getByRole('link', { name: 'Shift Management' })).toBeInTheDocument();
     expect(within(dialog).getByRole('link', { name: 'Swap & Day-off' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('button', { name: /Switch to dark mode/ })).toBeInTheDocument();
+    expect(
+      within(dialog).getByRole('button', { name: /Switch to light mode/ }),
+    ).toBeInTheDocument();
   });
 
   it.each([

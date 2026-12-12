@@ -1,18 +1,20 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
 export type Theme = 'light' | 'dark';
-const KEY = 'theme';
-const META_COLOR: Record<Theme, string> = { light: '#F4F5F6', dark: '#0D0F10' };
+/** New key (v3, D3): everyone starts on dark gold; the old `theme` key is ignored. */
+const KEY = 'boss-theme';
+/** The phone top bar is obsidian in both themes, so the browser chrome colour is the same. */
+const META_COLOR = '#0B0A09';
 const listeners = new Set<() => void>();
 
-/** Light is the default. The preference is client-only (localStorage); index.html applies it before first paint. */
+/** Dark gold is the default. The preference is client-only (localStorage); index.html applies it before first paint. */
 export function getTheme(): Theme {
-  return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
 }
 
 export function setTheme(theme: Theme): void {
   document.documentElement.setAttribute('data-theme', theme);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLOR[theme]);
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', META_COLOR);
   try {
     localStorage.setItem(KEY, theme);
   } catch {
@@ -27,7 +29,7 @@ const subscribe = (cb: () => void) => {
 };
 
 export function useTheme(): { theme: Theme; toggle: () => void } {
-  const theme = useSyncExternalStore(subscribe, getTheme, () => 'light' as Theme);
+  const theme = useSyncExternalStore(subscribe, getTheme, () => 'dark' as Theme);
   const toggle = useCallback(() => setTheme(getTheme() === 'dark' ? 'light' : 'dark'), []);
   return { theme, toggle };
 }

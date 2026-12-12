@@ -6,16 +6,13 @@
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content"
     />
-    <meta name="theme-color" content="#F4F5F6" />
+    <meta name="theme-color" content="#0B0A09" />
     <script>
-      // Apply the saved theme before first paint (light is the default). Client-only preference.
+      // Apply the saved theme before first paint (dark gold is the default). Client-only preference.
       (function () {
         try {
-          var t = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+          var t = localStorage.getItem('boss-theme') === 'light' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', t);
-          document
-            .querySelector('meta[name="theme-color"]')
-            .setAttribute('content', t === 'dark' ? '#0D0F10' : '#F4F5F6');
         } catch (e) {}
       })();
     </script>

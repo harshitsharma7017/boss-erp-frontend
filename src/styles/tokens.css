@@ -1,86 +1,103 @@
 /*
- * Design tokens for the Stitch v2 design (docs: bossfitness_design_system.md).
- * Light is the default; [data-theme='dark'] is a derived dark theme (Stitch has no dark design).
- * Screens read only these variables. Deviations from the Stitch hex values, made for WCAG AA:
- *  - text-2 / muted text is #646A73 (Stitch #6E737C is 4.4:1 on #F4F5F6);
- *  - form field borders use --field-border (>= 3:1), not the decorative --border;
- *  - standalone semantic text uses the -text variants (>= 4.5:1 on white).
+ * Design tokens for Stitch v3 "dark gold" (docs/design/stitch-v3-plan.md, section 1).
+ * :root is dark gold, the default. Ivory light is the single [data-theme='light'] block below;
+ * deleting it leaves the whole app dark. Modules never use raw hex values or [data-theme] selectors.
+ * Deviations from the v3 hex values, made for WCAG AA (asserted by tokens.contrast.test.ts):
+ *  - --text-3 (muted) is #968C7D (v3 #8C8274 is 4.3:1 on surface-2);
+ *  - form fields use --field-border (>= 3:1), not the decorative --border;
+ *  - --on-critical is #12100E (v3 #1E1E1E is 4.45:1 on #E55353);
+ *  - gold text, edges and the focus ring on ivory use bronze #7A5C30 (raw gold is 1.8:1);
+ *  - the Morning bar uses info and the short-cover bar uses critical (amber is too close to gold).
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
 
   /* Surfaces and text */
-  --bg: #f4f5f6;
-  --surface: #ffffff;
-  --surface-2: #f8f9fa;
-  --text: #17191b;
-  --text-2: #646a73;
-  --border: #e1e3e6;
-  --border-strong: #c9cdd2;
-  --field-border: #7b818a;
-  --focus: #17191b;
-  --scrim: rgb(17 19 21 / 55%);
+  --bg: #12100e;
+  --surface: #191714;
+  --surface-2: #231f1a;
+  --secondary: #2a251f;
+  --on-secondary: #f5f0e8; /* filled secondary button and dark badge, both themes */
+  --text: #f5f0e8;
+  --text-2: #b3a99a;
+  --text-3: #968c7d;
+  --border: #332c22;
+  --border-strong: #4a4032;
+  --field-border: #7a6e5c;
+  --focus: #d4b88c;
+  --focus-on-dark: #d4b88c;
+  --scrim: rgb(9 8 7 / 65%);
+  --on-media: #ffffff;
 
-  /* Sidebar and dark top bar (dark in both themes) */
-  --sidebar-bg: #111315;
-  --sidebar-active: #242629;
-  --sidebar-text: #a1a1aa;
-  --sidebar-active-text: #ffffff;
-  --sidebar-border: #242629;
+  /* Sidebar and phone top bar (obsidian in both themes, so only here) */
+  --sidebar-bg: #0b0a09;
+  --sidebar-active: #231f1a;
+  --sidebar-text: #9c9284;
+  --sidebar-active-text: #f5f0e8;
+  --sidebar-border: #231f1a;
 
-  /* Brand: lime only for primary actions and active states */
-  --primary: #c8f135;
-  --primary-hover: #b5de27;
-  --on-primary: #17191b;
-  --primary-edge: #17191b;
-  --offset: #17191b; /* hard offset on primary CTAs and alert cards */
+  /* Brand: champagne gold */
+  --primary: #d4b88c;
+  --primary-hover: #dfc59b;
+  --on-primary: #12100e;
+  --primary-text: #d4b88c;
+  --primary-edge: #d4b88c;
+  --offset: transparent; /* v2 legacy: kills the hard offset shadows until they are removed */
+  --highlight-border: color-mix(in srgb, var(--primary) 40%, transparent);
 
-  /* Semantics: solid, text on white, container, text on container */
-  --success: #168653;
-  --success-text: #0e6b3f;
-  --success-container: #e8f5ee;
-  --on-success-container: #0e5a36;
-  --warning: #e9a321;
-  --warning-text: #8a5a06;
-  --warning-container: #fef6e6;
-  --on-warning-container: #7a4f06;
-  --critical: #d83b42;
-  --critical-text: #c02f36;
-  --critical-container: #fdecec;
-  --on-critical-container: #8c1d22;
-  --info: #3268d9;
-  --info-text: #2a5ac0;
-  --info-container: #ebf1fc;
-  --on-info-container: #1b4399;
+  /* Semantics: solid, standalone text, container, text on container */
+  --success: #34c77b;
+  --success-text: #34c77b;
+  --success-container: #142b1f;
+  --on-success-container: #7ee2ac;
+  --warning: #e5a93c;
+  --on-warning: #12100e;
+  --warning-text: #e5a93c;
+  --warning-container: #2d2211;
+  --on-warning-container: #f4c978;
+  --critical: #e55353;
+  --on-critical: #12100e;
+  --critical-text: #f69b9b;
+  --critical-container: #2e1515;
+  --on-critical-container: #f69b9b;
+  --info: #5e97f6;
+  --info-text: #9cc0fa;
+  --info-container: #152338;
+  --on-info-container: #9cc0fa;
 
-  /* Shift pills: Morning info, Evening dark, Split amber, Custom green, Off dashed. Always with a text label. */
-  --shift-morning-bg: #ebf1fc;
-  --shift-morning-fg: #1b4399;
-  --shift-morning-bd: #9db8ee;
-  --shift-evening-bg: #17191b;
-  --shift-evening-fg: #ffffff;
-  --shift-evening-bd: #17191b;
-  --shift-split-bg: #fef6e6;
-  --shift-split-fg: #7a4f06;
-  --shift-split-bd: #f0c36b;
-  --shift-custom-bg: #e8f5ee;
-  --shift-custom-fg: #0e5a36;
-  --shift-custom-bd: #8bcaa6;
+  /* Shift pills (always with a text label) */
+  --shift-morning-bg: #152338;
+  --shift-morning-fg: #9cc0fa;
+  --shift-morning-bd: #2c4a78;
+  --shift-evening-bg: #2a251f;
+  --shift-evening-fg: #f5f0e8;
+  --shift-evening-bd: #4a4032;
+  --shift-split-bg: #2d2211;
+  --shift-split-fg: #f4c978;
+  --shift-split-bd: #6b5022;
+  --shift-custom-bg: #142b1f;
+  --shift-custom-fg: #7ee2ac;
+  --shift-custom-bd: #2f6b4a;
   --shift-off-bg: transparent;
-  --shift-off-fg: #646a73;
-  --shift-off-bd: #9ca3af;
+  --shift-off-fg: var(--text-2);
+  --shift-off-bd: var(--field-border);
 
   /* Chart bars */
-  --bar-morning: #17191b;
-  --bar-evening: #c8f135;
-  --bar-short: #e9a321;
+  --bar-morning: #5e97f6;
+  --bar-evening: #d4b88c;
+  --bar-short: #e55353;
 
   /* Fonts: Inter (Latin), JetBrains Mono (times, hours), Noto Sans Devanagari (Hindi) */
   --font-sans: 'Inter Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'Noto Sans Devanagari', ui-monospace, monospace;
 
-  /* Type scale (px) */
-  --text-12: 11px;
+  /*
+   * Type scale (px), compact (dense-UI decision) with a 12px floor.
+   * v3 exact values, for a one-block swap if the roomier look is wanted:
+   *   display-lg 32/38, headline-lg 24/32, headline-md 20/28, title-lg 16/24, title-md 14/20,
+   *   body-lg 15/22, body-md 14/20, label-lg 13/18, body-sm, label-md, label-sm, mono-sm 12/16.
+   */
+  --text-12: 12px;
   --text-13: 12px;
   --text-14: 13px;
   --text-15: 13px;
@@ -88,6 +105,29 @@
   --text-20: 17px;
   --text-24: 20px;
   --text-32: 26px;
+  --lh-12: 16px;
+  --lh-13: 16px;
+  --lh-14: 18px;
+  --lh-15: 20px;
+  --lh-16: 20px;
+  --lh-20: 24px;
+  --lh-24: 28px;
+  --lh-32: 32px;
+
+  /* v3 role names for new code */
+  --fs-display: var(--text-32);
+  --fs-headline-lg: var(--text-24);
+  --fs-headline-md: var(--text-20);
+  --fs-title-lg: var(--text-16);
+  --fs-title-md: var(--text-14);
+  --fs-body-lg: var(--text-15);
+  --fs-body-md: var(--text-14);
+  --fs-body-sm: var(--text-12);
+  --fs-label-lg: var(--text-13);
+  --fs-label-md: var(--text-12);
+  --fs-label-sm: var(--text-12);
+  --fs-mono-md: var(--text-13);
+  --fs-mono-sm: var(--text-12);
 
   /* Spacing: 4, 6, 10, 12, 18, 24 */
   --space-1: 4px;
@@ -98,15 +138,19 @@
   --space-6: 24px;
 
   /* Radius */
-  --radius-sm: 5px;
-  --radius: 6px;
-  --radius-card: 8px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-card: 12px;
+  --radius-lg: 16px;
   --radius-chip: 999px;
+  --radius-control: 999px; /* Buttons, Tabs, chips (D1); 8px restores the v3 screens' look */
 
   /* Motion */
   --ease: cubic-bezier(0.2, 0, 0, 1);
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1);
   --t-fast: 120ms;
   --t-surface: 200ms;
+  --t-exit: 150ms;
 
   /* Touch target: 32px on fine-pointer desktop; 44px on phones and touch (media block below) */
   --touch-target: 32px;
@@ -137,69 +181,78 @@
    */
 }
 
-[data-theme='dark'] {
-  color-scheme: dark;
+/* Ivory light (D2). The sidebar and phone top bar stay obsidian, so their tokens are not repeated. */
+[data-theme='light'] {
+  color-scheme: light;
 
-  --bg: #0d0f10;
-  --surface: #17191b;
-  --surface-2: #1e2124;
-  --text: #eceef0;
-  --text-2: #a3a9b1;
-  --border: #2a2d31;
-  --border-strong: #3d4248;
-  --field-border: #7d848d;
-  --focus: #c8f135;
-  --scrim: rgb(0 0 0 / 65%);
+  --bg: #f3ede3;
+  --surface: #fbf7f0;
+  --surface-2: #ede5d8;
+  --text: #1e1a15;
+  --text-2: #5c5245;
+  --text-3: #6e6354;
+  --border: #e0d5c3;
+  --border-strong: #cbbda6;
+  --field-border: #8a7b65;
+  --focus: #7a5c30;
+  --scrim: rgb(18 16 14 / 55%);
 
-  --sidebar-bg: #0a0b0c;
-  --sidebar-active: #1f2225;
-  --sidebar-border: #24272a;
+  --primary-hover: #c9ab7c;
+  --primary-text: #7a5c30;
+  --primary-edge: #7a5c30;
 
-  --primary: #c8f135;
-  --primary-hover: #d6f85a;
-  --on-primary: #17191b;
-  --primary-edge: #c8f135;
-  --offset: #c8f135;
+  --success: #1e6b45;
+  --success-text: #1e6b45;
+  --success-container: #e2eedc;
+  --on-success-container: #1e6b45;
+  --warning: #b07a12;
+  --warning-text: #8a5a06;
+  --warning-container: #f7e9cc;
+  --on-warning-container: #8a5a06;
+  --critical: #b23a36;
+  --on-critical: #fbf7f0;
+  --critical-text: #a8302f;
+  --critical-container: #f8e1dc;
+  --on-critical-container: #a8302f;
+  --info: #2f5db0;
+  --info-text: #2f5db0;
+  --info-container: #e3e9f3;
+  --on-info-container: #2f5db0;
 
-  --success: #4ade80;
-  --success-text: #4ade80;
-  --success-container: #11301f;
-  --on-success-container: #86efac;
-  --warning: #fbbf24;
-  --warning-text: #fbbf24;
-  --warning-container: #35280a;
-  --on-warning-container: #fcd77a;
-  --critical: #f0666c;
-  --critical-text: #ff8a8f;
-  --critical-container: #3a1618;
-  --on-critical-container: #ffb4b7;
-  --info: #6c97f0;
-  --info-text: #8cb0ff;
-  --info-container: #15264a;
-  --on-info-container: #b3cbff;
+  --shift-morning-bg: #e3e9f3;
+  --shift-morning-fg: #2f5db0;
+  --shift-morning-bd: #9db3d9;
+  --shift-evening-bd: #2a251f;
+  --shift-split-bg: #f7e9cc;
+  --shift-split-fg: #8a5a06;
+  --shift-split-bd: #e3c27f;
+  --shift-custom-bg: #e2eedc;
+  --shift-custom-fg: #1e6b45;
+  --shift-custom-bd: #9cc9a8;
 
-  --shift-morning-bg: #15264a;
-  --shift-morning-fg: #b3cbff;
-  --shift-morning-bd: #3b5fa8;
-  --shift-evening-bg: #eceef0;
-  --shift-evening-fg: #17191b;
-  --shift-evening-bd: #eceef0;
-  --shift-split-bg: #35280a;
-  --shift-split-fg: #fcd77a;
-  --shift-split-bd: #8a6414;
-  --shift-custom-bg: #11301f;
-  --shift-custom-fg: #86efac;
-  --shift-custom-bd: #2f7d52;
-  --shift-off-fg: #a3a9b1;
-  --shift-off-bd: #6b7178;
-
-  --bar-morning: #eceef0;
-  --bar-evening: #c8f135;
-  --bar-short: #fbbf24;
+  --bar-morning: #2f5db0;
+  --bar-evening: #9c7a45;
+  --bar-short: #a8302f;
 }
 
 @media (pointer: coarse), (max-width: 767px) {
   :root {
     --touch-target: 44px;
+  }
+}
+
+/* Phone type scale (v3 mobile roles) */
+@media (max-width: 767px) {
+  :root {
+    --text-13: 13px;
+    --text-14: 14px;
+    --text-15: 14px;
+    --text-16: 15px;
+    --text-32: 22px;
+    --lh-13: 18px;
+    --lh-14: 20px;
+    --lh-15: 20px;
+    --lh-16: 22px;
+    --lh-32: 28px;
   }
 }
