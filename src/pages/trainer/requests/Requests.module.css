@@ -72,12 +72,17 @@
 .input {
   min-height: var(--touch-target);
   padding: var(--space-2) var(--space-3);
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
   color: var(--text);
   font: inherit;
   font-weight: 400;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
 }
 
 .submit {

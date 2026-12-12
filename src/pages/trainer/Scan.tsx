@@ -134,7 +134,10 @@ export function Scan() {
       {!online && <p role="status">{t('scan.offline')}</p>}
 
       <div className={styles.viewport} hidden={phase !== 'scanning'}>
-        <video ref={videoRef} className={styles.video} playsInline muted />
+        <div className={styles.frame}>
+          <video ref={videoRef} className={styles.video} playsInline muted />
+          <span className={styles.reticle} aria-hidden="true" />
+        </div>
         <p>{t('scan.scanning')}</p>
         <Button
           onClick={() => {

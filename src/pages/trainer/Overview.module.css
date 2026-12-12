@@ -13,7 +13,7 @@
 }
 
 .link {
-  color: var(--text);
+  color: var(--primary-text);
   font-size: var(--text-13);
   font-weight: 600;
   text-decoration: underline;
