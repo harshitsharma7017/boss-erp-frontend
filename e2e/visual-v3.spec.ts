@@ -20,7 +20,12 @@ const VIEWPORTS = {
   mobile: { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true },
 } as const;
 
-type Shot = { name: string; path: string; action?: (page: Page) => Promise<void> };
+type Shot = {
+  name: string;
+  path: string;
+  quick?: boolean;
+  action?: (page: Page) => Promise<void>;
+};
 
 const ADMIN: Shot[] = [
   { name: 'overview', path: '/admin/overview' },
@@ -60,9 +65,24 @@ const MEMBER: Shot[] = [
   {
     name: 'story-open',
     path: '/member/feed',
+    // Captured as soon as the viewer opens: stories auto-advance and close after the last one.
+    quick: true,
     action: async (p) => {
-      const row = p.getByRole('region', { name: /stories/i });
-      await row.getByRole('button', { name: /story/i }).last().click();
+      // Dev server only: StrictMode's effect re-run closes the dialog once and its 'close' event
+      // would dismiss the viewer. Swallow that first event (production builds are unaffected).
+      await p.evaluate(() =>
+        document.addEventListener('close', (e) => e.stopPropagation(), {
+          capture: true,
+          once: true,
+        }),
+      );
+      const row = p.getByRole('region', { name: 'Stories' });
+      await row
+        .getByRole('button', { name: /^Story from/ })
+        .last()
+        .click();
+      await p.getByRole('dialog', { name: /story/i }).waitFor({ timeout: 10_000 });
+      await p.waitForTimeout(400);
     },
   },
   {
@@ -191,7 +211,9 @@ for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
           await loginPage(page, cfg.email);
           if (role === 'trainer') await ensurePendingRequest(page);
           const touch: string[] = [];
-          for (const shot of cfg.shots) {
+          // VISUAL_SHOTS=name1,name2 captures a subset (debugging one screen).
+          const only = process.env.VISUAL_SHOTS?.split(',');
+          for (const shot of cfg.shots.filter((s) => !only || only.includes(s.name))) {
             const target =
               shot.path === 'POST'
                 ? `/member/feed/posts/${postId}`
@@ -202,7 +224,7 @@ for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
             await settle(page);
             if (shot.action) {
               await shot.action(page);
-              await settle(page);
+              if (!shot.quick) await settle(page);
             }
             await page.screenshot({
               path: path.join(dir, `${role}-${shot.name}.png`),

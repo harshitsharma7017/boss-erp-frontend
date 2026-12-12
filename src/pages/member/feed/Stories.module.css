@@ -48,19 +48,27 @@
   border: 2px dashed var(--border-strong);
 }
 
-/* Unseen: a thick dark ring. Seen: a thin neutral one. The aria-label also says "seen". */
+/* Unseen: a 3px gold ring. Seen: a thin neutral one. The aria-label also says "seen". */
 .ring {
-  border: 3px solid var(--text);
+  border: 3px solid var(--primary-edge);
 }
 
 .ringSeen {
   border: 1px solid var(--border);
 }
 
-/* Lime ring outlined in charcoal; the "Challenge" label means colour is never the only signal. */
+/*
+ * Challenge: an outer gold hairline, a 2px gap, then the 3px gold ring on the thumbnail. Drawn inside
+ * the circle (the scrolling row would clip an outer shadow). The "Challenge" label is the text signal.
+ */
 .ringChallenge {
-  border: 3px solid var(--primary);
-  box-shadow: 0 0 0 1px var(--primary-edge);
+  padding: 2px;
+  border: 1px solid var(--primary-edge);
+}
+
+.ringChallenge > * {
+  border: 3px solid var(--primary-edge);
+  border-radius: 50%;
 }
 
 .ring img,
@@ -118,7 +126,7 @@
   flex: 1;
   height: 3px;
   overflow: hidden;
-  background: var(--sidebar-active);
+  background: color-mix(in srgb, var(--on-media) 30%, transparent);
   border-radius: 2px;
 }
 
@@ -178,7 +186,7 @@
 
 .vtime {
   color: var(--sidebar-text);
-  font-size: var(--text-13);
+  font-size: var(--text-12);
   font-weight: 400;
 }
 
