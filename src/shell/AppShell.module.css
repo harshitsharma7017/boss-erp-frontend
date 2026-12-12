@@ -73,8 +73,21 @@
 }
 
 .tabActive {
-  color: var(--text);
-  font-weight: 700;
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+/* Gold indicator bar above the active icon (mood board); weight also changes, so not colour only. */
+.tabActive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 20px;
+  height: 2px;
+  border-radius: 0 0 2px 2px;
+  background: var(--primary-text);
+  transform: translateX(-50%);
 }
 
 .tabIcon {
@@ -92,7 +105,7 @@
 .count {
   min-width: 18px;
   padding: 0 5px;
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-sm);
   background: var(--warning);
   color: var(--on-warning);
   font-size: var(--text-12);
@@ -132,7 +145,7 @@
   background: var(--surface-2);
 }
 
-/* The toggle is styled for the dark sidebar; in the sheet it needs light-surface colours. */
+/* The toggle is styled for the obsidian sidebar; in the sheet it uses the surface colours. */
 .themeRow {
   list-style: none;
 }
@@ -150,6 +163,10 @@
 .themeRow button:hover {
   background: var(--surface-2);
   color: var(--text);
+}
+
+.themeRow button:hover svg {
+  color: var(--primary-text);
 }
 
 .linkText {
@@ -212,7 +229,9 @@
     color: var(--sidebar-active-text);
     font-size: var(--text-14);
     font-weight: 700;
-    letter-spacing: 0.2px;
+    letter-spacing: -0.1px;
+    line-height: 1.1;
+    text-transform: uppercase;
   }
 
   .brandSub {
@@ -228,7 +247,11 @@
   }
 
   .section + .section {
-    margin-top: var(--space-4);
+    margin-top: var(--space-5);
+  }
+
+  .section > a + a {
+    margin-top: 2px;
   }
 
   .sectionLabel {
@@ -236,8 +259,8 @@
     padding: var(--space-2) var(--space-3);
     color: var(--sidebar-text);
     font-size: var(--text-12);
-    font-weight: 500;
-    letter-spacing: 1px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
   }
 
@@ -249,21 +272,28 @@
     padding: 0 var(--space-3);
     border-radius: var(--radius);
     color: var(--sidebar-text);
-    font-size: var(--text-14);
+    font-size: var(--text-13);
     font-weight: 500;
     text-decoration: none;
-    transition: background var(--t-fast) var(--ease);
+    transition:
+      background var(--t-fast) var(--ease),
+      color var(--t-fast) var(--ease);
   }
 
   .link:hover {
-    background: var(--sidebar-active);
+    background: color-mix(in srgb, var(--sidebar-active) 50%, transparent);
     color: var(--sidebar-active-text);
   }
 
-  .active {
+  .active,
+  .active:hover {
     background: var(--sidebar-active);
     color: var(--sidebar-active-text);
     font-weight: 600;
+  }
+
+  .active > svg {
+    color: var(--primary);
   }
 
   .activeDot {
@@ -287,7 +317,7 @@
     gap: var(--space-2);
     padding: var(--space-2);
     border-radius: var(--radius);
-    background: var(--sidebar-active);
+    background: color-mix(in srgb, var(--sidebar-active) 60%, transparent);
   }
 
   .userLink {
@@ -317,7 +347,7 @@
   .userName {
     overflow: hidden;
     color: var(--sidebar-active-text);
-    font-size: var(--text-14);
+    font-size: var(--text-13);
     font-weight: 600;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -343,6 +373,7 @@
   }
 
   .signOut:hover {
+    background: var(--sidebar-active);
     color: var(--sidebar-active-text);
   }
 }

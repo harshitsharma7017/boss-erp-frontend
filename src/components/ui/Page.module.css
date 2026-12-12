@@ -1,4 +1,4 @@
-/* Phone first: dark top bar. Desktop (1024px+): white header bar. */
+/* Phone first: obsidian top bar (both themes). Desktop (1024px+): surface header bar. */
 .header {
   position: sticky;
   top: 0;
@@ -10,6 +10,7 @@
   padding: var(--space-2) var(--space-4);
   padding-top: calc(var(--space-2) + env(safe-area-inset-top));
   background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--sidebar-border);
   color: var(--sidebar-active-text);
 }
 
@@ -18,8 +19,8 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius);
   background: var(--primary);
   color: var(--on-primary);
@@ -39,9 +40,9 @@
 
 .title {
   overflow: hidden;
-  font-size: var(--text-15);
+  font-size: var(--text-14);
   font-weight: 600;
-  line-height: 20px;
+  line-height: var(--lh-14);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

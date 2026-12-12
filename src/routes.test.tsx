@@ -51,7 +51,12 @@ describe('route guards', () => {
       'Shift Management',
       'Attendance',
       'Swap & Day-off',
+      'Community',
       'Moderation',
+    ]);
+    // v3 (D7): two presentation groups, same items and permissions.
+    expect([...nav.querySelectorAll('p')].map((p) => p.textContent)).toEqual([
+      'Operations',
       'Community',
     ]);
   });
@@ -67,7 +72,11 @@ describe('route guards', () => {
       'Staff Directory',
       'Weekly Roster',
       'Attendance',
+      'Community',
       'Moderation',
+    ]);
+    expect([...nav.querySelectorAll('p')].map((p) => p.textContent)).toEqual([
+      'Operations',
       'Community',
     ]);
   });
@@ -116,8 +125,11 @@ describe('navigation', () => {
     renderApp('/admin/roster');
     await user.click(await screen.findByRole('button', { name: 'More' }));
     const dialog = await screen.findByRole('dialog', { name: 'More' });
-    expect(within(dialog).getByRole('link', { name: 'Shift Management' })).toBeInTheDocument();
-    expect(within(dialog).getByRole('link', { name: 'Swap & Day-off' })).toBeInTheDocument();
+    expect(
+      within(dialog)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['Shift Management', 'Swap & Day-off', 'Community', 'Moderation', 'Profile']);
     expect(
       within(dialog).getByRole('button', { name: /Switch to light mode/ }),
     ).toBeInTheDocument();

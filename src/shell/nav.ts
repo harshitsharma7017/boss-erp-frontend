@@ -154,18 +154,17 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS, MODERATION, A_COMMUNITY],
+            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
           },
+          { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };
     case 'admin':
       return {
         sections: [
-          {
-            labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE, MODERATION, A_COMMUNITY],
-          },
+          { labelKey: 'nav.sectionOperations', items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE] },
+          { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };

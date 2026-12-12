@@ -1,4 +1,4 @@
-/* Sits on the dark sidebar / dark top bar in both themes. */
+/* Sits on the obsidian sidebar in both themes (the More sheet restyles it to the surface). */
 .toggle {
   display: inline-flex;
   align-items: center;
@@ -10,13 +10,20 @@
   border-radius: var(--radius);
   background: transparent;
   color: var(--sidebar-text);
-  font-size: var(--text-14);
+  font-size: var(--text-13);
   cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
 }
 
 .toggle:hover {
-  background: var(--sidebar-active);
+  background: color-mix(in srgb, var(--sidebar-active) 50%, transparent);
   color: var(--sidebar-active-text);
+}
+
+.toggle:hover svg {
+  color: var(--primary);
 }
 
 @media (max-width: 767px), (pointer: coarse) {
