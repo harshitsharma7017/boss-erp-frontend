@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { useAuth } from '../../../lib/auth';
-import { UserPlus } from 'lucide-react';
+import { UserCog, UserPlus, UserX } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
 import { LinkButton } from '../../../components/ui/ui';
 import { BuddyIntro } from './BuddyIntro';
@@ -37,10 +37,10 @@ export function BuddyHome({ view = 'discover' }: { view?: BuddyView }) {
       actions={
         optedIn && (
           <>
-            <LinkButton to="/member/buddy/blocked" size="sm">
+            <LinkButton to="/member/buddy/blocked" size="sm" icon={UserX} compact>
               {t('blocks.manage')}
             </LinkButton>
-            <LinkButton to="/member/buddy/profile" size="sm">
+            <LinkButton to="/member/buddy/profile" size="sm" icon={UserCog} compact>
               {t('buddy.form.titleEdit')}
             </LinkButton>
           </>

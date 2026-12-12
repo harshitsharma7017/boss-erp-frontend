@@ -24,11 +24,11 @@ export function MatchCelebration({
     <Sheet open={open} onClose={onClose} title={t('buddy.match.celebrate')}>
       <div className={styles.body}>
         <div className={styles.pair} aria-hidden="true">
-          <Avatar name={myName} xl />
+          <Avatar name={myName} xl ring />
           <span className={styles.swap}>
             <ArrowLeftRight size={18} />
           </span>
-          <Avatar name={partnerName} xl />
+          <Avatar name={partnerName} xl ring />
         </div>
         <p>{t('buddy.match.celebrateBody', { name: partnerName })}</p>
         <Button variant="primary" onClick={onClose} autoFocus>

@@ -24,7 +24,7 @@ export function MatchesPage() {
       {matches.data.matches.map((m) => (
         <Card as="li" key={m.id} className={styles.card}>
           <div className={styles.head}>
-            <Avatar name={m.partner.firstName} large />
+            <Avatar name={m.partner.firstName} large ring />
             <div className={styles.who}>
               <h3 className={styles.name}>{m.partner.firstName}</h3>
               <span className={styles.mono}>

@@ -60,7 +60,7 @@ export function MatchDetail() {
         </Card>
       )}
       {match && (
-        <Card as="article" className={styles.card}>
+        <Card as="article" alert className={styles.card}>
           {hero && (
             <div role="status" aria-live="polite">
               <h2 className={styles.name}>{t('buddy.match.celebrate')}</h2>
@@ -68,8 +68,8 @@ export function MatchDetail() {
             </div>
           )}
           <div className={styles.head}>
-            <Avatar name={user?.firstName ?? ''} xl />
-            <Avatar name={match.partner.firstName} xl />
+            <Avatar name={user?.firstName ?? ''} xl ring />
+            <Avatar name={match.partner.firstName} xl ring />
             <div className={styles.who}>
               <h2 className={styles.name}>{match.partner.firstName}</h2>
             </div>

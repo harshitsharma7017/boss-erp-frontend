@@ -4,7 +4,7 @@ import { CalendarClock } from 'lucide-react';
 import type { Booking } from '@contract';
 import { ReportBlockAction } from '../../../components/ReportBlockSheet';
 import { Sheet } from '../../../components/Sheet';
-import { Avatar, Badge, Button, Card } from '../../../components/ui/ui';
+import { Badge, Button, Card } from '../../../components/ui/ui';
 import { useOnline } from '../../../lib/useOnline';
 import { errorCode } from './buddyQueries';
 import { useCancelBooking } from './bookingQueries';
@@ -20,6 +20,9 @@ export function BookingCard({ b, canCancel }: { b: Booking; canCancel: boolean }
   const [confirming, setConfirming] = useState(false);
   const cancelled = b.status === 'cancelled';
   const when = sessionWhen(b.date, b.startTime, i18n.language);
+  // Date block (v3 event row): decorative, the full date and time are in `when`.
+  const day = new Date(`${b.date}T00:00:00`);
+  const month = new Intl.DateTimeFormat(i18n.language, { month: 'short' }).format(day);
 
   return (
     <Card
@@ -29,7 +32,10 @@ export function BookingCard({ b, canCancel }: { b: Booking; canCancel: boolean }
     >
       <div className={booking.cardTop}>
         <div className={cards.head}>
-          <Avatar name={b.partner.firstName} />
+          <span className={booking.dateBlock} aria-hidden="true">
+            <strong>{day.getDate()}</strong>
+            <span>{month}</span>
+          </span>
           <div className={cards.who}>
             <h3 className={cards.name}>{b.partner.firstName}</h3>
             <p className={`${booking.when} ${cancelled ? booking.cancelled : ''}`}>{when}</p>

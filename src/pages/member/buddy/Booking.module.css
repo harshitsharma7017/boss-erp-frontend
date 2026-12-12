@@ -33,15 +33,21 @@
   padding: 0 var(--space-3);
   background: var(--surface-2);
   border: 1px solid var(--border-strong);
-  border-radius: var(--radius-chip);
+  border-radius: var(--radius-control);
   font-size: var(--text-14);
 }
 
 .chip input:checked + span {
+  gap: 6px;
   background: var(--primary);
-  border-color: var(--primary);
+  border-color: var(--primary-edge);
   color: var(--on-primary);
   font-weight: 600;
+}
+
+/* A check mark too, so the selection is not shown by colour alone. */
+.chip input:checked + span::before {
+  content: '\2713' / '';
 }
 
 .chip input:focus-visible + span {
@@ -71,8 +77,35 @@
 
 .when {
   margin: 0;
-  font-size: var(--text-16);
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--text-14);
+  font-weight: 500;
+}
+
+.dateBlock {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 52px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  line-height: 1.1;
+}
+
+.dateBlock strong {
+  color: var(--primary-text);
+  font-size: var(--text-20);
+  font-weight: 700;
+}
+
+.dateBlock span {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  text-transform: uppercase;
 }
 
 .meta {
