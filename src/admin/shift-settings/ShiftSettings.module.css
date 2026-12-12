@@ -6,6 +6,7 @@
 
 .summaryCard {
   display: flex;
+  align-items: flex-start;
   gap: var(--space-3);
   padding: var(--space-4);
 }
@@ -23,17 +24,21 @@
 
 .bar {
   flex: none;
-  width: 6px;
-  border-radius: 3px;
+  align-self: stretch;
+  width: 8px;
+  min-height: 32px;
+  border-radius: 4px;
   background: var(--border-strong);
 }
 
+/* Palette swatch: 16px circle with a hairline ring so dark colours stay visible on obsidian. */
 .swatch {
   flex: none;
-  width: 10px;
-  height: 10px;
+  width: 16px;
+  height: 16px;
   border-radius: 50%;
   background: var(--border-strong);
+  box-shadow: 0 0 0 1px var(--border-strong);
 }
 
 .MORNING {
@@ -59,6 +64,7 @@
 .panel h2 {
   font-size: var(--text-16);
   font-weight: 600;
+  line-height: var(--lh-16);
 }
 
 .panelHead {
@@ -87,7 +93,7 @@
   padding: var(--space-3);
   border: 1px solid var(--border);
   border-radius: var(--radius-card);
-  background: var(--surface-2);
+  background: transparent;
 }
 
 .nameField,
@@ -158,11 +164,16 @@
   min-height: 32px;
   padding: var(--space-1) var(--space-3);
   color: var(--text);
-  background: var(--surface);
+  background: var(--surface-2);
   border: 1px solid var(--field-border);
   border-radius: var(--radius);
   font: inherit;
   font-weight: 400;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
 }
 
 select.input,
@@ -229,12 +240,33 @@ input[type='date'].input {
   }
 
   .summary {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
     gap: var(--space-4);
+  }
+
+  /* Desktop: the shift types read as table rows divided by hairlines (v3 templates table). */
+  .rows {
+    gap: 0;
+    margin-inline: calc(var(--space-4) * -1);
+    border-top: 1px solid var(--border);
   }
 
   .row {
     grid-template-columns: minmax(180px, 1.4fr) 100px minmax(260px, 2fr) 110px 90px;
+    padding: var(--space-3) var(--space-4);
+    border: 0;
+    border-bottom: 1px solid var(--border);
+    border-radius: 0;
+    background: transparent;
+    transition: background var(--t-fast) var(--ease);
+  }
+
+  .row:last-child {
+    border-bottom: 0;
+  }
+
+  .row:hover {
+    background: color-mix(in srgb, var(--surface-2) 60%, transparent);
   }
 
   .segments,
