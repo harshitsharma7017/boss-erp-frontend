@@ -13,7 +13,7 @@ export function PostRow({ post }: { post: AdminPost }) {
   const thumb = post.media[0]?.variants.thumb;
   const staff = post.author.role !== 'member';
   return (
-    <Card as="li" className={styles.postRow}>
+    <Card as="li" alert={post.openReports > 0} className={styles.postRow}>
       {thumb ? (
         <img
           className={styles.thumb}

@@ -19,19 +19,19 @@ export function ReportRow({
   const target = report.target?.firstName ?? '';
   const p = report.targetProfile;
   return (
-    <Card as="li" className={styles.row}>
+    <Card as="li" alert={report.status === 'open'} className={styles.row}>
       <div className={styles.top}>
         <Avatar name={target} />
         <div className={styles.who}>
           <h3 className={styles.name}>{target}</h3>
-          <p className={styles.meta}>
+          <p className={styles.when}>
             {t('moderation.reportedBy', { name: report.reporter.firstName })} ·{' '}
             {t('moderation.when', {
               date: formatDate(report.createdAt.slice(0, 10), i18n.language),
             })}
           </p>
         </div>
-        <Badge tone="warning">{t(`reports.reason.${report.reason}`)}</Badge>
+        <Badge tone="critical">{t(`reports.reason.${report.reason}`)}</Badge>
       </div>
       <p className={styles.meta}>
         {report.context && <>{t(`moderation.context.${report.context}`)} · </>}
@@ -68,7 +68,7 @@ export function ReportRow({
       {report.status === 'open' ? (
         <div className={styles.actions}>
           <Button onClick={onDismiss}>{t('moderation.dismiss')}</Button>
-          <Button variant="primary" onClick={onAction}>
+          <Button variant="danger" onClick={onAction}>
             {t('moderation.takeAction')}
           </Button>
         </div>
