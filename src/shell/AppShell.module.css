@@ -1,6 +1,9 @@
 .shell {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  /* Rows keep their own height: with extra space they would stretch (the app bar row grew until the
+     page loaded, then snapped back: a layout shift). */
+  align-content: start;
   min-height: 100dvh;
 }
 
@@ -398,6 +401,7 @@
 @media (min-width: 1024px) {
   .shell {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
+    align-content: normal;
   }
 
   .main {
