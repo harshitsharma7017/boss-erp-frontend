@@ -89,3 +89,11 @@ test('owner creates a member who must change the temporary password at first log
   await expect(page).toHaveURL(USERS.member.home);
   await expect(tabs(page).getByRole('link')).toHaveCount(NAV_COUNT.member);
 });
+
+test('the boot splash is in the HTML and gone once the app renders', async ({ page, request }) => {
+  const html = await (await request.get('/login')).text();
+  expect(html).toContain('class="boot"');
+  await page.goto('/login');
+  await expect(page.getByRole('button', { name: 'Sign in' })).toBeVisible();
+  await expect(page.locator('.boot')).toHaveCount(0);
+});
