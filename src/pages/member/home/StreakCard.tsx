@@ -57,7 +57,13 @@ export function StreakCard({ streak, rank }: { streak: Streak; rank: MyRank }) {
       >
         {streak.checkedInToday ? t('home.tiles.checkedIn') : t('home.tiles.checkIn')}
       </LinkButton>
-      <Button variant="ghost" size="sm" icon={Info} onClick={() => setHowOpen(true)}>
+      <Button
+        variant="ghost"
+        size="sm"
+        icon={Info}
+        className={styles.how}
+        onClick={() => setHowOpen(true)}
+      >
         {t('streak.how.open')}
       </Button>
       <Sheet open={howOpen} onClose={() => setHowOpen(false)} title={t('streak.how.title')}>

@@ -173,7 +173,9 @@
   /* Touch target: 32px on fine-pointer desktop; 44px on phones and touch (media block below) */
   --touch-target: 32px;
   --sidebar-width: 216px;
-  --bottom-nav-height: 56px;
+  --bottom-nav-height: 60px; /* the floating phone tab bar */
+  --bottom-nav-inset: 12px; /* its gap to the screen edges */
+  --bottom-nav-lift: 22px; /* how far the raised centre button rises above the bar */
   --app-bar-height: 56px; /* phone app bar (below 1024px), plus the top safe-area inset */
 
   /* Legacy names still read by screens that have not been restyled */

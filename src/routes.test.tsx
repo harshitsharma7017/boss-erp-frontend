@@ -130,12 +130,12 @@ describe('navigation', () => {
       '/member/notifications',
     );
     const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
-    // Home, Community, Partners, Check in, Alerts; no More (the header Menu holds everything).
+    // Home, Community, the raised Check in, Partners, Alerts; no More (the header Menu holds everything).
     expect([...tabs.querySelectorAll('a, button')].map((el) => el.textContent)).toEqual([
       'Home',
       'Community',
-      'Partners',
       'Check in',
+      'Partners',
       'Alerts',
     ]);
   });
@@ -146,11 +146,22 @@ describe('navigation', () => {
     renderApp('/member/buddy');
     const tabs = await screen.findByRole('navigation', { name: 'Main tabs' });
     const indicator = tabs.firstElementChild as HTMLElement;
-    expect(indicator.style.getPropertyValue('--i')).toBe('2');
+    expect(indicator.style.getPropertyValue('--i')).toBe('3');
     expect(indicator.style.getPropertyValue('--n')).toBe('5');
     expect(indicator).not.toHaveAttribute('data-hidden');
+    await user.click(within(tabs).getByRole('link', { name: 'Community' }));
+    await waitFor(() => expect(indicator.style.getPropertyValue('--i')).toBe('1'));
+    // The raised Check in button has its own active state: the sliding pill hides.
     await user.click(within(tabs).getByRole('link', { name: 'Check in' }));
-    await waitFor(() => expect(indicator.style.getPropertyValue('--i')).toBe('3'));
+    await waitFor(() => expect(indicator).toHaveAttribute('data-hidden'));
+    await waitFor(() =>
+      expect(within(tabs).getByRole('link', { name: 'Check in' })).toHaveAttribute(
+        'aria-current',
+        'page',
+      ),
+    );
+    await user.click(within(tabs).getByRole('link', { name: 'Home' }));
+    await waitFor(() => expect(indicator).not.toHaveAttribute('data-hidden'));
     await user.click(await screen.findByRole('button', { name: 'Menu' }));
     await user.click(
       within(await screen.findByRole('dialog')).getByRole('link', { name: 'Test, open profile' }),

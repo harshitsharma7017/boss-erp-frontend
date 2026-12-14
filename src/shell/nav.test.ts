@@ -8,8 +8,8 @@ const TABS: Record<Role, string[]> = {
   member: [
     '/member/home',
     '/member/feed',
-    '/member/buddy',
     '/member/check-in',
+    '/member/buddy',
     '/member/notifications',
   ],
   owner: [
@@ -47,11 +47,18 @@ describe('navFor', () => {
   );
 
   it.each(Object.keys(TABS) as Role[])('%s tabs each name a PNG icon', (role) => {
-    for (const tab of navFor(role).tabs) {
+    for (const tab of navFor(role).tabs.filter((i) => !i.raised)) {
       expect(tab.tabIcon).toMatch(/^[a-z-]+$/);
       // The PNG is built from an SVG source by `npm run icons:nav`; both are committed.
       expect(existsSync(path.resolve(`public/icons/nav/${tab.tabIcon}.png`))).toBe(true);
       expect(existsSync(path.resolve(`scripts/nav-icons/${tab.tabIcon}.svg`))).toBe(true);
+    }
+  });
+
+  it('gives only the member the raised centre tab, and it is Check in', () => {
+    for (const role of Object.keys(TABS) as Role[]) {
+      const raised = navFor(role).tabs.flatMap((t, i) => (t.raised ? [[i, t.to]] : []));
+      expect(raised).toEqual(role === 'member' ? [[2, '/member/check-in']] : []);
     }
   });
 

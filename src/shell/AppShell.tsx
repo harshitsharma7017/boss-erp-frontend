@@ -165,7 +165,7 @@ export function AppShell() {
         <span
           className={styles.indicator}
           aria-hidden="true"
-          data-hidden={activeTab < 0 || undefined}
+          data-hidden={activeTab < 0 || tabs[activeTab]?.raised || undefined}
           style={{ '--i': Math.max(activeTab, 0), '--n': tabs.length } as CSSProperties}
         >
           <span className={styles.pill} />
@@ -175,18 +175,24 @@ export function AppShell() {
             key={item.to}
             to={item.to}
             aria-label={label(item)}
-            className={({ isActive }) => `${styles.tab} ${isActive ? styles.tabActive : ''}`}
+            className={({ isActive }) =>
+              `${styles.tab} ${item.raised ? styles.tabRaised : ''} ${isActive ? styles.tabActive : ''}`
+            }
           >
             <span className={styles.tabIcon}>
-              <img
-                className={styles.tabImg}
-                src={`/icons/nav/${item.tabIcon}.png`}
-                alt=""
-                fetchPriority="low"
-                decoding="async"
-                width={24}
-                height={24}
-              />
+              {item.raised ? (
+                <item.icon size={26} aria-hidden="true" />
+              ) : (
+                <img
+                  className={styles.tabImg}
+                  src={`/icons/nav/${item.tabIcon}.png`}
+                  alt=""
+                  fetchPriority="low"
+                  decoding="async"
+                  width={24}
+                  height={24}
+                />
+              )}
               <Count n={countFor(item)} />
             </span>
             <span>{t(item.shortKey)}</span>

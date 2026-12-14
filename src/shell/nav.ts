@@ -30,6 +30,8 @@ export interface NavItem {
   icon: LucideIcon;
   /** Illustrated PNG for the phone bottom bar (public/icons/nav/<tabIcon>.png); only tab items have one. */
   tabIcon?: string;
+  /** Phone tab bar only: drawn as the raised circular centre button (members' Check in). */
+  raised?: boolean;
   badge?: BadgeKey;
 }
 
@@ -160,7 +162,7 @@ const M_CHECKIN: NavItem = {
   labelKey: 'nav.checkIn',
   shortKey: 'nav.checkIn',
   icon: ScanLine,
-  tabIcon: 'check-in',
+  raised: true,
 };
 const M_FEED: NavItem = {
   to: '/member/feed',
@@ -239,7 +241,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             ],
           },
         ],
-        tabs: [M_HOME, M_FEED, M_BUDDY, M_CHECKIN, NOTIFICATIONS('/member')],
+        tabs: [M_HOME, M_FEED, M_CHECKIN, M_BUDDY, NOTIFICATIONS('/member')],
       };
   }
 }

@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 import { loginPage } from './api';
 
-// Phone navigation: five illustrated tabs per role, a header Menu button and its side drawer.
+// Phone navigation: a floating bar of five tabs per role (members get a raised centre Check in), a header Menu button and its side drawer.
 test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
 const TABS = {
-  'aarav@boss.local': ['Home', 'Community', 'Partners', 'Check in', 'Alerts'],
+  'aarav@boss.local': ['Home', 'Community', 'Check in', 'Partners', 'Alerts'],
   'owner@boss.local': ['Overview', 'Roster', 'Staff', 'Attend', 'Requests'],
   'admin@boss.local': ['Overview', 'Roster', 'Staff', 'Attend', 'Moderation'],
   'rahul@boss.local': ['Overview', 'Roster', 'Requests', 'Scan', 'Alerts'],
@@ -22,6 +22,8 @@ for (const [email, labels] of Object.entries(TABS)) {
       await expect(bar.locator('a').nth(i)).toContainText(label);
     }
     await expect(page.getByRole('button', { name: 'More' })).toHaveCount(0);
+    // Members' centre Check in is a drawn icon in a gold circle, not a PNG.
+    await expect(bar.locator('img')).toHaveCount(email.startsWith('aarav') ? 4 : 5);
     for (const img of await bar.locator('img').all()) {
       await expect(img).toHaveAttribute('src', /^\/icons\/nav\/[a-z-]+\.png$/);
       await expect(img).toHaveAttribute('alt', '');
@@ -29,6 +31,43 @@ for (const [email, labels] of Object.entries(TABS)) {
     }
   });
 }
+
+test('the bar floats inset from the edges; only the member has a raised round Check in', async ({
+  page,
+}) => {
+  await loginPage(page, 'aarav@boss.local');
+  const bar = page.getByRole('navigation', { name: 'Main tabs' });
+  const box = (await bar.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(12);
+  expect(box.x + box.width).toBeLessThanOrEqual(390 - 12);
+  expect(844 - (box.y + box.height)).toBeGreaterThanOrEqual(12);
+  const centre = bar.getByRole('link', { name: 'Check in' });
+  await expect(centre).toHaveAttribute('href', '/member/check-in');
+  const circle = (await centre.locator('span').first().boundingBox())!;
+  expect(Math.abs(circle.width - circle.height)).toBeLessThan(1);
+  expect(circle.width).toBeGreaterThanOrEqual(44);
+  expect(circle.y).toBeLessThan(box.y); // rises above the bar
+  expect(circle.x + circle.width / 2).toBeCloseTo(box.x + box.width / 2, 0);
+  // Nothing hides behind the bar once scrolled to the end.
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
+  const last = await page.locator('main > :last-child').boundingBox();
+  expect(last!.y + last!.height).toBeLessThanOrEqual(box.y);
+
+  await centre.click();
+  await expect(page).toHaveURL(/\/member\/check-in/);
+  await expect(centre).toHaveAttribute('aria-current', 'page');
+});
+
+test('trainers and owners get the same floating bar with no raised button', async ({ page }) => {
+  await loginPage(page, 'owner@boss.local');
+  const bar = page.getByRole('navigation', { name: 'Main tabs' });
+  const box = (await bar.boundingBox())!;
+  expect(box.x).toBeGreaterThanOrEqual(12);
+  for (const link of await bar.getByRole('link').all()) {
+    const icon = (await link.locator('img').boundingBox())!;
+    expect(icon.y).toBeGreaterThan(box.y);
+  }
+});
 
 test('the indicator slides to the tapped tab', async ({ page }) => {
   await loginPage(page, 'aarav@boss.local');

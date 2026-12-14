@@ -25,7 +25,11 @@
 
 .main {
   min-width: 0;
-  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+  /* The floating bar, its inset and the raised centre button must never hide the last content. */
+  padding-bottom: calc(
+    var(--bottom-nav-height) + var(--bottom-nav-inset) + var(--bottom-nav-lift) +
+      env(safe-area-inset-bottom)
+  );
 }
 
 .main:focus {
@@ -102,16 +106,22 @@
   min-height: var(--touch-target);
 }
 
-/* Bottom tab bar: phones and tablets */
+/* Bottom tab bar: phones and tablets. A dark rounded bar floating inset from the screen edges. */
 .bottom {
   position: fixed;
-  inset: auto 0 0 0;
+  right: 0;
+  bottom: calc(var(--bottom-nav-inset) + env(safe-area-inset-bottom));
+  left: 0;
   z-index: 20;
   display: flex;
-  min-height: var(--bottom-nav-height);
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--surface);
-  border-top: 1px solid var(--border);
+  box-sizing: border-box;
+  width: min(100% - 2 * var(--bottom-nav-inset), 520px);
+  height: var(--bottom-nav-height);
+  margin-inline: auto;
+  border: 1px solid var(--sidebar-ring);
+  border-radius: 30px;
+  background: var(--sidebar-bg);
+  box-shadow: 0 8px 24px var(--scrim);
 }
 
 .tab {
@@ -126,7 +136,7 @@
   padding: 8px 2px 0;
   border: 0;
   background: none;
-  color: var(--text-2);
+  color: var(--sidebar-text);
   font-size: var(--text-12);
   font-weight: 500;
   line-height: 14px;
@@ -143,8 +153,46 @@
 }
 
 .tabActive {
-  color: var(--primary-text);
+  color: var(--primary);
   font-weight: 600;
+}
+
+.bottom :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+/* Members' Check in: a raised gold circle that breaks the top edge of the bar, with its own active
+   state (the sliding pill hides). The label stays on the common baseline. */
+.tabRaised .tabIcon {
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  margin-top: calc(-1 * var(--bottom-nav-lift));
+  margin-bottom: 1px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--on-primary);
+  box-shadow:
+    0 0 0 4px var(--sidebar-bg),
+    0 6px 14px var(--scrim);
+  transition:
+    transform var(--t-nav) var(--ease),
+    background var(--t-nav) var(--ease),
+    box-shadow var(--t-nav) var(--ease);
+}
+
+.tabRaised:hover .tabIcon {
+  background: var(--primary-hover);
+}
+
+.tabRaised.tabActive .tabIcon {
+  background: var(--primary-hover);
+  box-shadow:
+    0 0 0 4px var(--sidebar-bg),
+    0 0 0 6px var(--primary),
+    0 6px 14px var(--scrim);
+  transform: translateY(-1px) scale(1.04);
 }
 
 .tabIcon {

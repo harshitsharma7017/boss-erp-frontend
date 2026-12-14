@@ -506,6 +506,15 @@
   margin-top: auto;
 }
 
+/* "How streaks work": wraps inside the half-width card instead of overflowing it */
+.how {
+  height: auto;
+  min-height: var(--touch-target);
+  padding-inline: 0;
+  white-space: normal;
+  text-align: start;
+}
+
 /* Today at BOSS */
 .classes {
   display: flex;
