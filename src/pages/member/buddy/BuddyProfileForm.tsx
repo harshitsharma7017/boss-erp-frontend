@@ -1,7 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useLocation, useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { UserPlus } from 'lucide-react';
 import {
   BUDDY_BIO_MAX,
   BUDDY_GENDERS,
@@ -27,7 +26,7 @@ export function BuddyProfileForm() {
   const { t } = useTranslation();
   const me = useBuddyMe();
   return (
-    <Page icon={UserPlus} title={t('buddy.title')} subtitle={t('buddy.subtitle')}>
+    <Page title={t('buddy.title')} backTo="/member/buddy">
       {me.isPending && <Skeleton />}
       {me.isError && <LoadError onRetry={() => void me.refetch()} />}
       {me.data && !me.data.eligibility.ok && me.data.eligibility.reason && (

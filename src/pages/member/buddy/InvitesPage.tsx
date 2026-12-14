@@ -6,6 +6,7 @@ import type { BuddyMatch } from '@contract';
 import { Card, EmptyState } from '../../../components/ui/ui';
 import { useOnline } from '../../../lib/useOnline';
 import { InviteCard } from './InviteCard';
+import { Notice } from './Notice';
 import { LoadError, Skeleton } from './QueryState';
 import { errorCode, useInvites, useRespondInvite } from './buddyQueries';
 import styles from './Cards.module.css';
@@ -46,7 +47,7 @@ export function InvitesPage() {
 
   return (
     <>
-      {!online && <p>{t('buddy.offline')}</p>}
+      {!online && <Notice tone="warning">{t('buddy.offline')}</Notice>}
       <section className={styles.section} aria-labelledby="invites-received">
         <h2 id="invites-received">{t('buddy.invite.received')}</h2>
         {received.length === 0 ? (

@@ -23,7 +23,7 @@
 }
 
 .toggle:hover svg {
-  color: var(--primary);
+  color: var(--nav-accent, var(--primary));
 }
 
 @media (max-width: 767px), (pointer: coarse) {

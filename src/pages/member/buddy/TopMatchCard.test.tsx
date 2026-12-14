@@ -33,6 +33,19 @@ describe('M3 TopMatchCard (B-02, B-10)', () => {
     expect(card.textContent).not.toMatch(/\+91|@|phone|email/i);
   });
 
+  it('the app bar actions are named: blocked members and match preferences', async () => {
+    mockFetch(base());
+    renderApp('/member/buddy');
+    expect(await screen.findByRole('link', { name: 'Match preferences' })).toHaveAttribute(
+      'href',
+      '/member/buddy/profile',
+    );
+    expect(screen.getByRole('link', { name: 'Blocked members' })).toHaveAttribute(
+      'href',
+      '/member/buddy/blocked',
+    );
+  });
+
   it('Skip posts the member id', async () => {
     const f = mockFetch(base({ 'POST /api/buddy/skip': () => ({ body: null }) }));
     const user = userEvent.setup();
@@ -44,7 +57,7 @@ describe('M3 TopMatchCard (B-02, B-10)', () => {
     });
   });
 
-  it('Send invite posts and confirms in a polite live region', async () => {
+  it('Send invite posts and confirms in a styled status message', async () => {
     const f = mockFetch(
       base({
         'POST /api/buddy/invites': () => ({
@@ -57,8 +70,12 @@ describe('M3 TopMatchCard (B-02, B-10)', () => {
     renderApp('/member/buddy');
     await user.click(await screen.findByRole('button', { name: 'Send invite' }));
     await waitFor(() => expect(calls(f, 'POST', '/buddy/invites')).toHaveLength(1));
-    const region = await screen.findByText('Invite sent to Kabir.');
-    expect(region).toHaveAttribute('aria-live', 'polite');
+    const region = await screen.findByRole('status');
+    expect(region).toHaveTextContent('Invite sent to Kabir.');
+    // Not bare text: a tinted notice with an icon.
+    expect(region.querySelector('svg')).not.toBeNull();
+    expect(region.tagName).toBe('P');
+    expect(region.className).toMatch(/notice/);
   });
 
   it('a reverse invite becomes a match and opens it', async () => {
@@ -106,6 +123,28 @@ describe('M3 TopMatchCard (B-02, B-10)', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Send invite' })).not.toBeInTheDocument();
+    // Primary action leads to the preferences; no Invites link while nothing is pending.
+    expect(screen.getByRole('link', { name: 'Change usual time' })).toHaveAttribute(
+      'href',
+      '/member/buddy/profile',
+    );
+    expect(screen.queryByRole('link', { name: 'View invites' })).not.toBeInTheDocument();
+  });
+
+  it('the empty state links to Invites when invites are pending', async () => {
+    mockFetch(
+      base({
+        'GET /api/buddy/top-match': () => ({ body: { candidate: null, remaining: 0 } }),
+        'GET /api/buddy/invites': () => ({
+          body: { received: [], sent: [{ ...candidate(), id: 'i1' }] },
+        }),
+      }),
+    );
+    renderApp('/member/buddy');
+    expect(await screen.findByRole('link', { name: 'View invites' })).toHaveAttribute(
+      'href',
+      '/member/buddy/invites',
+    );
   });
 
   it('shows an error with Retry', async () => {

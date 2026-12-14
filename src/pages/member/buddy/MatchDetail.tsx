@@ -47,16 +47,14 @@ export function MatchDetail() {
 
   return (
     <Page
-      icon={Users}
       title={match ? t('buddy.match.with', { name: match.partner.firstName }) : t('buddy.title')}
+      backTo="/member/buddy/matches"
     >
       {matches.isPending && <Skeleton />}
       {matches.isError && <LoadError onRetry={() => void matches.refetch()} />}
       {matches.data && !match && (
         <Card>
-          <EmptyState icon={Users} title={t('buddy.match.notFound')}>
-            <LinkButton to="/member/buddy/matches">{t('buddy.match.back')}</LinkButton>
-          </EmptyState>
+          <EmptyState icon={Users} title={t('buddy.match.notFound')} />
         </Card>
       )}
       {match && (
@@ -135,7 +133,6 @@ export function MatchDetail() {
           />
           <LinkButton to="/member/book">{t('booking.title')}</LinkButton>
           <ReportBlockAction target={match.partner} context="match" />
-          <LinkButton to="/member/buddy/matches">{t('buddy.match.back')}</LinkButton>
         </Card>
       )}
     </Page>

@@ -99,11 +99,11 @@
   margin-inline-end: auto;
   padding: 0;
   overflow: hidden;
-  background: var(--sidebar-bg);
+  background: var(--bar-bg);
   border: 0;
-  border-inline-end: 1px solid var(--sidebar-border);
+  border-inline-end: 1px solid var(--bar-border);
   border-radius: 0;
-  color: var(--sidebar-text);
+  color: var(--bar-text);
   opacity: 1;
   transform: translateX(-100%);
 }

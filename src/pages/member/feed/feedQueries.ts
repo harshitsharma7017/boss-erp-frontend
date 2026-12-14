@@ -20,8 +20,7 @@ import type {
 import { api, ApiError } from '../../../lib/api';
 
 export const FEED_ME_KEY = ['feed', 'me'] as const;
-export const feedKey = (channel?: string, tag?: string) =>
-  ['feed', 'list', { channel: channel ?? null, tag: tag ?? null }] as const;
+export const feedKey = (tag?: string) => ['feed', 'list', { tag: tag ?? null }] as const;
 export const postKey = (id: string) => ['post', id] as const;
 export const SAVED_KEY = ['saved'] as const;
 export const STORIES_KEY = ['stories'] as const;
@@ -37,11 +36,10 @@ export const useFeedMe = () =>
   useQuery({ queryKey: FEED_ME_KEY, queryFn: () => api<FeedMe>('/feed/me'), retry: false });
 
 /** Infinite feed. No refetch on focus: it would re-download every loaded page. */
-export const useFeed = (opts: { channel?: string; tag?: string }, enabled = true) =>
+export const useFeed = (opts: { tag?: string }, enabled = true) =>
   useInfiniteQuery({
-    queryKey: feedKey(opts.channel, opts.tag),
-    queryFn: ({ pageParam }) =>
-      api<FeedPage>(`/feed${qs({ cursor: pageParam, channel: opts.channel, tag: opts.tag })}`),
+    queryKey: feedKey(opts.tag),
+    queryFn: ({ pageParam }) => api<FeedPage>(`/feed${qs({ cursor: pageParam, tag: opts.tag })}`),
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (last) => last.nextCursor ?? undefined,
     refetchOnWindowFocus: false,

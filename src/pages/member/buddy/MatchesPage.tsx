@@ -14,9 +14,17 @@ export function MatchesPage() {
   if (matches.isError) return <LoadError onRetry={() => void matches.refetch()} />;
   if (matches.data.matches.length === 0) {
     return (
-      <Card>
-        <EmptyState icon={Users} title={t('buddy.empty.matches')} />
-      </Card>
+      <div className={styles.centered}>
+        <Card className={styles.emptyCard}>
+          <EmptyState icon={Users} title={t('buddy.empty.matches')}>
+            <span className={styles.emptyActions}>
+              <LinkButton to="/member/buddy" variant="primary">
+                {t('buddy.empty.findBuddy')}
+              </LinkButton>
+            </span>
+          </EmptyState>
+        </Card>
+      </div>
     );
   }
   return (

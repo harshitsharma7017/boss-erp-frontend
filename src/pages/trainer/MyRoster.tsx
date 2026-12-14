@@ -2,13 +2,11 @@ import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { MyRosterWeek } from '@contract';
 import { Loading } from '../../components/Loading';
-import { CalendarDays } from 'lucide-react';
 import { ShiftLabel } from '../../components/ShiftLabel';
 import { Page } from '../../components/ui/Page';
 import { Badge, Card } from '../../components/ui/ui';
 import { api } from '../../lib/api';
 import { formatDay, formatHours, thisWeekStart, todayIst } from '../../lib/dates';
-import { weekRange } from '../../admin/roster/weekRange';
 import styles from './MyRoster.module.css';
 
 /** T1: the trainer's own week, seven days and the total hours. No flags. */
@@ -21,7 +19,7 @@ export function MyRoster() {
   });
   const today = todayIst();
   return (
-    <Page icon={CalendarDays} title={t('nav.myRoster')} subtitle={weekRange(week, i18n.language)}>
+    <Page title={t('nav.myRoster')}>
       {query.isPending && <Loading />}
       {query.isError && <p role="alert">{t('myRoster.loadError')}</p>}
       {query.data && (

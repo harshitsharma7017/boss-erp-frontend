@@ -258,7 +258,7 @@ a.card:hover {
   border-color: transparent;
 }
 
-/* Avatar (initials only: no photo API) */
+/* Avatar: profile photo or initials */
 .avatar {
   display: inline-flex;
   flex: none;
@@ -272,6 +272,13 @@ a.card:hover {
   color: var(--text);
   font-size: var(--text-12);
   font-weight: 700;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
 }
 
 .avatarLg {

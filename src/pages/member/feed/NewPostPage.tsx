@@ -1,10 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ImagePlus, MessageSquare } from 'lucide-react';
+import { ImagePlus } from 'lucide-react';
 import { IMAGE_UPLOAD_ACCEPT, POST_CAPTION_MAX } from '@contract';
 import { Page } from '../../../components/ui/Page';
-import { Button, LinkButton, SelectField } from '../../../components/ui/ui';
+import { Button } from '../../../components/ui/ui';
 import {
   PrepareError,
   prepareImage,
@@ -14,9 +14,10 @@ import {
 import { useObjectUrl } from '../../../lib/media/useObjectUrl';
 import { uploadQueue } from '../../../lib/uploads/uploadQueue';
 import { useOnline } from '../../../lib/useOnline';
-import { channelLabel } from './feedLabels';
-import { useFeedMe } from './feedQueries';
 import styles from './Feed.module.css';
+
+/** Channels are hidden in the UI; the API still wants one, so every post goes to the default. */
+const DEFAULT_CHANNEL = 'general';
 
 const ASPECTS: { id: Aspect; key: string }[] = [
   { id: 'original', key: 'feed.composer.aspect.original' },
@@ -37,12 +38,11 @@ function prepareErrorKey(code: PrepareError['code']): string {
   }
 }
 
-/** M12: choose a photo, crop preset, caption and channel; the post goes into the upload queue. */
+/** M12: choose a photo, crop preset, caption; the post goes into the upload queue. */
 export default function NewPostPage() {
   const { t } = useTranslation();
   const navigate = useNavigate();
   const online = useOnline();
-  const me = useFeedMe();
   const input = useRef<HTMLInputElement>(null);
   const [file, setFile] = useState<{ file: File; id: number } | null>(null);
   const [aspect, setAspect] = useState<Aspect>('original');
@@ -53,8 +53,6 @@ export default function NewPostPage() {
     error: string | null;
   } | null>(null);
   const [caption, setCaption] = useState('');
-  const [channel, setChannel] = useState('general');
-  const channels = me.data?.channels ?? [];
   const key = file ? `${file.id}:${aspect}` : '';
   const busy = !!file && result?.key !== key;
   const prepared = result?.prepared ?? null;
@@ -86,13 +84,13 @@ export default function NewPostPage() {
       width: prepared.width,
       height: prepared.height,
       caption: caption.trim(),
-      channel,
+      channel: DEFAULT_CHANNEL,
     });
     void navigate('/member/feed');
   }
 
   return (
-    <Page icon={MessageSquare} title={t('feed.composer.title')} subtitle={t('feed.subtitle')}>
+    <Page title={t('feed.composer.title')} backTo="/member/feed">
       <form
         className={styles.composer}
         onSubmit={(e) => {
@@ -100,10 +98,6 @@ export default function NewPostPage() {
           void submit();
         }}
       >
-        <LinkButton to="/member/feed" icon={ArrowLeft} size="sm">
-          {t('feed.back')}
-        </LinkButton>
-
         {/* No `capture`: phones offer both the gallery and the camera. */}
         <input
           ref={input}
@@ -188,22 +182,6 @@ export default function NewPostPage() {
         <span className={styles.counter} aria-live="off">
           {t('feed.composer.counter', { count: caption.length, max: POST_CAPTION_MAX })}
         </span>
-
-        <label className={styles.formField}>
-          {t('feed.composer.channel')}
-          <SelectField
-            label={t('feed.composer.channel')}
-            value={channel}
-            onChange={(e) => setChannel(e.target.value)}
-          >
-            {channels.length === 0 && <option value="general">General</option>}
-            {channels.map((c) => (
-              <option key={c.id} value={c.slug}>
-                {channelLabel(t, c)}
-              </option>
-            ))}
-          </SelectField>
-        </label>
 
         {!online && (
           <p role="status" className={styles.hint}>

@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { SHIFT_COLOR_HEX, useShiftCatalog } from '../../lib/shiftCatalog';
-import { CalendarDays } from 'lucide-react';
 import type { ShiftCode, UpsertRosterEntryRequest } from '@contract';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
@@ -17,7 +16,6 @@ import { RosterSummary } from './RosterSummary';
 import { ShiftPickerSheet, type PickerTarget } from './ShiftPickerSheet';
 import { WeekSwitcher } from './WeekSwitcher';
 import { useClearEntry, useRosterWeek, useUpsertEntry } from './rosterQueries';
-import { weekRange } from './weekRange';
 import styles from './Roster.module.css';
 
 const ISO = /^\d{4}-\d{2}-\d{2}$/;
@@ -25,7 +23,7 @@ const LEGEND: (ShiftCode | 'CUSTOM')[] = ['MORNING', 'EVENING', 'SPLIT', 'CUSTOM
 
 /** A2: the weekly roster grid. Only the owner can edit; admin sees the same data read-only. */
 export function RosterPage() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const canEdit = user?.role === 'owner';
   const phone = useMediaQuery('(max-width: 767px)');
@@ -93,12 +91,8 @@ export function RosterPage() {
   };
 
   return (
-    <Page
-      icon={CalendarDays}
-      title={t('roster.title')}
-      subtitle={phone ? weekRange(weekStart, i18n.language) : t('roster.subtitle')}
-      actions={<WeekSwitcher weekStart={weekStart} onChange={setWeek} />}
-    >
+    <Page title={t('roster.title')}>
+      <WeekSwitcher weekStart={weekStart} onChange={setWeek} />
       {!canEdit && <p className={styles.note}>{t('roster.readOnly')}</p>}
       {query.isPending && <Loading />}
       {query.isError && <p role="alert">{t('roster.loadError')}</p>}

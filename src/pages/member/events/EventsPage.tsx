@@ -15,7 +15,7 @@ export default function EventsPage() {
   const events = q.data?.pages.flatMap((p) => p.events) ?? [];
   const today = todayIst();
   return (
-    <Page icon={CalendarHeart} title={t('events.title')} subtitle={t('events.subtitle')}>
+    <Page title={t('events.title')}>
       {q.isPending && <Loading />}
       {q.isError && (
         <Card pad role="alert">

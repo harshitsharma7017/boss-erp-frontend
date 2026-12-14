@@ -77,6 +77,13 @@ const both: Pair[] = [
   ['--sidebar-active-text', '--sidebar-bg', TEXT],
   ['--primary', '--sidebar-active', UI],
   ['--primary', '--sidebar-bg', UI],
+  // 1c2. Phone app bar and drawer follow the theme (obsidian in dark, ivory in light)
+  ...['--bar-bg', '--bar-active'].flatMap((bg): Pair[] => [
+    ['--bar-text', bg, TEXT],
+    ['--bar-active-text', bg, TEXT],
+    ['--bar-accent', bg, UI],
+  ]),
+  ['--bar-focus', '--bar-bg', UI],
   // 1d. Semantics
   ['--success', '--surface', UI],
   ['--success-text', '--surface', TEXT],
@@ -108,7 +115,7 @@ const both: Pair[] = [
   ['--bar-morning', '--surface', UI],
   ['--bar-evening', '--surface', UI],
   ['--bar-short', '--surface', UI],
-  // 1f. Home v2: nutrition card text and graphics on the rich surface; renewal tint text
+  // 1f. Home v2: nutrition card text and graphics on the rich surface; streak tint text
   ['--rich-text', '--rich-bg', TEXT],
   ['--rich-text-2', '--rich-bg', TEXT],
   ...['--ring-calories', '--ring-protein', '--bar-carbs', '--bar-fat'].map((fg): Pair => [
@@ -116,10 +123,29 @@ const both: Pair[] = [
     '--rich-bg',
     UI,
   ]),
-  ['--text', '--tint-warm', TEXT],
-  ['--text-2', '--tint-warm', TEXT],
-  ['--primary-text', '--tint-warm', TEXT],
-  ['--primary-edge', '--tint-warm', UI],
+  // Profile: XP card text and gold bar; badge glyphs on their hexagon fills
+  ['--rich-text', '--xp-bg', TEXT],
+  ['--rich-text-2', '--xp-bg', TEXT],
+  ['--ring-calories', '--xp-bg', UI],
+  ['--ring-calories', '--xp-track', UI],
+  ...['--ring-calories', '--ring-protein', '--bar-carbs', '--bar-fat'].map((bg): Pair => [
+    '--on-primary',
+    bg,
+    UI,
+  ]),
+  ['--text', '--streak-bg', TEXT],
+  ['--text-2', '--streak-bg', TEXT],
+  ['--primary-text', '--streak-bg', TEXT],
+  ['--primary-edge', '--streak-bg', UI],
+  // 1g. Home water card: blue drops (owner-approved exception to the no-blue rule)
+  ...['--water-bg', '--surface'].flatMap((bg): Pair[] => [
+    ['--water', bg, UI],
+    ['--water-empty', bg, UI],
+  ]),
+  ['--text', '--water-bg', TEXT],
+  ['--text-2', '--water-bg', TEXT],
+  ['--text-3', '--water-bg', TEXT],
+  ['--primary-text', '--water-bg', TEXT],
 ];
 
 const darkOnly: Pair[] = [
@@ -146,6 +172,29 @@ describe('token structure', () => {
     const lightOnly = block("[data-theme='light']");
     expect([...lightOnly.keys()].filter((k) => k.startsWith('--sidebar'))).toEqual([]);
     expect(lightOnly.has('--focus-on-dark')).toBe(false);
+  });
+
+  it('lets the phone app bar and drawer follow the theme: ivory surfaces in light, obsidian in dark', () => {
+    expect(resolve(light, '--bar-bg')).toBe(resolve(light, '--surface'));
+    expect(resolve(light, '--bar-text')).toBe(resolve(light, '--text-2'));
+    expect(resolve(dark, '--bar-bg')).toBe(resolve(dark, '--sidebar-bg'));
+    expect(resolve(dark, '--bar-active-text')).toBe(resolve(dark, '--sidebar-active-text'));
+  });
+
+  it('themes the app bar and drawer through the --bar-* tokens only, with no raw colours', () => {
+    const shell = readFileSync(
+      path.resolve(process.cwd(), 'src/shell/AppShell.module.css'),
+      'utf8',
+    );
+    const remap = /\.appBar,\s*\.drawer \{([^}]*)\}/.exec(shell)?.[1] ?? '';
+    for (const name of ['bg', 'active', 'text', 'active-text', 'border', 'ring']) {
+      expect(remap).toContain(`--sidebar-${name}: var(--bar-${name});`);
+    }
+    expect(remap).toContain('--focus-on-dark: var(--bar-focus);');
+    expect(remap).not.toMatch(/#[0-9a-f]{3,8}\b/i);
+    const appBar = /\n\.appBar \{([^}]*)\}/.exec(shell)?.[1] ?? '';
+    expect(appBar).toContain('background: color-mix(in srgb, var(--sidebar-bg) 90%, transparent)');
+    expect(appBar).toContain('border-bottom: 1px solid var(--sidebar-border)');
   });
 
   it('never uses pure white for the ivory surface', () => {

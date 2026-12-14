@@ -12,7 +12,7 @@ const BIG_INPUT_BYTES = 2 * 1024 * 1024;
 const DECODE_WIDTH = 2000;
 
 export type Aspect = 'original' | 'square' | 'portrait';
-export type Kind = 'post' | 'story';
+export type Kind = 'post' | 'story' | 'meal';
 
 export type PrepareErrorCode = 'not_photo' | 'heic' | 'too_large' | 'corrupt';
 export class PrepareError extends Error {
@@ -35,11 +35,16 @@ export interface Rect {
 }
 
 /** width / height limits for "Original" (mirrors the server's centre-crop range; the server enforces it). */
-const LIMITS = { post: { min: 4 / 5, max: 1.91 }, story: { min: 9 / 16, max: 1.91 } } as const;
+const LIMITS = {
+  post: { min: 4 / 5, max: 1.91 },
+  story: { min: 9 / 16, max: 1.91 },
+  /** Diet photos use the story range, so portrait plates are not cropped. */
+  meal: { min: 9 / 16, max: 1.91 },
+} as const;
 
-/** The centre crop for the chosen aspect. Stories always use the clamped original. */
+/** The centre crop for the chosen aspect. Stories and meals always use the clamped original. */
 export function planCrop(w: number, h: number, aspect: Aspect, kind: Kind): Rect {
-  const ratio = kind === 'story' || aspect === 'original' ? null : aspect === 'square' ? 1 : 4 / 5;
+  const ratio = kind !== 'post' || aspect === 'original' ? null : aspect === 'square' ? 1 : 4 / 5;
   let min: number = LIMITS[kind].min;
   let max: number = LIMITS[kind].max;
   if (ratio !== null) {

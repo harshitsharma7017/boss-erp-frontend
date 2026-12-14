@@ -1,9 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import { useParams } from 'react-router';
-import { ArrowLeft, CalendarHeart, Clock, MapPin } from 'lucide-react';
+import { CalendarHeart, Clock, MapPin } from 'lucide-react';
 import { Loading } from '../../../components/Loading';
 import { Page } from '../../../components/ui/Page';
-import { Card, EmptyState, LinkButton } from '../../../components/ui/ui';
+import { Card, EmptyState } from '../../../components/ui/ui';
 import { ApiError } from '../../../lib/api';
 import { todayIst } from '../../../lib/dates';
 import { blurhashToDataUrl } from '../../../lib/media/blurhash';
@@ -21,15 +21,7 @@ export default function EventDetailPage() {
   const e = q.data?.event;
   const photo = e?.photo?.variants.medium;
   return (
-    <Page
-      icon={CalendarHeart}
-      title={t('events.title')}
-      actions={
-        <LinkButton to="/member/events" icon={ArrowLeft} size="sm">
-          {t('events.back')}
-        </LinkButton>
-      }
-    >
+    <Page title={t('events.title')} backTo="/member/events">
       {q.isPending && <Loading />}
       {q.isError && (
         <Card>

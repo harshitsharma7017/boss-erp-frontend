@@ -11,7 +11,7 @@ import {
   type ShiftTypeDto,
 } from '@contract';
 import { SHIFT_COLORS, type ShiftColor, createShiftTypeRequestSchema } from '@contract';
-import { Clock, Plus } from 'lucide-react';
+import { Plus } from 'lucide-react';
 import { ApiError } from '../../lib/api';
 import { SHIFT_COLOR_HEX } from '../../lib/shiftCatalog';
 import { Loading } from '../../components/Loading';
@@ -450,9 +450,8 @@ export function ShiftSettingsPage() {
   const timed = types.data?.shiftTypes.filter((s) => s.segments.length > 0) ?? [];
   return (
     <Page
-      icon={Clock}
       title={t('nav.shiftManagement')}
-      subtitle={t('shiftSettings.subtitle')}
+
       actions={
         <Button variant="primary" icon={Plus} compact onClick={() => setCreating(true)}>
           {t('shiftSettings.create')}

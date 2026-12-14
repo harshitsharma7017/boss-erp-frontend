@@ -8,43 +8,58 @@
  *  - --on-critical is #12100E (v3 #1E1E1E is 4.45:1 on #E55353);
  *  - gold text, edges and the focus ring on ivory use bronze #7A5C30 (raw gold is 1.8:1);
  *  - the Morning bar is a neutral step (--text-3), Evening is gold, and the short-cover bar uses critical
- *    (amber is too close to gold). No blue in charts, tags or badges.
+ *    (amber is too close to gold). No blue in charts, tags or badges
+ *    (the Home water drops are the one owner-approved exception: --water).
  */
 :root {
   color-scheme: dark;
 
   /* Surfaces and text */
-  --bg: #12100e;
-  --surface: #191714;
-  --surface-2: #231f1a;
-  --secondary: #2a251f;
-  --on-secondary: #f5f0e8; /* filled secondary button and dark badge, both themes */
-  --text: #f5f0e8;
-  --text-2: #b3a99a;
-  --text-3: #968c7d;
-  --border: #332c22;
-  --border-strong: #4a4032;
+  --bg: #11100f;
+  --surface: #201e1b;
+  --surface-2: #29251f;
+  --secondary: #30291f;
+  --on-secondary: #f5f1ea; /* filled secondary button and dark badge, both themes */
+  --text: #f5f1ea;
+  --text-2: #aaa398;
+  --text-3: #9c9385;
+  --border: #2f2a23;
+  --border-strong: #463d31;
   --field-border: #7a6e5c;
-  --focus: #d4b88c;
-  --focus-on-dark: #d4b88c;
-  --scrim: rgb(9 8 7 / 65%);
+  --focus: #d9b98a;
+  --focus-on-dark: #d9b98a;
+  --scrim: rgb(9 8 7 / 68%);
   --on-media: #ffffff;
 
   /* Sidebar and phone top bar (obsidian in both themes, so only here) */
-  --sidebar-bg: #0b0a09;
-  --sidebar-active: #231f1a;
-  --sidebar-text: #9c9284;
-  --sidebar-active-text: #f5f0e8;
-  --sidebar-border: #231f1a;
-  --sidebar-ring: #4a4032; /* control edges and avatar rings on the obsidian bars */
+  --sidebar-bg: #0c0b0a;
+  --sidebar-active: #24201b;
+  --sidebar-text: #9c9385;
+  --sidebar-active-text: #f5f1ea;
+  --sidebar-border: #201e1b;
+  --sidebar-ring: #3d352a; /* control edges and avatar rings on the obsidian bars */
+
+  /* Phone app bar and drawer: they follow the theme (obsidian here, ivory surfaces in the light block).
+     The desktop sidebar keeps --sidebar-*. */
+  --bar-bg: var(--sidebar-bg);
+  --bar-active: var(--sidebar-active);
+  --bar-text: var(--sidebar-text);
+  --bar-active-text: var(--sidebar-active-text);
+  --bar-border: var(--sidebar-border);
+  --bar-ring: var(--sidebar-ring);
+  --bar-focus: var(--focus-on-dark);
+  --bar-accent: var(--primary); /* icons and the logo glyph; bronze on ivory */
 
   /* Brand: champagne gold */
-  --primary: #d4b88c;
-  --primary-hover: #dfc59b;
-  --on-primary: #12100e;
-  --primary-text: #d4b88c;
-  --primary-edge: #d4b88c;
-  --highlight-border: color-mix(in srgb, var(--primary) 40%, transparent);
+  --primary: #d9b98a;
+  --primary-hover: #e4c89d;
+  --on-primary: #11100f;
+  --primary-text: #d9b98a;
+  --primary-edge: #d9b98a;
+  --highlight-border: color-mix(in srgb, var(--primary) 34%, transparent);
+  --gold-hairline: color-mix(in srgb, var(--primary) 16%, transparent);
+  --gold-tint: color-mix(in srgb, var(--primary) 10%, transparent);
+  --gold-tint-strong: color-mix(in srgb, var(--primary) 20%, transparent);
 
   /* Semantics: solid, standalone text, container, text on container */
   --success: #34c77b;
@@ -83,25 +98,36 @@
   --shift-off-fg: var(--text-2);
   --shift-off-bd: var(--field-border);
 
-  /* Home v2: the rich nutrition card (raised surface in dark, obsidian in ivory), its rings and bars.
-     The card is dark in both themes, so the accent tones are the same in both. */
-  --rich-bg: var(--surface-2);
+  /* Home: elevated athletic hero surface (deep charcoal-obsidian in dark, obsidian in ivory) */
+  --surface-elevated: #30291f;
+  --rich-bg: #181613;
   --rich-border: var(--border-strong);
-  --rich-text: #f5f0e8;
-  --rich-text-2: #b3a99a;
-  --rich-track: #3a3228;
-  --ring-calories: #d4b88c; /* gold */
-  --ring-protein: #c4895b; /* copper */
+  --rich-text: #f5f1ea;
+  --rich-text-2: #aaa398;
+  --rich-track: #2e2922;
+  --ring-calories: #d9b98a; /* champagne gold */
+  --ring-protein: #bd8b55; /* warm copper */
   --bar-carbs: #e6d3ae; /* sand */
   --bar-fat: #a9803f; /* bronze */
 
-  /* Quiet warm tint for the renewal banner (not an alert) */
-  --tint-warm: #2a2118;
-  --tint-warm-border: #5a4527;
+  /* Profile XP card: a raised surface in dark, obsidian in ivory (text uses --rich-text) */
+  --xp-bg: var(--surface-elevated);
+  --xp-track: var(--border-strong);
+
+  /* Home streak card: warm gold-tinted surface */
+  --streak-bg: #231d15;
+  --streak-border: #4a3a24;
+
+  /* Home water card: blue drops on a faint blue-tinted surface. Blue is allowed here only
+     (owner request, decisions.md "Member Home v2"); elsewhere the no-blue rule stands. */
+  --water: #4d9bf0;
+  --water-empty: #3f77b8;
+  --water-bg: #1a1f26;
+  --water-border: #2a3646;
 
   /* Chart bars */
   --bar-morning: var(--text-3);
-  --bar-evening: #d4b88c;
+  --bar-evening: #d9b98a;
   --bar-short: #e55353;
 
   /* Fonts: Inter (Latin), JetBrains Mono (times, hours), Noto Sans Devanagari (Hindi) */
@@ -145,14 +171,24 @@
   --fs-label-sm: var(--text-12);
   --fs-mono-md: var(--text-13);
   --fs-mono-sm: var(--text-12);
+  /* Home greeting: 32px on phones, 40px from 1024px (see the media query below). */
+  --fs-greeting: 32px;
 
-  /* Spacing: 4, 6, 10, 12, 18, 24 */
+  /* Spacing: legacy dense tokens + strict 4px scale (--sp-*) */
   --space-1: 4px;
   --space-2: 6px;
   --space-3: 10px;
   --space-4: 12px;
   --space-5: 18px;
   --space-6: 24px;
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
 
   /* Radius */
   --radius-sm: 6px;
@@ -169,14 +205,15 @@
   --t-surface: 200ms;
   --t-exit: 150ms;
   --t-nav: 220ms; /* tab indicator slide and icon lift */
+  --t-ring: 550ms;
 
   /* Touch target: 32px on fine-pointer desktop; 44px on phones and touch (media block below) */
   --touch-target: 32px;
   --sidebar-width: 216px;
-  --bottom-nav-height: 60px; /* the floating phone tab bar */
+  --bottom-nav-height: 56px; /* the floating phone tab bar */
   --bottom-nav-inset: 12px; /* its gap to the screen edges */
-  --bottom-nav-lift: 22px; /* how far the raised centre button rises above the bar */
-  --app-bar-height: 56px; /* phone app bar (below 1024px), plus the top safe-area inset */
+  --bottom-nav-lift: 10px; /* subtle crown above the dock for the centre Check-in action */
+  --app-bar-height: 52px; /* phone app bar (below 1024px), plus the top safe-area inset */
 
   /* Legacy names still read by screens that have not been restyled */
   --color-bg: var(--bg);
@@ -202,7 +239,8 @@
    */
 }
 
-/* Ivory light (D2). The sidebar and phone top bar stay obsidian, so their tokens are not repeated. */
+/* Ivory light (D2). The desktop sidebar stays obsidian, so its tokens are not repeated; the phone app
+   bar and drawer take the ivory surfaces. */
 [data-theme='light'] {
   color-scheme: light;
 
@@ -217,6 +255,15 @@
   --field-border: #8a7b65;
   --focus: #7a5c30;
   --scrim: rgb(18 16 14 / 55%);
+
+  --bar-bg: var(--surface);
+  --bar-active: var(--surface-2);
+  --bar-text: var(--text-2);
+  --bar-active-text: var(--text);
+  --bar-border: var(--border);
+  --bar-ring: var(--border-strong);
+  --bar-focus: var(--focus);
+  --bar-accent: var(--primary-text);
 
   --primary-hover: #c9ab7c;
   --primary-text: #7a5c30;
@@ -256,8 +303,14 @@
 
   --rich-bg: #0b0a09;
   --rich-border: #231f1a;
-  --tint-warm: #f4e7d0;
-  --tint-warm-border: #e0c89b;
+  --xp-bg: var(--rich-bg);
+  --xp-track: var(--rich-track);
+  --streak-bg: #f4e7d0;
+  --streak-border: #e0c89b;
+  --water: #1f6fd0;
+  --water-empty: #5584c6;
+  --water-bg: #e9eef4;
+  --water-border: #c3d1e3;
 }
 
 @media (pointer: coarse), (max-width: 767px) {
@@ -279,5 +332,11 @@
     --lh-15: 20px;
     --lh-16: 22px;
     --lh-32: 28px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --fs-greeting: 40px;
   }
 }

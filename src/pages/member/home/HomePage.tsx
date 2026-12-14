@@ -2,14 +2,11 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Card } from '../../../components/ui/ui';
 import { useAuth } from '../../../lib/auth';
-import { useUnreadCount } from '../../../lib/notifications';
 import { CommunityPreviewCard } from './CommunityPreviewCard';
 import { HomeHeader } from './HomeHeader';
 import { NutritionCard } from './NutritionCard';
 import { QuickActions } from './QuickActions';
-import { RenewalBanner } from './RenewalBanner';
 import { StreakCard } from './StreakCard';
-import { TodayClasses } from './TodayClasses';
 import { UpcomingEventsCard } from './UpcomingEventsCard';
 import { WaterCard } from './WaterCard';
 import { DEMO_HOME } from './demoData';
@@ -20,12 +17,11 @@ import styles from './Home.module.css';
 /**
  * Member Home: the landing page for every member, including those Community is closed to.
  * Streak, rank, events and the Community preview come from GET /members/me/dashboard; nothing is made
- * up while it loads. Renewal, nutrition, the water target and today's classes are demo data (demoData.ts).
+ * up while it loads. Nutrition is the member's saved meals (Diet). Only the water target is demo data (demoData.ts).
  */
 export function HomePage() {
   const { t } = useTranslation();
   const { user } = useAuth();
-  const unread = useUnreadCount();
   const dash = useDashboard();
   useEffect(prefetchFeedWhenIdle, []);
   if (!user) return null;
@@ -33,11 +29,10 @@ export function HomePage() {
 
   return (
     <>
-      <HomeHeader name={user.firstName} unread={unread} />
+      <HomeHeader name={user.firstName} />
       <div className={styles.page}>
         <div className={styles.stack}>
-          <RenewalBanner renewal={DEMO_HOME.renewal} />
-          <NutritionCard data={DEMO_HOME.nutrition} />
+          <NutritionCard summary={d?.nutrition} error={dash.isError} />
           <div className={styles.pair}>
             <WaterCard water={DEMO_HOME.water} />
             {d ? (
@@ -50,22 +45,23 @@ export function HomePage() {
                 </Button>
               </Card>
             ) : (
-              <div className={styles.skeleton} aria-hidden="true" />
+              <div className={`${styles.skeleton} ${styles.skeletonStreak}`} aria-hidden="true" />
             )}
           </div>
-          <TodayClasses classes={DEMO_HOME.classes} />
           <QuickActions
             checkedInToday={d?.streak.checkedInToday ?? false}
             canPost={d?.community.eligible ?? false}
           />
-          {d ? (
-            <UpcomingEventsCard events={d.events} today={d.today} />
-          ) : (
-            !dash.isError && (
-              <div className={`${styles.skeleton} ${styles.skeletonEvents}`} aria-hidden="true" />
-            )
-          )}
-          {d && <CommunityPreviewCard community={d.community} />}
+          <div className={styles.lowerGrid}>
+            {d ? (
+              <UpcomingEventsCard events={d.events} today={d.today} />
+            ) : (
+              !dash.isError && (
+                <div className={`${styles.skeleton} ${styles.skeletonEvents}`} aria-hidden="true" />
+              )
+            )}
+            {d && <CommunityPreviewCard community={d.community} />}
+          </div>
         </div>
       </div>
     </>

@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asRole, mockFetch, renderApp, signedOut } from './test/render';
@@ -111,17 +111,18 @@ describe('navigation', () => {
     expect(tabs.querySelectorAll('a, button')).toHaveLength(5);
   });
 
-  it('member sidebar: Home first, then Community, Gym Buddy, booking, saved posts and notifications', async () => {
+  it('member sidebar: Home first, then Community, Gym Buddy, booking, saved posts and notifications (no Check in, it is the centre tab)', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect(links(nav)).toEqual([
       'Home',
+      'Diet',
       'Community Feed',
       'Partner Matching',
       'Joint Booking',
       'Events',
-      'Check in',
+      'Challenges',
       'Saved posts',
       'Notifications',
     ]);
@@ -138,6 +139,56 @@ describe('navigation', () => {
       'Partners',
       'Alerts',
     ]);
+  });
+
+  it('the member drawer lists Challenges after Events; the bottom bar stays at five tabs without it', async () => {
+    mockFetch(asRole('member'));
+    const user = userEvent.setup();
+    renderApp('/member/home');
+    await user.click(await screen.findByRole('button', { name: 'Menu' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Menu' });
+    const labels = within(dialog.querySelector('nav')!)
+      .getAllByRole('link')
+      .map((a) => a.textContent);
+    expect(labels.indexOf('Challenges')).toBe(labels.indexOf('Events') + 1);
+    expect(labels.indexOf('Diet')).toBe(labels.indexOf('Home') + 1);
+    expect(within(dialog).getByRole('link', { name: 'Diet' })).toHaveAttribute(
+      'href',
+      '/member/diet',
+    );
+    expect(within(dialog).getByRole('link', { name: 'Saved posts' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('link', { name: 'Challenges' })).toHaveAttribute(
+      'href',
+      '/member/challenges',
+    );
+    const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
+    expect(tabs.querySelectorAll('a, button')).toHaveLength(5);
+    expect(within(tabs).queryByRole('link', { name: 'Challenges' })).not.toBeInTheDocument();
+    expect(within(tabs).queryByRole('link', { name: 'Diet' })).not.toBeInTheDocument();
+  });
+
+  it('the new-post + sits in the app bar on the feed route only, and links to the composer', async () => {
+    mockFetch({
+      ...asRole('member'),
+      'GET /api/feed/me': () => ({
+        body: { eligibility: { ok: true, reason: null }, channels: [] },
+      }),
+      'GET /api/feed': () => ({ body: { posts: [], nextCursor: null } }),
+    });
+    const router = renderApp('/member/feed');
+    const plus = await screen.findByRole('link', { name: 'New post' });
+    expect(plus).toHaveAttribute('href', '/member/feed/new');
+    // It lives in the shell app bar's slot (its controls wrapper is the slot's child), after Menu.
+    expect(plus.parentElement?.parentElement?.previousElementSibling?.previousElementSibling).toBe(
+      screen.getByRole('button', { name: 'Menu' }),
+    );
+    expect(screen.getByRole('heading', { level: 1, name: 'Community' })).toHaveClass('sr-only');
+    await act(() => router.navigate('/member/events'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/events'));
+    expect(screen.queryByRole('link', { name: 'New post' })).not.toBeInTheDocument();
+    await act(() => router.navigate('/member/home'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/home'));
+    expect(screen.queryByRole('link', { name: 'New post' })).not.toBeInTheDocument();
   });
 
   it('the tab indicator sits on the active tab and hides on pages that are not a tab', async () => {

@@ -3,7 +3,6 @@ import userEvent from '@testing-library/user-event';
 import { Route, Routes } from 'react-router';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IMAGE_UPLOAD_ACCEPT } from '@contract';
-import { channels } from '../../../test/feedFixtures';
 import { mockFetch, renderWithProviders } from '../../../test/render';
 import { PrepareError } from '../../../lib/media/prepareImage';
 import { uploadQueue } from '../../../lib/uploads/uploadQueue';
@@ -15,7 +14,6 @@ vi.mock('../../../lib/media/prepareImage', async (orig) => ({
   prepareImage: prepare,
 }));
 
-const eligible = { eligibility: { ok: true, reason: null }, channels };
 const ok = () => ({ blob: new Blob(['x'], { type: 'image/webp' }), width: 864, height: 1080 });
 
 function renderPage() {
@@ -35,7 +33,7 @@ beforeEach(() => {
     'URL',
     Object.assign(URL, { createObjectURL: () => 'blob:x', revokeObjectURL: () => {} }),
   );
-  mockFetch({ 'GET /api/feed/me': () => ({ body: eligible }) });
+  mockFetch({});
 });
 afterEach(() => {
   vi.restoreAllMocks();
@@ -68,15 +66,16 @@ describe('NewPostPage', () => {
     );
     await user.type(screen.getByLabelText('Caption'), 'Leg day #gym');
     expect(screen.getByText('12 of 500')).toBeInTheDocument();
-    await screen.findByRole('option', { name: 'Nutrition' });
-    await user.selectOptions(screen.getByRole('combobox', { name: 'Channel' }), 'nutrition');
+    // No channel picker: every post goes to the default channel, unseen.
+    expect(screen.queryByRole('combobox')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Channel')).not.toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Post' }));
     await waitFor(() => expect(enqueue).toHaveBeenCalledTimes(1));
     expect(enqueue).toHaveBeenCalledWith(
       expect.objectContaining({
         kind: 'post',
         caption: 'Leg day #gym',
-        channel: 'nutrition',
+        channel: 'general',
         width: 864,
         height: 1080,
       }),

@@ -85,7 +85,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--sp-3);
   max-width: 560px;
   margin: 0;
   padding: 0;
@@ -95,7 +95,7 @@
 .section {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--sp-3);
 }
 
 .section h2 {
@@ -122,4 +122,65 @@
 
 .facts dd {
   margin: 0;
+}
+
+/* Tab panel: notices, cards and empty states stack on the 4px grid. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+/* Status message: success (invite sent) or warning (offline). Never bare text. */
+.notice {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  max-width: 560px;
+  margin: 0;
+  padding: var(--sp-3) var(--sp-4);
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: var(--radius-card);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.notice > svg {
+  flex: none;
+}
+
+.success {
+  background: var(--success-container);
+  color: var(--on-success-container);
+}
+
+.warning {
+  background: var(--warning-container);
+  color: var(--on-warning-container);
+}
+
+/* Empty state: centred in the room left under the tabs, not stuck to the top. */
+.centered {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(320px, calc(100dvh - 320px), 560px);
+}
+
+.emptyCard {
+  width: 100%;
+  max-width: 560px;
+  padding: var(--sp-4) 0;
+}
+
+.emptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--sp-2);
+  margin-top: var(--sp-3);
 }

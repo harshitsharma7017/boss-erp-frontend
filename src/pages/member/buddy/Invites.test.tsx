@@ -104,6 +104,10 @@ describe('M5 matches, detail and celebration (B-04)', () => {
     expect(
       await screen.findByText('No matches yet. Send an invite from Discover.'),
     ).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Find a buddy' })).toHaveAttribute(
+      'href',
+      '/member/buddy',
+    );
   });
 
   it('detail reveals level, workout type and note, and marks a new match seen', async () => {

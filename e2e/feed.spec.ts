@@ -21,7 +21,7 @@ test('a member posts a photo, likes it by double tap, saves it and finds it in S
   // No long digit runs: the server rejects those as phone numbers.
   const caption = `e2e post ${Math.random().toString(36).slice(2, 8)} #leg`;
 
-  await page.getByRole('link', { name: 'Post', exact: true }).click();
+  await page.getByRole('link', { name: 'New post', exact: true }).click();
   await page.getByLabel('Choose photo').setInputFiles(fixture('photo.jpg'));
   await expect(page.getByAltText('Preview of your photo')).toBeVisible();
   await page.getByLabel('Caption').fill(caption);
@@ -48,14 +48,77 @@ test('a member posts a photo, likes it by double tap, saves it and finds it in S
   await first.getByRole('button', { name: 'Save', exact: true }).click();
   await expect(first.getByRole('button', { name: 'Remove from saved' })).toBeVisible();
 
-  await page.getByRole('link', { name: 'Saved', exact: true }).first().click();
+  // Saved is no longer in the feed header; it is in the sidebar (drawer on phones).
+  await page.getByRole('link', { name: 'Saved posts', exact: true }).first().click();
   await expect(page).toHaveURL(/\/member\/feed\/saved|\/member\/saved/);
   await expect(page.getByRole('link', { name: /Open saved post by Aarav/ }).first()).toBeVisible();
 });
 
+test('the feed has no categories, header icon, Saved or Refresh; the New post button sits at the right of the toolbar', async ({
+  page,
+}) => {
+  await login(page, 'aarav@boss.local');
+  await expect(page.getByRole('feed')).toBeVisible();
+  // Kept for screen readers, not drawn.
+  const h1 = page.getByRole('heading', { level: 1, name: 'Community' });
+  await expect(h1).toHaveCount(1);
+  await expect(h1).not.toBeInViewport({ ratio: 0.5 });
+  await expect(page.getByRole('tablist')).toHaveCount(0);
+  await expect(page.getByRole('button', { name: 'Refresh' })).toHaveCount(0);
+  await expect(page.getByRole('link', { name: 'Saved', exact: true })).toHaveCount(0);
+  await expect(page.getByText('Photos from the BOSS floor')).toHaveCount(0);
+  // Posts carry no channel badge.
+  await expect(page.getByRole('article').first().getByText('General', { exact: true })).toHaveCount(
+    0,
+  );
+  const post = page.getByRole('link', { name: 'New post', exact: true });
+  const box = (await post.boundingBox())!;
+  const feed = (await page.getByRole('feed').boundingBox())!;
+  expect(box.x + box.width).toBeGreaterThan(feed.x + feed.width - 4);
+  expect(box.y).toBeLessThan(feed.y);
+});
+
+test.describe('phone, 390 px', () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+
+  test('the + sits at the right of the app bar on the feed only and opens the composer', async ({
+    page,
+  }) => {
+    await login(page, 'aarav@boss.local');
+    const plus = page.getByRole('link', { name: 'New post', exact: true });
+    await expect(plus).toBeVisible();
+    const box = (await plus.boundingBox())!;
+    expect(box.width).toBeGreaterThanOrEqual(44);
+    expect(box.height).toBeGreaterThanOrEqual(44);
+    expect(box.x + box.width).toBeGreaterThan(390 - 16);
+    expect(box.y + box.height).toBeLessThanOrEqual(60);
+    await page
+      .getByRole('navigation', { name: 'Main tabs' })
+      .getByRole('link', { name: 'Home' })
+      .click();
+    await expect(page).toHaveURL(/\/member\/home$/);
+    await expect(page.getByRole('link', { name: 'New post', exact: true })).toHaveCount(0);
+    await page.goto('/member/feed');
+    await plus.click();
+    await expect(page).toHaveURL(/\/member\/feed\/new$/);
+    await expect(page.getByLabel('Choose photo')).toBeAttached();
+    await expect(page.getByLabel('Channel')).toHaveCount(0);
+    // Sub-page: Back replaces the + in the app bar and no in-page back link remains.
+    await expect(plus).toHaveCount(0);
+    const back = page.getByRole('link', { name: 'Back', exact: true });
+    await expect(back).toBeVisible();
+    const backBox = (await back.boundingBox())!;
+    expect(backBox.width).toBeGreaterThanOrEqual(44);
+    expect(backBox.y + backBox.height).toBeLessThanOrEqual(60);
+    await expect(page.getByRole('main').getByRole('link', { name: /back/i })).toHaveCount(0);
+    await back.click();
+    await expect(page).toHaveURL(/\/member\/feed$/);
+  });
+});
+
 test('a video renamed or not is refused before upload', async ({ page }) => {
   await login(page, 'aarav@boss.local');
-  await page.getByRole('link', { name: 'Post', exact: true }).click();
+  await page.getByRole('link', { name: 'New post', exact: true }).click();
   await page.getByLabel('Choose photo').setInputFiles(fixture('clip.mp4'));
   await expect(page.getByRole('alert')).toContainText('Only photos can be posted.');
   await expect(page.getByRole('button', { name: 'Post', exact: true })).toBeDisabled();

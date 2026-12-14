@@ -11,10 +11,12 @@ import {
   MessageSquare,
   MessagesSquare,
   QrCode,
+  Salad,
   ShieldAlert,
   ScanLine,
   ArrowLeftRight,
   UserPlus,
+  Trophy,
   Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -151,11 +153,23 @@ const M_HOME: NavItem = {
   icon: House,
   tabIcon: 'home',
 };
+const M_DIET: NavItem = {
+  to: '/member/diet',
+  labelKey: 'nav.diet',
+  shortKey: 'nav.diet',
+  icon: Salad,
+};
 const M_EVENTS: NavItem = {
   to: '/member/events',
   labelKey: 'nav.events',
   shortKey: 'nav.events',
   icon: CalendarHeart,
+};
+const M_CHALLENGES: NavItem = {
+  to: '/member/challenges',
+  labelKey: 'nav.challenges',
+  shortKey: 'nav.challenges',
+  icon: Trophy,
 };
 const M_CHECKIN: NavItem = {
   to: '/member/check-in',
@@ -193,6 +207,10 @@ const M_SAVED: NavItem = {
   icon: Bookmark,
 };
 
+/**
+ * `sections` feed the sidebar and the phone drawer; `tabs` the bottom bar. The member's raised
+ * Check in is a tab only: the drawer and sidebar do not repeat it (the Home streak card links to it).
+ */
 export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } {
   switch (role) {
     case 'owner':
@@ -231,11 +249,12 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionCommunity',
             items: [
               M_HOME,
+              M_DIET,
               M_FEED,
               M_BUDDY,
               M_BOOK,
               M_EVENTS,
-              M_CHECKIN,
+              M_CHALLENGES,
               M_SAVED,
               NOTIFICATIONS('/member'),
             ],

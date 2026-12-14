@@ -37,14 +37,20 @@ const TABS: Record<Role, string[]> = {
 
 describe('navFor', () => {
   it.each(Object.keys(TABS) as Role[])(
-    '%s has exactly five tabs, all in the sidebar too',
+    '%s has exactly five tabs, all in the sidebar too (except the raised Check in)',
     (role) => {
       const { tabs, sections } = navFor(role);
       expect(tabs.map((i) => i.to)).toEqual(TABS[role]);
       const all = sections.flatMap((s) => s.items.map((i) => i.to));
-      for (const tab of tabs) expect(all).toContain(tab.to);
+      for (const tab of tabs.filter((i) => !i.raised)) expect(all).toContain(tab.to);
     },
   );
+
+  it('keeps Check in out of the member drawer and sidebar, but in the bottom bar', () => {
+    const { tabs, sections } = navFor('member');
+    expect(sections.flatMap((s) => s.items.map((i) => i.to))).not.toContain('/member/check-in');
+    expect(tabs.map((i) => i.to)).toContain('/member/check-in');
+  });
 
   it.each(Object.keys(TABS) as Role[])('%s tabs each name a PNG icon', (role) => {
     for (const tab of navFor(role).tabs.filter((i) => !i.raised)) {

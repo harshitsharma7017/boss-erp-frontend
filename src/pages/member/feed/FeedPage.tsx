@@ -1,15 +1,13 @@
 import { Suspense, lazy, useCallback, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Bookmark, ImageOff, MessageSquare, Plus, RefreshCw } from 'lucide-react';
+import { ImageOff, Plus, X } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
-import { Card, EmptyState, IconButton, LinkButton } from '../../../components/ui/ui';
+import { Card, EmptyState, LinkButton } from '../../../components/ui/ui';
 import { LoadError } from '../buddy/QueryState';
-import { ChannelChips } from './ChannelChips';
 import { FeedEligibilityNotice } from './FeedEligibilityNotice';
 import { UploadStatusBar } from './UploadStatusBar';
 import { FeedScroller } from './FeedScroller';
-import { channelLabel } from './feedLabels';
 import { StoriesRow } from './StoriesRow';
 import { useFeed, useFeedMe, useStories } from './feedQueries';
 
@@ -28,11 +26,13 @@ function PostSkeleton() {
   );
 }
 
-/** M8: the Community feed. Eligibility, channel chips, tag filter, and the snap scroller. */
+/**
+ * M8: the Community feed. Eligibility, tag filter and the snap scroller. The new-post "+" is a page
+ * action: the shell app bar on phones, the top toolbar on desktop.
+ */
 export function FeedPage() {
   const { t } = useTranslation();
   const [params, setParams] = useSearchParams();
-  const channel = params.get('channel') ?? undefined;
   const tag = params.get('tag') ?? undefined;
   const storyAuthor = params.get('story') ?? undefined;
   const commentsPost = params.get('comments') ?? undefined;
@@ -47,7 +47,7 @@ export function FeedPage() {
   };
   const me = useFeedMe();
   const eligible = me.data?.eligibility.ok === true;
-  const feed = useFeed({ ...(channel ? { channel } : {}), ...(tag ? { tag } : {}) }, eligible);
+  const feed = useFeed({ ...(tag ? { tag } : {}) }, eligible);
   const posts = useMemo(() => feed.data?.pages.flatMap((p) => p.posts) ?? [], [feed.data]);
   const { hasNextPage, isFetchingNextPage, fetchNextPage } = feed;
   const loadMore = useCallback(() => void fetchNextPage(), [fetchNextPage]);
@@ -60,35 +60,14 @@ export function FeedPage() {
     setParams(p);
   };
 
-  const setFilter = (next: { channel?: string | undefined; tag?: string | undefined }) => {
-    const p = new URLSearchParams();
-    if (next.channel) p.set('channel', next.channel);
-    if (next.tag) p.set('tag', next.tag);
-    setParams(p);
-  };
-  const channels = me.data?.channels ?? [];
-  const activeChannel = channels.find((c) => c.slug === channel);
-
   return (
     <Page
-      icon={MessageSquare}
       title={t('feed.title')}
-      subtitle={t('feed.subtitle')}
       actions={
         eligible && (
-          <>
-            <IconButton
-              icon={RefreshCw}
-              label={t('feed.refresh')}
-              onClick={() => void feed.refetch()}
-            />
-            <LinkButton to="/member/saved" icon={Bookmark} compact size="sm">
-              {t('feed.saved')}
-            </LinkButton>
-            <LinkButton to="/member/feed/new" icon={Plus} variant="primary" size="sm">
-              {t('feed.post')}
-            </LinkButton>
-          </>
+          <LinkButton to="/member/feed/new" icon={Plus} variant="primary" compact>
+            {t('feed.newPost')}
+          </LinkButton>
         )
       }
     >
@@ -103,13 +82,17 @@ export function FeedPage() {
         {eligible && (
           <>
             <UploadStatusBar />
-            <ChannelChips
-              channels={channels}
-              value={channel}
-              onChange={(c) => setFilter({ channel: c, tag })}
-              tag={tag}
-              onClearTag={() => setFilter({ channel })}
-            />
+            {tag && (
+              <button
+                type="button"
+                className={styles.tagChip}
+                aria-label={t('feed.clearFilter', { tag: `#${tag}` })}
+                onClick={() => setParams(new URLSearchParams())}
+              >
+                {t('feed.tagFilter', { tag })}
+                <X size={14} aria-hidden="true" />
+              </button>
+            )}
             {feed.isPending && <PostSkeleton />}
             {feed.isError && (
               <LoadError onRetry={() => void feed.refetch()} message={t('feed.loadError')} />
@@ -118,15 +101,9 @@ export function FeedPage() {
               <Card>
                 <EmptyState
                   icon={ImageOff}
-                  title={
-                    tag
-                      ? t('feed.empty.filteredTag', { tag })
-                      : activeChannel
-                        ? t('feed.empty.filtered', { channel: channelLabel(t, activeChannel) })
-                        : t('feed.empty.title')
-                  }
+                  title={tag ? t('feed.empty.filteredTag', { tag }) : t('feed.empty.title')}
                 >
-                  {!tag && !activeChannel && t('feed.empty.body')}
+                  {!tag && t('feed.empty.body')}
                 </EmptyState>
               </Card>
             )}

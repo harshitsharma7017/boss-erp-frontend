@@ -82,9 +82,8 @@ export function EventsAdminPage() {
 
   return (
     <Page
-      icon={CalendarDays}
       title={t('adminEvents.title')}
-      subtitle={t('adminEvents.subtitle')}
+
       actions={
         <Button
           variant="primary"

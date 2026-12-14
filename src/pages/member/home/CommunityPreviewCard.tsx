@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { Trophy } from 'lucide-react';
 import type { MemberDashboard } from '@contract';
 import { Button, Card, LinkButton } from '../../../components/ui/ui';
 import { formatRelative } from '../../../lib/dates';
@@ -45,16 +44,6 @@ export function CommunityPreviewCard({ community }: { community: MemberDashboard
       </div>
       {!community.eligible && community.reason && (
         <p className={styles.note}>{t(`feed.ineligible.${community.reason}`)}</p>
-      )}
-      {community.challenge && (
-        <LinkButton
-          to={`/member/feed?story=${community.challenge.authorId}`}
-          size="sm"
-          icon={Trophy}
-          className={styles.chip}
-        >
-          {t('home.community.challenge')}
-        </LinkButton>
       )}
       {feed.isError && (
         <p className={styles.note}>

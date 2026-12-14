@@ -2,7 +2,6 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { REQUEST_TYPES, type RequestType } from '@contract';
-import { Plus } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
 import { Button, Card } from '../../../components/ui/ui';
 import { ApiError } from '../../../lib/api';
@@ -39,7 +38,7 @@ export function NewRequest() {
   const errorKey = code && `requests.errors.${code}`;
 
   return (
-    <Page icon={Plus} title={t('requests.new')} subtitle={t('requests.newHint')}>
+    <Page title={t('requests.new')} backTo="/trainer/requests">
       <Card pad>
         <form className={styles.form} onSubmit={submit}>
           <fieldset className={styles.fieldset}>

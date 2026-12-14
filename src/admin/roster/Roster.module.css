@@ -513,23 +513,6 @@ button.dayRow[aria-busy='true'] {
   gap: var(--space-2);
 }
 
-@media (max-width: 767px) {
-  .weekLabel {
-    display: none;
-  }
-
-  .range {
-    border: 0;
-    background: none;
-    gap: var(--space-2);
-  }
-
-  .range > button {
-    border: 1px solid var(--sidebar-ring);
-    border-radius: var(--radius);
-  }
-}
-
 @media (min-width: 1024px) {
   .kpis {
     grid-template-columns: repeat(4, minmax(0, 1fr));

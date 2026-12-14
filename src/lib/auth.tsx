@@ -13,6 +13,9 @@ interface AuthContextValue {
   login: (email: string, password: string) => Promise<AuthSession>;
   changePassword: (currentPassword: string, newPassword: string) => Promise<AuthSession>;
   updatePhone: (phone: string) => Promise<AuthSession>;
+  /** Replaces the cached signed-in user (new photo): the drawer, header and avatars update at once. */
+  setSession: (session: AuthSession) => void;
+  removeAvatar: () => Promise<AuthSession>;
   logout: () => Promise<void>;
 }
 
@@ -56,6 +59,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     },
     updatePhone: async (phone) => {
       const session = await api<AuthSession>('/auth/me', { method: 'PATCH', body: { phone } });
+      queryClient.setQueryData(['me'], session);
+      return session;
+    },
+    setSession: (session) => queryClient.setQueryData(['me'], session),
+    removeAvatar: async () => {
+      const session = await api<AuthSession>('/users/me/avatar', { method: 'DELETE' });
       queryClient.setQueryData(['me'], session);
       return session;
     },

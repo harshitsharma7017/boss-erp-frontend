@@ -1,0 +1,55 @@
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.body > button {
+  min-height: var(--touch-target);
+}
+
+.text {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-14);
+}
+
+/* The View dialog: the photo as large as the sheet allows, never cropped. */
+.large {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  border-radius: var(--radius-lg);
+  object-fit: contain;
+  background: var(--surface-2);
+}
+
+.preview {
+  align-self: center;
+  width: 112px;
+  height: 112px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+}
+
+.progress {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.progress progress {
+  width: 100%;
+  accent-color: var(--primary-edge);
+}
+
+.error {
+  margin: 0;
+  color: var(--critical-text);
+  font-size: var(--text-13);
+  text-align: center;
+}

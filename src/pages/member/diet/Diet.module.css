@@ -1,0 +1,652 @@
+/* Diet page and its sheets. Tokens only; targets are 44 px on phones (--touch-target). */
+
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.page {
+  width: 100%;
+  max-width: 1100px;
+  margin-inline: auto;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.side,
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-6);
+  }
+
+  .side {
+    position: sticky;
+    top: var(--space-4);
+  }
+}
+
+/* Date switcher */
+.switcher {
+  display: grid;
+  grid-template-columns: var(--touch-target) minmax(0, 1fr) var(--touch-target);
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.switchBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  color: var(--text);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.switchBtn:disabled {
+  color: var(--text-3);
+  cursor: default;
+}
+
+.switchDay {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.switchDay:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.switchName {
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+/* The real date input covers the label, invisible, so a tap opens the native picker. */
+.dateInput {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Summary */
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.goalLine {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.linkBtn {
+  min-height: var(--touch-target);
+  padding: 0 var(--space-1);
+  color: var(--primary-text);
+  background: none;
+  border: 0;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.footnote,
+.quiet {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+  line-height: var(--lh-16);
+}
+
+.footnote > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+/* Slots and meals */
+.slot {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  padding: var(--space-3) var(--space-4);
+}
+
+.slotHead {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+}
+
+.slotName {
+  flex: 1;
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.slotKcal {
+  color: var(--text-2);
+  font-size: var(--text-14);
+}
+
+.addBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  color: var(--primary-text);
+  background: var(--gold-tint);
+  border: 1px solid var(--gold-hairline);
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.slotEmpty {
+  margin: 0 0 var(--space-2);
+  color: var(--text-3);
+  font-size: var(--text-14);
+}
+
+.mealList {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.mealRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 64px;
+  padding: var(--space-2) 0;
+  color: var(--text);
+  text-align: start;
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--border);
+  font: inherit;
+  cursor: pointer;
+}
+
+.thumb,
+.tile {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+}
+
+.thumb {
+  object-fit: cover;
+  background-color: var(--surface-2);
+  background-size: cover;
+}
+
+.tile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-text);
+  background: var(--gold-tint);
+}
+
+.mealText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mealLabel {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  font-weight: 600;
+}
+
+.mealItems {
+  overflow: hidden;
+  font-size: var(--text-14);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mealMeta {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.mealMeta:empty {
+  display: none;
+}
+
+.mealKcal {
+  flex: none;
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.mealUnit {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  font-weight: 400;
+}
+
+/* Loading skeleton: fixed heights so nothing moves when the data arrives. */
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.skelDate,
+.skelSummary,
+.skelSlot {
+  display: block;
+  background: var(--surface-2);
+  border-radius: var(--radius-card);
+  animation: pulse 1.4s var(--ease) infinite;
+}
+
+.skelDate {
+  height: var(--touch-target);
+}
+
+.skelSummary {
+  height: 250px;
+}
+
+.skelSlot {
+  height: 120px;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skelDate,
+  .skelSummary,
+  .skelSlot {
+    animation: none;
+  }
+}
+
+/* Sheets */
+.stack {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.muted {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.error {
+  margin: 0;
+  color: var(--critical-text);
+  font-size: var(--text-14);
+}
+
+.ok {
+  margin: 0;
+  color: var(--success-text);
+  font-size: var(--text-14);
+}
+
+.link {
+  color: var(--primary-text);
+  font-size: var(--text-14);
+}
+
+.consentBody {
+  margin: 0;
+  font-size: var(--text-14);
+  line-height: var(--lh-20);
+}
+
+.fileInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.photo {
+  width: 100%;
+  max-height: 28dvh;
+  object-fit: cover;
+  background-color: var(--surface-2);
+  background-size: cover;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.notice {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  color: var(--on-warning-container);
+  background: var(--warning-container);
+  border-radius: var(--radius);
+  font-size: var(--text-14);
+}
+
+.notice > svg {
+  flex: none;
+  margin-top: 2px;
+}
+
+.noticeText,
+.noticeNote {
+  margin: 0;
+}
+
+.noticeNote {
+  margin-top: var(--space-1);
+}
+
+.progressText {
+  min-height: var(--lh-20);
+  font-size: var(--text-14);
+}
+
+.progress {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+/* Slot choice: native radios, shown as a segmented control. */
+.segments {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+@media (min-width: 420px) {
+  .segments {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.segments > legend {
+  grid-column: 1 / -1;
+  padding: 0;
+}
+
+.segment {
+  position: relative;
+  display: flex;
+}
+
+.segment > input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.segment > span {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-2);
+  background: var(--surface-2);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  font-size: var(--text-14);
+}
+
+.segment > input:checked + span {
+  color: var(--on-primary);
+  background: var(--primary);
+  border-color: var(--primary-edge);
+  font-weight: 600;
+}
+
+.segment > input:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* Forms */
+.editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.whenRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.fieldBox {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.fieldLabel {
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: 0 var(--space-3);
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: var(--text-14);
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--critical-text);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.fieldError {
+  color: var(--critical-text);
+  font-size: var(--text-12);
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.itemLegend {
+  padding: 0 var(--space-1);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.itemFlags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.removeBtn {
+  position: absolute;
+  top: calc(var(--touch-target) / -2);
+  inset-inline-end: var(--space-2);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  padding: 0;
+  color: var(--text-2);
+  background: var(--surface);
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: 2px var(--space-2);
+  color: var(--text-2);
+  background: var(--surface-2);
+  border-radius: var(--radius-control);
+  font-size: var(--text-12);
+  font-weight: 600;
+}
+
+.chipWarning {
+  color: var(--on-warning-container);
+  background: var(--warning-container);
+}
+
+.numRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.total {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.confirm {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.confirm > p {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--text-14);
+}
+
+.readList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.readList > li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-14);
+}
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+
+.switchRow > input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}

@@ -16,7 +16,7 @@ export function BookingsPage() {
   const items = query.data?.bookings ?? [];
 
   return (
-    <Page icon={CalendarCheck} title={t('booking.title')} subtitle={t('booking.subtitle')}>
+    <Page title={t('booking.title')}>
       <Tabs
         label={t('booking.title')}
         idPrefix="bookings"

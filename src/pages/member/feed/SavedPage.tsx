@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, Bookmark } from 'lucide-react';
+import { Bookmark } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
-import { Button, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
+import { Button, Card, EmptyState } from '../../../components/ui/ui';
 import { blurhashToDataUrl } from '../../../lib/media/blurhash';
 import { LoadError } from '../buddy/QueryState';
 import { useSaved } from './feedQueries';
@@ -54,11 +54,8 @@ export function SavedPage() {
   }, [hasNextPage, fetchNextPage, posts.length]);
 
   return (
-    <Page icon={Bookmark} title={t('saved.title')} subtitle={t('saved.subtitle')}>
+    <Page title={t('saved.title')}>
       <div className={styles.detail}>
-        <LinkButton to="/member/feed" icon={ArrowLeft} size="sm">
-          {t('feed.back')}
-        </LinkButton>
         {q.isPending && (
           <div className={styles.grid} role="status" aria-label={t('feed.loading')}>
             {Array.from({ length: 9 }, (_, i) => (

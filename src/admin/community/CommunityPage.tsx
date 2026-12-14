@@ -27,15 +27,14 @@ export function CommunityPage() {
   const posts = query.data?.pages.flatMap((p) => p.posts) ?? [];
   return (
     <Page
-      icon={MessagesSquare}
       title={t('community.title')}
-      subtitle={t('community.subtitle')}
+
       actions={
         <>
-          <Button icon={ImagePlus} onClick={() => setComposer('challenge')}>
+          <Button icon={ImagePlus} compact onClick={() => setComposer('challenge')}>
             {t('community.newChallenge')}
           </Button>
-          <Button variant="primary" icon={Plus} onClick={() => setComposer('post')}>
+          <Button variant="primary" icon={Plus} compact onClick={() => setComposer('post')}>
             {t('community.newPost')}
           </Button>
         </>

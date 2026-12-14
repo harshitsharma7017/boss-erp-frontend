@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ShieldOff } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
-import { Avatar, Button, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
+import { Avatar, Button, Card, EmptyState } from '../../../components/ui/ui';
 import { formatDate } from '../../../lib/dates';
 import { useOnline } from '../../../lib/useOnline';
 import { LoadError, Skeleton } from './QueryState';
@@ -19,7 +19,7 @@ export function BlockedList() {
   const [done, setDone] = useState<string | null>(null);
 
   return (
-    <Page icon={ShieldOff} title={t('blocks.title')} subtitle={t('blocks.subtitle')}>
+    <Page title={t('blocks.title')} backTo="/member/buddy">
       {blocks.isPending && <Skeleton />}
       {blocks.isError && (
         <LoadError message={t('blocks.loadError')} onRetry={() => void blocks.refetch()} />
@@ -61,7 +61,6 @@ export function BlockedList() {
         {done}
       </p>
       <p className={booking.note}>{t('blocks.note')}</p>
-      <LinkButton to="/member/buddy">{t('blocks.back')}</LinkButton>
     </Page>
   );
 }

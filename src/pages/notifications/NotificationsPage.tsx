@@ -5,6 +5,7 @@ import type { NotificationDto, NotificationsResponse } from '@contract';
 import {
   ArrowLeftRight,
   Bell,
+  CheckCheck,
   CalendarCheck,
   CalendarClock,
   MessageCircle,
@@ -136,12 +137,16 @@ export function NotificationsPage() {
 
   return (
     <Page
-      icon={Bell}
       title={t('notifications.title')}
-      subtitle={t('notifications.subtitle')}
+
       actions={
         unread > 0 && (
-          <Button onClick={() => markAll.mutate()} disabled={markAll.isPending}>
+          <Button
+            icon={CheckCheck}
+            compact
+            onClick={() => markAll.mutate()}
+            disabled={markAll.isPending}
+          >
             {t('notifications.markAllRead')}
           </Button>
         )

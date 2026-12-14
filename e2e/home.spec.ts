@@ -16,27 +16,37 @@ test('members land on Home with their streak, rank, quick actions and events', a
   // The Community preview loads lazily when scrolled near.
   await page.getByRole('heading', { name: 'Community' }).scrollIntoViewIfNeeded();
   await expect(page.getByRole('link', { name: 'Open', exact: true })).toBeVisible();
+  // The preview no longer has a "Today's challenge" chip.
+  await expect(page.getByRole('link', { name: "Today's challenge" })).toHaveCount(0);
 });
 
 test.describe('phone layout, 390 px', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
 
-  test('Home shows renewal, nutrition, water, streak and Today at BOSS; a glass can be tapped', async ({
+  test('Home shows nutrition, water drops and streak; no Today at BOSS, renewal or bell', async ({
     page,
   }) => {
     await loginPage(page, 'aarav@boss.local');
     await expect(page.getByRole('heading', { level: 1, name: 'Hey Aarav' })).toBeVisible();
 
-    const renewal = page.getByRole('region', { name: /Renewal due in 5 days/ });
-    await expect(renewal).toContainText('Gym · 3 months · ₹6,900');
-    await expect(renewal.getByRole('button', { name: 'Pay' })).toBeVisible();
+    await expect(page.getByRole('region', { name: /Renewal/ })).toHaveCount(0);
+    await expect(page.getByRole('button', { name: 'Pay' })).toHaveCount(0);
+    await expect(
+      page.getByRole('heading', { level: 1 }).locator('xpath=ancestor::header').getByRole('link'),
+    ).toHaveCount(0);
 
     const nutrition = page.getByRole('region', { name: 'Nutrition today' });
-    await expect(nutrition.getByRole('img', { name: /860 kcal left/ })).toBeVisible();
+    // Aarav's seeded diary: 1,000 of 2,000 kcal eaten. Real numbers, no Burned.
+    await expect(nutrition.getByRole('img', { name: /^1,000 kcal left/ })).toBeVisible();
     await expect(nutrition.getByRole('progressbar')).toHaveCount(3);
+    await expect(nutrition.getByText('Burned')).toHaveCount(0);
+    await expect(nutrition.getByRole('link', { name: 'Open diet' })).toHaveAttribute(
+      'href',
+      '/member/diet',
+    );
 
     const water = page.getByRole('region', { name: 'Water' });
-    await expect(water).toContainText('Tap a glass, 250 ml each');
+    await expect(water).toContainText('Tap a drop, 250 ml each');
     const glasses = water.getByRole('button');
     await expect(glasses).toHaveCount(12);
     const box = (await glasses.first().boundingBox())!;
@@ -55,14 +65,7 @@ test.describe('phone layout, 390 px', () => {
       '/member/check-in',
     );
 
-    const today = page.getByRole('region', { name: 'Today at BOSS' });
-    await expect(today.getByRole('listitem')).toHaveCount(4);
-    await expect(today).toContainText('HIIT Burn');
-
-    await renewal.getByRole('button', { name: 'Pay' }).click();
-    await expect(
-      page.getByRole('dialog', { name: 'Online payment is not available yet' }),
-    ).toBeVisible();
+    await expect(page.getByRole('region', { name: 'Today at BOSS' })).toHaveCount(0);
   });
 });
 

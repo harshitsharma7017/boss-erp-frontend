@@ -39,6 +39,7 @@
     "tabBar": "Main tabs",
     "skipToContent": "Skip to content",
     "menu": "Menu",
+    "back": "Back",
     "withPending": "{{label}}, {{count}} pending",
     "withUnread": "{{label}}, {{count}} unread",
     "sectionOperations": "Operations",
@@ -65,16 +66,19 @@
     "partnersShort": "Partners",
     "bookShort": "Book",
     "profileOf": "{{name}}, open profile",
+    "yourProfile": "Your profile",
     "withInvites": "{{label}}, {{count}} invites",
     "withReports": "{{label}}, {{count}} open",
     "moderationShort": "Moderation",
     "savedPosts": "Saved posts",
+    "challenges": "Challenges",
     "community": "Community",
     "home": "Home",
     "homeShort": "Home",
     "communityShort": "Community",
     "events": "Events",
-    "checkIn": "Check in"
+    "checkIn": "Check in",
+    "diet": "Diet"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -122,7 +126,6 @@
       "active": "Active",
       "suspended": "Suspended"
     },
-    "subtitle": "Manage accounts, roles and access. {{count}} active accounts.",
     "search": "Search by name or email",
     "filterStatus": "Filter by status",
     "allStatuses": "All statuses",
@@ -227,7 +230,6 @@
       "cancel": "Cancel",
       "error": "Could not save. Try again."
     },
-    "subtitle": "Seven-day trainer schedule, shift cover and flags.",
     "today": "Today",
     "summary": "Week summary",
     "legend": "Shift colours",
@@ -266,7 +268,6 @@
     "sunday": "Sunday",
     "updated": "{{count}} entries updated",
     "loadError": "Could not load shift settings.",
-    "subtitle": "Set Morning, Evening and Split times, the cover blocks and the minimum trainers per block.",
     "templatesHint": "Change the start and end times, then save each shift.",
     "category": "Category",
     "duration": "Duration",
@@ -310,7 +311,6 @@
   },
   "requests": {
     "title": "Requests",
-    "mine": "My requests",
     "new": "New request",
     "empty": "No requests yet.",
     "loadError": "Could not load requests.",
@@ -362,8 +362,6 @@
         "swap_partner_required": "Choose who to swap with.",
         "generic": "Could not save the decision. Try again."
       },
-      "subtitle": "Review trainer shift swaps and day-off requests before they change the roster.",
-      "pendingBadge": "{{count}} pending",
       "tabPending": "Pending ({{count}})",
       "tabSwap": "Shift swaps",
       "tabDayOff": "Day-off requests",
@@ -386,8 +384,7 @@
       },
       "floor": "{{before}} to {{after}} on floor (needs {{required}})"
     },
-    "requestedOn": "Requested {{date}}",
-    "newHint": "Ask for a swap or a day off. The owner decides."
+    "requestedOn": "Requested {{date}}"
   },
   "attendance": {
     "title": "Attendance",
@@ -444,7 +441,6 @@
   },
   "scan": {
     "title": "Check in",
-    "hint": "Scan the QR code at the gym when your shift starts.",
     "start": "Start scan",
     "stop": "Stop",
     "scanning": "Point the camera at the gym QR code.",
@@ -491,7 +487,6 @@
     "withNote": "Note: {{note}}",
     "other": "You have a new notification.",
     "tabUnread": "{{label}}, {{count}} unread",
-    "subtitle": "Shift changes and request decisions",
     "buddy_invite": "{{name}} invited you to train together.",
     "buddy_match": "You and {{name}} are a match.",
     "groupBuddy": "Gym Buddy",
@@ -517,7 +512,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events and the check-in screen needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen and diet needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -529,7 +524,6 @@
   },
   "overview": {
     "title": "Operations overview",
-    "subtitle": "Live floor coverage, attendance exceptions and approvals",
     "showQr": "Show gym QR",
     "manageRoster": "Manage roster",
     "viewRoster": "View roster",
@@ -564,7 +558,6 @@
   },
   "trainer": {
     "title": "Trainer portal",
-    "subtitle": "{{name}}: today's shift, check-in and weekly hours",
     "requestSwap": "Request swap",
     "summary": "Your week at a glance",
     "todayShift": "Today's shift",
@@ -600,11 +593,85 @@
       "label": "Include me in gym rankings",
       "hint": "Only you ever see your rank. Turning this off also removes you from other members' counts.",
       "failed": "Could not save. Try again."
+    },
+    "membershipLine": "Gold · Gym",
+    "logOut": "Log out",
+    "photo": {
+      "change": "Change photo",
+      "options": "Profile photo options",
+      "view": "View photo",
+      "choose": "Choose photo",
+      "viewAlt": "Profile photo of {{name}}",
+      "confirmTitle": "Remove your profile photo?",
+      "confirmBody": "Your photo will be removed and your initials shown instead. You can add one again any time.",
+      "title": "Profile photo",
+      "remove": "Remove photo",
+      "close": "Close",
+      "uploading": "Uploading photo",
+      "preview": "Photo preview",
+      "errors": {
+        "not_photo": "Only photos can be used.",
+        "heic": "HEIC photos are not supported. Choose a JPEG or PNG photo.",
+        "too_large": "That file is too large.",
+        "corrupt": "This photo could not be read. Try another one.",
+        "file_too_large": "The photo is too large (8 MB at most).",
+        "image_too_small": "The photo is too small. Use one at least 128 px on its short side.",
+        "image_too_large": "The photo has too many pixels. Choose a smaller one.",
+        "unsupported_image": "Only photos (JPEG, PNG or WebP) can be used.",
+        "network": "No connection. Try again.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
+    "xp": {
+      "level": "Level {{level}} · {{title}}",
+      "rank": "Contender",
+      "total": "{{xp}} XP",
+      "toNext": "{{xp}} to Level {{level}}",
+      "progress": "XP progress",
+      "how": "Earn XP for check-ins, streaks and challenges"
+    },
+    "badges": {
+      "title": "Badges",
+      "count": "{{earned}} of {{total}}",
+      "earned": "earned",
+      "lockedText": "locked",
+      "names": {
+        "streak21": "21-day streak",
+        "protein": "Protein pro",
+        "early": "Early bird",
+        "hydration": "Hydration hero",
+        "hundred": "100 check-ins",
+        "pilates": "Pilates path"
+      }
+    },
+    "checkins": {
+      "title": "Check-ins",
+      "sub_one": "Last 12 weeks · {{count}} visit",
+      "sub_other": "Last 12 weeks · {{count}} visits",
+      "summary_one": "{{count}} visit in the last 12 weeks.",
+      "summary_other": "{{count}} visits in the last 12 weeks.",
+      "listLabel": "Check-ins by day, oldest first",
+      "dayVisited": "{{day}}, checked in",
+      "dayEmpty": "{{day}}, no check-in",
+      "today": "today",
+      "legendNone": "No visit",
+      "legendVisit": "Visit",
+      "loadError": "Could not load your check-ins."
+    },
+    "details": {
+      "title": "Full details",
+      "edit": "Edit",
+      "name": "Name"
+    },
+    "password": {
+      "hide": "Hide"
+    },
+    "prefs": {
+      "title": "Preferences"
     }
   },
   "buddy": {
     "title": "Gym Buddy",
-    "subtitle": "Train with someone who fits your time, goal and level.",
     "loadError": "Could not load Gym Buddy.",
     "offline": "Needs a connection",
     "sections": "Gym Buddy sections",
@@ -629,8 +696,7 @@
     },
     "privacy": {
       "title": "Privacy note",
-      "body": "The privacy note and grievance contact will be published here by the gym.",
-      "back": "Back to Gym Buddy"
+      "body": "The privacy note and grievance contact will be published here by the gym."
     },
     "form": {
       "titleNew": "Set up Gym Buddy",
@@ -709,7 +775,10 @@
       "discover": "No match right now. Check back later, or try a different usual time.",
       "invites": "No invites waiting.",
       "sent": "You have not sent any invites.",
-      "matches": "No matches yet. Send an invite from Discover."
+      "matches": "No matches yet. Send an invite from Discover.",
+      "changeTime": "Change usual time",
+      "viewInvites": "View invites",
+      "findBuddy": "Find a buddy"
     },
     "invite": {
       "received": "Received",
@@ -736,7 +805,6 @@
       "noBio": "No note.",
       "nextSession": "Next session",
       "noSession": "No session booked yet.",
-      "back": "Back to matches",
       "notFound": "This match is no longer available."
     },
     "optOut": {
@@ -763,11 +831,11 @@
       "buddy_not_eligible": "Gym Buddy is not available for you.",
       "rate_limited": "Too many requests. Wait a moment.",
       "validation_error": "Check the form and try again."
-    }
+    },
+    "preferences": "Match preferences"
   },
   "booking": {
     "title": "Book together",
-    "subtitle": "Sessions you and your buddies have booked at the gym.",
     "loadError": "Could not load your sessions.",
     "book": "Book together",
     "bookAt": "Book {{when}}",
@@ -818,15 +886,13 @@
   },
   "blocks": {
     "title": "Blocked members",
-    "subtitle": "People you blocked cannot be matched with you.",
     "manage": "Blocked members",
     "empty": "You have not blocked anyone.",
     "loadError": "Could not load blocked members.",
     "unblock": "Unblock",
     "unblockLabel": "Unblock {{name}}",
     "unblocked": "{{name}} unblocked.",
-    "note": "Blocked members are not told. Unblocking does not bring back old matches, invites or sessions.",
-    "back": "Back to Gym Buddy"
+    "note": "Blocked members are not told. Unblocking does not bring back old matches, invites or sessions."
   },
   "reports": {
     "action": "Report or block",
@@ -873,7 +939,6 @@
   },
   "moderation": {
     "title": "Moderation",
-    "subtitle": "Member reports to review.",
     "tabsLabel": "Report status",
     "tabs": {
       "open": "Open",
@@ -973,15 +1038,10 @@
   },
   "feed": {
     "title": "Community",
-    "subtitle": "Photos from the BOSS floor",
-    "post": "Post",
-    "saved": "Saved",
-    "refresh": "Refresh",
-    "channelsLabel": "Channels",
+    "newPost": "New post",
     "loading": "Loading posts",
     "noMore": "You are all caught up",
     "channel": {
-      "all": "All",
       "general": "General",
       "transformations": "Transformations",
       "nutrition": "Nutrition",
@@ -1024,13 +1084,11 @@
     "empty": {
       "title": "No posts yet",
       "body": "Share the first photo.",
-      "filtered": "No posts in {{channel}} yet.",
       "filteredTag": "No posts with #{{tag}} yet.",
       "cta": "Post a photo"
     },
     "loadError": "Could not load the feed.",
     "notFound": "This post is no longer available.",
-    "back": "Back to Community",
     "ineligible": {
       "title": "Community is not available",
       "age_unknown": "Ask the front desk to add your date of birth.",
@@ -1056,7 +1114,6 @@
       "caption": "Caption",
       "captionHint": "Use #tags to help people find your post. No phone numbers, emails or links.",
       "counter": "{{count}} of {{max}}",
-      "channel": "Channel",
       "submit": "Post",
       "offline": "Will post when you're back online.",
       "preparing": "Preparing photo",
@@ -1140,7 +1197,6 @@
   },
   "saved": {
     "title": "Saved posts",
-    "subtitle": "Posts you kept",
     "empty": "Tap the bookmark on a post to keep it here.",
     "open": "Open saved post by {{name}}"
   },
@@ -1197,7 +1253,6 @@
   },
   "community": {
     "title": "Community",
-    "subtitle": "Posts, stories and comments from members",
     "newPost": "New post",
     "newChallenge": "New challenge story",
     "challengeHint": "Pinned first for 24 hours. Replaces the current challenge.",
@@ -1250,7 +1305,6 @@
     },
     "comments": "Comments",
     "noComments": "No comments.",
-    "backToList": "Back to Community",
     "notFound": "This post was not found.",
     "errors": {
       "generic": "Could not complete that. Try again.",
@@ -1283,9 +1337,6 @@
     "resumeDone": "Community access resumed."
   },
   "home": {
-    "bell": "Notifications",
-    "bellUnread_one": "Notifications, {{count}} unread",
-    "bellUnread_other": "Notifications, {{count}} unread",
     "progress": "Your progress",
     "quickActions": "Quick actions",
     "tiles": {
@@ -1306,50 +1357,36 @@
       "title": "Community",
       "open": "Open",
       "empty": "No posts yet. Be the first to share.",
-      "challenge": "Today's challenge",
       "loadError": "Could not load posts.",
       "photo": "Photo by {{name}}"
     },
     "loadError": "Could not load your progress and events.",
     "hey": "Hey {{name}}",
-    "renewal": {
-      "due_one": "Renewal due in {{count}} day",
-      "due_other": "Renewal due in {{count}} days",
-      "plan": "{{plan}} · {{duration}} · {{amount}}",
-      "months_one": "{{count}} month",
-      "months_other": "{{count}} months",
-      "pay": "Pay",
-      "unavailableTitle": "Online payment is not available yet",
-      "unavailableBody": "Please pay your renewal at the front desk. Your plan is due on {{date}}."
-    },
     "nutrition": {
       "title": "Nutrition today",
+      "ofGoal": "{{pct}}% of goal",
       "left": "kcal left",
       "protein": "Protein",
       "carbs": "Carbs",
       "fat": "Fat",
       "grams": "{{value}} / {{goal}} g",
       "eaten": "Eaten",
-      "burned": "Burned",
       "goal": "Goal",
-      "ringLabel": "{{left}} kcal left. Calories: {{eaten}} of {{goal}} eaten, {{calPct}}%. Protein: {{protein}} of {{proteinGoal}} g, {{proteinPct}}%."
+      "ringLabel": "{{left}} kcal left. Calories: {{eaten}} of {{goal}} eaten, {{calPct}}%. Protein: {{protein}} of {{proteinGoal}} g, {{proteinPct}}%.",
+      "over": "kcal over",
+      "openDiet": "Open diet",
+      "empty": "Nothing logged today",
+      "logMeal": "Log a meal",
+      "loadError": "Couldn't load today's meals",
+      "ringLabelOver": "{{over}} kcal over the goal. Calories: {{eaten}} of {{goal}} eaten. Protein: {{protein}} of {{proteinGoal}} g, {{proteinPct}}%."
     },
     "water": {
       "title": "Water",
       "total": "{{value}} L / {{target}} L",
-      "hint": "Tap a glass, {{ml}} ml each",
-      "glass": "Glass {{n}} of {{total}}"
-    },
-    "today": {
-      "title": "Today at BOSS",
-      "empty": "No classes today.",
-      "spots_one": "{{count}} spot",
-      "spots_other": "{{count}} spots",
-      "status": {
-        "booked": "Booked",
-        "open": "Open",
-        "full": "Full"
-      }
+      "hint": "Tap a drop, {{ml}} ml each",
+      "glass": "Drop {{n}} of {{total}}",
+      "remaining": "{{value}} L left",
+      "goalMet": "Goal reached"
     }
   },
   "streak": {
@@ -1382,7 +1419,6 @@
   },
   "checkIn": {
     "title": "Check in",
-    "hint": "Scan the code on the front-desk screen",
     "start": "Scan the code",
     "again": "Scan again",
     "stop": "Stop",
@@ -1392,10 +1428,6 @@
     "already": "You already checked in today at {{time}}",
     "streakLine_one": "Streak: {{count}} day",
     "streakLine_other": "Streak: {{count}} days",
-    "history": "Last 5 weeks",
-    "dayChecked": "{{day}}, checked in",
-    "dayEmpty": "{{day}}, no check-in",
-    "historyError": "Could not load your check-ins.",
     "offline": "You're offline. Checking in needs a connection.",
     "errors": {
       "invalid_qr": "That is not the check-in code. Scan the front-desk screen.",
@@ -1407,7 +1439,6 @@
   },
   "events": {
     "title": "Events",
-    "subtitle": "What's on at BOSS Fitness",
     "empty": "No events planned yet.",
     "cancelled": "Cancelled",
     "now": "Happening now",
@@ -1415,7 +1446,6 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "when": "{{day}}, {{start}} – {{end}}",
-    "back": "All events",
     "more": "Load more",
     "loadError": "Could not load events.",
     "notFound": "This event was not found.",
@@ -1423,7 +1453,6 @@
   },
   "adminEvents": {
     "title": "Events",
-    "subtitle": "Members see these on Home and in Events",
     "new": "New event",
     "tabs": {
       "label": "Event lists",
@@ -1487,5 +1516,177 @@
     "reconnecting": "Reconnecting…",
     "keepOn": "Keep this screen on",
     "exit": "Exit"
+  },
+  "challenges": {
+    "title": "Challenges",
+    "tabsLabel": "Challenge status",
+    "tabs": {
+      "active": "Active",
+      "upcoming": "Upcoming",
+      "completed": "Completed"
+    },
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "endsToday": "Ends today",
+    "startsIn_one": "Starts in {{count}} day",
+    "startsIn_other": "Starts in {{count}} days",
+    "completedOn": "Completed on {{date}}",
+    "goal": "Goal: {{goal}}",
+    "progressText": "{{current}} of {{target}}",
+    "units": {
+      "kcal": "kcal",
+      "workouts": "workouts",
+      "checkIns": "check-ins",
+      "steps": "steps",
+      "km": "km"
+    },
+    "empty": {
+      "active": "No active challenges right now.",
+      "upcoming": "No upcoming challenges yet.",
+      "completed": "No completed challenges yet."
+    }
+  },
+  "diet": {
+    "title": "Diet",
+    "add": {
+      "title": "Add a meal",
+      "slot": "Meal",
+      "choosePhoto": "Take or choose a photo",
+      "byHand": "Add by hand",
+      "uploading": "Uploading {{percent}}%",
+      "estimating": "Estimating…",
+      "cancel": "Cancel",
+      "reviewNotice": "AI estimate. Check the items and portions before saving. Not medical advice.",
+      "previewAlt": "Your meal photo",
+      "manualTitle": "Add by hand",
+      "reviewTitle": "Check your meal",
+      "retry": "Try again",
+      "back": "Back",
+      "photoDisabled": "Photo estimates are unavailable"
+    },
+    "openSettings": "Diet settings",
+    "kcal": "kcal",
+    "loadError": "Couldn't load your diet.",
+    "offline": "You're offline",
+    "date": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "prev": "Previous day",
+      "next": "Next day",
+      "pick": "Pick a date",
+      "label": "Day"
+    },
+    "slots": {
+      "breakfast": "Breakfast",
+      "lunch": "Lunch",
+      "dinner": "Dinner",
+      "custom": "Other"
+    },
+    "customLabel": "Meal name",
+    "customPlaceholder": "e.g. Pre-workout shake",
+    "slotTotal": "{{kcal}} kcal",
+    "addTo": "Add to {{slot}}",
+    "empty": "Nothing logged",
+    "locked": "Meals older than 7 days can't be changed.",
+    "footnote": "Photo values are estimates. Tap a meal to check or edit it.",
+    "source": {
+      "ai": "Estimate",
+      "edited": "Edited"
+    },
+    "draft": "Not saved · Review",
+    "confidence": {
+      "low": "Check this"
+    },
+    "fromLabel": "From label",
+    "photoAlt": "Your {{slot}} photo",
+    "mealOf": "{{slot}}, {{kcal}} kcal",
+    "summary": {
+      "left": "kcal left",
+      "over": "kcal over",
+      "eaten": "Eaten",
+      "goal": "Goal",
+      "ringLabel": "{{left}} kcal left. Calories: {{eaten}} of {{goal}} eaten, {{calPct}}%. Protein: {{protein}} of {{proteinGoal}} g, {{proteinPct}}%.",
+      "ringLabelOver": "{{over}} kcal over the goal. Calories: {{eaten}} of {{goal}} eaten. Protein: {{protein}} of {{proteinGoal}} g, {{proteinPct}}%.",
+      "goalLine": "Goal: {{kcal}} kcal",
+      "change": "Change"
+    },
+    "ai": {
+      "off": "Photo estimates aren't available right now. You can add meals by hand.",
+      "ineligible": {
+        "age_unknown": "Photo estimates are for members 18 and over. Ask the front desk to add your date of birth.",
+        "under_18": "Photo estimates are for members 18 and over. You can add meals by hand."
+      },
+      "limit": "You've used today's {{limit}} photo estimates. Add meals by hand, or try again tomorrow.",
+      "remaining_one": "{{count}} photo estimate left today",
+      "remaining_other": "{{count}} photo estimates left today"
+    },
+    "editor": {
+      "item": "Item {{n}}",
+      "name": "Name",
+      "portion": "Portion (optional)",
+      "kcal": "kcal",
+      "protein": "Protein g",
+      "carbs": "Carbs g",
+      "fat": "Fat g",
+      "remove": "Remove {{name}}",
+      "addItem": "Add item",
+      "total": "Total: {{kcal}} kcal · protein {{p}} g · carbs {{c}} g · fat {{f}} g",
+      "save": "Save",
+      "discard": "Discard",
+      "delete": "Delete",
+      "deleteConfirm": "Delete this meal? Its photo is deleted too.",
+      "deleteYes": "Yes, delete",
+      "keep": "Keep it",
+      "nameRequired": "Give this item a name",
+      "numberRange": "Enter a number from {{min}} to {{max}}",
+      "itemsMin": "Add at least one item",
+      "date": "Date",
+      "slotLabel": "Meal"
+    },
+    "consent": {
+      "title": "Photo meal estimates",
+      "body": "When you add a meal photo, we send the photo, and nothing else about you, to Google's Gemini service, which estimates the food and nutrition for us. Photograph only your food. We keep the photo for 30 days so you can see it in your diary, then delete it. Your meal entries stay until you delete them (or for 13 months). Estimates can be wrong, so check them, and they are not medical advice. You can always add meals by hand, and you can turn photo estimates off in Diet settings.",
+      "agree": "Agree and continue",
+      "notNow": "Not now",
+      "privacyLink": "Privacy note"
+    },
+    "settings": {
+      "goalsTitle": "Daily goals",
+      "kcal": "Calories (kcal)",
+      "protein": "Protein (g)",
+      "carbs": "Carbs (g)",
+      "fat": "Fat (g)",
+      "macroHint": "Your macros add up to {{kcal}} kcal",
+      "suggested": "Use suggested values",
+      "save": "Save goals",
+      "saved": "Goals saved",
+      "aiTitle": "Photo estimates",
+      "aiLabel": "Photo meal estimates",
+      "aiOffConfirm": "Turn off photo estimates? Your meal photos will be deleted. Your meal entries stay.",
+      "aiOffYes": "Turn off",
+      "aiOnHint": "On. Your meal photos are kept for 30 days.",
+      "aiOffHint": "Off. You will be asked before the next photo."
+    },
+    "errors": {
+      "not_food": "We couldn't find food in this photo. Try a closer photo of just the food.",
+      "unreadable": "This photo is too dark or blurred to read.",
+      "diet_ai_unavailable": "Photo estimates aren't available right now. You can still add meals by hand.",
+      "diet_ai_not_eligible": "Photo estimates are for members 18 and over.",
+      "diet_consent_required": "Please agree to photo estimates first.",
+      "diet_ai_daily_limit": "You've used today's photo estimates. Try again tomorrow, or add the meal by hand.",
+      "diet_ai_busy": "Photo estimates are busy. Try again in a moment.",
+      "ai_timeout": "The estimate took too long. Try again.",
+      "ai_failed": "The estimate didn't work. Try again, or add the meal by hand.",
+      "date_not_allowed": "Meals can only be added for the last 7 days.",
+      "meal_locked": "Meals older than 7 days can't be changed.",
+      "meal_not_found": "This meal is no longer there.",
+      "unsupported_image": "Use a JPEG, PNG or WebP photo.",
+      "file_too_large": "That photo is too large.",
+      "image_too_small": "That photo is too small. Use a larger one.",
+      "image_too_large": "That photo has too many pixels. Use a smaller one.",
+      "rate_limited": "Too many requests. Wait a moment and try again.",
+      "network": "You're offline or the connection dropped. Try again.",
+      "generic": "Something went wrong. Try again."
+    }
   }
 }

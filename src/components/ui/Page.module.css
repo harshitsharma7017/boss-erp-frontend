@@ -1,86 +1,57 @@
-/* Phone first: obsidian top bar (both themes). Desktop (1024px+): surface header bar. */
-.header {
-  position: sticky;
-  /* Below the shell's phone app bar, which already clears the top safe-area inset. */
-  top: calc(var(--app-bar-height) + env(safe-area-inset-top));
-  z-index: 10;
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  min-height: 50px;
-  padding: var(--space-2) var(--space-4);
-  background: var(--sidebar-bg);
-  border-bottom: 1px solid var(--sidebar-border);
-  color: var(--sidebar-active-text);
-}
-
-.logo {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius);
-  background: var(--primary);
-  color: var(--on-primary);
-}
-
-.titles {
-  flex: 1;
-  min-width: 0;
-}
-
-.titleRow {
+/* No header bar. Controls (Back and the page actions) are portalled into the shell's phone app bar
+   (dark, icon-only 44 px) or, from 1024 px, its slim top toolbar (light). */
+.controls {
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  min-width: 0;
 }
 
-.title {
+.inline {
+  display: flex;
+  justify-content: flex-end;
+  padding: var(--space-3) var(--space-4) 0;
+}
+
+.controls > * {
+  flex: none;
+}
+
+.back {
+  text-decoration: none;
+}
+
+/* Phone and tablet: 44px icon-only squares on the dark app bar. */
+.controls > :global(button),
+.controls > :global(a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 44px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.controls :global([class*='compactLabel']) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
-  font-size: var(--text-14);
-  font-weight: 600;
-  line-height: var(--lh-14);
-  text-overflow: ellipsis;
+  clip-path: inset(50%);
   white-space: nowrap;
 }
 
-/* Wraps to two lines (the text column shrinks, so the actions stay on screen). */
-.subtitle {
-  display: -webkit-box;
-  overflow: hidden;
-  color: var(--sidebar-text);
-  font-size: var(--text-12);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-}
-
-.actions {
-  display: flex;
-  flex: none;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-/* Secondary controls on the dark bar */
-.header .actions :global(button:not([class*='primary']):not([class*='dark'])),
-.header .actions :global(a:not([class*='primary']):not([class*='dark'])) {
+.controls > :global(button:not([class*='primary']):not([class*='dark'])),
+.controls > :global(a:not([class*='primary']):not([class*='dark'])) {
   background: var(--sidebar-active);
-  border-color: var(--sidebar-ring);
-  color: var(--primary);
+  border: 1px solid var(--sidebar-ring);
+  color: var(--nav-accent, var(--primary));
 }
 
-.header :focus-visible {
+.controls :focus-visible {
   outline-color: var(--focus-on-dark);
-}
-
-.header .actions :global(input) {
-  background: var(--sidebar-active);
-  border-color: var(--sidebar-ring);
-  color: var(--sidebar-active-text);
-  color-scheme: dark;
 }
 
 .content {
@@ -92,47 +63,42 @@
 }
 
 @media (min-width: 1024px) {
-  .header {
+  .inline {
+    padding: var(--space-4) var(--space-6) 0;
+  }
+
+  /* Desktop toolbar: regular buttons with their labels on the light surface. */
+  .controls > :global(button),
+  .controls > :global(a) {
+    width: auto;
+    min-width: 0;
+    height: auto;
+    min-height: 36px;
+    padding: 0 var(--space-3);
+  }
+
+  .controls > .back {
+    width: 36px;
+    padding: 0;
+  }
+
+  .controls :global([class*='compactLabel']) {
     position: static;
-    min-height: 80px;
-    padding: var(--space-4) var(--space-6);
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    color: var(--text);
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
   }
 
-  .logo {
-    display: none;
-  }
-
-  .title {
-    font-size: var(--text-24);
-    font-weight: 600;
-    letter-spacing: -0.4px;
-    line-height: 32px;
-  }
-
-  .subtitle {
-    color: var(--text-2);
-    font-size: var(--text-14);
-  }
-
-  .header .actions :global(button:not([class*='primary']):not([class*='dark'])),
-  .header .actions :global(a:not([class*='primary']):not([class*='dark'])) {
+  .controls > :global(button:not([class*='primary']):not([class*='dark'])),
+  .controls > :global(a:not([class*='primary']):not([class*='dark'])) {
     background: var(--surface);
     border-color: var(--border-strong);
     color: var(--text);
   }
 
-  .header :focus-visible {
+  .controls :focus-visible {
     outline-color: var(--focus);
-  }
-
-  .header .actions :global(input) {
-    background: var(--surface);
-    border-color: var(--field-border);
-    color: var(--text);
-    color-scheme: inherit;
   }
 
   .content {

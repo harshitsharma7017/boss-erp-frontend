@@ -27,7 +27,7 @@
   min-width: 0;
   /* The floating bar, its inset and the raised centre button must never hide the last content. */
   padding-bottom: calc(
-    var(--bottom-nav-height) + var(--bottom-nav-inset) + var(--bottom-nav-lift) +
+    var(--bottom-nav-height) + var(--bottom-nav-inset) + var(--bottom-nav-lift) + var(--sp-4) +
       env(safe-area-inset-bottom)
   );
 }
@@ -41,18 +41,35 @@
   display: none;
 }
 
-/* Phone app bar: sits on the obsidian page headers' colour; the Menu button opens the drawer. */
+/* The app bar and the drawer follow the theme: inside them the sidebar tokens point at the --bar-*
+   ones (obsidian in dark, ivory surfaces in light), so every shared panel rule below themes itself.
+   The desktop sidebar keeps the obsidian --sidebar-* values. */
+.appBar,
+.drawer {
+  --sidebar-bg: var(--bar-bg);
+  --sidebar-active: var(--bar-active);
+  --sidebar-text: var(--bar-text);
+  --sidebar-active-text: var(--bar-active-text);
+  --sidebar-border: var(--bar-border);
+  --sidebar-ring: var(--bar-ring);
+  --focus-on-dark: var(--bar-focus);
+  --nav-accent: var(--bar-accent);
+}
+
+/* Phone app bar: slim chrome with a hairline; the Menu button opens the drawer. */
 .appBar {
   position: sticky;
   top: 0;
   z-index: 15;
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--sp-2);
   box-sizing: border-box;
   height: calc(var(--app-bar-height) + env(safe-area-inset-top));
-  padding: env(safe-area-inset-top) var(--space-3) 0 var(--space-1);
-  background: var(--sidebar-bg);
+  padding: env(safe-area-inset-top) var(--sp-2) 0;
+  background: color-mix(in srgb, var(--sidebar-bg) 90%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--sidebar-border);
   color: var(--sidebar-active-text);
 }
@@ -69,17 +86,88 @@
   background: none;
   color: var(--sidebar-active-text);
   cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
 }
 
 .menuButton:hover {
   background: var(--sidebar-active);
 }
 
-.appName {
+.menuButton:active {
+  transform: scale(0.95);
+}
+
+/* Right edge: a page portals its Back button and actions here (44px icon buttons). */
+.appBarSlot {
+  display: flex;
+  flex: none;
+  margin-left: auto;
+}
+
+.appBrand {
+  display: inline-flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: var(--sp-2);
+  min-width: 0;
+}
+
+/* Top-level pages with no actions or Back: the user's avatar, a 36px disc in a 44px target. */
+.profile {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  text-decoration: none;
+}
+
+.profile > :first-child {
+  width: 36px;
+  height: 36px;
+  border-color: var(--sidebar-ring);
+  background: var(--sidebar-active);
+  color: var(--sidebar-active-text);
   font-size: var(--text-14);
+}
+
+/* Desktop only: the page's actions and Back, right-aligned above the content. Empty = no bar. */
+.toolbar {
+  display: none;
+}
+
+.appLogo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--gold-hairline);
+  background: var(--gold-tint);
+  color: var(--nav-accent);
+}
+
+.appName {
+  overflow: hidden;
+  font-size: var(--text-13);
   font-weight: 700;
-  letter-spacing: -0.1px;
+  letter-spacing: 0.08em;
+  text-overflow: ellipsis;
   text-transform: uppercase;
+  white-space: nowrap;
+}
+
+/* 360px with Back and two actions: 44 + 3 x 44 + gaps leaves little for the name. */
+@media (max-width: 400px) {
+  .appName {
+    font-size: var(--text-12);
+    letter-spacing: 0.04em;
+  }
 }
 
 /* Drawer body (inside the side Sheet): the same panel as the desktop sidebar, touch-sized. */
@@ -96,6 +184,11 @@
   min-height: var(--touch-target);
 }
 
+.drawer .count {
+  background: var(--bar-active);
+  color: var(--bar-text);
+}
+
 .drawer .signOut {
   width: var(--touch-target);
   height: var(--touch-target);
@@ -106,7 +199,7 @@
   min-height: var(--touch-target);
 }
 
-/* Bottom tab bar: phones and tablets. A dark rounded bar floating inset from the screen edges. */
+/* Bottom tab bar: phones and tablets. A refined floating obsidian dock inset from the edges. */
 .bottom {
   position: fixed;
   right: 0;
@@ -115,13 +208,15 @@
   z-index: 20;
   display: flex;
   box-sizing: border-box;
-  width: min(100% - 2 * var(--bottom-nav-inset), 520px);
+  width: min(100% - 2 * var(--bottom-nav-inset), 480px);
   height: var(--bottom-nav-height);
   margin-inline: auto;
-  border: 1px solid var(--sidebar-ring);
-  border-radius: 30px;
-  background: var(--sidebar-bg);
-  box-shadow: 0 8px 24px var(--scrim);
+  border: 1px solid var(--gold-hairline);
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--sidebar-bg) 92%, transparent);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 12px 32px var(--scrim);
 }
 
 .tab {
@@ -131,18 +226,24 @@
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-start;
-  gap: 2px;
-  padding: 8px 2px 0;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 6px 2px 8px;
   border: 0;
   background: none;
   color: var(--sidebar-text);
   font-size: var(--text-12);
   font-weight: 500;
-  line-height: 14px;
+  line-height: 13px;
   text-decoration: none;
   cursor: pointer;
-  transition: color var(--t-nav) var(--ease);
+  transition:
+    color var(--t-nav) var(--ease),
+    transform var(--t-fast) var(--ease);
+}
+
+.tab:active:not(.tabRaised) {
+  transform: scale(0.95);
 }
 
 .tab > span:last-child {
@@ -150,6 +251,7 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  letter-spacing: 0.01em;
 }
 
 .tabActive {
@@ -157,25 +259,37 @@
   font-weight: 600;
 }
 
+.tabActive:not(.tabRaised)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+  background: radial-gradient(ellipse 70% 60% at 50% 0%, var(--gold-tint), transparent 75%);
+  pointer-events: none;
+}
+
 .bottom :focus-visible {
   outline-color: var(--focus-on-dark);
 }
 
-/* Members' Check in: a raised gold circle that breaks the top edge of the bar, with its own active
-   state (the sliding pill hides). The label stays on the common baseline. */
+/* Members' Check in: proportionate 44px gold action slightly lifted from the dock crown. */
+.tabRaised {
+  padding-top: 0;
+}
+
 .tabRaised .tabIcon {
   align-items: center;
   justify-content: center;
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   margin-top: calc(-1 * var(--bottom-nav-lift));
-  margin-bottom: 1px;
+  margin-bottom: 0;
   border-radius: 50%;
   background: var(--primary);
   color: var(--on-primary);
   box-shadow:
-    0 0 0 4px var(--sidebar-bg),
-    0 6px 14px var(--scrim);
+    0 0 0 3px var(--sidebar-bg),
+    0 4px 12px var(--scrim);
   transition:
     transform var(--t-nav) var(--ease),
     background var(--t-nav) var(--ease),
@@ -186,27 +300,33 @@
   background: var(--primary-hover);
 }
 
+.tabRaised:active .tabIcon {
+  transform: scale(0.94);
+}
+
 .tabRaised.tabActive .tabIcon {
   background: var(--primary-hover);
   box-shadow:
-    0 0 0 4px var(--sidebar-bg),
-    0 0 0 6px var(--primary),
+    0 0 0 3px var(--sidebar-bg),
+    0 0 0 5px var(--primary),
     0 6px 14px var(--scrim);
-  transform: translateY(-1px) scale(1.04);
+  transform: translateY(-1px);
 }
 
 .tabIcon {
   position: relative;
   display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-/* One illustrated PNG per tab: full colour when active, the same file greyed and dimmed otherwise. */
+/* One illustrated PNG per tab: uniform 20px footprint, full colour when active. */
 .tabImg {
   display: block;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   filter: grayscale(1);
-  opacity: 0.7;
+  opacity: 0.68;
   transition:
     transform var(--t-nav) var(--ease),
     opacity var(--t-nav) var(--ease),
@@ -216,19 +336,18 @@
 .tabActive .tabImg {
   filter: none;
   opacity: 1;
-  transform: translateY(-1px) scale(1.1);
+  transform: translateY(-1px);
 }
 
-/* Gold pill behind the active icon. It slides with translateX (the tab width is 100% / --n);
-   under prefers-reduced-motion the global rule makes the move instant. */
+/* Crisp top-edge champagne-gold indicator bar that glides across tabs with translateX. */
 .indicator {
   position: absolute;
-  top: 6px;
+  top: 0;
   left: 0;
   display: flex;
   justify-content: center;
   width: calc(100% / var(--n));
-  height: 28px;
+  height: 3px;
   pointer-events: none;
   transform: translateX(calc(var(--i) * 100%));
   transition:
@@ -241,20 +360,27 @@
 }
 
 .pill {
-  width: 56px;
-  max-width: 90%;
-  border-radius: var(--radius-chip);
-  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  width: 24px;
+  height: 3px;
+  border-radius: 0 0 var(--radius-chip) var(--radius-chip);
+  background: var(--primary);
 }
 
-/* The tab bar sits on the surface, so the same chip gets an edge and brighter text to stay visible. */
+/* Compact pill badge for unread/pending/invite counts on the bottom dock. */
 .tabIcon .count {
-  border: 1px solid var(--border-strong);
-  color: var(--on-secondary);
   position: absolute;
-  top: -6px;
-  left: 16px;
+  top: -5px;
+  left: 13px;
+  min-width: 16px;
+  height: 16px;
   margin: 0;
+  padding: 0 4px;
+  border: 1.5px solid var(--sidebar-bg);
+  border-radius: var(--radius-chip);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-weight: 700;
+  line-height: 13px;
 }
 
 .count {
@@ -368,7 +494,7 @@
 }
 
 .active > svg {
-  color: var(--primary);
+  color: var(--nav-accent, var(--primary));
 }
 
 .footer {
@@ -472,6 +598,16 @@
   }
 
   .appBar {
+    display: none;
+  }
+
+  .toolbar {
+    display: flex;
+    justify-content: flex-end;
+    padding: var(--space-4) var(--space-6) 0;
+  }
+
+  .toolbar:empty {
     display: none;
   }
 }

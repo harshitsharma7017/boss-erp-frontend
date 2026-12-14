@@ -1,4 +1,4 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asRole, mockFetch, renderApp } from '../../../test/render';
@@ -36,9 +36,6 @@ const streak = {
 const handlers = (status: number, body: object) => ({
   ...asRole('member'),
   'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
-  'GET /api/check-ins/me?days=35': () => ({
-    body: { today: '2026-12-14', dates: ['2026-12-13', '2026-12-14'], streak },
-  }),
   'POST /api/check-ins': () => ({ status, body }),
 });
 
@@ -102,13 +99,12 @@ describe('member Check in (C-01)', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent('Camera is blocked');
   });
 
-  it('the 5-week history says each day in words, not colour alone', async () => {
-    mockFetch(handlers(201, {}));
+  it('has no history: the check-in history lives on the Profile', async () => {
+    const fetchMock = mockFetch(handlers(201, {}));
     renderApp('/member/check-in');
-    const history = await screen.findByRole('region', { name: 'Last 5 weeks' });
-    const days = within(history).getAllByRole('listitem');
-    expect(days).toHaveLength(35);
-    expect(days[34]).toHaveTextContent('Mon 14 Dec, checked in');
-    expect(days[32]).toHaveTextContent('Sat 12 Dec, no check-in');
+    await screen.findByRole('button', { name: 'Scan the code' });
+    expect(screen.queryByText('Last 5 weeks')).not.toBeInTheDocument();
+    expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+    expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/check-ins/me'))).toBe(false);
   });
 });

@@ -69,6 +69,18 @@ describe('planSize / planCrop', () => {
     // stories ignore the post presets
     expect(planCrop(1080, 1920, 'square', 'story').height).toBe(1920);
   });
+
+  it('meal photos keep portrait plates (9:16 up to 1.91:1) and ignore the aspect choice', () => {
+    expect(planCrop(1080, 1920, 'original', 'meal')).toEqual({
+      left: 0,
+      top: 0,
+      width: 1080,
+      height: 1920,
+    });
+    expect(planCrop(1080, 1920, 'square', 'meal').height).toBe(1920);
+    // Wider than 1.91:1 is cropped from the sides.
+    expect(planCrop(4000, 1000, 'original', 'meal').width).toBe(1910);
+  });
 });
 
 describe('encodeWithinLimit', () => {

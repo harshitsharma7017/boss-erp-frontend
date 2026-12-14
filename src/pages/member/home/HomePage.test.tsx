@@ -1,9 +1,8 @@
-import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import type { MemberDashboard } from '@contract';
+import type { DietSummary, MemberDashboard } from '@contract';
 import { asRole, mockFetch, renderApp } from '../../../test/render';
 import { todayIst } from '../../../lib/dates';
-import { DEMO_HOME } from './demoData';
 
 const event = {
   id: 'e1',
@@ -18,6 +17,14 @@ const event = {
   photo: null,
   status: 'scheduled' as const,
 };
+const summary = (o: Partial<DietSummary> = {}): DietSummary => ({
+  date: '2026-12-14',
+  totals: { kcal: 1000, proteinG: 28.5, carbsG: 172, fatG: 22.5 },
+  goals: { kcal: 2000, proteinG: 120, carbsG: 225, fatG: 67, isDefault: true, macroKcal: 1983 },
+  remaining: { kcal: 1000, proteinG: 91.5, carbsG: 53, fatG: 44.5 },
+  mealsLogged: 2,
+  ...o,
+});
 const dash = (over: Partial<MemberDashboard> = {}): MemberDashboard => ({
   today: '2026-12-14',
   streak: {
@@ -30,6 +37,7 @@ const dash = (over: Partial<MemberDashboard> = {}): MemberDashboard => ({
   },
   rank: { status: 'ranked', rank: 2, rankedCount: 4, visits: 17, windowDays: 30 },
   events: [event],
+  nutrition: summary(),
   community: { eligible: true, reason: null, challenge: null },
   ...over,
 });
@@ -192,7 +200,7 @@ describe('member Home', () => {
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/feed?limit=3'))).toBe(false);
   });
 
-  it('Community preview loads only when near the screen; challenge chip links to the story', async () => {
+  it('Community preview loads only when near the screen, and has no challenge chip', async () => {
     const fetchMock = setup(
       dash({
         community: { eligible: true, reason: null, challenge: { authorId: 'a1', storyId: 's1' } },
@@ -200,10 +208,7 @@ describe('member Home', () => {
     );
     renderApp('/member/home');
     await progress();
-    expect(screen.getByRole('link', { name: "Today's challenge" })).toHaveAttribute(
-      'href',
-      '/member/feed?story=a1',
-    );
+    expect(screen.queryByRole('link', { name: "Today's challenge" })).not.toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/feed?limit=3'))).toBe(false);
     act(() => observed?.([{ isIntersecting: true }]));
     const link = await screen.findByRole('link', { name: /Kabir/ });
@@ -212,85 +217,53 @@ describe('member Home', () => {
   });
 });
 
-describe('bell', () => {
-  it('links to notifications with the unread count in its name', async () => {
-    mockFetch({
-      ...asRole('member'),
-      'GET /api/members/me/dashboard': () => ({ body: dash() }),
-      'GET /api/notifications/unread-count': () => ({ body: { unreadCount: 3 } }),
-    });
-    renderApp('/member/home');
-    const heading = await screen.findByRole('heading', { level: 1 });
-    await waitFor(() =>
-      expect(
-        within(heading.closest('header')!).getByRole('link', { name: 'Notifications, 3 unread' }),
-      ).toHaveAttribute('href', '/member/notifications'),
-    );
-  });
-});
-
-describe('Home v2 sections (demo data from demoData.ts)', () => {
+describe('Home v2 sections (water is demo data from demoData.ts)', () => {
   beforeEach(() => localStorage.clear());
-  const nf = (n: number) => new Intl.NumberFormat('en').format(n);
 
-  it('shows the header, renewal, nutrition, water, streak and Today at BOSS in that order', async () => {
+  it('shows the header, nutrition, water and streak in that order, with no Today at BOSS section', async () => {
     setup(dash());
     renderApp('/member/home');
     await progress();
 
     const heading = screen.getByRole('heading', { level: 1 });
     expect(heading).toHaveTextContent('Hey Test');
-    expect(heading.previousElementSibling).toHaveTextContent(
-      /^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday), \d{1,2} \w+$/,
-    );
-    expect(
-      within(heading.closest('header')!).getByRole('link', { name: 'Notifications' }),
-    ).toBeInTheDocument();
+    // The date sits on the right in two lines: "14 Dec", then the weekday, in a <time> element.
+    const when = heading.parentElement!.querySelector('time')!;
+    expect(when).toHaveAttribute('datetime', todayIst());
+    const [dateLine, dayLine] = [...when.children].map((c) => c.textContent);
+    expect(dateLine).toMatch(/^\d{1,2} [A-Z][a-z]+$/);
+    expect(dayLine).toMatch(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)$/);
+    // No bell in the header (Alerts stays in the bottom nav) and no renewal banner or Pay button.
+    expect(within(heading.closest('header')!).queryByRole('link')).toBeNull();
+    expect(screen.queryByRole('region', { name: /Renewal/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Pay' })).toBeNull();
+    expect(screen.queryByText(/Renewal due|₹6,900/)).toBeNull();
 
-    const { renewal, nutrition, classes } = DEMO_HOME;
-    const banner = screen.getByRole('region', { name: /Renewal due in 5 days/ });
-    expect(banner).toHaveTextContent(`${renewal.plan} · ${renewal.months} months · ₹6,900`);
-    expect(within(banner).getByRole('button', { name: 'Pay' })).toBeInTheDocument();
-
-    const left = nutrition.goalKcal - nutrition.eatenKcal;
-    const rings = screen.getByRole('img', { name: new RegExp(`^${nf(left)} kcal left`) });
-    expect(rings).toHaveAccessibleName(
-      new RegExp(`${nf(nutrition.eatenKcal)} of ${nf(nutrition.goalKcal)} eaten`),
-    );
+    const rings = screen.getByRole('img', { name: /^1,000 kcal left/ });
+    expect(rings).toHaveAccessibleName(/1,000 of 2,000 eaten/);
     const protein = screen.getByRole('progressbar', { name: 'Protein' });
-    expect(protein).toHaveAttribute('aria-valuenow', String(nutrition.protein.grams));
-    expect(protein).toHaveAttribute('aria-valuemax', String(nutrition.protein.goalGrams));
-    expect(protein).toHaveAttribute('aria-valuetext', '88 / 140 g');
+    expect(protein).toHaveAttribute('aria-valuenow', '28.5');
+    expect(protein).toHaveAttribute('aria-valuemax', '120');
+    expect(protein).toHaveAttribute('aria-valuetext', '28.5 / 120 g');
     expect(screen.getByRole('progressbar', { name: 'Carbs' })).toBeInTheDocument();
     expect(screen.getByRole('progressbar', { name: 'Fat' })).toBeInTheDocument();
     const nutritionCard = screen.getByRole('region', { name: 'Nutrition today' });
-    for (const n of [nutrition.eatenKcal, nutrition.burnedKcal, nutrition.goalKcal])
-      expect(nutritionCard).toHaveTextContent(nf(n));
+    expect(nutritionCard).toHaveTextContent('50% of goal');
+    expect(nutritionCard).toHaveTextContent('1,000');
+    expect(nutritionCard).toHaveTextContent('2,000');
 
     expect(screen.getByRole('region', { name: 'Water' })).toHaveTextContent(
-      'Tap a glass, 250 ml each',
+      'Tap a drop, 250 ml each',
     );
 
-    const today = screen.getByRole('region', { name: 'Today at BOSS' });
-    const rows = within(today).getAllByRole('listitem');
-    expect(rows).toHaveLength(classes.length);
-    expect(rows[2]).toHaveTextContent(/6:00\sPM/);
-    expect(rows[2]).toHaveTextContent('HIIT Burn');
-    expect(rows[2]).toHaveTextContent('Sana · Studio B · 3 spots');
-    expect(rows[2]).toHaveTextContent('Booked');
-    expect(rows[1]).toHaveTextContent('Mobility Flow');
-    expect(rows[1]).toHaveTextContent('Neha · Studio A');
-    expect(rows[1]).toHaveTextContent('Full');
-    expect(within(today).queryByRole('link')).toBeNull();
-    expect(within(today).queryByRole('button')).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Today at BOSS' })).toBeNull();
+    expect(screen.queryByText('Today at BOSS')).toBeNull();
 
-    // Order: renewal, nutrition, water + streak, Today at BOSS, quick actions, events.
+    // Order: nutrition, water + streak, quick actions, events.
     const order = [
-      banner,
       nutritionCard,
       screen.getByRole('region', { name: 'Water' }),
       screen.getByRole('region', { name: 'Your progress' }),
-      today,
       screen.getByRole('region', { name: 'Quick actions' }),
       screen.getByRole('region', { name: 'Upcoming events' }),
     ];
@@ -299,7 +272,7 @@ describe('Home v2 sections (demo data from demoData.ts)', () => {
     });
   });
 
-  it('water glasses toggle, keep a live total and persist per IST day', async () => {
+  it('water drops toggle, keep a live total and persist per IST day', async () => {
     localStorage.setItem('boss-erp.water.2000-01-01', '[1]'); // an old day is dropped
     setup(dash());
     const first = renderApp('/member/home');
@@ -309,11 +282,15 @@ describe('Home v2 sections (demo data from demoData.ts)', () => {
     expect(glasses).toHaveLength(12);
     expect(glasses.every((g) => g.getAttribute('aria-pressed') === 'false')).toBe(true);
     expect(water).toHaveTextContent('0 L / 3 L');
+    expect(water).toHaveTextContent('0/12');
+    expect(water).toHaveTextContent('3 L left');
 
     fireEvent.click(glasses[0]!);
     fireEvent.click(glasses[4]!);
     expect(glasses[0]).toHaveAttribute('aria-pressed', 'true');
     expect(water).toHaveTextContent('0.5 L / 3 L');
+    expect(water).toHaveTextContent('2/12');
+    expect(water).toHaveTextContent('2.5 L left');
     fireEvent.click(glasses[4]!);
     expect(glasses[4]).toHaveAttribute('aria-pressed', 'false');
     expect(water).toHaveTextContent('0.25 L / 3 L');
@@ -323,7 +300,21 @@ describe('Home v2 sections (demo data from demoData.ts)', () => {
     void first;
   });
 
-  it('water glasses start from what this device saved today', async () => {
+  it('water tracker announces goal reached when all drops are logged', async () => {
+    localStorage.setItem(
+      `boss-erp.water.${todayIst()}`,
+      JSON.stringify(Array.from({ length: 12 }, (_, i) => i)),
+    );
+    setup(dash());
+    renderApp('/member/home');
+    await progress();
+    const water = screen.getByRole('region', { name: 'Water' });
+    expect(water).toHaveTextContent('3 L / 3 L');
+    expect(water).toHaveTextContent('12/12');
+    expect(water).toHaveTextContent('Goal reached');
+  });
+
+  it('water drops start from what this device saved today', async () => {
     localStorage.setItem(`boss-erp.water.${todayIst()}`, '[0,1,2,3,4]');
     setup(dash());
     renderApp('/member/home');
@@ -333,17 +324,128 @@ describe('Home v2 sections (demo data from demoData.ts)', () => {
     expect(within(water).getAllByRole('button', { pressed: true })).toHaveLength(5);
   });
 
-  it('Pay opens the not-available notice and neither navigates nor calls an API', async () => {
-    const fetchMock = setup(dash());
-    const router = renderApp('/member/home');
+  it('water drops are solid blue when filled and outline-only when empty', async () => {
+    setup(dash());
+    renderApp('/member/home');
     await progress();
-    const calls = fetchMock.mock.calls.length;
-    fireEvent.click(screen.getByRole('button', { name: 'Pay' }));
-    const notice = await screen.findByRole('dialog', {
-      name: 'Online payment is not available yet',
+    const drops = within(screen.getByRole('region', { name: 'Water' })).getAllByRole('button');
+    expect(drops).toHaveLength(12);
+    for (const d of drops) {
+      expect(d.querySelector('svg path')).not.toBeNull();
+      expect(d.querySelector('svg')).toHaveAttribute('aria-hidden', 'true');
+    }
+    expect(drops[0]).toHaveAccessibleName('Drop 1 of 12');
+    fireEvent.click(drops[0]!);
+    expect(drops[0]).toHaveAttribute('aria-pressed', 'true');
+    expect(drops[1]).toHaveAttribute('aria-pressed', 'false');
+  });
+});
+
+describe('Home nutrition card on real data (Diet-09)', () => {
+  const card = () => screen.findByRole('region', { name: 'Nutrition today' });
+
+  it('shows the dashboard numbers and nothing from the old demo data', async () => {
+    setup(dash());
+    renderApp('/member/home');
+    await progress();
+    const c = await card();
+    expect(c).toHaveTextContent('1,000');
+    expect(c).toHaveTextContent('2,000');
+    for (const old of ['1,240', '2,100', '410', '860']) expect(c).not.toHaveTextContent(old);
+    expect(c).not.toHaveTextContent(/Burned/i);
+    expect(screen.queryByText(/Burned/i)).toBeNull();
+    expect(within(c).getByRole('link', { name: 'Open diet' })).toHaveAttribute(
+      'href',
+      '/member/diet',
+    );
+  });
+
+  it('uses the member goals, not fixed ones', async () => {
+    setup(
+      dash({
+        nutrition: summary({
+          totals: { kcal: 1300, proteinG: 90, carbsG: 100, fatG: 30 },
+          goals: {
+            kcal: 2600,
+            proteinG: 160,
+            carbsG: 300,
+            fatG: 80,
+            isDefault: false,
+            macroKcal: 2560,
+          },
+          remaining: { kcal: 1300, proteinG: 70, carbsG: 200, fatG: 50 },
+        }),
+      }),
+    );
+    renderApp('/member/home');
+    await progress();
+    const c = await card();
+    expect(c).toHaveTextContent('50% of goal');
+    expect(screen.getByRole('progressbar', { name: 'Protein' })).toHaveAttribute(
+      'aria-valuetext',
+      '90 / 160 g',
+    );
+  });
+
+  it('says "over" when the goal is passed', async () => {
+    setup(
+      dash({
+        nutrition: summary({
+          totals: { kcal: 2300, proteinG: 130, carbsG: 250, fatG: 80 },
+          remaining: { kcal: -300, proteinG: -10, carbsG: -25, fatG: -13 },
+        }),
+      }),
+    );
+    renderApp('/member/home');
+    await progress();
+    const c = await card();
+    expect(screen.getByRole('img', { name: /^300 kcal over the goal/ })).toBeInTheDocument();
+    expect(c).toHaveTextContent('kcal over');
+    expect(c).not.toHaveTextContent('kcal left');
+  });
+
+  it('shows an empty state with a Log a meal link when nothing is logged', async () => {
+    setup(
+      dash({
+        nutrition: summary({
+          totals: { kcal: 0, proteinG: 0, carbsG: 0, fatG: 0 },
+          remaining: { kcal: 2000, proteinG: 120, carbsG: 225, fatG: 67 },
+          mealsLogged: 0,
+        }),
+      }),
+    );
+    renderApp('/member/home');
+    await progress();
+    const c = await card();
+    expect(c).toHaveTextContent('Nothing logged today');
+    expect(within(c).getByRole('link', { name: 'Log a meal' })).toHaveAttribute(
+      'href',
+      '/member/diet',
+    );
+    expect(within(c).queryByRole('link', { name: 'Open diet' })).toBeNull();
+  });
+
+  it('draws its chrome before the data arrives, busy, with dashes instead of numbers', async () => {
+    mockFetch({
+      ...asRole('member'),
+      'GET /api/members/me/dashboard': () => new Promise(() => {}) as never,
     });
-    expect(notice).toHaveTextContent('Please pay your renewal at the front desk.');
-    expect(router.state.location.pathname).toBe('/member/home');
-    expect(fetchMock.mock.calls.length).toBe(calls);
+    renderApp('/member/home');
+    const c = await card();
+    expect(c).toHaveAttribute('aria-busy', 'true');
+    expect(c).toHaveTextContent('–');
+    expect(within(c).getByRole('progressbar', { name: 'Protein' })).toBeInTheDocument();
+    expect(within(c).queryByRole('link')).toBeNull();
+    for (const old of ['1,240', '2,100']) expect(c).not.toHaveTextContent(old);
+  });
+
+  it('keeps the chrome and says it could not load when the dashboard fails', async () => {
+    setup(null, 500);
+    renderApp('/member/home');
+    const c = await card();
+    await within(c).findByText("Couldn't load today's meals");
+    expect(c).not.toHaveAttribute('aria-busy');
+    // The existing Retry in the streak slot refetches the same query.
+    expect(screen.getByRole('button', { name: 'Retry' })).toBeInTheDocument();
   });
 });

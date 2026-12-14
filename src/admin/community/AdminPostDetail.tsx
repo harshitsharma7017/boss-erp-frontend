@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, MessagesSquare } from 'lucide-react';
+import { MessagesSquare } from 'lucide-react';
 import { Page } from '../../components/ui/Page';
-import { Badge, Button, Card, EmptyState, LinkButton } from '../../components/ui/ui';
+import { Badge, Button, Card, EmptyState } from '../../components/ui/ui';
 import { PostMedia } from '../../pages/member/feed/PostMedia';
 import { ApiError } from '../../lib/api';
 import { formatDate, formatRelative, todayIst } from '../../lib/dates';
@@ -23,16 +23,10 @@ export function AdminPostDetail() {
   const [pausing, setPausing] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
   const post = query.data?.post;
-  const back = (
-    <LinkButton to="/admin/community" icon={ArrowLeft} size="sm">
-      {t('community.backToList')}
-    </LinkButton>
-  );
   const notFound = query.error instanceof ApiError && query.error.status === 404;
 
   return (
-    <Page icon={MessagesSquare} title={t('community.title')} subtitle={t('community.subtitle')}>
-      {back}
+    <Page title={t('community.title')} backTo="/admin/community">
       {query.isPending && (
         <p role="status" className={styles.hint}>
           {t('app.loading')}

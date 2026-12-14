@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type {
   ButtonHTMLAttributes,
   InputHTMLAttributes,
@@ -171,7 +172,7 @@ export function Badge({
 }
 
 /**
- * Initials avatar; there is no photo API. Decorative: the name is always next to it.
+ * Profile photo (`src`) or initials. Decorative: the name is always next to it.
  * `ring` draws the gold ring (unseen story, matched partner); it never carries meaning alone.
  */
 export function Avatar({
@@ -179,12 +180,17 @@ export function Avatar({
   large,
   xl,
   ring,
+  src,
 }: {
   name: string;
   large?: boolean;
   xl?: boolean;
   ring?: boolean;
+  /** The user's own photo; initials show when absent or when it fails to load. */
+  src?: string | null;
 }) {
+  const [broken, setBroken] = useState<string | null>(null);
+  const photo = src && src !== broken ? src : null;
   return (
     <span
       className={cx(
@@ -195,7 +201,11 @@ export function Avatar({
       )}
       aria-hidden="true"
     >
-      {initials(name)}
+      {photo ? (
+        <img className={styles.avatarImg} src={photo} alt="" onError={() => setBroken(photo)} />
+      ) : (
+        initials(name)
+      )}
     </span>
   );
 }

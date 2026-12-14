@@ -87,6 +87,28 @@ test('the indicator slides to the tapped tab', async ({ page }) => {
   await expect.poll(centre).toBeCloseTo(await tabCentre('Partners'), 0);
 });
 
+test('the member drawer lists Challenges after Events, and the bar still has five tabs', async ({
+  page,
+}) => {
+  await loginPage(page, 'aarav@boss.local');
+  await page.getByRole('button', { name: 'Menu' }).click();
+  const drawer = page.getByRole('dialog', { name: 'Menu' });
+  const labels = await drawer
+    .getByRole('navigation', { name: 'Menu' })
+    .getByRole('link')
+    .allTextContents();
+  expect(labels.indexOf('Challenges')).toBe(labels.indexOf('Events') + 1);
+  await expect(drawer.getByRole('link', { name: 'Saved posts' })).toBeVisible();
+  // Check in is the centre tab of the bar; the drawer does not repeat it.
+  await expect(drawer.getByRole('link', { name: 'Check in' })).toHaveCount(0);
+  await drawer.getByRole('link', { name: 'Challenges' }).click();
+  await expect(page).toHaveURL(/\/member\/challenges$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Challenges' })).toBeVisible();
+  const bar = page.getByRole('navigation', { name: 'Main tabs' });
+  await expect(bar.locator('a, button')).toHaveCount(5);
+  await expect(bar.getByRole('link', { name: 'Challenges' })).toHaveCount(0);
+});
+
 test('the Menu button opens the drawer with every item; a link and the backdrop close it', async ({
   page,
 }) => {

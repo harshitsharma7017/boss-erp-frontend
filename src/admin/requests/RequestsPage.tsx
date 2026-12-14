@@ -4,7 +4,7 @@ import { ArrowLeftRight } from 'lucide-react';
 import type { RequestDto } from '@contract';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
-import { Badge, Card, EmptyState, Tabs } from '../../components/ui/ui';
+import { Card, EmptyState, Tabs } from '../../components/ui/ui';
 import { DecisionSheet } from './DecisionSheet';
 import { RequestCard } from './RequestCard';
 import styles from './Requests.module.css';
@@ -32,18 +32,7 @@ export function RequestsPage() {
   const failed = tab === 'history' ? history.isError : query.isError;
 
   return (
-    <Page
-      icon={ArrowLeftRight}
-      title={t('requests.admin.title')}
-      subtitle={t('requests.admin.subtitle')}
-      badge={
-        pending.length > 0 && (
-          <Badge tone="warning">
-            {t('requests.admin.pendingBadge', { count: pending.length })}
-          </Badge>
-        )
-      }
-    >
+    <Page title={t('requests.admin.title')}>
       <Tabs<Tab>
         label={t('requests.admin.title')}
         value={tab}

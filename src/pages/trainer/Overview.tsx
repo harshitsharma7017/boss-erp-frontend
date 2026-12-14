@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Activity, ArrowLeftRight, QrCode } from 'lucide-react';
+import { ArrowLeftRight, QrCode } from 'lucide-react';
 import type { MyAttendance, MyRosterWeek } from '@contract';
 import { Loading } from '../../components/Loading';
 import { ShiftLabel } from '../../components/ShiftLabel';
@@ -10,7 +10,6 @@ import { Page } from '../../components/ui/Page';
 import { Badge, Card, EmptyState, LinkButton, StatCard } from '../../components/ui/ui';
 import { rowStatus } from '../../lib/attendanceStatus';
 import { api } from '../../lib/api';
-import { useAuth } from '../../lib/auth';
 import { formatDay, formatHours, formatTime, thisWeekStart, todayIst } from '../../lib/dates';
 import { useMyRequests } from './requests/requestsQueries';
 import styles from './Overview.module.css';
@@ -18,7 +17,6 @@ import styles from './Overview.module.css';
 /** The trainer's home (Stitch "Trainer Portal"): today's shift and check-in, weekly hours, requests. */
 export function TrainerOverview() {
   const { t, i18n } = useTranslation();
-  const { user } = useAuth();
   const week = thisWeekStart();
   const today = todayIst();
   const roster = useQuery({
@@ -42,9 +40,8 @@ export function TrainerOverview() {
 
   return (
     <Page
-      icon={Activity}
       title={t('trainer.title')}
-      subtitle={t('trainer.subtitle', { name: user?.firstName ?? '' })}
+
       actions={
         <LinkButton to="/trainer/requests/new" icon={ArrowLeftRight} compact>
           {t('trainer.requestSwap')}

@@ -15,9 +15,8 @@ export function RequestsTab() {
   const cancel = useCancelRequest();
   return (
     <Page
-      icon={ArrowLeftRight}
       title={t('nav.requests')}
-      subtitle={t('requests.mine')}
+
       actions={
         <LinkButton to="/trainer/requests/new" variant="primary" icon={Plus} compact>
           {t('requests.new')}

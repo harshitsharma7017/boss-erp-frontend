@@ -75,25 +75,48 @@ describe('FeedPage', () => {
     await waitFor(() => expect(urls).toContain('/api/feed?cursor=c2'));
   });
 
-  it('filters by channel and shows a dismissible tag chip', async () => {
+  it('has no categories and never filters the feed by channel', async () => {
     const urls: string[] = [];
-    const reply = (url: string) => {
-      urls.push(url);
-      return { body: { posts: posts(2), nextCursor: null } };
-    };
     mockFetch({
       'GET /api/feed/me': () => ({ body: eligible }),
-      'GET /api/feed': reply,
-      'GET /api/feed?channel=nutrition': reply,
-      'GET /api/feed?tag=gym': reply,
+      'GET /api/feed': (url) => (urls.push(url), { body: { posts: posts(2), nextCursor: null } }),
     });
-    const user = userEvent.setup();
     renderFeed();
     await screen.findByRole('feed');
-    await user.click(screen.getByRole('tab', { name: 'Nutrition' }));
-    await waitFor(() => expect(urls).toContain('/api/feed?channel=nutrition'));
-    expect(screen.getByRole('tab', { name: 'Nutrition' })).toHaveAttribute('aria-selected', 'true');
-    await user.click(screen.getByRole('tab', { name: 'All' }));
+    expect(screen.queryByRole('tablist')).not.toBeInTheDocument();
+    expect(screen.queryByRole('tab')).not.toBeInTheDocument();
+    expect(screen.queryByText('Nutrition')).not.toBeInTheDocument();
+    expect(screen.queryByText('General')).not.toBeInTheDocument();
+    expect(urls.every((u) => !u.includes('channel'))).toBe(true);
+  });
+
+  it('has a hidden Community heading and only the new-post button, no header controls', async () => {
+    mockFetch({
+      'GET /api/feed/me': () => ({ body: eligible }),
+      'GET /api/feed': () => ({ body: { posts: posts(2), nextCursor: null } }),
+    });
+    renderFeed();
+    await screen.findByRole('feed');
+    const h1 = screen.getByRole('heading', { level: 1, name: 'Community' });
+    expect(h1).toHaveClass('sr-only');
+    expect(screen.queryByText('Photos from the BOSS floor')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Refresh' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Saved' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'New post' })).toHaveAttribute(
+      'href',
+      '/member/feed/new',
+    );
+  });
+
+  it('shows no new-post button to a member who cannot use the feed', async () => {
+    mockFetch({
+      'GET /api/feed/me': () => ({
+        body: { eligibility: { ok: false, reason: 'under_18' }, channels: [] },
+      }),
+    });
+    renderFeed();
+    await screen.findByText('Community is for members aged 18 and over.');
+    expect(screen.queryByRole('link', { name: 'New post' })).not.toBeInTheDocument();
   });
 
   it('applies a tag filter from the URL and clears it', async () => {
@@ -145,17 +168,13 @@ describe('FeedPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('empty state, and a filtered empty state names the channel', async () => {
+  it('empty state', async () => {
     mockFetch({
       'GET /api/feed/me': () => ({ body: eligible }),
       'GET /api/feed': () => ({ body: { posts: [], nextCursor: null } }),
-      'GET /api/feed?channel=nutrition': () => ({ body: { posts: [], nextCursor: null } }),
     });
-    const user = userEvent.setup();
     renderFeed();
     expect(await screen.findByText('No posts yet')).toBeInTheDocument();
-    await user.click(screen.getByRole('tab', { name: 'Nutrition' }));
-    expect(await screen.findByText('No posts in Nutrition yet.')).toBeInTheDocument();
   });
 
   it('error state with retry', async () => {
@@ -187,14 +206,12 @@ describe('FeedPage', () => {
 });
 
 describe('PostDetailPage', () => {
-  it('renders one post with a back link', async () => {
+  it('renders one post, Back goes to the feed and no in-page back link remains', async () => {
     mockFetch({ 'GET /api/posts/p1': () => ({ body: { post: makePost() } }) });
     renderFeed('/member/feed/posts/p1');
     expect(await screen.findByRole('article')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Back to Community' })).toHaveAttribute(
-      'href',
-      '/member/feed',
-    );
+    expect(screen.getByRole('link', { name: 'Back' })).toHaveAttribute('href', '/member/feed');
+    expect(screen.queryByRole('link', { name: 'Back to Community' })).not.toBeInTheDocument();
   });
 
   it('a missing, removed or blocked post shows one neutral message', async () => {

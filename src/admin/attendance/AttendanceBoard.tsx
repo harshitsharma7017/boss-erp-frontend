@@ -20,7 +20,7 @@ import {
 } from '../../components/ui/ui';
 import { lateByText, rowStatus } from '../../lib/attendanceStatus';
 import { useAuth } from '../../lib/auth';
-import { formatDay, formatTime, todayIst } from '../../lib/dates';
+import { formatTime, todayIst } from '../../lib/dates';
 import { useMediaQuery } from '../../lib/useMediaQuery';
 import { GymQrSheet } from './GymQrSheet';
 import { MemberCheckIns } from './MemberCheckIns';
@@ -49,7 +49,7 @@ function SegmentCell({ seg }: { seg: AttendanceSegment }) {
 
 /** A6: who scanned, who was late and who missed a shift. Owner can also open the gym QR code. */
 export function AttendanceBoard() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const { user } = useAuth();
   const phone = useMediaQuery('(max-width: 767px)');
   const [date, setDate] = useState(todayIst());
@@ -78,26 +78,24 @@ export function AttendanceBoard() {
 
   return (
     <Page
-      icon={ScanLine}
       title={t('attendance.title')}
-      subtitle={formatDay(date, i18n.language, 'long')}
+
       actions={
-        <>
-          <input
-            type="date"
-            className={styles.date}
-            aria-label={t('attendance.date')}
-            value={date}
-            onChange={(e) => e.target.value && setDate(e.target.value)}
-          />
-          {user?.role === 'owner' && tab === 'trainers' && (
-            <Button variant="primary" icon={QrCode} compact onClick={() => setQrOpen(true)}>
-              {t('attendance.qr.open')}
-            </Button>
-          )}
-        </>
+        user?.role === 'owner' &&
+        tab === 'trainers' && (
+          <Button variant="primary" icon={QrCode} compact onClick={() => setQrOpen(true)}>
+            {t('attendance.qr.open')}
+          </Button>
+        )
       }
     >
+      <input
+        type="date"
+        className={styles.date}
+        aria-label={t('attendance.date')}
+        value={date}
+        onChange={(e) => e.target.value && setDate(e.target.value)}
+      />
       <Tabs
         label={t('attendance.tabs.label')}
         idPrefix="attendance"

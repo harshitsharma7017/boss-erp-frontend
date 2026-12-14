@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { SearchX } from 'lucide-react';
 import { ReportBlockAction } from '../../../components/ReportBlockSheet';
-import { Avatar, Badge, Button, Card, EmptyState } from '../../../components/ui/ui';
+import { Avatar, Badge, Button, Card, EmptyState, LinkButton } from '../../../components/ui/ui';
 import { formatSlot } from '../../../lib/dates';
 import { useOnline } from '../../../lib/useOnline';
+import { Notice } from './Notice';
 import { ReasonChips } from './ReasonChips';
 import { LoadError, Skeleton } from './QueryState';
-import { errorCode, useSendInvite, useSkip, useTopMatch, ME_KEY } from './buddyQueries';
+import { errorCode, useInvites, useSendInvite, useSkip, useTopMatch, ME_KEY } from './buddyQueries';
 import { useQueryClient } from '@tanstack/react-query';
 import styles from './Cards.module.css';
 
@@ -19,6 +20,7 @@ export function TopMatchCard() {
   const online = useOnline();
   const queryClient = useQueryClient();
   const top = useTopMatch();
+  const invites = useInvites();
   const skip = useSkip();
   const send = useSendInvite();
   const [sentTo, setSentTo] = useState<string | null>(null);
@@ -37,20 +39,26 @@ export function TopMatchCard() {
     send.isError || skip.isError ? t([`buddy.errors.${code}`, 'buddy.errors.generic']) : null;
   const busy = skip.isPending || send.isPending;
 
-  const live = (
-    <p className={styles.msg} aria-live="polite" role="status">
-      {sentTo ? t('buddy.topMatch.sent', { name: sentTo }) : ''}
-    </p>
-  );
+  const sent = sentTo ? <Notice>{t('buddy.topMatch.sent', { name: sentTo })}</Notice> : null;
 
   if (!candidate) {
+    const waiting = (invites.data?.received.length ?? 0) + (invites.data?.sent.length ?? 0) > 0;
     return (
-      <>
-        <Card>
-          <EmptyState icon={SearchX} title={t('buddy.empty.discover')} />
+      <div className={styles.centered}>
+        {sent}
+        <Card className={styles.emptyCard}>
+          <EmptyState icon={SearchX} title={t('buddy.empty.discover')}>
+            <span className={styles.emptyActions}>
+              <LinkButton to="/member/buddy/profile" variant="primary">
+                {t('buddy.empty.changeTime')}
+              </LinkButton>
+              {waiting && (
+                <LinkButton to="/member/buddy/invites">{t('buddy.empty.viewInvites')}</LinkButton>
+              )}
+            </span>
+          </EmptyState>
         </Card>
-        {live}
-      </>
+      </div>
     );
   }
 
@@ -69,6 +77,7 @@ export function TopMatchCard() {
 
   return (
     <>
+      {sent}
       <Card as="article" className={styles.card} aria-label={t('buddy.topMatch.title')}>
         <div className={styles.head}>
           <Avatar name={candidate.member.firstName} xl />
@@ -105,7 +114,6 @@ export function TopMatchCard() {
         </div>
         <ReportBlockAction target={candidate.member} context="top_match" size="sm" />
       </Card>
-      {live}
     </>
   );
 }

@@ -1,10 +1,10 @@
 import { Suspense, lazy, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ArrowLeft, ImageOff, MessageSquare } from 'lucide-react';
+import { ImageOff } from 'lucide-react';
 import { ApiError } from '../../../lib/api';
 import { Page } from '../../../components/ui/Page';
-import { Card, EmptyState, LinkButton } from '../../../components/ui/ui';
+import { Card, EmptyState } from '../../../components/ui/ui';
 import { LoadError } from '../buddy/QueryState';
 import { PostCard } from './PostCard';
 import { usePost } from './feedQueries';
@@ -31,11 +31,8 @@ export function PostDetailPage() {
   const gone = q.error instanceof ApiError && q.error.status === 404;
   const ineligible = q.error instanceof ApiError && q.error.code === 'feed_not_eligible';
   return (
-    <Page icon={MessageSquare} title={t('feed.title')} subtitle={t('feed.subtitle')}>
+    <Page title={t('feed.title')} backTo="/member/feed">
       <div className={styles.detail}>
-        <LinkButton to="/member/feed" icon={ArrowLeft} size="sm">
-          {t('feed.back')}
-        </LinkButton>
         {q.isPending && (
           <div className={styles.skeleton} role="status" aria-label={t('feed.loading')} />
         )}

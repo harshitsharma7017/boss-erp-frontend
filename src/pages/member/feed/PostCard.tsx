@@ -9,7 +9,6 @@ import { CaptionText } from './CaptionText';
 import { HeartBurst } from './HeartBurst';
 import { PostMedia } from './PostMedia';
 import { PostMenu } from './PostMenu';
-import { channelLabel } from './feedLabels';
 import { useLike, useSave } from './feedQueries';
 import { useDoubleTap } from './useDoubleTap';
 import styles from './Feed.module.css';
@@ -85,7 +84,6 @@ export function PostCard({
             <time dateTime={post.createdAt}>{formatRelative(post.createdAt, i18n.language)}</time>
           </span>
         </div>
-        <Badge>{channelLabel(t, post.channel)}</Badge>
         <PostMenu post={post} {...(onDeleted ? { onDeleted } : {})} />
       </header>
 

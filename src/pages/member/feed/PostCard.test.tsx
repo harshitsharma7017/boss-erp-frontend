@@ -43,11 +43,11 @@ function handlers() {
 }
 
 describe('PostCard', () => {
-  it('shows the author first name, channel, likes and no contact details', async () => {
+  it('shows the author first name and likes, with no channel badge or contact details', async () => {
     mockFetch(handlers());
     renderWithProviders(<Host />);
     expect(await screen.findByText('Kabir')).toBeInTheDocument();
-    expect(screen.getByText('General')).toBeInTheDocument();
+    expect(screen.queryByText('General')).not.toBeInTheDocument();
     expect(screen.getByText('3 likes')).toBeInTheDocument();
     expect(screen.queryByText('Staff')).not.toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/@|\+91|\d{10}/);

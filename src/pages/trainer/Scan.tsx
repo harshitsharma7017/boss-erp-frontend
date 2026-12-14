@@ -56,7 +56,7 @@ export function Scan() {
   const errorCode = scan.error instanceof ApiError ? scan.error.code : undefined;
 
   return (
-    <Page icon={QrCode} title={t('scan.title')} subtitle={t('scan.hint')}>
+    <Page title={t('scan.title')}>
       {!online && <p role="status">{t('scan.offline')}</p>}
 
       <QrViewport

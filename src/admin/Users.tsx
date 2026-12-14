@@ -182,7 +182,6 @@ export function Users() {
     return w ? t('roster.hoursValue', { hours: formatHours(w.minutes) }) : null;
   };
   const filtered = q !== '' || activeTab !== 'all' || statusFilter !== 'all';
-  const active = users.filter((u) => u.status === 'active').length;
 
   const roleBadge = (u: UserListItem) => (
     <Badge tone={u.role === 'owner' || u.role === 'admin' ? 'dark' : 'neutral'}>
@@ -235,9 +234,8 @@ export function Users() {
 
   return (
     <Page
-      icon={UsersIcon}
       title={t('nav.staffDirectory')}
-      subtitle={t('users.subtitle', { count: active })}
+
       actions={
         <Button
           variant="primary"

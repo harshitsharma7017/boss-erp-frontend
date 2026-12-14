@@ -1,0 +1,348 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 560px;
+}
+
+/* Header: membership line, big name, rounded-square avatar on the right */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+}
+
+.headerText {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.membership {
+  color: var(--primary-text);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.name {
+  font-size: var(--text-32);
+  font-weight: 700;
+  line-height: var(--lh-32);
+  letter-spacing: -0.5px;
+  overflow-wrap: anywhere;
+}
+
+.avatar {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--primary);
+  color: var(--on-primary);
+  font-size: var(--text-32);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.avatarImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* XP card: obsidian in light mode, a raised surface in dark, gold bar */
+.xp {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--sp-4);
+  border: 1px solid var(--rich-border);
+  border-radius: var(--radius-card);
+  background: var(--xp-bg);
+  color: var(--rich-text);
+}
+
+.xpLevel {
+  color: var(--rich-text-2);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.xpTotal {
+  font-size: var(--text-32);
+  font-weight: 700;
+  line-height: var(--lh-32);
+}
+
+.xpTrack {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--radius-chip);
+  background: var(--xp-track);
+}
+
+.xpFill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--ring-calories);
+}
+
+.xpNext {
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.xpHow {
+  color: var(--rich-text-2);
+  font-size: var(--text-13);
+}
+
+/* Shared card header: title left, meta or action right */
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-3);
+}
+
+.h2 {
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.h3 {
+  color: var(--text-2);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+/* Badges: 3 x 2 hexagons */
+.badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.hexWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 60px;
+}
+
+.hex {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hexShape {
+  stroke: var(--primary-edge);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.tone-gold {
+  fill: var(--ring-calories);
+}
+
+.tone-copper {
+  fill: var(--ring-protein);
+}
+
+.tone-sand {
+  fill: var(--bar-carbs);
+}
+
+.tone-bronze {
+  fill: var(--bar-fat);
+}
+
+.hexIcon {
+  position: relative;
+  color: var(--on-primary);
+}
+
+/* Locked: faded, outline only. The sr-only text says "locked". */
+.locked {
+  opacity: 0.4;
+}
+
+.locked .hexShape {
+  fill: var(--surface-2);
+  stroke: var(--border-strong);
+}
+
+.locked .hexIcon {
+  color: var(--text-3);
+}
+
+.check {
+  position: absolute;
+  right: -2px;
+  bottom: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--primary-edge);
+  border-radius: 50%;
+  background: var(--secondary);
+  color: var(--primary);
+}
+
+.badgeName {
+  font-size: var(--text-12);
+  line-height: var(--lh-12);
+}
+
+/* Heatmap: 12 week columns by 7 day rows, Monday first */
+.heat {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: repeat(7, auto);
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell,
+.future {
+  aspect-ratio: 1;
+  border-radius: 4px;
+}
+
+.cell {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+}
+
+.on {
+  border-color: var(--primary-edge);
+  background: var(--primary-edge);
+}
+
+.today {
+  outline: 2px solid var(--text);
+  outline-offset: 1px;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+.swatch {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-inline-start: var(--space-3);
+}
+
+.swatch:first-child {
+  margin-inline-start: 0;
+}
+
+/* Full details */
+.details {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+}
+
+.details > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.details dt {
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.details dd {
+  margin: 0;
+  font-size: var(--text-14);
+  font-weight: 600;
+  text-align: end;
+}
+
+.wrap {
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--font-mono);
+}
+
+.note {
+  margin-bottom: var(--space-3);
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.prompt {
+  margin-bottom: var(--space-3);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.success {
+  color: var(--success-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.prefs {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.logout {
+  align-self: stretch;
+}
+
+.success:empty {
+  display: none;
+}

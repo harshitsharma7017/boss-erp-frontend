@@ -21,7 +21,7 @@ export function ModerationPage() {
   const reports = query.data?.pages.flatMap((p) => p.reports) ?? [];
 
   return (
-    <Page icon={ShieldAlert} title={t('moderation.title')} subtitle={t('moderation.subtitle')}>
+    <Page title={t('moderation.title')}>
       <Tabs<ReportTab>
         label={t('moderation.tabsLabel')}
         idPrefix="moderation"

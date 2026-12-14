@@ -1,14 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import {
-  AlertTriangle,
-  ArrowRight,
-  CalendarDays,
-  CheckCircle2,
-  LayoutDashboard,
-  QrCode,
-} from 'lucide-react';
+import { AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, QrCode } from 'lucide-react';
 import {
   COVER_BLOCKS,
   type AttendanceBoard,
@@ -183,9 +176,8 @@ export function OverviewPage() {
 
   return (
     <Page
-      icon={LayoutDashboard}
       title={t('overview.title')}
-      subtitle={`${formatDay(todayIst(), i18n.language, 'long')} • ${t('overview.subtitle')}`}
+
       actions={
         <>
           {isOwner && (

@@ -19,7 +19,7 @@ async function login(page: Page, email: string, password = PASSWORD) {
 
 const sidebar = (page: Page) => page.locator('aside');
 const tabs = (page: Page) => page.getByRole('navigation', { name: 'Primary' });
-// Sidebar links per role (members: Home, Community, Partners, Booking, Events, Check in, Saved, Alerts).
+// Sidebar links per role (members: Home, Community, Partners, Booking, Events, Challenges, Saved, Alerts; Check in is the centre tab only).
 const NAV_COUNT = { trainer: 5, member: 8 } as const;
 
 for (const role of ['owner', 'admin'] as const) {

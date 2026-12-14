@@ -5,10 +5,11 @@ import { DASHBOARD_KEY } from '../home/homeQueries';
 
 export const MY_CHECK_INS_KEY = ['check-ins', 'me'] as const;
 
+/** The last 12 weeks (84 days) of own check-ins and the streak: the Profile heatmap and badge. */
 export const useMyCheckIns = () =>
   useQuery({
     queryKey: MY_CHECK_INS_KEY,
-    queryFn: () => api<MyCheckIns>('/check-ins/me?days=35'),
+    queryFn: () => api<MyCheckIns>('/check-ins/me?days=84'),
   });
 
 /** Never queued offline (same rule as trainer scans). */

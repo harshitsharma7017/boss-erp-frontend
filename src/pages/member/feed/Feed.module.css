@@ -247,12 +247,6 @@
   margin-inline: auto;
 }
 
-.chips {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
 .tagChip {
   display: inline-flex;
   align-items: center;

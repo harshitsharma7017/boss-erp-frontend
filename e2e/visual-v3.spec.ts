@@ -63,8 +63,10 @@ const TRAINER: Shot[] = [
 
 const MEMBER: Shot[] = [
   { name: 'home', path: '/member/home' },
+  { name: 'diet', path: '/member/diet' },
   { name: 'check-in', path: '/member/check-in' },
   { name: 'events', path: '/member/events' },
+  { name: 'challenges', path: '/member/challenges' },
   {
     name: 'event-detail',
     path: '/member/events',

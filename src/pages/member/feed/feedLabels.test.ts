@@ -1,19 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import i18n from '../../../i18n';
 import { ApiError } from '../../../lib/api';
-import { channelLabel, feedErrorMessage } from './feedLabels';
+import { feedErrorMessage } from './feedLabels';
 
 const t = i18n.getFixedT('en');
 
 describe('feedLabels', () => {
-  it('labels known channels from i18n and unknown ones from the API name', () => {
-    expect(channelLabel(t, { slug: 'nutrition', name: 'Nutrition' })).toBe('Nutrition');
-    expect(channelLabel(t, { slug: 'recipes', name: 'Recipes' })).toBe('Recipes');
-    expect(channelLabel(i18n.getFixedT('hi'), { slug: 'nutrition', name: 'Nutrition' })).toBe(
-      'पोषण',
-    );
-  });
-
   it('maps rejection reasons and error codes to friendly text, never the server message', () => {
     const video = new ApiError(
       415,

@@ -1,5 +1,5 @@
-import { useState, type CSSProperties } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { useCallback, useState, type CSSProperties } from 'react';
+import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Dumbbell, LogOut, Menu, UserRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
@@ -7,6 +7,7 @@ import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
 import { usePendingCount } from '../lib/pendingCount';
 import { useOpenReportCount } from '../admin/moderation/moderationQueries';
+import { useMediaQuery } from '../lib/useMediaQuery';
 import { useUploadQueueBoot } from '../lib/uploads/useUploads';
 import { useInviteCount } from '../pages/member/buddy/buddyQueries';
 import { Sheet } from '../components/Sheet';
@@ -14,6 +15,17 @@ import { Avatar } from '../components/ui/ui';
 import { ThemeToggle } from '../components/ui/ThemeToggle';
 import { navFor, type NavItem } from './nav';
 import styles from './AppShell.module.css';
+
+/**
+ * Outlet context: where a page's controls (its actions and, on sub-pages, Back) go. `Page` portals
+ * them into the phone app bar's right-hand slot, or from 1024 px into the slim toolbar above the content.
+ */
+export interface ShellContext {
+  appBarSlot: HTMLElement | null;
+  toolbarSlot: HTMLElement | null;
+  /** A page with actions or Back calls this (in a layout effect) and calls the result on unmount. */
+  claimAppBar: () => () => void;
+}
 
 const BADGE_LABEL = {
   pending: 'nav.withPending',
@@ -39,12 +51,21 @@ export function AppShell() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [appBarSlot, setAppBarSlot] = useState<HTMLElement | null>(null);
+  const [toolbarSlot, setToolbarSlot] = useState<HTMLElement | null>(null);
   const unread = useUnreadCount();
   const pending = usePendingCount(user?.role === 'owner');
   const invites = useInviteCount(user?.role === 'member');
   const staff = user?.role === 'owner' || user?.role === 'admin';
   const reports = useOpenReportCount(staff).data ?? 0;
   const { pathname } = useLocation();
+  const desktop = useMediaQuery('(min-width: 1024px)');
+  // Pages that fill the app bar's right side (actions, Back); with none the avatar goes there.
+  const [claims, setClaims] = useState(0);
+  const claimAppBar = useCallback(() => {
+    setClaims((n) => n + 1);
+    return () => setClaims((n) => n - 1);
+  }, []);
   useUploadQueueBoot(user?.role === 'member');
   if (!user) return null;
 
@@ -111,7 +132,7 @@ export function AppShell() {
               className={styles.userLink}
               aria-label={t('nav.profileOf', { name: user.firstName })}
             >
-              <Avatar name={user.firstName} large />
+              <Avatar name={user.firstName} src={user.avatarUrl} large />
               <span className={styles.userText}>
                 <span className={styles.userName}>{user.firstName}</span>
                 <span className={styles.userRole}>{t(`users.roles.${user.role}`)}</span>
@@ -146,18 +167,27 @@ export function AppShell() {
           aria-haspopup="dialog"
           aria-expanded={menuOpen}
         >
-          <Menu size={22} aria-hidden="true" />
+          <Menu size={20} aria-hidden="true" />
         </button>
-        <span className={styles.logo}>
-          <Dumbbell size={16} aria-hidden="true" />
-        </span>
-        <span className={styles.appName}>{t('app.name')}</span>
+        <div className={styles.appBrand}>
+          <span className={styles.appLogo}>
+            <Dumbbell size={14} aria-hidden="true" />
+          </span>
+          <span className={styles.appName}>{t('app.name')}</span>
+        </div>
+        <div ref={setAppBarSlot} className={styles.appBarSlot} />
+        {!desktop && claims === 0 && pathname !== profile.to && (
+          <Link to={profile.to} className={styles.profile} aria-label={t('nav.yourProfile')}>
+            <Avatar name={user.firstName} src={user.avatarUrl} />
+          </Link>
+        )}
       </div>
 
       <aside className={styles.sidebar}>{panel(false)}</aside>
 
       <main id="main" className={styles.main} tabIndex={-1}>
-        <Outlet />
+        <div ref={setToolbarSlot} className={styles.toolbar} />
+        <Outlet context={{ appBarSlot, toolbarSlot, claimAppBar } satisfies ShellContext} />
       </main>
 
       <nav aria-label={t('nav.tabBar')} className={styles.bottom}>
@@ -181,7 +211,7 @@ export function AppShell() {
           >
             <span className={styles.tabIcon}>
               {item.raised ? (
-                <item.icon size={26} aria-hidden="true" />
+                <item.icon size={20} aria-hidden="true" />
               ) : (
                 <img
                   className={styles.tabImg}
@@ -189,8 +219,8 @@ export function AppShell() {
                   alt=""
                   fetchPriority="low"
                   decoding="async"
-                  width={24}
-                  height={24}
+                  width={20}
+                  height={20}
                 />
               )}
               <Count n={countFor(item)} />

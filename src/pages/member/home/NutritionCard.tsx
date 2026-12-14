@@ -1,146 +1,142 @@
 import { useTranslation } from 'react-i18next';
-import type { CSSProperties } from 'react';
-import type { DemoHome, Macro } from './demoData';
-import styles from './Home.module.css';
+import { Link } from 'react-router';
+import { ChevronRight } from 'lucide-react';
+import type { DietSummary } from '@contract';
+import { DEFAULT_NUTRITION_GOALS } from '@contract';
+import { MacroBars } from '../../../components/nutrition/MacroBars';
+import { NutritionRings } from '../../../components/nutrition/NutritionRings';
+import { pct } from '../../../components/nutrition/pct';
+import styles from '../../../components/nutrition/Nutrition.module.css';
+import home from './Home.module.css';
 
-const pct = (value: number, goal: number) =>
-  goal > 0 ? Math.max(0, Math.min(100, Math.round((value / goal) * 100))) : 0;
+const DASH = '–';
 
-const CENTRE = 60;
-const STROKE = 9;
-const OUTER = 52;
-const INNER = 38;
-
-/** One arc of a ring: stroke-dasharray is "filled gap" in circumference units, starting at 12 o'clock. */
-function Arc({ r, percent, className }: { r: number; percent: number; className?: string }) {
-  const c = 2 * Math.PI * r;
-  return (
-    <>
-      <circle cx={CENTRE} cy={CENTRE} r={r} className={styles.track} strokeWidth={STROKE} />
-      <circle
-        cx={CENTRE}
-        cy={CENTRE}
-        r={r}
-        className={className}
-        strokeWidth={STROKE}
-        strokeLinecap="round"
-        strokeDasharray={`${(percent / 100) * c} ${c}`}
-        transform={`rotate(-90 ${CENTRE} ${CENTRE})`}
-      />
-    </>
-  );
-}
-
-function MacroRow({
-  label,
-  macro,
-  tone,
-  grams,
+/**
+ * Today's nutrition from the member's saved meals (GET /members/me/dashboard). The card draws its
+ * chrome at once (title, ring and bar tracks, labels, a fixed-height footer) and the numbers fill
+ * in when the dashboard arrives, so nothing moves. Without data the figures are dashes.
+ */
+export function NutritionCard({
+  summary,
+  error,
 }: {
-  label: string;
-  macro: Macro;
-  tone: string;
-  grams: (v: { value: string; goal: string }) => string;
+  summary: DietSummary | undefined;
+  error: boolean;
 }) {
-  const { i18n } = useTranslation();
-  const nf = new Intl.NumberFormat(i18n.language);
-  const text = grams({ value: nf.format(macro.grams), goal: nf.format(macro.goalGrams) });
-  return (
-    <li className={styles.macro}>
-      <div className={styles.macroHead}>
-        <span>{label}</span>
-        <span className={styles.figure}>{text}</span>
-      </div>
-      <div
-        className={styles.bar}
-        role="progressbar"
-        aria-label={label}
-        aria-valuemin={0}
-        aria-valuemax={macro.goalGrams}
-        aria-valuenow={Math.min(macro.grams, macro.goalGrams)}
-        aria-valuetext={text}
-      >
-        <span
-          className={`${styles.barFill} ${tone}`}
-          style={{ '--pct': `${pct(macro.grams, macro.goalGrams)}%` } as CSSProperties}
-        />
-      </div>
-    </li>
-  );
-}
-
-/** Demo nutrition summary: two rings (calories, protein), three macro bars and the day's totals. */
-export function NutritionCard({ data }: { data: DemoHome['nutrition'] }) {
   const { t, i18n } = useTranslation();
   const nf = new Intl.NumberFormat(i18n.language);
-  const left = Math.max(0, data.goalKcal - data.eatenKcal);
-  const calPct = pct(data.eatenKcal, data.goalKcal);
-  const proteinPct = pct(data.protein.grams, data.protein.goalGrams);
+  const s = summary;
+  const goals = s?.goals ?? { ...DEFAULT_NUTRITION_GOALS };
+  const eaten = s?.totals.kcal ?? 0;
+  const over = !!s && s.remaining.kcal < 0;
+  const calPct = pct(eaten, goals.kcal);
+  const proteinPct = pct(s?.totals.proteinG ?? 0, goals.proteinG);
+  const num = (n: number | undefined) => (s && n !== undefined ? nf.format(n) : DASH);
   const grams = (v: { value: string; goal: string }) => t('home.nutrition.grams', v);
 
+  const ringLabel = !s
+    ? t('home.nutrition.title')
+    : over
+      ? t('home.nutrition.ringLabelOver', {
+          over: nf.format(Math.abs(s.remaining.kcal)),
+          eaten: nf.format(eaten),
+          goal: nf.format(goals.kcal),
+          protein: nf.format(s.totals.proteinG),
+          proteinGoal: nf.format(goals.proteinG),
+          proteinPct,
+        })
+      : t('home.nutrition.ringLabel', {
+          left: nf.format(s.remaining.kcal),
+          eaten: nf.format(eaten),
+          goal: nf.format(goals.kcal),
+          calPct,
+          protein: nf.format(s.totals.proteinG),
+          proteinGoal: nf.format(goals.proteinG),
+          proteinPct,
+        });
+
   return (
-    <section className={styles.rich} aria-labelledby="nutrition-title">
-      <h2 id="nutrition-title" className={styles.srOnly}>
-        {t('home.nutrition.title')}
-      </h2>
-      <div className={styles.richBody}>
-        <div
-          className={styles.rings}
-          role="img"
-          aria-label={t('home.nutrition.ringLabel', {
-            left: nf.format(left),
-            eaten: nf.format(data.eatenKcal),
-            goal: nf.format(data.goalKcal),
-            calPct,
-            protein: nf.format(data.protein.grams),
-            proteinGoal: nf.format(data.protein.goalGrams),
-            proteinPct,
-          })}
-        >
-          <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-            <Arc r={OUTER} percent={calPct} className={styles.arcCalories} />
-            <Arc r={INNER} percent={proteinPct} className={styles.arcProtein} />
-          </svg>
-          <span className={styles.ringCentre} aria-hidden="true">
-            <span className={`${styles.ringValue} ${styles.figure}`}>{nf.format(left)}</span>
-            <span className={styles.ringUnit}>{t('home.nutrition.left')}</span>
-          </span>
-        </div>
-        <ul className={styles.macros}>
-          <MacroRow
-            label={t('home.nutrition.protein')}
-            macro={data.protein}
-            tone={styles.fillProtein!}
-            grams={grams}
-          />
-          <MacroRow
-            label={t('home.nutrition.carbs')}
-            macro={data.carbs}
-            tone={styles.fillCarbs!}
-            grams={grams}
-          />
-          <MacroRow
-            label={t('home.nutrition.fat')}
-            macro={data.fat}
-            tone={styles.fillFat!}
-            grams={grams}
-          />
-        </ul>
+    <section
+      className={styles.rich}
+      aria-labelledby="nutrition-title"
+      aria-busy={!s && !error ? true : undefined}
+    >
+      <div className={styles.richHeader}>
+        <h2 id="nutrition-title" className={styles.richTitle}>
+          {t('home.nutrition.title')}
+        </h2>
+        <span className={`${styles.richBadge} ${styles.figure}`}>
+          {s ? t('home.nutrition.ofGoal', { pct: Math.round((eaten / goals.kcal) * 100) }) : DASH}
+        </span>
       </div>
-      <dl className={styles.totals}>
-        {(
-          [
-            ['eaten', data.eatenKcal],
-            ['burned', data.burnedKcal],
-            ['goal', data.goalKcal],
-          ] as const
-        ).map(([key, value]) => (
-          <div key={key}>
-            <dt>{t(`home.nutrition.${key}`)}</dt>
-            <dd className={styles.figure}>{nf.format(value)}</dd>
-          </div>
-        ))}
-      </dl>
+
+      <div className={styles.richEnergy}>
+        <NutritionRings
+          calPercent={s ? calPct : 0}
+          proteinPercent={s ? proteinPct : 0}
+          centreValue={s ? nf.format(Math.abs(s.remaining.kcal)) : DASH}
+          centreUnit={t(over ? 'home.nutrition.over' : 'home.nutrition.left')}
+          over={over}
+          label={ringLabel}
+        />
+
+        <dl className={styles.totals}>
+          {(
+            [
+              ['eaten', num(s ? eaten : undefined)],
+              ['goal', num(s ? goals.kcal : undefined)],
+            ] as const
+          ).map(([key, value]) => (
+            <div key={key} className={styles.totalItem}>
+              <dd className={`${styles.totalValue} ${styles.figure}`}>{value}</dd>
+              <dt className={styles.totalLabel}>{t(`home.nutrition.${key}`)}</dt>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <MacroBars
+        gramsText={grams}
+        items={[
+          {
+            key: 'protein',
+            label: t('home.nutrition.protein'),
+            grams: s ? s.totals.proteinG : null,
+            goalGrams: goals.proteinG,
+          },
+          {
+            key: 'carbs',
+            label: t('home.nutrition.carbs'),
+            grams: s ? s.totals.carbsG : null,
+            goalGrams: goals.carbsG,
+          },
+          {
+            key: 'fat',
+            label: t('home.nutrition.fat'),
+            grams: s ? s.totals.fatG : null,
+            goalGrams: goals.fatG,
+          },
+        ]}
+      />
+
+      <div className={home.nutritionFooter}>
+        {error ? (
+          <p className={styles.note}>{t('home.nutrition.loadError')}</p>
+        ) : s && s.mealsLogged === 0 ? (
+          <>
+            <p className={styles.note}>{t('home.nutrition.empty')}</p>
+            <Link to="/member/diet" className={home.nutritionLink}>
+              {t('home.nutrition.logMeal')}
+              <ChevronRight size={16} aria-hidden="true" />
+            </Link>
+          </>
+        ) : s ? (
+          <Link to="/member/diet" className={`${home.nutritionLink} ${home.nutritionLinkWide}`}>
+            {t('home.nutrition.openDiet')}
+            <ChevronRight size={16} aria-hidden="true" />
+          </Link>
+        ) : null}
+      </div>
     </section>
   );
 }
