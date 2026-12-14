@@ -140,6 +140,24 @@ describe('navigation', () => {
     ]);
   });
 
+  it('the tab indicator sits on the active tab and hides on pages that are not a tab', async () => {
+    mockFetch(asRole('member'));
+    const user = userEvent.setup();
+    renderApp('/member/buddy');
+    const tabs = await screen.findByRole('navigation', { name: 'Main tabs' });
+    const indicator = tabs.firstElementChild as HTMLElement;
+    expect(indicator.style.getPropertyValue('--i')).toBe('2');
+    expect(indicator.style.getPropertyValue('--n')).toBe('5');
+    expect(indicator).not.toHaveAttribute('data-hidden');
+    await user.click(within(tabs).getByRole('link', { name: 'Check in' }));
+    await waitFor(() => expect(indicator.style.getPropertyValue('--i')).toBe('3'));
+    await user.click(await screen.findByRole('button', { name: 'Menu' }));
+    await user.click(
+      within(await screen.findByRole('dialog')).getByRole('link', { name: 'Test, open profile' }),
+    );
+    await waitFor(() => expect(indicator).toHaveAttribute('data-hidden'));
+  });
+
   it('the brand subtitle says Operations ERP for staff and Community for members', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');

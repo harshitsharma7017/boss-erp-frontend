@@ -152,6 +152,7 @@
   --t-fast: 120ms;
   --t-surface: 200ms;
   --t-exit: 150ms;
+  --t-nav: 220ms; /* tab indicator slide and icon lift */
 
   /* Touch target: 32px on fine-pointer desktop; 44px on phones and touch (media block below) */
   --touch-target: 32px;

@@ -94,7 +94,8 @@
   height: var(--touch-target);
 }
 
-.drawer .footer button {
+.drawer .footer > button {
+  justify-content: flex-start;
   min-height: var(--touch-target);
 }
 
@@ -117,16 +118,18 @@
   min-width: 0;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 2px;
-  padding: var(--space-2) 2px;
+  padding: 8px 2px 0;
   border: 0;
   background: none;
   color: var(--text-2);
   font-size: var(--text-12);
   font-weight: 500;
+  line-height: 14px;
   text-decoration: none;
   cursor: pointer;
+  transition: color var(--t-nav) var(--ease);
 }
 
 .tab > span:last-child {
@@ -141,19 +144,6 @@
   font-weight: 600;
 }
 
-/* Gold indicator bar above the active icon (mood board); weight also changes, so not colour only. */
-.tabActive::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 20px;
-  height: 2px;
-  border-radius: 0 0 2px 2px;
-  background: var(--primary-text);
-  transform: translateX(-50%);
-}
-
 .tabIcon {
   position: relative;
   display: inline-flex;
@@ -166,11 +156,44 @@
   height: 24px;
   filter: grayscale(1);
   opacity: 0.7;
+  transition:
+    transform var(--t-nav) var(--ease),
+    opacity var(--t-nav) var(--ease),
+    filter var(--t-nav) var(--ease);
 }
 
 .tabActive .tabImg {
   filter: none;
   opacity: 1;
+  transform: translateY(-1px) scale(1.1);
+}
+
+/* Gold pill behind the active icon. It slides with translateX (the tab width is 100% / --n);
+   under prefers-reduced-motion the global rule makes the move instant. */
+.indicator {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  width: calc(100% / var(--n));
+  height: 28px;
+  pointer-events: none;
+  transform: translateX(calc(var(--i) * 100%));
+  transition:
+    transform var(--t-nav) var(--ease),
+    opacity var(--t-nav) var(--ease);
+}
+
+.indicator[data-hidden] {
+  opacity: 0;
+}
+
+.pill {
+  width: 56px;
+  max-width: 90%;
+  border-radius: var(--radius-chip);
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
 }
 
 /* The tab bar sits on the surface, so the same chip gets an edge and brighter text to stay visible. */

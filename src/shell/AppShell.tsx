@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { NavLink, Outlet } from 'react-router';
+import { useState, type CSSProperties } from 'react';
+import { NavLink, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Dumbbell, LogOut, Menu, UserRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
@@ -44,10 +44,12 @@ export function AppShell() {
   const invites = useInviteCount(user?.role === 'member');
   const staff = user?.role === 'owner' || user?.role === 'admin';
   const reports = useOpenReportCount(staff).data ?? 0;
+  const { pathname } = useLocation();
   useUploadQueueBoot(user?.role === 'member');
   if (!user) return null;
 
   const { sections, tabs } = navFor(user.role);
+  const activeTab = tabs.findIndex((i) => pathname === i.to || pathname.startsWith(`${i.to}/`));
   const badges = { pending, unread, invites, reports: staff ? reports : 0 };
   const countFor = (item: NavItem) => (item.badge ? badges[item.badge] : 0);
   const label = (item: NavItem) =>
@@ -159,6 +161,15 @@ export function AppShell() {
       </main>
 
       <nav aria-label={t('nav.tabBar')} className={styles.bottom}>
+        {/* Slides (translateX) to the active tab; hidden on pages that are not a tab (Profile). */}
+        <span
+          className={styles.indicator}
+          aria-hidden="true"
+          data-hidden={activeTab < 0 || undefined}
+          style={{ '--i': Math.max(activeTab, 0), '--n': tabs.length } as CSSProperties}
+        >
+          <span className={styles.pill} />
+        </span>
         {tabs.map((item) => (
           <NavLink
             key={item.to}
