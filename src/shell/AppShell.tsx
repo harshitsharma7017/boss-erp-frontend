@@ -78,7 +78,9 @@ export function AppShell() {
           </span>
           <span>
             <span className={styles.brandName}>{t('app.name')}</span>
-            <span className={styles.brandSub}>{t('app.tagline')}</span>
+            <span className={styles.brandSub}>
+              {user.role === 'member' ? t('nav.community') : t('app.tagline')}
+            </span>
           </span>
         </div>
         <nav aria-label={t('nav.primary')} className={styles.nav}>

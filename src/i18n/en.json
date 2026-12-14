@@ -395,6 +395,7 @@
     "segment": "Segment {{n}}",
     "scanned": "Scanned {{time}}",
     "lateBy": "{{count}} min late",
+    "lateByHours": "{{hours}} h {{minutes}} min late",
     "empty": "No trainers.",
     "qr": {
       "open": "Show gym QR",

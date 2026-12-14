@@ -395,6 +395,7 @@
     "segment": "भाग {{n}}",
     "scanned": "{{time}} पर स्कैन",
     "lateBy": "{{count}} मिनट देर",
+    "lateByHours": "{{hours}} घं {{minutes}} मिनट देर",
     "empty": "कोई ट्रेनर नहीं।",
     "qr": {
       "open": "जिम QR दिखाएं",

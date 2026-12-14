@@ -14,7 +14,6 @@ import {
   type AttendanceBoard,
   type BoardStatus,
   type RequestDto,
-  type RosterFlag,
   type RosterWeek,
 } from '@contract';
 import { Loading } from '../../components/Loading';
@@ -31,7 +30,7 @@ import {
   Table,
 } from '../../components/ui/ui';
 import { useAuth } from '../../lib/auth';
-import { rowStatus } from '../../lib/attendanceStatus';
+import { lateByText, rowStatus } from '../../lib/attendanceStatus';
 import { formatDay, formatHours, formatTime, thisWeekStart, todayIst } from '../../lib/dates';
 import { useBoard } from '../attendance/attendanceQueries';
 import { GymQrSheet } from '../attendance/GymQrSheet';
@@ -134,13 +133,6 @@ export function OverviewPage() {
 
   const attention: Attention[] = [];
   const rosterLink = `/admin/roster?week=${weekStart}`;
-  const coverText = (f: Extract<RosterFlag, { type: 'SHORT_COVER' }>) =>
-    t('roster.flags.SHORT_COVER', {
-      day: formatDay(f.date, i18n.language),
-      block: t(`roster.cover.${f.block}`),
-      required: f.required,
-      onFloor: f.onFloor,
-    });
   week?.flags.forEach((f, i) => {
     if (f.type === 'SHORT_COVER') {
       attention.push({
@@ -150,7 +142,7 @@ export function OverviewPage() {
           day: formatDay(f.date, i18n.language),
           block: t(`roster.cover.${f.block}`),
         }),
-        text: coverText(f),
+        text: t('roster.cover.label', { required: f.required, onFloor: f.onFloor }),
         link: rosterLink,
       });
     }
@@ -162,7 +154,7 @@ export function OverviewPage() {
           key: `l${r.trainerId}${s.segment}`,
           tone: 'critical',
           title: t('overview.lateCheckIn', { name: r.firstName }),
-          text: t('attendance.lateBy', { count: s.lateMinutes }),
+          text: lateByText(t, s.lateMinutes),
         });
       }
       if (s.status === 'missed') {

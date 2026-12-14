@@ -128,6 +128,14 @@ describe('navigation', () => {
     expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
   });
 
+  it('the brand subtitle says Operations ERP for staff and Community for members', async () => {
+    mockFetch(asRole('member'));
+    renderApp('/member/feed');
+    await screen.findByRole('navigation', { name: 'Primary' });
+    expect(screen.queryByText('Operations ERP')).not.toBeInTheDocument();
+    expect(screen.getByText('BOSS Fitness').nextElementSibling).toHaveTextContent('Community');
+  });
+
   it('the More tab opens the remaining items, the theme toggle and sign out', async () => {
     mockFetch(asRole('owner'));
     const user = userEvent.setup();

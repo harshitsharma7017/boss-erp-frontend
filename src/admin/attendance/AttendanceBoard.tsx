@@ -16,7 +16,7 @@ import {
   StatCard,
   Table,
 } from '../../components/ui/ui';
-import { rowStatus } from '../../lib/attendanceStatus';
+import { lateByText, rowStatus } from '../../lib/attendanceStatus';
 import { useAuth } from '../../lib/auth';
 import { formatDay, formatTime, todayIst } from '../../lib/dates';
 import { useMediaQuery } from '../../lib/useMediaQuery';
@@ -37,7 +37,7 @@ function SegmentCell({ seg }: { seg: AttendanceSegment }) {
       {seg.scannedAt && (
         <span className={styles.muted}>
           {t('attendance.scanned', { time: formatTime(seg.scannedAt, i18n.language) })}
-          {seg.status === 'late' && `, ${t('attendance.lateBy', { count: seg.lateMinutes })}`}
+          {seg.status === 'late' && `, ${lateByText(t, seg.lateMinutes)}`}
         </span>
       )}
     </div>

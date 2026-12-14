@@ -47,12 +47,14 @@
   white-space: nowrap;
 }
 
+/* Wraps to two lines (the text column shrinks, so the actions stay on screen). */
 .subtitle {
+  display: -webkit-box;
   overflow: hidden;
   color: var(--sidebar-text);
   font-size: var(--text-12);
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
 .actions {
@@ -113,7 +115,6 @@
   .subtitle {
     color: var(--text-2);
     font-size: var(--text-14);
-    white-space: normal;
   }
 
   .header .actions :global(button:not([class*='primary']):not([class*='dark'])),
