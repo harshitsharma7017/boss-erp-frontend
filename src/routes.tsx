@@ -75,6 +75,16 @@ export const routes: RouteObject[] = [
         lazy: () =>
           import('./pages/member/checkin/CheckInPage').then((m) => ({ Component: m.default })),
       },
+      {
+        path: 'events',
+        lazy: () =>
+          import('./pages/member/events/EventsPage').then((m) => ({ Component: m.default })),
+      },
+      {
+        path: 'events/:id',
+        lazy: () =>
+          import('./pages/member/events/EventDetailPage').then((m) => ({ Component: m.default })),
+      },
       { path: 'buddy', element: <BuddyHome /> },
       { path: 'buddy/invites', element: <BuddyHome view="invites" /> },
       { path: 'buddy/matches', element: <BuddyHome view="matches" /> },

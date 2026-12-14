@@ -152,25 +152,27 @@ describe('member Home', () => {
   it('quick actions: real links, a check when checked in, New post for eligible members', async () => {
     setup(dash({ streak: { ...dash().streak, checkedInToday: true } }));
     renderApp('/member/home');
-    const list = await screen
-      .findByRole('region', { name: 'Quick actions' })
-      .catch(() => screen.findByRole('heading', { name: 'Quick actions' }));
-    expect(list).toBeInTheDocument();
+    const tiles = await screen.findByRole('region', { name: 'Quick actions' });
     await progress();
-    expect(screen.getByRole('link', { name: 'Checked in' })).toHaveAttribute(
+    expect(within(tiles).getByRole('link', { name: 'Checked in' })).toHaveAttribute(
       'href',
       '/member/check-in',
     );
-    expect(screen.getByRole('link', { name: 'Book together' })).toHaveAttribute(
+    expect(within(tiles).getByRole('link', { name: 'Book together' })).toHaveAttribute(
       'href',
       '/member/book',
     );
-    expect(screen.getByRole('link', { name: 'Events' })).toHaveAttribute('href', '/member/events');
-    expect(screen.getByRole('link', { name: 'New post' })).toHaveAttribute(
+    expect(within(tiles).getByRole('link', { name: 'Events' })).toHaveAttribute(
+      'href',
+      '/member/events',
+    );
+    expect(within(tiles).getByRole('link', { name: 'New post' })).toHaveAttribute(
       'href',
       '/member/feed/new',
     );
-    expect(screen.queryByRole('link', { name: /Chat|Nutrition|Challenges|Book class/ })).toBeNull();
+    expect(
+      within(tiles).queryByRole('link', { name: /Chat|Nutrition|Challenges|Book class/ }),
+    ).toBeNull();
   });
 
   it('H-04: an ineligible member gets the notice, no New post and no feed call', async () => {
@@ -181,7 +183,8 @@ describe('member Home', () => {
     await progress();
     act(() => observed?.([{ isIntersecting: true }]));
     expect(screen.getByRole('region', { name: 'Community' })).toHaveTextContent(/date of birth/i);
-    expect(screen.queryByRole('link', { name: 'New post' })).toBeNull();
+    const tiles = screen.getByRole('region', { name: 'Quick actions' });
+    expect(within(tiles).queryByRole('link', { name: 'New post' })).toBeNull();
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/feed?limit=3'))).toBe(false);
   });
 

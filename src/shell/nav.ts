@@ -4,6 +4,7 @@ import {
   Bookmark,
   CalendarCheck,
   CalendarDays,
+  CalendarHeart,
   Clock,
   House,
   LayoutDashboard,
@@ -127,6 +128,12 @@ const M_HOME: NavItem = {
   shortKey: 'nav.homeShort',
   icon: House,
 };
+const M_EVENTS: NavItem = {
+  to: '/member/events',
+  labelKey: 'nav.events',
+  shortKey: 'nav.events',
+  icon: CalendarHeart,
+};
 const M_CHECKIN: NavItem = {
   to: '/member/check-in',
   labelKey: 'nav.checkIn',
@@ -196,7 +203,16 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionCommunity',
-            items: [M_HOME, M_FEED, M_BUDDY, M_BOOK, M_CHECKIN, M_SAVED, NOTIFICATIONS('/member')],
+            items: [
+              M_HOME,
+              M_FEED,
+              M_BUDDY,
+              M_BOOK,
+              M_EVENTS,
+              M_CHECKIN,
+              M_SAVED,
+              NOTIFICATIONS('/member'),
+            ],
           },
         ],
         // Home, Community, Partners, Alerts, then More (member dashboard decision).

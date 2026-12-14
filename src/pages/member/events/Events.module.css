@@ -84,3 +84,61 @@
   color: var(--text-2);
   font-size: var(--text-13);
 }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 720px;
+  padding-block: 0 var(--space-3);
+}
+
+.detail {
+  max-width: 720px;
+  overflow: hidden;
+}
+
+/* 16:9 photo; the blurhash sits behind it until the image arrives. */
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  background-color: var(--surface-2);
+  background-size: cover;
+  object-fit: cover;
+}
+
+.detailBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+}
+
+.detailTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: var(--text-20);
+  font-weight: 700;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text);
+}
+
+.fact svg {
+  flex: none;
+  color: var(--primary-text);
+}
+
+.description {
+  color: var(--text-2);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
