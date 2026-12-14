@@ -465,9 +465,7 @@ a.card:hover {
   color: var(--text-2);
   font-size: var(--text-12);
   font-weight: 600;
-  letter-spacing: 0.04em;
   text-align: left;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -475,8 +473,6 @@ a.card:hover {
   background: none;
   color: var(--text);
   font-size: var(--text-14);
-  letter-spacing: 0;
-  text-transform: none;
 }
 
 .table td {
