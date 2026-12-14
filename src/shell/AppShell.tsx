@@ -1,7 +1,7 @@
 import { useCallback, useState, type CSSProperties } from 'react';
 import { Link, NavLink, Outlet, useLocation } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Dumbbell, LogOut, Menu, UserRound } from 'lucide-react';
+import { LogOut, Menu, UserRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
@@ -94,7 +94,7 @@ export function AppShell() {
       <>
         <div className={styles.brand}>
           <span className={styles.logo}>
-            <Dumbbell size={16} aria-hidden="true" />
+            <img src="/Boss-icon.png" alt="" width="16" height="16" />
           </span>
           <span>
             <span className={styles.brandName}>{t('app.name')}</span>
@@ -171,7 +171,7 @@ export function AppShell() {
         </button>
         <div className={styles.appBrand}>
           <span className={styles.appLogo}>
-            <Dumbbell size={14} aria-hidden="true" />
+            <img src="/Boss-icon.png" alt="" width="14" height="14" />
           </span>
           <span className={styles.appName}>{t('app.name')}</span>
         </div>
