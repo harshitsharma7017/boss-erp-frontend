@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E0A2"/><stop offset="1" stop-color="#D9A03C"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBA951"/><stop offset="1" stop-color="#B2661F"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D8"/><stop offset="1" stop-color="#E4CC9B"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDBFA7"/><stop offset="1" stop-color="#8C7C64"/></linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#gold)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 24V17a8 8 0 0 1 8-8h7"/><path d="M48 9h7a8 8 0 0 1 8 8v7"/><path d="M63 48v7a8 8 0 0 1-8 8h-7"/><path d="M24 63h-7a8 8 0 0 1-8-8v-7"/></g>
+  <rect x="21" y="21" width="12" height="12" rx="3.5" fill="url(#stone)"/>
+  <rect x="39" y="21" width="12" height="12" rx="3.5" fill="url(#amber)"/>
+  <rect x="21" y="39" width="12" height="12" rx="3.5" fill="url(#amber)"/>
+  <rect x="39" y="39" width="5.5" height="5.5" rx="1.8" fill="url(#stone)"/><rect x="45.5" y="45.5" width="5.5" height="5.5" rx="1.8" fill="url(#stone)"/>
+</svg>

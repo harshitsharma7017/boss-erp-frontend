@@ -167,7 +167,13 @@ export function AppShell() {
             className={({ isActive }) => `${styles.tab} ${isActive ? styles.tabActive : ''}`}
           >
             <span className={styles.tabIcon}>
-              <item.icon size={22} aria-hidden="true" />
+              <img
+                className={styles.tabImg}
+                src={`/icons/nav/${item.tabIcon}.png`}
+                alt=""
+                width={24}
+                height={24}
+              />
               <Count n={countFor(item)} />
             </span>
             <span>{t(item.shortKey)}</span>

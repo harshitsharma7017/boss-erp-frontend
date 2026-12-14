@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { Role } from '@contract';
 import { navFor } from './nav';
@@ -45,7 +47,12 @@ describe('navFor', () => {
   );
 
   it.each(Object.keys(TABS) as Role[])('%s tabs each name a PNG icon', (role) => {
-    for (const tab of navFor(role).tabs) expect(tab.tabIcon).toMatch(/^[a-z-]+$/);
+    for (const tab of navFor(role).tabs) {
+      expect(tab.tabIcon).toMatch(/^[a-z-]+$/);
+      // The PNG is built from an SVG source by `npm run icons:nav`; both are committed.
+      expect(existsSync(path.resolve(`public/icons/nav/${tab.tabIcon}.png`))).toBe(true);
+      expect(existsSync(path.resolve(`scripts/nav-icons/${tab.tabIcon}.svg`))).toBe(true);
+    }
   });
 
   it('puts the pending badge on owner Requests and the reports badge on admin Moderation', () => {

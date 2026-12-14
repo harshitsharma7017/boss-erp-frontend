@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8E0A2"/><stop offset="1" stop-color="#D9A03C"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EBA951"/><stop offset="1" stop-color="#B2661F"/></linearGradient>
+    <linearGradient id="cream" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF4D8"/><stop offset="1" stop-color="#E4CC9B"/></linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CDBFA7"/><stop offset="1" stop-color="#8C7C64"/></linearGradient>
+  </defs>
+  <rect x="11" y="9" width="50" height="57" rx="9" fill="url(#stone)"/>
+  <rect x="16" y="16" width="40" height="45" rx="5" fill="url(#cream)"/>
+  <rect x="24" y="4" width="24" height="13" rx="5" fill="url(#gold)"/><circle cx="36" cy="9.5" r="2.5" fill="url(#amber)"/>
+  <g fill="none" stroke="#B2661F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 30l3.5 3.5L31 27"/><path d="M22 46l3.5 3.5L31 43"/></g>
+  <g stroke="#8C7C64" stroke-width="4" stroke-linecap="round" fill="none"><path d="M38 31h12M38 47h12"/></g>
+</svg>
