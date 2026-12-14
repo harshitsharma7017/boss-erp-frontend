@@ -1,4 +1,5 @@
-// Signed-in Lighthouse run for /member/feed (lighthouserc.feed.json).
+// Signed-in Lighthouse run for /member/feed (lighthouserc.feed.json), or another config via LHCI_CONFIG
+// (lighthouserc.home.json audits /member/home).
 // Logs in as a seeded member through the API, then sets the session cookies in the Chrome that
 // Lighthouse drives (an LHCI puppeteerScript). A Cookie extraHeader reached the API calls but not the
 // image requests (/media/* gave 401, so the feed painted text instead of photos). `vite preview`
@@ -18,6 +19,7 @@ if (!password) {
   process.exit(1);
 }
 
+const configFile = process.env.LHCI_CONFIG ?? 'lighthouserc.feed.json';
 const cookiesOf = (res) => res.headers.getSetCookie().map((c) => c.split(';')[0]); // "name=value"
 
 const csrfRes = await fetch(`${api}/api/auth/csrf`);
@@ -28,9 +30,7 @@ if (!csrfRes.ok) {
 const { csrfToken } = await csrfRes.json();
 const jar = new Map(cookiesOf(csrfRes).map((c) => c.split(/=(.*)/s).slice(0, 2)));
 const header = () => [...jar].map(([k, v]) => `${k}=${v}`).join('; ');
-const previewUrl = new URL(
-  JSON.parse(readFileSync('lighthouserc.feed.json', 'utf8')).ci.collect.url[0],
-).origin;
+const previewUrl = new URL(JSON.parse(readFileSync(configFile, 'utf8')).ci.collect.url[0]).origin;
 
 const login = await fetch(`${api}/api/auth/login`, {
   method: 'POST',
@@ -46,7 +46,7 @@ for (const c of cookiesOf(login)) {
   jar.set(k, v);
 }
 
-const config = JSON.parse(readFileSync('lighthouserc.feed.json', 'utf8'));
+const config = JSON.parse(readFileSync(configFile, 'utf8'));
 const dir = mkdtempSync(join(tmpdir(), 'lhci-'));
 const script = join(dir, 'login.cjs');
 const cookies = [...jar].map(([name, value]) => ({ name, value, url: previewUrl }));
@@ -62,7 +62,7 @@ writeFileSync(
 );
 // LHCI joins this path to the working directory, so it must be relative.
 config.ci.collect.puppeteerScript = relative(process.cwd(), script);
-const file = join(dir, 'lighthouserc.feed.json');
+const file = join(dir, 'lighthouserc.json');
 writeFileSync(file, JSON.stringify(config), { mode: 0o600 });
 
 let status;

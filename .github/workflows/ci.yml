@@ -123,6 +123,11 @@ jobs:
         continue-on-error: true
         run: npm run build && npm run lighthouse:feed
 
+      # Signed-in Home audit (member dashboard plan step 21): same budget, non-blocking like the feed.
+      - name: Lighthouse (signed-in Home)
+        continue-on-error: true
+        run: npm run lighthouse:home
+
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
