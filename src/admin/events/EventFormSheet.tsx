@@ -19,6 +19,7 @@ import { xhrUpload } from '../../lib/uploads/xhrUpload';
 import { feedErrorMessage } from '../../pages/member/feed/feedLabels';
 import { useEventMutations } from './adminEventsQueries';
 import styles from '../community/Community.module.css';
+import own from './EventsAdmin.module.css';
 
 type Fields = {
   title: string;
@@ -192,7 +193,7 @@ export function EventFormSheet({
             onChange={set('date')}
           />
         </label>
-        <div className={styles.sheetActions}>
+        <div className={own.times}>
           <label className={styles.field}>
             {t('adminEvents.form.start')}
             <SelectField
@@ -245,8 +246,8 @@ export function EventFormSheet({
           })}
         </span>
 
-        <fieldset className={styles.form}>
-          <legend className={styles.field}>{t('adminEvents.form.photo')}</legend>
+        <fieldset className={own.photo}>
+          <legend>{t('adminEvents.form.photo')}</legend>
           <input
             ref={input}
             type="file"
@@ -263,7 +264,7 @@ export function EventFormSheet({
               e.target.value = '';
             }}
           />
-          <div className={styles.sheetActions}>
+          <div className={own.photoActions}>
             <Button icon={ImagePlus} disabled={working} onClick={() => input.current?.click()}>
               {hasPhoto ? t('adminEvents.form.change') : t('adminEvents.form.choose')}
             </Button>
