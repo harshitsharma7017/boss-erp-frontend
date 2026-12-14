@@ -18,6 +18,15 @@ describe('role landing pages', () => {
     expect(router.state.location.pathname).toBe(path);
   });
 
+  it.each([
+    ['trainer', '/trainer', '/trainer/overview'],
+    ['member', '/member', '/member/feed'],
+  ] as const)('%s at %s (no subpath) redirects to %s', async (role, from, to) => {
+    mockFetch(asRole(role));
+    const router = renderApp(from);
+    await waitFor(() => expect(router.state.location.pathname).toBe(to));
+  });
+
   it('signed-out users go to the login page', async () => {
     mockFetch(signedOut);
     const router = renderApp('/admin/roster');

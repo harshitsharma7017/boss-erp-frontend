@@ -1,4 +1,4 @@
-import { Outlet, type RouteObject } from 'react-router';
+import { Navigate, Outlet, type RouteObject } from 'react-router';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
 import { AppShell } from './shell/AppShell';
@@ -42,6 +42,7 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
+      { index: true, element: <Navigate to="overview" replace /> },
       { path: 'overview', element: <TrainerOverview /> },
       { path: 'roster', element: <MyRoster /> },
       { path: 'requests', element: <RequestsTab /> },
@@ -59,6 +60,7 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
+      { index: true, element: <Navigate to="feed" replace /> },
       { path: 'feed', element: <FeedPage /> },
       {
         path: 'feed/new',
