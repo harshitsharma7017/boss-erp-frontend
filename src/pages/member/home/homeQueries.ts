@@ -1,5 +1,5 @@
-import { useQuery } from '@tanstack/react-query';
-import type { FeedPage, MemberDashboard } from '@contract';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { FeedPage, MemberDashboard, MemberPreferences } from '@contract';
 import { api } from '../../../lib/api';
 
 export const DASHBOARD_KEY = ['dashboard'] as const;
@@ -21,3 +21,27 @@ export const useFeedPreview = (enabled: boolean) =>
     staleTime: 60_000,
     retry: false,
   });
+
+const PREFS_KEY = ['members', 'preferences'] as const;
+
+/** The member's own ranking switch. Changing it refreshes Home. */
+export function useRankingPreference(enabled: boolean) {
+  const queryClient = useQueryClient();
+  const query = useQuery({
+    queryKey: PREFS_KEY,
+    queryFn: () => api<MemberPreferences>('/members/me/preferences'),
+    enabled,
+  });
+  const save = useMutation({
+    mutationFn: (rankingOptOut: boolean) =>
+      api<MemberPreferences>('/members/me/preferences', {
+        method: 'PATCH',
+        body: { rankingOptOut },
+      }),
+    onSuccess: (data) => {
+      queryClient.setQueryData(PREFS_KEY, data);
+      void queryClient.invalidateQueries({ queryKey: DASHBOARD_KEY });
+    },
+  });
+  return { query, save };
+}

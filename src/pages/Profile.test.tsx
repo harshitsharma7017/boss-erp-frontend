@@ -166,3 +166,34 @@ describe('Profile phone', () => {
     expect(await screen.findByText('That mobile number is already in use')).toBeInTheDocument();
   });
 });
+
+describe('Profile gym rank (C-06)', () => {
+  it('members can leave the ranking; staff and trainers do not see the switch', async () => {
+    let optOut = false;
+    const fetchMock = mockFetch({
+      ...asRole('member'),
+      'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
+      'GET /api/members/me/preferences': () => ({ body: { rankingOptOut: optOut } }),
+      'PATCH /api/members/me/preferences': (_u, init) => {
+        optOut = JSON.parse(String(init!.body)).rankingOptOut;
+        return { body: { rankingOptOut: optOut } };
+      },
+    });
+    renderApp('/member/profile');
+    const toggle = await screen.findByRole('switch', { name: 'Include me in gym rankings' });
+    await waitFor(() => expect(toggle).toBeEnabled());
+    expect(toggle).toBeChecked();
+    expect(toggle).toHaveAccessibleDescription(/Only you ever see your rank/);
+    await userEvent.click(toggle);
+    await waitFor(() => expect(toggle).not.toBeChecked());
+    expect(optOut).toBe(true);
+    expect(fetchMock.mock.calls.some(([, i]) => i?.method === 'PATCH')).toBe(true);
+  });
+
+  it('is not shown to trainers', async () => {
+    mockFetch(asRole('trainer'));
+    renderApp('/trainer/profile');
+    await screen.findByRole('heading', { name: 'Profile' });
+    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
+  });
+});

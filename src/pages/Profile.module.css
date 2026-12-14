@@ -151,3 +151,17 @@
   font-family: var(--font-mono);
   font-size: var(--text-16);
 }
+
+.switchRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  font-weight: 600;
+}
+
+.switchRow input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary);
+}

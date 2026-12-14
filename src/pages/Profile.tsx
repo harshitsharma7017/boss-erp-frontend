@@ -7,6 +7,7 @@ import { useAuth } from '../lib/auth';
 import { formatPhone } from '../lib/phone';
 import { Page } from '../components/ui/Page';
 import { Avatar, Badge, Button, Card, IconButton } from '../components/ui/ui';
+import { useRankingPreference } from './member/home/homeQueries';
 import styles from './Profile.module.css';
 
 // The API's exact 400 message for a wrong current password (routes/auth.ts).
@@ -68,6 +69,39 @@ function PasswordField({
 }
 
 /** Own contact number: shown, and editable. Visible only to the user and to owner/admin. */
+/** Members only: leave or rejoin the gym ranking. Only the member ever sees their own rank. */
+function RankingCard() {
+  const { t } = useTranslation();
+  const { query, save } = useRankingPreference(true);
+  const included = query.data ? !query.data.rankingOptOut : true;
+  return (
+    <Card pad as="section" aria-labelledby="ranking-title">
+      <div className={styles.section}>
+        <h2 id="ranking-title">{t('profile.ranking.title')}</h2>
+        <label className={styles.switchRow}>
+          <input
+            type="checkbox"
+            role="switch"
+            checked={included}
+            disabled={!query.data || save.isPending}
+            aria-describedby="ranking-hint"
+            onChange={(e) => save.mutate(!e.target.checked)}
+          />
+          {t('profile.ranking.label')}
+        </label>
+        <p id="ranking-hint" className={styles.note}>
+          {t('profile.ranking.hint')}
+        </p>
+        {save.isError && (
+          <p role="alert" className={styles.error}>
+            {t('profile.ranking.failed')}
+          </p>
+        )}
+      </div>
+    </Card>
+  );
+}
+
 function PhoneCard() {
   const { t } = useTranslation();
   const { user, updatePhone } = useAuth();
@@ -223,6 +257,8 @@ export function Profile() {
         </Card>
 
         <PhoneCard />
+
+        {user.role === 'member' && <RankingCard />}
 
         <Card pad as="section" aria-labelledby="pw-title">
           <form className={styles.section} onSubmit={(e) => void onSubmit(e)} noValidate>
