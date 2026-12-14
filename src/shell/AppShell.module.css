@@ -34,6 +34,70 @@
   display: none;
 }
 
+/* Phone app bar: sits on the obsidian page headers' colour; the Menu button opens the drawer. */
+.appBar {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  height: calc(var(--app-bar-height) + env(safe-area-inset-top));
+  padding: env(safe-area-inset-top) var(--space-3) 0 var(--space-1);
+  background: var(--sidebar-bg);
+  border-bottom: 1px solid var(--sidebar-border);
+  color: var(--sidebar-active-text);
+}
+
+.menuButton {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--sidebar-active-text);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--sidebar-active);
+}
+
+.appName {
+  font-size: var(--text-14);
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  text-transform: uppercase;
+}
+
+/* Drawer body (inside the side Sheet): the same panel as the desktop sidebar, touch-sized. */
+.drawer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding-top: env(safe-area-inset-top);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.drawer .link {
+  min-height: var(--touch-target);
+}
+
+.drawer .signOut {
+  width: var(--touch-target);
+  height: var(--touch-target);
+}
+
+.drawer .footer button {
+  min-height: var(--touch-target);
+}
+
 /* Bottom tab bar: phones and tablets */
 .bottom {
   position: fixed;
@@ -117,64 +181,180 @@
   text-align: center;
 }
 
-.moreList {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-1);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.moreLink {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  width: 100%;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-3);
-  border: 0;
-  border-radius: var(--radius);
-  background: none;
-  color: var(--text);
-  font-size: var(--text-15);
-  font-weight: 500;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.moreLink:hover {
-  background: var(--surface-2);
-}
-
-/* The toggle is styled for the obsidian sidebar; in the sheet it uses the surface colours. */
-.themeRow {
-  list-style: none;
-}
-
-.themeRow button {
-  width: 100%;
-  min-height: var(--touch-target);
-  padding: 0 var(--space-3);
-  gap: var(--space-3);
-  color: var(--text);
-  font-size: var(--text-15);
-  font-weight: 500;
-}
-
-.themeRow button:hover {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.themeRow button:hover svg {
-  color: var(--primary-text);
-}
-
 .linkText {
   flex: 1;
   min-width: 0;
+}
+
+/* Panel shared by the sidebar and the phone drawer */
+.sidebar :focus-visible,
+.drawer :focus-visible,
+.appBar :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--sidebar-border);
+  min-height: 60px;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.brandName {
+  display: block;
+  color: var(--sidebar-active-text);
+  font-size: var(--text-14);
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.brandSub {
+  display: block;
+  color: var(--sidebar-text);
+  font-size: var(--text-12);
+}
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+.section + .section {
+  margin-top: var(--space-5);
+}
+
+.section > a + a {
+  margin-top: 2px;
+}
+
+.sectionLabel {
+  margin: 0;
+  padding: var(--space-2) var(--space-3);
+  color: var(--sidebar-text);
+  font-size: var(--text-12);
+  font-weight: 600;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 34px;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius);
+  color: var(--sidebar-text);
+  font-size: var(--text-13);
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.link:hover {
+  background: color-mix(in srgb, var(--sidebar-active) 50%, transparent);
+  color: var(--sidebar-active-text);
+}
+
+.active,
+.active:hover {
+  background: var(--sidebar-active);
+  color: var(--sidebar-active-text);
+  font-weight: 600;
+}
+
+.active > svg {
+  color: var(--primary);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--sidebar-active) 60%, transparent);
+}
+
+.userLink {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  border-radius: var(--radius);
+  color: inherit;
+  text-decoration: none;
+}
+
+.userLink > :first-child {
+  background: var(--sidebar-bg);
+  border-color: var(--sidebar-ring);
+  color: var(--sidebar-active-text);
+}
+
+.userText {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+}
+
+.userName {
+  overflow: hidden;
+  color: var(--sidebar-active-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.userRole {
+  color: var(--sidebar-text);
+  font-size: var(--text-12);
+  text-transform: capitalize;
+}
+
+.signOut {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--sidebar-text);
+  cursor: pointer;
+}
+
+.signOut:hover {
+  background: var(--sidebar-active);
+  color: var(--sidebar-active-text);
 }
 
 /* Desktop */
@@ -202,172 +382,7 @@
     color: var(--sidebar-text);
   }
 
-  .sidebar :focus-visible,
-  .skip:focus-visible {
-    outline-color: var(--focus-on-dark);
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    padding: var(--space-4);
-    border-bottom: 1px solid var(--sidebar-border);
-    min-height: 60px;
-  }
-
-  .logo {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border-radius: var(--radius);
-    background: var(--primary);
-    color: var(--on-primary);
-  }
-
-  .brandName {
-    display: block;
-    color: var(--sidebar-active-text);
-    font-size: var(--text-14);
-    font-weight: 700;
-    letter-spacing: -0.1px;
-    line-height: 1.1;
-    text-transform: uppercase;
-  }
-
-  .brandSub {
-    display: block;
-    color: var(--sidebar-text);
-    font-size: var(--text-12);
-  }
-
-  .nav {
-    flex: 1;
-    overflow-y: auto;
-    padding: var(--space-3);
-  }
-
-  .section + .section {
-    margin-top: var(--space-5);
-  }
-
-  .section > a + a {
-    margin-top: 2px;
-  }
-
-  .sectionLabel {
-    margin: 0;
-    padding: var(--space-2) var(--space-3);
-    color: var(--sidebar-text);
-    font-size: var(--text-12);
-    font-weight: 600;
-  }
-
-  .link {
-    display: flex;
-    align-items: center;
-    gap: var(--space-3);
-    min-height: 34px;
-    padding: 0 var(--space-3);
-    border-radius: var(--radius);
-    color: var(--sidebar-text);
-    font-size: var(--text-13);
-    font-weight: 500;
-    text-decoration: none;
-    transition:
-      background var(--t-fast) var(--ease),
-      color var(--t-fast) var(--ease);
-  }
-
-  .link:hover {
-    background: color-mix(in srgb, var(--sidebar-active) 50%, transparent);
-    color: var(--sidebar-active-text);
-  }
-
-  .active,
-  .active:hover {
-    background: var(--sidebar-active);
-    color: var(--sidebar-active-text);
-    font-weight: 600;
-  }
-
-  .active > svg {
-    color: var(--primary);
-  }
-
-  .footer {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
-    padding: var(--space-3);
-    border-top: 1px solid var(--sidebar-border);
-  }
-
-  .user {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-2);
-    border-radius: var(--radius);
-    background: color-mix(in srgb, var(--sidebar-active) 60%, transparent);
-  }
-
-  .userLink {
-    display: flex;
-    flex: 1;
-    align-items: center;
-    gap: var(--space-2);
-    min-width: 0;
-    border-radius: var(--radius);
-    color: inherit;
-    text-decoration: none;
-  }
-
-  .userLink > :first-child {
-    background: var(--sidebar-bg);
-    border-color: var(--sidebar-ring);
-    color: var(--sidebar-active-text);
-  }
-
-  .userText {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    flex-direction: column;
-  }
-
-  .userName {
-    overflow: hidden;
-    color: var(--sidebar-active-text);
-    font-size: var(--text-13);
-    font-weight: 600;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .userRole {
-    color: var(--sidebar-text);
-    font-size: var(--text-12);
-    text-transform: capitalize;
-  }
-
-  .signOut {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 32px;
-    height: 32px;
-    border: 0;
-    border-radius: var(--radius);
-    background: none;
-    color: var(--sidebar-text);
-    cursor: pointer;
-  }
-
-  .signOut:hover {
-    background: var(--sidebar-active);
-    color: var(--sidebar-active-text);
+  .appBar {
+    display: none;
   }
 }

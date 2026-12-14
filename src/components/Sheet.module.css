@@ -89,3 +89,68 @@
     border-radius: 0;
   }
 }
+
+/* Side drawer (phone menu): slides in from the inline-start edge, the backdrop fades. */
+.side {
+  width: min(320px, 85vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  margin-inline-end: auto;
+  padding: 0;
+  overflow: hidden;
+  background: var(--sidebar-bg);
+  border: 0;
+  border-inline-end: 1px solid var(--sidebar-border);
+  border-radius: 0;
+  color: var(--sidebar-text);
+  opacity: 1;
+  transform: translateX(-100%);
+}
+
+.side[open] {
+  display: flex;
+  flex-direction: column;
+  transform: none;
+}
+
+@starting-style {
+  .side[open] {
+    opacity: 1;
+    transform: translateX(-100%);
+  }
+}
+
+.side::before {
+  display: none;
+}
+
+.side::backdrop {
+  opacity: 0;
+  transition:
+    opacity var(--t-exit) var(--ease-exit),
+    overlay var(--t-exit) allow-discrete,
+    display var(--t-exit) allow-discrete;
+}
+
+.side[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--t-surface);
+  transition-timing-function: var(--ease);
+}
+
+@starting-style {
+  .side[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+.side .title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

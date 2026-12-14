@@ -1,7 +1,7 @@
 import { useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Dumbbell, Ellipsis, LogOut, UserRound } from 'lucide-react';
+import { Dumbbell, LogOut, Menu, UserRound } from 'lucide-react';
 import { useAuth } from '../lib/auth';
 import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
@@ -31,17 +31,19 @@ function Count({ n }: { n: number }) {
   );
 }
 
-/** One shell for every role: dark sidebar from 1024 px, a bottom tab bar (max 5) below. */
+/**
+ * One shell for every role: dark sidebar from 1024 px. Below that, a slim app bar with a Menu button
+ * (side drawer with every item) and a bottom tab bar of exactly five destinations.
+ */
 export function AppShell() {
   const { t } = useTranslation();
   const { user, logout } = useAuth();
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const unread = useUnreadCount();
   const pending = usePendingCount(user?.role === 'owner');
   const invites = useInviteCount(user?.role === 'member');
   const staff = user?.role === 'owner' || user?.role === 'admin';
   const reports = useOpenReportCount(staff).data ?? 0;
-  const location = useLocation();
   useUploadQueueBoot(user?.role === 'member');
   if (!user) return null;
 
@@ -61,17 +63,12 @@ export function AppShell() {
     shortKey: 'nav.profile',
     icon: UserRound,
   };
-  const moreItems = [...sections.flatMap((s) => s.items).filter((i) => !tabs.includes(i)), profile];
-  const moreCount = moreItems.reduce((n, i) => n + countFor(i), 0);
-  const moreActive = moreItems.some((i) => location.pathname.startsWith(i.to));
 
-  return (
-    <div className={styles.shell}>
-      <a href="#main" className={styles.skip}>
-        {t('nav.skipToContent')}
-      </a>
-
-      <aside className={styles.sidebar}>
+  /** Brand, every section, theme and the user: the desktop sidebar and the phone drawer share it. */
+  const panel = (drawer: boolean) => {
+    const close = drawer ? () => setMenuOpen(false) : undefined;
+    return (
+      <>
         <div className={styles.brand}>
           <span className={styles.logo}>
             <Dumbbell size={16} aria-hidden="true" />
@@ -83,7 +80,7 @@ export function AppShell() {
             </span>
           </span>
         </div>
-        <nav aria-label={t('nav.primary')} className={styles.nav}>
+        <nav aria-label={drawer ? t('nav.menu') : t('nav.primary')} className={styles.nav}>
           {sections.map((section) => (
             <div key={section.labelKey} className={styles.section}>
               <p className={styles.sectionLabel}>{t(section.labelKey)}</p>
@@ -92,6 +89,7 @@ export function AppShell() {
                   key={item.to}
                   to={item.to}
                   aria-label={label(item)}
+                  onClick={close}
                   className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
                 >
                   <item.icon size={16} aria-hidden="true" />
@@ -107,6 +105,7 @@ export function AppShell() {
           <div className={styles.user}>
             <NavLink
               to={profile.to}
+              onClick={close}
               className={styles.userLink}
               aria-label={t('nav.profileOf', { name: user.firstName })}
             >
@@ -126,7 +125,34 @@ export function AppShell() {
             </button>
           </div>
         </div>
-      </aside>
+      </>
+    );
+  };
+
+  return (
+    <div className={styles.shell}>
+      <a href="#main" className={styles.skip}>
+        {t('nav.skipToContent')}
+      </a>
+
+      <div className={styles.appBar}>
+        <button
+          type="button"
+          className={styles.menuButton}
+          onClick={() => setMenuOpen(true)}
+          aria-label={t('nav.menu')}
+          aria-haspopup="dialog"
+          aria-expanded={menuOpen}
+        >
+          <Menu size={22} aria-hidden="true" />
+        </button>
+        <span className={styles.logo}>
+          <Dumbbell size={16} aria-hidden="true" />
+        </span>
+        <span className={styles.appName}>{t('app.name')}</span>
+      </div>
+
+      <aside className={styles.sidebar}>{panel(false)}</aside>
 
       <main id="main" className={styles.main} tabIndex={-1}>
         <Outlet />
@@ -141,55 +167,16 @@ export function AppShell() {
             className={({ isActive }) => `${styles.tab} ${isActive ? styles.tabActive : ''}`}
           >
             <span className={styles.tabIcon}>
-              <item.icon size={18} aria-hidden="true" />
+              <item.icon size={22} aria-hidden="true" />
               <Count n={countFor(item)} />
             </span>
             <span>{t(item.shortKey)}</span>
           </NavLink>
         ))}
-        <button
-          type="button"
-          className={`${styles.tab} ${moreActive ? styles.tabActive : ''}`}
-          onClick={() => setMoreOpen(true)}
-          aria-haspopup="dialog"
-          aria-label={moreCount ? t('nav.moreWithCount', { count: moreCount }) : undefined}
-        >
-          <span className={styles.tabIcon}>
-            <Ellipsis size={18} aria-hidden="true" />
-            <Count n={moreCount} />
-          </span>
-          <span>{t('nav.more')}</span>
-        </button>
       </nav>
 
-      <Sheet open={moreOpen} onClose={() => setMoreOpen(false)} title={t('nav.more')}>
-        <ul className={styles.moreList}>
-          {moreItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                aria-label={label(item)}
-                className={styles.moreLink}
-                onClick={() => setMoreOpen(false)}
-              >
-                <item.icon size={16} aria-hidden="true" />
-                <span className={styles.linkText}>{t(item.labelKey)}</span>
-                <Count n={countFor(item)} />
-              </NavLink>
-            </li>
-          ))}
-          <li className={styles.themeRow}>
-            <ThemeToggle withLabel />
-          </li>
-          <li>
-            <button type="button" className={styles.moreLink} onClick={() => void logout()}>
-              <LogOut size={16} aria-hidden="true" />
-              <span className={styles.linkText}>
-                {t('common.signOut')} ({user.firstName})
-              </span>
-            </button>
-          </li>
-        </ul>
+      <Sheet side open={menuOpen} onClose={() => setMenuOpen(false)} title={t('nav.menu')}>
+        <div className={styles.drawer}>{panel(true)}</div>
       </Sheet>
     </div>
   );

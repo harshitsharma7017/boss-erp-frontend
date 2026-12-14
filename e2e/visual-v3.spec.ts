@@ -245,10 +245,10 @@ for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
             const home = cfg.shots[0]!.path;
             await page.goto(home);
             await settle(page);
-            await page.getByRole('navigation', { name: 'Main tabs' }).getByRole('button').click();
-            await expect(page.getByRole('dialog', { name: 'More' })).toBeVisible();
+            await page.getByRole('button', { name: 'Menu' }).click();
+            await expect(page.getByRole('dialog', { name: 'Menu' })).toBeVisible();
             await settle(page);
-            await page.screenshot({ path: path.join(dir, `${role}-more-sheet.png`) });
+            await page.screenshot({ path: path.join(dir, `${role}-menu-drawer.png`) });
           }
           if (vpName === 'mobile') {
             appendFileSync(

@@ -28,6 +28,8 @@ export interface NavItem {
   /** Short label for the phone bottom bar (Stitch uses one word). */
   shortKey: string;
   icon: LucideIcon;
+  /** Illustrated PNG for the phone bottom bar (public/icons/nav/<tabIcon>.png); only tab items have one. */
+  tabIcon?: string;
   badge?: BadgeKey;
 }
 
@@ -42,18 +44,21 @@ export const OVERVIEW: NavItem = {
   labelKey: 'nav.overview',
   shortKey: 'nav.overviewShort',
   icon: LayoutDashboard,
+  tabIcon: 'overview',
 };
 const STAFF: NavItem = {
   to: '/admin/users',
   labelKey: 'nav.staffDirectory',
   shortKey: 'nav.staffShort',
   icon: Users,
+  tabIcon: 'staff',
 };
 const ROSTER: NavItem = {
   to: '/admin/roster',
   labelKey: 'nav.weeklyRoster',
   shortKey: 'nav.rosterShort',
   icon: CalendarDays,
+  tabIcon: 'roster',
 };
 const SHIFTS: NavItem = {
   to: '/admin/shift-settings',
@@ -66,12 +71,14 @@ const ATTENDANCE: NavItem = {
   labelKey: 'nav.attendance',
   shortKey: 'nav.attendShort',
   icon: ScanLine,
+  tabIcon: 'attendance',
 };
 const REQUESTS: NavItem = {
   to: '/admin/requests',
   labelKey: 'nav.swapDayOff',
   shortKey: 'nav.requestsShort',
   icon: ArrowLeftRight,
+  tabIcon: 'requests',
   badge: 'pending',
 };
 
@@ -80,6 +87,7 @@ const MODERATION: NavItem = {
   labelKey: 'nav.moderation',
   shortKey: 'nav.moderationShort',
   icon: ShieldAlert,
+  tabIcon: 'moderation',
   badge: 'reports',
 };
 
@@ -102,30 +110,35 @@ export const T_OVERVIEW: NavItem = {
   labelKey: 'nav.trainerPortal',
   shortKey: 'nav.overviewShort',
   icon: Activity,
+  tabIcon: 'overview',
 };
 const T_ROSTER: NavItem = {
   to: '/trainer/roster',
   labelKey: 'nav.myRoster',
   shortKey: 'nav.rosterShort',
   icon: CalendarDays,
+  tabIcon: 'roster',
 };
 const T_REQUESTS: NavItem = {
   to: '/trainer/requests',
   labelKey: 'nav.requests',
   shortKey: 'nav.requestsShort',
   icon: ArrowLeftRight,
+  tabIcon: 'requests',
 };
 const T_SCAN: NavItem = {
   to: '/trainer/scan',
   labelKey: 'nav.scan',
   shortKey: 'nav.scanShort',
   icon: QrCode,
+  tabIcon: 'scan',
 };
 const NOTIFICATIONS = (base: string): NavItem => ({
   to: `${base}/notifications`,
   labelKey: 'nav.notifications',
   shortKey: 'nav.alertsShort',
   icon: Bell,
+  tabIcon: 'alerts',
   badge: 'unread',
 });
 
@@ -134,6 +147,7 @@ const M_HOME: NavItem = {
   labelKey: 'nav.home',
   shortKey: 'nav.homeShort',
   icon: House,
+  tabIcon: 'home',
 };
 const M_EVENTS: NavItem = {
   to: '/member/events',
@@ -146,18 +160,21 @@ const M_CHECKIN: NavItem = {
   labelKey: 'nav.checkIn',
   shortKey: 'nav.checkIn',
   icon: ScanLine,
+  tabIcon: 'check-in',
 };
 const M_FEED: NavItem = {
   to: '/member/feed',
   labelKey: 'nav.communityFeed',
   shortKey: 'nav.communityShort',
   icon: MessageSquare,
+  tabIcon: 'community',
 };
 const M_BUDDY: NavItem = {
   to: '/member/buddy',
   labelKey: 'nav.partnerMatching',
   shortKey: 'nav.partnersShort',
   icon: UserPlus,
+  tabIcon: 'partners',
   badge: 'invites',
 };
 const M_BOOK: NavItem = {
@@ -185,7 +202,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
           },
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
-        tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
+        tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, REQUESTS],
       };
     case 'admin':
       return {
@@ -193,7 +210,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
           { labelKey: 'nav.sectionOperations', items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE] },
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
-        tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
+        tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, MODERATION],
       };
     case 'trainer':
       return {
@@ -203,7 +220,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             items: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
           },
         ],
-        tabs: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN],
+        tabs: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
       };
     case 'member':
       return {
@@ -222,8 +239,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             ],
           },
         ],
-        // Home, Community, Partners, Alerts, then More (member dashboard decision).
-        tabs: [M_HOME, M_FEED, M_BUDDY, NOTIFICATIONS('/member')],
+        tabs: [M_HOME, M_FEED, M_BUDDY, M_CHECKIN, NOTIFICATIONS('/member')],
       };
   }
 }

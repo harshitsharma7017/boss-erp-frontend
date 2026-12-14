@@ -157,6 +157,7 @@
   --touch-target: 32px;
   --sidebar-width: 216px;
   --bottom-nav-height: 56px;
+  --app-bar-height: 56px; /* phone app bar (below 1024px), plus the top safe-area inset */
 
   /* Legacy names still read by screens that have not been restyled */
   --color-bg: var(--bg);

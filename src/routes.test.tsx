@@ -108,7 +108,7 @@ describe('navigation', () => {
       'Notifications',
     ]);
     const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
-    expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
+    expect(tabs.querySelectorAll('a, button')).toHaveLength(5);
   });
 
   it('member sidebar: Home first, then Community, Gym Buddy, booking, saved posts and notifications', async () => {
@@ -130,13 +130,13 @@ describe('navigation', () => {
       '/member/notifications',
     );
     const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
-    // H-01: Home, Community, Partners, Alerts, More.
+    // Home, Community, Partners, Check in, Alerts; no More (the header Menu holds everything).
     expect([...tabs.querySelectorAll('a, button')].map((el) => el.textContent)).toEqual([
       'Home',
       'Community',
       'Partners',
+      'Check in',
       'Alerts',
-      'More',
     ]);
   });
 
@@ -145,30 +145,45 @@ describe('navigation', () => {
     renderApp('/member/feed');
     await screen.findByRole('navigation', { name: 'Primary' });
     expect(screen.queryByText('Operations ERP')).not.toBeInTheDocument();
-    expect(screen.getByText('BOSS Fitness').nextElementSibling).toHaveTextContent('Community');
+    expect(
+      within(screen.getByRole('complementary')).getByText('BOSS Fitness').nextElementSibling,
+    ).toHaveTextContent('Community');
   });
 
-  it('the More tab opens the remaining items, the theme toggle and sign out', async () => {
+  it('the header Menu opens a drawer with every item, the theme toggle and sign out; a link closes it', async () => {
     mockFetch(asRole('owner'));
     const user = userEvent.setup();
-    renderApp('/admin/roster');
-    await user.click(await screen.findByRole('button', { name: 'More' }));
-    const dialog = await screen.findByRole('dialog', { name: 'More' });
+    const router = renderApp('/admin/roster');
+    const menu = await screen.findByRole('button', { name: 'Menu' });
+    expect(menu).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await user.click(menu);
+    expect(menu).toHaveAttribute('aria-expanded', 'true');
+    const dialog = await screen.findByRole('dialog', { name: 'Menu' });
     expect(
-      within(dialog)
+      within(dialog.querySelector('nav')!)
         .getAllByRole('link')
         .map((a) => a.textContent),
     ).toEqual([
+      'Overview',
+      'Staff Directory',
+      'Weekly Roster',
       'Shift Management',
+      'Attendance',
       'Swap & Day-off',
       'Community',
       'Events',
       'Moderation',
-      'Profile',
     ]);
+    expect(within(dialog).getByRole('link', { name: 'Test, open profile' })).toBeInTheDocument();
+    expect(within(dialog).getByRole('button', { name: 'Sign out' })).toBeInTheDocument();
     expect(
       within(dialog).getByRole('button', { name: /Switch to light mode/ }),
     ).toBeInTheDocument();
+    await user.click(within(dialog).getByRole('link', { name: 'Shift Management' }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/admin/shift-settings'));
+    await waitFor(() => expect(screen.queryByRole('dialog', { name: 'Menu' })).toBeNull());
+    expect(menu).toHaveAttribute('aria-expanded', 'false');
   });
 
   it.each([
@@ -177,16 +192,16 @@ describe('navigation', () => {
     ['trainer', '/trainer/roster', '/trainer/profile'],
     ['member', '/member/feed', '/member/profile'],
   ] as const)(
-    '%s reaches Profile from the sidebar footer and the More sheet',
+    '%s reaches Profile from the sidebar footer and the Menu drawer',
     async (role, from, to) => {
       mockFetch(asRole(role));
       const user = userEvent.setup();
       const router = renderApp(from);
       const footer = await screen.findByRole('link', { name: 'Test, open profile' });
       expect(footer).toHaveAttribute('href', to);
-      await user.click(await screen.findByRole('button', { name: 'More' }));
-      const dialog = await screen.findByRole('dialog', { name: 'More' });
-      await user.click(within(dialog).getByRole('link', { name: 'Profile' }));
+      await user.click(await screen.findByRole('button', { name: 'Menu' }));
+      const dialog = await screen.findByRole('dialog', { name: 'Menu' });
+      await user.click(within(dialog).getByRole('link', { name: 'Test, open profile' }));
       await waitFor(() => expect(router.state.location.pathname).toBe(to));
       expect(await screen.findByRole('heading', { name: 'Profile' })).toBeInTheDocument();
       expect(screen.getByText('test@boss.local')).toBeInTheDocument();

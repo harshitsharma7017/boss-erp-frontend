@@ -8,6 +8,8 @@ interface SheetProps {
   children: ReactNode;
   /** Tall layout for long scrolling content: about 85% high on phones, a side panel from 1024 px. */
   tall?: boolean;
+  /** Full-height drawer sliding in from the inline-start edge (the phone menu); the title is read, not shown. */
+  side?: boolean;
   /** Move focus to the heading on open (instead of the first control). */
   focusTitle?: boolean;
 }
@@ -20,7 +22,7 @@ function onBackdrop(e: MouseEvent<HTMLDialogElement>) {
 }
 
 /** Native <dialog>: Escape or a click outside closes it, and focus returns to whatever opened it. */
-export function Sheet({ open, onClose, title, children, tall, focusTitle }: SheetProps) {
+export function Sheet({ open, onClose, title, children, tall, side, focusTitle }: SheetProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -51,7 +53,13 @@ export function Sheet({ open, onClose, title, children, tall, focusTitle }: Shee
   return (
     <dialog
       ref={ref}
-      className={tall ? `${styles.sheet} ${styles.tall}` : styles.sheet}
+      className={
+        side
+          ? `${styles.sheet} ${styles.side}`
+          : tall
+            ? `${styles.sheet} ${styles.tall}`
+            : styles.sheet
+      }
       aria-label={title}
       // React bubbles `close` up the component tree: ignore the one from a sheet nested in this one.
       onClose={(e) => e.target === e.currentTarget && onClose()}
