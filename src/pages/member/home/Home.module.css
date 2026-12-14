@@ -1,3 +1,7 @@
+.page {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
 .stack {
   display: flex;
   flex-direction: column;
@@ -34,32 +38,6 @@
   font-weight: 600;
 }
 
-/* Streak and rank: one card, two halves, gold hairline. */
-.progress {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-4);
-  min-height: 176px;
-  padding: var(--space-4);
-  border-color: var(--highlight-border);
-}
-
-.half {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--space-1);
-  min-width: 0;
-}
-
-.label {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  color: var(--text-2);
-  font-size: var(--text-13);
-}
-
 .gold {
   color: var(--primary-text);
 }
@@ -85,11 +63,6 @@
   color: var(--warning-text);
   font-size: var(--text-13);
   font-weight: 600;
-}
-
-.how {
-  grid-column: 1 / -1;
-  justify-self: start;
 }
 
 /* Quick actions: equal tiles, scroll sideways if they do not fit. */
@@ -198,10 +171,402 @@
   border: 1px solid var(--border);
 }
 
-.skeletonProgress {
-  height: 176px;
-}
-
 .skeletonEvents {
   height: 160px;
+}
+
+/* Header: plain (no bar), under the shell's app bar on phones */
+.top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: 1440px;
+  padding: var(--space-5) var(--space-4) 0;
+}
+
+.date {
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.hey {
+  font-size: var(--text-32);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+  line-height: var(--lh-32);
+}
+
+.bell {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target);
+  height: var(--touch-target);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-chip);
+  background: var(--surface);
+  color: var(--text);
+}
+
+.bell:hover {
+  border-color: var(--highlight-border);
+}
+
+.bellDot {
+  position: absolute;
+  top: 9px;
+  right: 10px;
+  width: 9px;
+  height: 9px;
+  border: 2px solid var(--surface);
+  border-radius: 50%;
+  background: var(--primary-edge);
+  box-sizing: content-box;
+}
+
+/* Renewal: a quiet warm tint, not an alert */
+.renewal {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 64px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--tint-warm-border);
+  border-radius: var(--radius-card);
+  background: var(--tint-warm);
+}
+
+.renewalIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-chip);
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+  color: var(--primary-text);
+}
+
+.renewalText {
+  flex: 1;
+  min-width: 0;
+}
+
+.renewalTitle {
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.renewalPlan {
+  color: var(--text-2);
+  font-size: var(--text-13);
+  font-variant-numeric: tabular-nums;
+}
+
+.pay {
+  flex: none;
+  min-width: 64px;
+  min-height: var(--touch-target);
+}
+
+/* Nutrition: the one rich card (raised surface in dark, obsidian in ivory) */
+.rich {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--rich-border);
+  border-radius: var(--radius-lg);
+  background: var(--rich-bg);
+  color: var(--rich-text);
+}
+
+.richBody {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.rings {
+  position: relative;
+  flex: none;
+  width: 120px;
+  height: 120px;
+}
+
+.rings svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.track {
+  fill: none;
+  stroke: var(--rich-track);
+}
+
+.arcCalories,
+.arcProtein {
+  fill: none;
+}
+
+.arcCalories {
+  stroke: var(--ring-calories);
+}
+
+.arcProtein {
+  stroke: var(--ring-protein);
+}
+
+.ringCentre {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ringValue {
+  font-size: var(--text-20);
+  font-weight: 700;
+  line-height: var(--lh-20);
+}
+
+.ringUnit {
+  color: var(--rich-text-2);
+  font-size: var(--text-12);
+}
+
+.figure {
+  font-variant-numeric: tabular-nums;
+}
+
+.macros {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.macroHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-1);
+  font-size: var(--text-13);
+}
+
+.macroHead > span:first-child {
+  color: var(--rich-text-2);
+}
+
+.bar {
+  height: 6px;
+  overflow: hidden;
+  border-radius: var(--radius-chip);
+  background: var(--rich-track);
+}
+
+.barFill {
+  display: block;
+  width: var(--pct);
+  height: 100%;
+  border-radius: inherit;
+}
+
+.fillProtein {
+  background: var(--ring-protein);
+}
+
+.fillCarbs {
+  background: var(--bar-carbs);
+}
+
+.fillFat {
+  background: var(--bar-fat);
+}
+
+.totals {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--rich-track);
+  font-size: var(--text-13);
+}
+
+.totals dt {
+  color: var(--rich-text-2);
+}
+
+.totals dd {
+  margin: 0;
+  font-weight: 600;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Water and streak side by side. The water card keeps its natural width (four 44 px glasses); the
+   streak card takes the rest. From 520 px they share the row. */
+.pair {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.water,
+.streak {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.streak {
+  border-color: var(--highlight-border);
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-13);
+  font-weight: 400;
+}
+
+.glasses {
+  display: grid;
+  grid-template-columns: repeat(4, 44px);
+  gap: 2px;
+  margin-block: var(--space-2);
+}
+
+.glass {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: var(--text-3);
+  cursor: pointer;
+  transition:
+    background var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease);
+}
+
+.glass[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--primary) 24%, transparent);
+  color: var(--primary-text);
+}
+
+.glass[aria-pressed='true'] svg {
+  fill: color-mix(in srgb, var(--primary) 45%, transparent);
+}
+
+.hint {
+  max-width: 176px;
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+.inline {
+  color: var(--primary-text);
+  font-weight: 600;
+}
+
+.cta {
+  margin-top: auto;
+}
+
+/* Today at BOSS */
+.classes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 60px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.classTime {
+  flex: none;
+  min-width: 64px;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: var(--text-13);
+  font-weight: 600;
+  text-align: center;
+}
+
+.classText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.className {
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.classMeta {
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+@media (min-width: 520px) {
+  .pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .top {
+    padding: var(--space-6) var(--space-6) 0;
+  }
+
+  .page {
+    padding: var(--space-4) var(--space-6) var(--space-6);
+  }
 }

@@ -108,6 +108,18 @@ const both: Pair[] = [
   ['--bar-morning', '--surface', UI],
   ['--bar-evening', '--surface', UI],
   ['--bar-short', '--surface', UI],
+  // 1f. Home v2: nutrition card text and graphics on the rich surface; renewal tint text
+  ['--rich-text', '--rich-bg', TEXT],
+  ['--rich-text-2', '--rich-bg', TEXT],
+  ...['--ring-calories', '--ring-protein', '--bar-carbs', '--bar-fat'].map((fg): Pair => [
+    fg,
+    '--rich-bg',
+    UI,
+  ]),
+  ['--text', '--tint-warm', TEXT],
+  ['--text-2', '--tint-warm', TEXT],
+  ['--primary-text', '--tint-warm', TEXT],
+  ['--primary-edge', '--tint-warm', UI],
 ];
 
 const darkOnly: Pair[] = [

@@ -1283,11 +1283,6 @@
     "resumeDone": "कम्युनिटी पहुँच फिर शुरू हुई।"
   },
   "home": {
-    "greeting": {
-      "morning": "सुप्रभात, {{name}}",
-      "afternoon": "नमस्कार, {{name}}",
-      "evening": "शुभ संध्या, {{name}}"
-    },
     "bell": "सूचनाएँ",
     "bellUnread_one": "सूचनाएँ, {{count}} अपठित",
     "bellUnread_other": "सूचनाएँ, {{count}} अपठित",
@@ -1315,7 +1310,47 @@
       "loadError": "पोस्ट लोड नहीं हो सकीं।",
       "photo": "{{name}} की फ़ोटो"
     },
-    "loadError": "आपकी प्रगति और इवेंट लोड नहीं हो सके।"
+    "loadError": "आपकी प्रगति और इवेंट लोड नहीं हो सके।",
+    "hey": "नमस्ते {{name}}",
+    "renewal": {
+      "due_one": "नवीनीकरण {{count}} दिन में देय",
+      "due_other": "नवीनीकरण {{count}} दिन में देय",
+      "plan": "{{plan}} · {{duration}} · {{amount}}",
+      "months_one": "{{count}} महीना",
+      "months_other": "{{count}} महीने",
+      "pay": "भुगतान",
+      "unavailableTitle": "ऑनलाइन भुगतान अभी उपलब्ध नहीं है",
+      "unavailableBody": "कृपया अपना नवीनीकरण फ्रंट डेस्क पर चुकाएं। आपका प्लान {{date}} को देय है।"
+    },
+    "nutrition": {
+      "title": "आज का पोषण",
+      "left": "किलो कैलोरी बाकी",
+      "protein": "प्रोटीन",
+      "carbs": "कार्ब्स",
+      "fat": "फैट",
+      "grams": "{{value}} / {{goal}} ग्राम",
+      "eaten": "खाया",
+      "burned": "जलाया",
+      "goal": "लक्ष्य",
+      "ringLabel": "{{left}} किलो कैलोरी बाकी। कैलोरी: {{goal}} में से {{eaten}} खाई, {{calPct}}%। प्रोटीन: {{proteinGoal}} ग्राम में से {{protein}}, {{proteinPct}}%।"
+    },
+    "water": {
+      "title": "पानी",
+      "total": "{{value}} ली / {{target}} ली",
+      "hint": "गिलास पर टैप करें, हर एक {{ml}} मिली",
+      "glass": "गिलास {{n}} / {{total}}"
+    },
+    "today": {
+      "title": "आज BOSS में",
+      "empty": "आज कोई क्लास नहीं है।",
+      "spots_one": "{{count}} सीट",
+      "spots_other": "{{count}} सीटें",
+      "status": {
+        "booked": "बुक",
+        "open": "खुला",
+        "full": "भरा हुआ"
+      }
+    }
   },
   "streak": {
     "title": "मौजूदा स्ट्रीक",

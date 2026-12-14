@@ -83,6 +83,22 @@
   --shift-off-fg: var(--text-2);
   --shift-off-bd: var(--field-border);
 
+  /* Home v2: the rich nutrition card (raised surface in dark, obsidian in ivory), its rings and bars.
+     The card is dark in both themes, so the accent tones are the same in both. */
+  --rich-bg: var(--surface-2);
+  --rich-border: var(--border-strong);
+  --rich-text: #f5f0e8;
+  --rich-text-2: #b3a99a;
+  --rich-track: #3a3228;
+  --ring-calories: #d4b88c; /* gold */
+  --ring-protein: #c4895b; /* copper */
+  --bar-carbs: #e6d3ae; /* sand */
+  --bar-fat: #a9803f; /* bronze */
+
+  /* Quiet warm tint for the renewal banner (not an alert) */
+  --tint-warm: #2a2118;
+  --tint-warm-border: #5a4527;
+
   /* Chart bars */
   --bar-morning: var(--text-3);
   --bar-evening: #d4b88c;
@@ -235,6 +251,11 @@
 
   --bar-evening: #9c7a45;
   --bar-short: #a8302f;
+
+  --rich-bg: #0b0a09;
+  --rich-border: #231f1a;
+  --tint-warm: #f4e7d0;
+  --tint-warm-border: #e0c89b;
 }
 
 @media (pointer: coarse), (max-width: 767px) {

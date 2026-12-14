@@ -1283,11 +1283,6 @@
     "resumeDone": "Community access resumed."
   },
   "home": {
-    "greeting": {
-      "morning": "Good morning, {{name}}",
-      "afternoon": "Good afternoon, {{name}}",
-      "evening": "Good evening, {{name}}"
-    },
     "bell": "Notifications",
     "bellUnread_one": "Notifications, {{count}} unread",
     "bellUnread_other": "Notifications, {{count}} unread",
@@ -1315,7 +1310,47 @@
       "loadError": "Could not load posts.",
       "photo": "Photo by {{name}}"
     },
-    "loadError": "Could not load your progress and events."
+    "loadError": "Could not load your progress and events.",
+    "hey": "Hey {{name}}",
+    "renewal": {
+      "due_one": "Renewal due in {{count}} day",
+      "due_other": "Renewal due in {{count}} days",
+      "plan": "{{plan}} · {{duration}} · {{amount}}",
+      "months_one": "{{count}} month",
+      "months_other": "{{count}} months",
+      "pay": "Pay",
+      "unavailableTitle": "Online payment is not available yet",
+      "unavailableBody": "Please pay your renewal at the front desk. Your plan is due on {{date}}."
+    },
+    "nutrition": {
+      "title": "Nutrition today",
+      "left": "kcal left",
+      "protein": "Protein",
+      "carbs": "Carbs",
+      "fat": "Fat",
+      "grams": "{{value}} / {{goal}} g",
+      "eaten": "Eaten",
+      "burned": "Burned",
+      "goal": "Goal",
+      "ringLabel": "{{left}} kcal left. Calories: {{eaten}} of {{goal}} eaten, {{calPct}}%. Protein: {{protein}} of {{proteinGoal}} g, {{proteinPct}}%."
+    },
+    "water": {
+      "title": "Water",
+      "total": "{{value}} L / {{target}} L",
+      "hint": "Tap a glass, {{ml}} ml each",
+      "glass": "Glass {{n}} of {{total}}"
+    },
+    "today": {
+      "title": "Today at BOSS",
+      "empty": "No classes today.",
+      "spots_one": "{{count}} spot",
+      "spots_other": "{{count}} spots",
+      "status": {
+        "booked": "Booked",
+        "open": "Open",
+        "full": "Full"
+      }
+    }
   },
   "streak": {
     "title": "Current streak",
