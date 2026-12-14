@@ -296,13 +296,6 @@
     color: var(--primary);
   }
 
-  .activeDot {
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--primary);
-  }
-
   .footer {
     display: flex;
     flex-direction: column;

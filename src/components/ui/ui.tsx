@@ -121,18 +121,16 @@ export function Card({
   );
 }
 
-/** KPI tile: label (with optional icon), big value and an optional badge. */
+/** KPI tile: label, big value and an optional badge. */
 export function StatCard({
   label,
   value,
-  icon: Icon,
   badge,
   alert,
   title,
 }: {
   label: string;
   value: ReactNode;
-  icon?: LucideIcon;
   badge?: ReactNode;
   alert?: boolean;
   /** Use for text values (e.g. "Thu Evening") instead of a big number. */
@@ -142,11 +140,6 @@ export function StatCard({
     <Card alert={alert} className={styles.stat}>
       <div className={styles.statHead}>
         <span>{label}</span>
-        {Icon && (
-          <span className={styles.statIcon}>
-            <Icon size={16} aria-hidden="true" />
-          </span>
-        )}
       </div>
       <div className={styles.statBody}>
         <span className={title ? styles.statTitle : styles.statValue}>{value}</span>

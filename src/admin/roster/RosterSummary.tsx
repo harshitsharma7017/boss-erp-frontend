@@ -1,5 +1,4 @@
 import { useTranslation } from 'react-i18next';
-import { AlertTriangle, Clock, ShieldCheck, Users } from 'lucide-react';
 import type { RosterWeek } from '@contract';
 import { Badge, StatCard } from '../../components/ui/ui';
 import { formatDay, formatHours } from '../../lib/dates';
@@ -20,13 +19,11 @@ export function RosterSummary({ week }: { week: RosterWeek }) {
     <section className={styles.kpis} aria-label={t('roster.summary')}>
       <StatCard
         label={t('roster.kpi.hours')}
-        icon={Clock}
         value={t('roster.hoursValue', { hours: formatHours(minutes) })}
         badge={<Badge>{t('roster.kpi.trainers', { count: week.trainers.length })}</Badge>}
       />
       <StatCard
         label={t('roster.kpi.coverage')}
-        icon={ShieldCheck}
         value={pct === null ? '–' : `${pct}%`}
         badge={
           shortCells.length ? (
@@ -39,7 +36,6 @@ export function RosterSummary({ week }: { week: RosterWeek }) {
       <StatCard
         alert={!!firstShort}
         title
-        icon={AlertTriangle}
         label={t('roster.kpi.shortCover')}
         value={
           firstShort?.type === 'SHORT_COVER'
@@ -59,7 +55,6 @@ export function RosterSummary({ week }: { week: RosterWeek }) {
       />
       <StatCard
         label={t('roster.kpi.flags')}
-        icon={Users}
         value={other}
         badge={over > 0 && <Badge tone="critical">{t('roster.kpi.over', { count: over })}</Badge>}
       />

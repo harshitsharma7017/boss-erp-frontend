@@ -6,10 +6,8 @@ import {
   ArrowRight,
   CalendarDays,
   CheckCircle2,
-  ClipboardList,
   LayoutDashboard,
   QrCode,
-  Users,
 } from 'lucide-react';
 import {
   COVER_BLOCKS,
@@ -216,13 +214,11 @@ export function OverviewPage() {
       <section aria-label={t('overview.kpis')} className={styles.kpis}>
         <StatCard
           label={t('overview.checkedIn')}
-          icon={Users}
           value={counts ? `${counts.checkedIn} / ${counts.scheduled}` : '–'}
           badge={<Badge tone="success">{t('overview.today')}</Badge>}
         />
         <StatCard
           label={t('overview.attendance')}
-          icon={CheckCircle2}
           value={attendancePct === null ? '–' : `${attendancePct}%`}
           badge={
             counts && (
@@ -234,7 +230,6 @@ export function OverviewPage() {
         />
         <StatCard
           label={t('overview.weeklyCoverage')}
-          icon={ClipboardList}
           value={coveragePct === null ? '–' : `${coveragePct}%`}
           badge={
             week && (
@@ -246,7 +241,6 @@ export function OverviewPage() {
           <StatCard
             alert={pendingList.length > 0}
             label={t('overview.pendingTitle')}
-            icon={AlertTriangle}
             value={pending.data ? pendingList.length : '–'}
             badge={
               <Link to="/admin/requests" className={styles.review}>

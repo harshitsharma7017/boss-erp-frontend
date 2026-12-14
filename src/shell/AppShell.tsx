@@ -92,14 +92,9 @@ export function AppShell() {
                   aria-label={label(item)}
                   className={({ isActive }) => `${styles.link} ${isActive ? styles.active : ''}`}
                 >
-                  {({ isActive }) => (
-                    <>
-                      <item.icon size={16} aria-hidden="true" />
-                      <span className={styles.linkText}>{t(item.labelKey)}</span>
-                      <Count n={countFor(item)} />
-                      {isActive && <span className={styles.activeDot} aria-hidden="true" />}
-                    </>
-                  )}
+                  <item.icon size={16} aria-hidden="true" />
+                  <span className={styles.linkText}>{t(item.labelKey)}</span>
+                  <Count n={countFor(item)} />
                 </NavLink>
               ))}
             </div>

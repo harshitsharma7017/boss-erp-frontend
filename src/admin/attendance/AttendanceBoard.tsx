@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { CheckCircle2, Clock, QrCode, ScanLine, UserX, Hourglass } from 'lucide-react';
+import { QrCode, ScanLine } from 'lucide-react';
 import type { AttendanceSegment, BoardStatus } from '@contract';
 import { Loading } from '../../components/Loading';
 import { ShiftLabel } from '../../components/ShiftLabel';
@@ -114,14 +114,10 @@ export function AttendanceBoard() {
               ))
             ) : (
               <>
-                <StatCard
-                  label={t('status.on_time')}
-                  icon={CheckCircle2}
-                  value={count('on_time')}
-                />
-                <StatCard label={t('status.late')} icon={Clock} value={count('late')} />
-                <StatCard label={t('status.missed')} icon={UserX} value={count('missed')} />
-                <StatCard label={t('status.not_yet')} icon={Hourglass} value={count('not_yet')} />
+                <StatCard label={t('status.on_time')} value={count('on_time')} />
+                <StatCard label={t('status.late')} value={count('late')} />
+                <StatCard label={t('status.missed')} value={count('missed')} />
+                <StatCard label={t('status.not_yet')} value={count('not_yet')} />
               </>
             )}
           </section>

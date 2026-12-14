@@ -1,7 +1,7 @@
 import { Link } from 'react-router';
 import { useQuery } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
-import { Activity, ArrowLeftRight, CalendarClock, Clock, QrCode } from 'lucide-react';
+import { Activity, ArrowLeftRight, QrCode } from 'lucide-react';
 import type { MyAttendance, MyRosterWeek } from '@contract';
 import { Loading } from '../../components/Loading';
 import { ShiftLabel } from '../../components/ShiftLabel';
@@ -57,7 +57,6 @@ export function TrainerOverview() {
         <StatCard
           alert
           title
-          icon={Clock}
           label={t('trainer.todayShift')}
           value={
             working && todayEntry?.shiftCode ? (
@@ -83,7 +82,6 @@ export function TrainerOverview() {
           }
         />
         <StatCard
-          icon={CalendarClock}
           label={t('trainer.weeklyHours')}
           value={
             roster.data ? t('roster.hoursValue', { hours: formatHours(roster.data.minutes) }) : '–'
@@ -97,7 +95,6 @@ export function TrainerOverview() {
           }
         />
         <StatCard
-          icon={ArrowLeftRight}
           label={t('trainer.pendingRequests')}
           value={requests.data ? pending.length : '–'}
           badge={

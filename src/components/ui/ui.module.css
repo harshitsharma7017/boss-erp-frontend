@@ -176,25 +176,6 @@ a.card:hover {
   font-weight: 500;
 }
 
-.statIcon {
-  display: inline-flex;
-  flex: none;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.cardAlert .statIcon {
-  border-color: transparent;
-  background: var(--warning-container);
-  color: var(--on-warning-container);
-}
-
 .statBody {
   display: flex;
   align-items: flex-end;
