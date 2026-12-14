@@ -267,6 +267,10 @@
   font-variant-numeric: tabular-nums;
 }
 
+.rupee {
+  font-family: system-ui, sans-serif;
+}
+
 .pay {
   flex: none;
   min-width: 64px;
