@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Bell, House } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
@@ -10,6 +11,7 @@ import { StreakRankCard } from './StreakRankCard';
 import { UpcomingEventsCard } from './UpcomingEventsCard';
 import { greetingKey } from './greeting';
 import { useDashboard } from './homeQueries';
+import { prefetchFeedWhenIdle } from './prefetchFeed';
 import styles from './Home.module.css';
 
 /**
@@ -21,6 +23,7 @@ export function HomePage() {
   const { user } = useAuth();
   const unread = useUnreadCount();
   const dash = useDashboard();
+  useEffect(prefetchFeedWhenIdle, []);
   if (!user) return null;
   const d = dash.data;
 

@@ -5,8 +5,8 @@ import { AppShell } from './shell/AppShell';
 import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
-import { FeedPage } from './pages/member/feed/FeedPage';
 import { HomePage } from './pages/member/home/HomePage';
+import { loadFeedPage } from './pages/member/home/prefetchFeed';
 import { SavedPage } from './pages/member/feed/SavedPage';
 import { PostDetailPage } from './pages/member/feed/PostDetailPage';
 import { BuddyHome } from './pages/member/buddy/BuddyHome';
@@ -63,7 +63,8 @@ export const routes: RouteObject[] = [
     children: [
       { index: true, element: <Navigate to="home" replace /> },
       { path: 'home', element: <HomePage /> },
-      { path: 'feed', element: <FeedPage /> },
+      // Lazy since members land on Home (plan step 21b); Home prefetches it when idle.
+      { path: 'feed', lazy: () => loadFeedPage().then((m) => ({ Component: m.FeedPage })) },
       {
         path: 'feed/new',
         lazy: () =>
