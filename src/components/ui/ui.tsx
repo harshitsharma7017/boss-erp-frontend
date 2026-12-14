@@ -156,7 +156,7 @@ export function StatCard({
   );
 }
 
-export type Tone = 'neutral' | 'success' | 'warning' | 'critical' | 'info' | 'dark';
+export type Tone = 'neutral' | 'success' | 'warning' | 'critical' | 'dark';
 
 export function Badge({
   tone = 'neutral',

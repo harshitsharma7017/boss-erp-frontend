@@ -43,9 +43,7 @@ export function RequestsTab() {
               </strong>
               <StatusBadge status={r.status} />
             </div>
-            {r.swapWithName && (
-              <Badge tone="info">{t('requests.swapWith', { name: r.swapWithName })}</Badge>
-            )}
+            {r.swapWithName && <Badge>{t('requests.swapWith', { name: r.swapWithName })}</Badge>}
             <span className={styles.muted}>{r.reason}</span>
             {r.decisionNote && (
               <span className={styles.muted}>

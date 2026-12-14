@@ -271,16 +271,6 @@ a.card:hover {
   background: var(--critical);
 }
 
-.t-info {
-  background: var(--info-container);
-  color: var(--on-info-container);
-  border-color: transparent;
-}
-
-.t-info .dot {
-  background: var(--info);
-}
-
 .t-dark {
   background: var(--secondary);
   color: var(--on-secondary);

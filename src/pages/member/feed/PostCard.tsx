@@ -85,7 +85,7 @@ export function PostCard({
             <time dateTime={post.createdAt}>{formatRelative(post.createdAt, i18n.language)}</time>
           </span>
         </div>
-        <Badge tone="info">{channelLabel(t, post.channel)}</Badge>
+        <Badge>{channelLabel(t, post.channel)}</Badge>
         <PostMenu post={post} {...(onDeleted ? { onDeleted } : {})} />
       </header>
 

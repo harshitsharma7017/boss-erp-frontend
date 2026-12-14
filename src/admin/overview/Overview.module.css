@@ -82,7 +82,7 @@
   border-radius: 50%;
 }
 
-/* Bars: Morning info blue, Evening gold, short cover critical (D8) */
+/* Bars: Morning neutral, Evening gold, short cover critical (D8) */
 .morning {
   background: var(--bar-morning);
 }

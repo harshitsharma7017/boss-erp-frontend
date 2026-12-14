@@ -26,9 +26,7 @@ export function RequestCard({
       <div className={styles.cardBody}>
         <div className={styles.cardTitle}>
           <strong>{request.trainerName}</strong>
-          <Badge tone={request.type === 'swap' ? 'info' : 'neutral'}>
-            {t(`requests.types.${request.type}`)}
-          </Badge>
+          <Badge>{t(`requests.types.${request.type}`)}</Badge>
           <StatusBadge status={request.status} />
         </div>
         <span className={styles.what}>

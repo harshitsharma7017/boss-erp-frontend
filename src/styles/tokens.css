@@ -7,7 +7,8 @@
  *  - form fields use --field-border (>= 3:1), not the decorative --border;
  *  - --on-critical is #12100E (v3 #1E1E1E is 4.45:1 on #E55353);
  *  - gold text, edges and the focus ring on ivory use bronze #7A5C30 (raw gold is 1.8:1);
- *  - the Morning bar uses info and the short-cover bar uses critical (amber is too close to gold).
+ *  - the Morning bar is a neutral step (--text-3), Evening is gold, and the short-cover bar uses critical
+ *    (amber is too close to gold). No blue in charts, tags or badges.
  */
 :root {
   color-scheme: dark;
@@ -83,7 +84,7 @@
   --shift-off-bd: var(--field-border);
 
   /* Chart bars */
-  --bar-morning: #5e97f6;
+  --bar-morning: var(--text-3);
   --bar-evening: #d4b88c;
   --bar-short: #e55353;
 
@@ -230,7 +231,6 @@
   --shift-custom-fg: #1e6b45;
   --shift-custom-bd: #9cc9a8;
 
-  --bar-morning: #2f5db0;
   --bar-evening: #9c7a45;
   --bar-short: #a8302f;
 }

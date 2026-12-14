@@ -238,9 +238,7 @@ export function OverviewPage() {
           value={coveragePct === null ? '–' : `${coveragePct}%`}
           badge={
             week && (
-              <Badge tone="info">
-                {t('overview.hoursScheduled', { hours: formatHours(totalMinutes) })}
-              </Badge>
+              <Badge>{t('overview.hoursScheduled', { hours: formatHours(totalMinutes) })}</Badge>
             )
           }
         />

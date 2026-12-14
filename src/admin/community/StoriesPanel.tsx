@@ -49,7 +49,7 @@ export function StoriesPanel() {
               <div className={styles.postInfo}>
                 <div className={styles.line}>
                   <strong>{s.author.firstName}</strong>
-                  {s.isChallenge && <Badge tone="info">{t('community.challenge')}</Badge>}
+                  {s.isChallenge && <Badge>{t('community.challenge')}</Badge>}
                   <span className={styles.meta}>
                     <time dateTime={s.createdAt}>{formatRelative(s.createdAt, i18n.language)}</time>
                   </span>

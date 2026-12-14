@@ -33,7 +33,7 @@ export function ContentEvidence({
   return (
     <div className={styles.evidence} data-testid="content-evidence">
       <div className={styles.evidenceHead}>
-        <Badge tone="info">{t(`moderation.content.${content.kind}`)}</Badge>
+        <Badge>{t(`moderation.content.${content.kind}`)}</Badge>
         <Badge tone={TONES[content.currentStatus]}>
           {t(`moderation.content.status.${content.currentStatus}`)}
         </Badge>
