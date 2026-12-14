@@ -1,0 +1,205 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 720px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.heading {
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--primary-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+/* Streak and rank: one card, two halves, gold hairline. */
+.progress {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  min-height: 176px;
+  padding: var(--space-4);
+  border-color: var(--highlight-border);
+}
+
+.half {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.label {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.gold {
+  color: var(--primary-text);
+}
+
+.big {
+  font-size: var(--text-24);
+  font-weight: 700;
+  line-height: var(--lh-32);
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+.note {
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.warning {
+  color: var(--warning-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.how {
+  grid-column: 1 / -1;
+  justify-self: start;
+}
+
+/* Quick actions: equal tiles, scroll sideways if they do not fit. */
+.tiles {
+  display: grid;
+  grid-auto-columns: minmax(72px, 1fr);
+  grid-auto-flow: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+  scroll-snap-type: x mandatory;
+}
+
+.tiles > li {
+  scroll-snap-align: start;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 76px;
+  padding: var(--space-2) var(--space-1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  font-size: var(--text-12);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.tile:hover {
+  border-color: var(--highlight-border);
+}
+
+.tile[aria-disabled='true'] {
+  color: var(--text-2);
+}
+
+.tileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--primary-text);
+}
+
+.chip {
+  align-self: flex-start;
+}
+
+.posts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.post {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.postThumb {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius);
+  background-color: var(--surface-2);
+  background-size: cover;
+  object-fit: cover;
+}
+
+.postText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: var(--text-13);
+}
+
+.postText span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Fixed-height placeholders so nothing shifts when the data arrives. */
+.skeleton {
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+
+.skeletonProgress {
+  height: 176px;
+}
+
+.skeletonEvents {
+  height: 160px;
+}
