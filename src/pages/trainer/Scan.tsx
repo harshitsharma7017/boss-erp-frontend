@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import type { ScanResult } from '@contract';
 import { QrCode } from 'lucide-react';
+import { CameraProblemAlert, QrViewport } from '../../components/qr/QrViewport';
+import { useQrScanner } from '../../components/qr/useQrScanner';
 import { Page } from '../../components/ui/Page';
 import { Button } from '../../components/ui/ui';
 import { ApiError, api } from '../../lib/api';
@@ -11,43 +13,7 @@ import { useShiftName } from '../../lib/shiftCatalog';
 import { useOnline } from '../../lib/useOnline';
 import styles from './Scan.module.css';
 
-type Phase = 'idle' | 'scanning' | 'submitting' | 'result';
-type CameraProblem = 'denied' | 'none' | 'insecure' | 'unsupported' | 'failed';
-
-declare global {
-  interface Window {
-    /** Present only in builds made with VITE_E2E_HOOKS=true (Playwright). */
-    __bossE2E?: { scan: (payload: string) => Promise<void> };
-  }
-}
-
-const platform = (): 'ios' | 'android' | 'other' =>
-  /iPhone|iPad|iPod/.test(navigator.userAgent)
-    ? 'ios'
-    : /Android/.test(navigator.userAgent)
-      ? 'android'
-      : 'other';
-
-/**
- * Asks for the camera first so permission problems are named precisely (P-05), then releases it
- * for the QR scanner to open.
- */
-async function checkCamera(): Promise<CameraProblem | null> {
-  if (!window.isSecureContext) return 'insecure';
-  if (!navigator.mediaDevices?.getUserMedia) return 'unsupported';
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({
-      video: { facingMode: 'environment' },
-    });
-    stream.getTracks().forEach((track) => track.stop());
-    return null;
-  } catch (err) {
-    const name = (err as { name?: string }).name;
-    if (name === 'NotAllowedError' || name === 'SecurityError') return 'denied';
-    if (name === 'NotFoundError' || name === 'OverconstrainedError') return 'none';
-    return 'failed';
-  }
-}
+type Phase = 'idle' | 'submitting' | 'result';
 
 /** T4: check in by scanning the gym QR code. Scans are never queued offline. */
 export function Scan() {
@@ -55,11 +21,8 @@ export function Scan() {
   const shiftName = useShiftName();
   const queryClient = useQueryClient();
   const online = useOnline();
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const scannerRef = useRef<{ stop(): void; destroy(): void } | null>(null);
   const busy = useRef(false);
   const [phase, setPhase] = useState<Phase>('idle');
-  const [problem, setProblem] = useState<CameraProblem | null>(null);
 
   const scan = useMutation({
     mutationFn: (qr: string) =>
@@ -71,59 +34,22 @@ export function Scan() {
     },
   });
 
-  const stopCamera = useCallback(() => {
-    scannerRef.current?.destroy();
-    scannerRef.current = null;
-  }, []);
-
   const submit = useCallback(
     async (qr: string) => {
       if (busy.current) return;
       busy.current = true;
-      stopCamera();
       setPhase('submitting');
       await scan.mutateAsync(qr).catch(() => undefined);
     },
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [stopCamera, scan.mutateAsync],
+    [scan.mutateAsync],
   );
+  const camera = useQrScanner(submit);
 
-  useEffect(() => stopCamera, [stopCamera]);
-
-  // Test hook: only exists in builds with VITE_E2E_HOOKS=true; removed from normal builds.
-  useEffect(() => {
-    if (import.meta.env.VITE_E2E_HOOKS !== 'true') return;
-    window.__bossE2E = { scan: (payload) => submit(payload) };
-    return () => {
-      delete window.__bossE2E;
-    };
-  }, [submit]);
-
-  async function start() {
-    setProblem(null);
+  function start() {
     scan.reset();
-    const found = await checkCamera();
-    if (found) {
-      setProblem(found);
-      return;
-    }
-    setPhase('scanning');
-    try {
-      const { default: QrScanner } = await import('qr-scanner'); // loaded only when scanning starts
-      const video = videoRef.current;
-      if (!video) return;
-      const scanner = new QrScanner(video, (result) => void submit(result.data), {
-        preferredCamera: 'environment',
-        returnDetailedScanResult: true,
-        highlightScanRegion: true,
-      });
-      scannerRef.current = scanner;
-      await scanner.start();
-    } catch {
-      stopCamera();
-      setPhase('idle');
-      setProblem('failed');
-    }
+    setPhase('idle');
+    void camera.start();
   }
 
   const result = scan.data;
@@ -133,40 +59,15 @@ export function Scan() {
     <Page icon={QrCode} title={t('scan.title')} subtitle={t('scan.hint')}>
       {!online && <p role="status">{t('scan.offline')}</p>}
 
-      <div className={styles.viewport} hidden={phase !== 'scanning'}>
-        <div className={styles.frame}>
-          <video ref={videoRef} className={styles.video} playsInline muted />
-          <span className={styles.reticle} aria-hidden="true" />
-        </div>
-        <p>{t('scan.scanning')}</p>
-        <Button
-          onClick={() => {
-            stopCamera();
-            setPhase('idle');
-          }}
-        >
-          {t('scan.stop')}
-        </Button>
-      </div>
+      <QrViewport
+        videoRef={camera.videoRef}
+        scanning={camera.scanning}
+        scanningText={t('scan.scanning')}
+        stopText={t('scan.stop')}
+        onStop={camera.stop}
+      />
 
-      {problem && (
-        <div role="alert" className={styles.problem}>
-          <strong>
-            {t(problem === 'denied' ? 'scan.camera.deniedTitle' : `scan.camera.${problem}`)}
-          </strong>
-          {problem === 'denied' && (
-            <p>
-              {t(
-                {
-                  ios: 'scan.camera.deniedIos',
-                  android: 'scan.camera.deniedAndroid',
-                  other: 'scan.camera.deniedOther',
-                }[platform()],
-              )}
-            </p>
-          )}
-        </div>
-      )}
+      {camera.problem && <CameraProblemAlert problem={camera.problem} />}
 
       <div aria-live="polite" className={styles.live}>
         {phase === 'submitting' && <p>{t('scan.submitting')}</p>}
@@ -191,12 +92,12 @@ export function Scan() {
         )}
       </div>
 
-      {(phase === 'idle' || phase === 'result') && (
+      {!camera.scanning && phase !== 'submitting' && (
         <Button
           variant="primary"
           icon={QrCode}
           className={styles.start}
-          onClick={() => void start()}
+          onClick={start}
           disabled={!online}
         >
           {phase === 'result' ? t('scan.again') : t('scan.start')}

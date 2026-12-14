@@ -92,3 +92,10 @@ export function formatRelative(iso: string, lang: string, now: Date = new Date()
     new Date(iso),
   );
 }
+
+/** "today" or "tomorrow" relative to the server's IST today, else null (show the date). */
+export function relativeDay(date: string, today: string): 'today' | 'tomorrow' | null {
+  if (date === today) return 'today';
+  if (date === addDays(today, 1)) return 'tomorrow';
+  return null;
+}

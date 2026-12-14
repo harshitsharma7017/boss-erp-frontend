@@ -70,7 +70,12 @@
     "withReports": "{{label}}, {{count}} खुली",
     "moderationShort": "रिपोर्ट",
     "savedPosts": "सेव की गई पोस्ट",
-    "community": "कम्युनिटी"
+    "community": "कम्युनिटी",
+    "home": "होम",
+    "homeShort": "होम",
+    "communityShort": "कम्युनिटी",
+    "events": "इवेंट",
+    "checkIn": "चेक-इन"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -410,7 +415,33 @@
     "search": "ट्रेनर खोजें",
     "filterStatus": "स्थिति से फ़िल्टर",
     "allStatuses": "सभी स्थितियां",
-    "noMatch": "कोई ट्रेनर नहीं मिला।"
+    "noMatch": "कोई ट्रेनर नहीं मिला।",
+    "tabs": {
+      "label": "हाज़िरी",
+      "trainers": "ट्रेनर",
+      "members": "सदस्य"
+    },
+    "members": {
+      "total_one": "{{count}} चेक-इन",
+      "total_other": "{{count}} चेक-इन",
+      "member": "सदस्य",
+      "time": "समय",
+      "status": "स्थिति",
+      "voided": "रद्द किया गया",
+      "voidedBy": "{{name}} ने रद्द किया",
+      "checkedIn": "चेक-इन",
+      "void": "रद्द करें",
+      "voidLabel": "{{name}} का चेक-इन रद्द करें",
+      "voidTitle": "यह चेक-इन रद्द करें?",
+      "voidReason": "कारण",
+      "voidHint": "सदस्य की स्ट्रीक और रैंक फिर से गिनी जाएगी। कारण ऑडिट लॉग में रहेगा।",
+      "voidConfirm": "चेक-इन रद्द करें",
+      "keep": "रखें",
+      "voidFailed": "चेक-इन रद्द नहीं हो सका। फिर कोशिश करें।",
+      "openDisplay": "चेक-इन स्क्रीन खोलें",
+      "empty": "इस दिन किसी सदस्य का चेक-इन नहीं।",
+      "loadError": "सदस्यों के चेक-इन लोड नहीं हो सके।"
+    }
   },
   "scan": {
     "title": "चेक-इन",
@@ -487,7 +518,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments and Community needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events and the check-in screen needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -564,7 +595,13 @@
     "phoneSave": "नंबर सहेजें",
     "phoneEdit": "नंबर बदलें",
     "phoneSaved": "मोबाइल नंबर सहेजा गया।",
-    "phoneTaken": "यह मोबाइल नंबर पहले से उपयोग में है"
+    "phoneTaken": "यह मोबाइल नंबर पहले से उपयोग में है",
+    "ranking": {
+      "title": "जिम रैंक",
+      "label": "मुझे जिम रैंकिंग में शामिल करें",
+      "hint": "आपकी रैंक सिर्फ़ आप देखते हैं। इसे बंद करने पर आप दूसरे सदस्यों की गिनती से भी हट जाते हैं।",
+      "failed": "सेव नहीं हो सका। फिर कोशिश करें।"
+    }
   },
   "buddy": {
     "title": "जिम बडी",
@@ -1245,5 +1282,176 @@
     "pauseHint": "रोकने पर इस सदस्य की सभी पोस्ट, स्टोरी और टिप्पणियाँ छिप जाती हैं और वे पोस्ट नहीं कर सकते। शुरू करने पर पहुँच लौट आती है।",
     "pauseDone": "कम्युनिटी पहुँच रोक दी गई।",
     "resumeDone": "कम्युनिटी पहुँच फिर शुरू हुई।"
+  },
+  "home": {
+    "greeting": {
+      "morning": "सुप्रभात, {{name}}",
+      "afternoon": "नमस्कार, {{name}}",
+      "evening": "शुभ संध्या, {{name}}"
+    },
+    "bell": "सूचनाएँ",
+    "bellUnread_one": "सूचनाएँ, {{count}} अपठित",
+    "bellUnread_other": "सूचनाएँ, {{count}} अपठित",
+    "progress": "आपकी प्रगति",
+    "quickActions": "झटपट काम",
+    "tiles": {
+      "checkIn": "चेक-इन",
+      "checkedIn": "चेक-इन हो गया",
+      "findPartner": "पार्टनर खोजें",
+      "bookTogether": "साथ बुक करें",
+      "events": "इवेंट",
+      "newPost": "नई पोस्ट",
+      "offline": "चेक-इन, आप ऑफ़लाइन हैं"
+    },
+    "events": {
+      "title": "आने वाले इवेंट",
+      "seeAll": "सभी देखें",
+      "empty": "अभी कोई इवेंट तय नहीं है। जल्द फिर देखें।"
+    },
+    "community": {
+      "title": "कम्युनिटी",
+      "open": "खोलें",
+      "empty": "अभी कोई पोस्ट नहीं। सबसे पहले साझा करें।",
+      "challenge": "आज का चैलेंज",
+      "loadError": "पोस्ट लोड नहीं हो सकीं।",
+      "photo": "{{name}} की फ़ोटो"
+    },
+    "loadError": "आपकी प्रगति और इवेंट लोड नहीं हो सके।"
+  },
+  "streak": {
+    "title": "मौजूदा स्ट्रीक",
+    "days_one": "{{count}} दिन",
+    "days_other": "{{count}} दिन",
+    "best_one": "सबसे अच्छा {{count}} दिन",
+    "best_other": "सबसे अच्छा {{count}} दिन",
+    "none": "अपनी स्ट्रीक शुरू करें। फ़्रंट डेस्क पर चेक-इन करें।",
+    "checkedInToday": "आज चेक-इन हो गया",
+    "restLeft_one": "बाकी आराम के दिन: {{count}}",
+    "restLeft_other": "बाकी आराम के दिन: {{count}}",
+    "atRisk": "स्ट्रीक बनाए रखने के लिए आज चेक-इन करें",
+    "ended": "आपकी स्ट्रीक खत्म हो गई। नई शुरू करने के लिए चेक-इन करें।",
+    "how": {
+      "open": "स्ट्रीक कैसे काम करती है",
+      "title": "स्ट्रीक और रैंक कैसे काम करते हैं",
+      "body": "जिस दिन आप फ़्रंट डेस्क पर चेक-इन करते हैं, वह दिन गिना जाता है। लगातार 2 दिन तक आराम करने पर स्ट्रीक नहीं टूटती। आपकी रैंक पिछले 30 दिनों के जिम के दिनों से तय होती है। आपकी रैंक सिर्फ़ आप देखते हैं।",
+      "close": "बंद करें"
+    }
+  },
+  "rank": {
+    "title": "जिम रैंक",
+    "ranked": "BOSS Fitness में रैंक #{{rank}}",
+    "window_one": "पिछले 30 दिन · {{count}} सदस्य",
+    "window_other": "पिछले 30 दिन · {{count}} सदस्य",
+    "unranked": "रैंक पाने के लिए चेक-इन करें",
+    "optedOut": "रैंक छिपी है",
+    "manage": "प्रोफ़ाइल में बदलें"
+  },
+  "checkIn": {
+    "title": "चेक-इन",
+    "hint": "फ़्रंट डेस्क की स्क्रीन पर दिख रहा कोड स्कैन करें",
+    "start": "कोड स्कैन करें",
+    "again": "फिर से स्कैन करें",
+    "stop": "रोकें",
+    "scanning": "कैमरा कोड की ओर रखें",
+    "submitting": "चेक-इन हो रहा है…",
+    "done": "{{time}} पर चेक-इन हुआ",
+    "already": "आप आज {{time}} पर पहले ही चेक-इन कर चुके हैं",
+    "streakLine_one": "स्ट्रीक: {{count}} दिन",
+    "streakLine_other": "स्ट्रीक: {{count}} दिन",
+    "history": "पिछले 5 हफ़्ते",
+    "dayChecked": "{{day}}, चेक-इन हुआ",
+    "dayEmpty": "{{day}}, चेक-इन नहीं",
+    "historyError": "आपके चेक-इन लोड नहीं हो सके।",
+    "offline": "आप ऑफ़लाइन हैं। चेक-इन के लिए इंटरनेट चाहिए।",
+    "errors": {
+      "invalid_qr": "यह चेक-इन कोड नहीं है। फ़्रंट डेस्क की स्क्रीन स्कैन करें।",
+      "qr_expired": "यह कोड पुराना हो गया है। स्क्रीन फिर से स्कैन करें।",
+      "use_desk_qr": "यह स्टाफ़ का कोड है। फ़्रंट डेस्क की स्क्रीन वाला कोड स्कैन करें।",
+      "rate_limited": "बहुत ज़्यादा स्कैन। एक मिनट बाद फिर कोशिश करें।",
+      "generic": "चेक-इन नहीं हो सका। फिर कोशिश करें।"
+    }
+  },
+  "events": {
+    "title": "इवेंट",
+    "subtitle": "BOSS Fitness में क्या हो रहा है",
+    "empty": "अभी कोई इवेंट तय नहीं है।",
+    "cancelled": "रद्द",
+    "now": "अभी चल रहा है",
+    "ended": "खत्म",
+    "today": "आज",
+    "tomorrow": "कल",
+    "when": "{{day}}, {{start}} – {{end}}",
+    "back": "सभी इवेंट",
+    "more": "और देखें",
+    "loadError": "इवेंट लोड नहीं हो सके।",
+    "notFound": "यह इवेंट नहीं मिला।",
+    "location": "जगह"
+  },
+  "adminEvents": {
+    "title": "इवेंट",
+    "subtitle": "सदस्य इन्हें होम और इवेंट में देखते हैं",
+    "new": "नया इवेंट",
+    "tabs": {
+      "label": "इवेंट सूचियाँ",
+      "upcoming": "आने वाले",
+      "past": "पिछले",
+      "cancelled": "रद्द"
+    },
+    "empty": "यहाँ कोई इवेंट नहीं।",
+    "loadError": "इवेंट लोड नहीं हो सके।",
+    "edit": "बदलें",
+    "editLabel": "{{title}} बदलें",
+    "cancelLabel": "{{title}} रद्द करें",
+    "by": "{{name}} द्वारा",
+    "saved": "इवेंट सेव हुआ",
+    "cancelledToast": "इवेंट रद्द हुआ",
+    "form": {
+      "titleNew": "नया इवेंट",
+      "titleEdit": "इवेंट बदलें",
+      "title": "शीर्षक",
+      "date": "तारीख",
+      "start": "शुरू",
+      "end": "खत्म",
+      "location": "जगह",
+      "defaultLocation": "BOSS Fitness",
+      "description": "विवरण (वैकल्पिक)",
+      "counter": "{{count}}/{{max}}",
+      "photo": "फ़ोटो (वैकल्पिक)",
+      "choose": "फ़ोटो चुनें",
+      "change": "फ़ोटो बदलें",
+      "remove": "फ़ोटो हटाएँ",
+      "photosOnly": "सिर्फ़ फ़ोटो: JPEG, PNG या WebP।",
+      "preview": "इवेंट फ़ोटो का प्रीव्यू",
+      "create": "इवेंट बनाएँ",
+      "save": "बदलाव सेव करें",
+      "cancel": "रद्द करें",
+      "retry": "फिर कोशिश करें",
+      "uploading": "फ़ोटो अपलोड हो रही है {{percent}}%",
+      "saving": "सेव हो रहा है…",
+      "failed": "इवेंट सेव नहीं हो सका। फिर कोशिश करें।"
+    },
+    "errors": {
+      "event_time_invalid": "इवेंट उसी दिन, शुरू होने के बाद खत्म होना चाहिए।",
+      "event_in_past": "इवेंट भविष्य में शुरू होना चाहिए।",
+      "event_contact_info": "फ़ोन नंबर, ईमेल और लिंक हटाएँ।",
+      "event_cancelled": "यह इवेंट रद्द है और बदला नहीं जा सकता।",
+      "event_ended": "यह इवेंट खत्म हो गया है और बदला नहीं जा सकता।",
+      "validation_error": "फ़ील्ड जाँचें और फिर कोशिश करें।"
+    },
+    "cancelSheet": {
+      "title": "यह इवेंट रद्द करें?",
+      "reason": "कारण (वैकल्पिक, सिर्फ़ स्टाफ़ के लिए)",
+      "hint": "सदस्य इसे रद्द देखेंगे। इसे वापस नहीं किया जा सकता।",
+      "confirm": "इवेंट रद्द करें",
+      "keep": "इवेंट रखें"
+    }
+  },
+  "kiosk": {
+    "title": "चेक-इन के लिए स्कैन करें",
+    "hint": "BOSS ऐप खोलें, फिर होम, फिर चेक-इन",
+    "qrAlt": "सदस्य चेक-इन कोड",
+    "reconnecting": "फिर से जुड़ रहा है…",
+    "keepOn": "यह स्क्रीन चालू रखें",
+    "exit": "बाहर निकलें"
   }
 }

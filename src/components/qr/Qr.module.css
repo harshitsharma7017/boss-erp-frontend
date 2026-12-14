@@ -1,0 +1,58 @@
+.viewport {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.viewport[hidden] {
+  display: none;
+}
+
+/* Black camera viewport with a decorative gold reticle; controls on it use the on-dark ring. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-card);
+}
+
+.frame :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.reticle {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: min(60%, 240px);
+  aspect-ratio: 1;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-lg);
+  box-shadow: 0 0 0 100vmax color-mix(in srgb, var(--scrim) 40%, transparent);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.video {
+  display: block;
+  width: 100%;
+  max-height: 60dvh;
+  /* hex-ok: the camera viewport is black by design */
+  background: #000;
+  border-radius: var(--radius-card);
+  object-fit: cover;
+}
+
+.problem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid currentColor;
+  border-radius: var(--radius-card);
+  color: var(--critical-text);
+}
+
+.problem p {
+  color: var(--text);
+}

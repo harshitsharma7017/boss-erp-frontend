@@ -70,7 +70,12 @@
     "withReports": "{{label}}, {{count}} open",
     "moderationShort": "Reports",
     "savedPosts": "Saved posts",
-    "community": "Community"
+    "community": "Community",
+    "home": "Home",
+    "homeShort": "Home",
+    "communityShort": "Community",
+    "events": "Events",
+    "checkIn": "Check in"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -410,7 +415,33 @@
     "search": "Search trainer",
     "filterStatus": "Filter by status",
     "allStatuses": "All statuses",
-    "noMatch": "No trainer matches."
+    "noMatch": "No trainer matches.",
+    "tabs": {
+      "label": "Attendance",
+      "trainers": "Trainers",
+      "members": "Members"
+    },
+    "members": {
+      "total_one": "{{count}} check-in",
+      "total_other": "{{count}} check-ins",
+      "member": "Member",
+      "time": "Time",
+      "status": "Status",
+      "voided": "Voided",
+      "voidedBy": "Voided by {{name}}",
+      "checkedIn": "Checked in",
+      "void": "Void",
+      "voidLabel": "Void {{name}}'s check-in",
+      "voidTitle": "Void this check-in?",
+      "voidReason": "Reason",
+      "voidHint": "The member's streak and rank are recalculated. The reason is kept in the audit log.",
+      "voidConfirm": "Void check-in",
+      "keep": "Keep",
+      "voidFailed": "Could not void the check-in. Try again.",
+      "openDisplay": "Open check-in screen",
+      "empty": "No member check-ins on this day.",
+      "loadError": "Could not load member check-ins."
+    }
   },
   "scan": {
     "title": "Check in",
@@ -487,7 +518,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments and Community needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events and the check-in screen needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -564,7 +595,13 @@
     "phoneSave": "Save number",
     "phoneEdit": "Change number",
     "phoneSaved": "Mobile number saved.",
-    "phoneTaken": "That mobile number is already in use"
+    "phoneTaken": "That mobile number is already in use",
+    "ranking": {
+      "title": "Gym rank",
+      "label": "Include me in gym rankings",
+      "hint": "Only you ever see your rank. Turning this off also removes you from other members' counts.",
+      "failed": "Could not save. Try again."
+    }
   },
   "buddy": {
     "title": "Gym Buddy",
@@ -1245,5 +1282,176 @@
     "pauseHint": "Pausing hides all of this member's posts, stories and comments and stops them posting. Resume restores access.",
     "pauseDone": "Community access paused.",
     "resumeDone": "Community access resumed."
+  },
+  "home": {
+    "greeting": {
+      "morning": "Good morning, {{name}}",
+      "afternoon": "Good afternoon, {{name}}",
+      "evening": "Good evening, {{name}}"
+    },
+    "bell": "Notifications",
+    "bellUnread_one": "Notifications, {{count}} unread",
+    "bellUnread_other": "Notifications, {{count}} unread",
+    "progress": "Your progress",
+    "quickActions": "Quick actions",
+    "tiles": {
+      "checkIn": "Check in",
+      "checkedIn": "Checked in",
+      "findPartner": "Find partner",
+      "bookTogether": "Book together",
+      "events": "Events",
+      "newPost": "New post",
+      "offline": "Check in, you are offline"
+    },
+    "events": {
+      "title": "Upcoming events",
+      "seeAll": "See all",
+      "empty": "No events planned yet. Check back soon."
+    },
+    "community": {
+      "title": "Community",
+      "open": "Open",
+      "empty": "No posts yet. Be the first to share.",
+      "challenge": "Today's challenge",
+      "loadError": "Could not load posts.",
+      "photo": "Photo by {{name}}"
+    },
+    "loadError": "Could not load your progress and events."
+  },
+  "streak": {
+    "title": "Current streak",
+    "days_one": "{{count}} day",
+    "days_other": "{{count}} days",
+    "best_one": "Best {{count}} day",
+    "best_other": "Best {{count}} days",
+    "none": "Start your streak. Check in at the front desk.",
+    "checkedInToday": "Checked in today",
+    "restLeft_one": "Rest days left: {{count}}",
+    "restLeft_other": "Rest days left: {{count}}",
+    "atRisk": "Check in today to keep your streak",
+    "ended": "Your streak ended. Check in to start a new one.",
+    "how": {
+      "open": "How streaks work",
+      "title": "How streaks and rank work",
+      "body": "A day counts when you check in at the front desk. Rest up to 2 days in a row without losing your streak. Your rank counts your gym days in the last 30 days. Only you see your rank.",
+      "close": "Close"
+    }
+  },
+  "rank": {
+    "title": "Gym rank",
+    "ranked": "Rank #{{rank}} at BOSS Fitness",
+    "window_one": "Last 30 days · {{count}} member",
+    "window_other": "Last 30 days · {{count}} members",
+    "unranked": "Check in to get a rank",
+    "optedOut": "Rank hidden",
+    "manage": "Change in Profile"
+  },
+  "checkIn": {
+    "title": "Check in",
+    "hint": "Scan the code on the front-desk screen",
+    "start": "Scan the code",
+    "again": "Scan again",
+    "stop": "Stop",
+    "scanning": "Point the camera at the code",
+    "submitting": "Checking in…",
+    "done": "Checked in at {{time}}",
+    "already": "You already checked in today at {{time}}",
+    "streakLine_one": "Streak: {{count}} day",
+    "streakLine_other": "Streak: {{count}} days",
+    "history": "Last 5 weeks",
+    "dayChecked": "{{day}}, checked in",
+    "dayEmpty": "{{day}}, no check-in",
+    "historyError": "Could not load your check-ins.",
+    "offline": "You're offline. Checking in needs a connection.",
+    "errors": {
+      "invalid_qr": "That is not the check-in code. Scan the front-desk screen.",
+      "qr_expired": "That code has expired. Scan the screen again.",
+      "use_desk_qr": "That is the staff code. Scan the code on the front-desk screen.",
+      "rate_limited": "Too many scans. Try again in a minute.",
+      "generic": "Could not check in. Try again."
+    }
+  },
+  "events": {
+    "title": "Events",
+    "subtitle": "What's on at BOSS Fitness",
+    "empty": "No events planned yet.",
+    "cancelled": "Cancelled",
+    "now": "Happening now",
+    "ended": "Ended",
+    "today": "Today",
+    "tomorrow": "Tomorrow",
+    "when": "{{day}}, {{start}} – {{end}}",
+    "back": "All events",
+    "more": "Load more",
+    "loadError": "Could not load events.",
+    "notFound": "This event was not found.",
+    "location": "Location"
+  },
+  "adminEvents": {
+    "title": "Events",
+    "subtitle": "Members see these on Home and in Events",
+    "new": "New event",
+    "tabs": {
+      "label": "Event lists",
+      "upcoming": "Upcoming",
+      "past": "Past",
+      "cancelled": "Cancelled"
+    },
+    "empty": "No events here.",
+    "loadError": "Could not load events.",
+    "edit": "Edit",
+    "editLabel": "Edit {{title}}",
+    "cancelLabel": "Cancel {{title}}",
+    "by": "by {{name}}",
+    "saved": "Event saved",
+    "cancelledToast": "Event cancelled",
+    "form": {
+      "titleNew": "New event",
+      "titleEdit": "Edit event",
+      "title": "Title",
+      "date": "Date",
+      "start": "Starts",
+      "end": "Ends",
+      "location": "Location",
+      "defaultLocation": "BOSS Fitness",
+      "description": "Description (optional)",
+      "counter": "{{count}}/{{max}}",
+      "photo": "Photo (optional)",
+      "choose": "Choose photo",
+      "change": "Change photo",
+      "remove": "Remove photo",
+      "photosOnly": "Photos only: JPEG, PNG or WebP.",
+      "preview": "Event photo preview",
+      "create": "Create event",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "retry": "Retry",
+      "uploading": "Uploading photo {{percent}}%",
+      "saving": "Saving…",
+      "failed": "Could not save the event. Try again."
+    },
+    "errors": {
+      "event_time_invalid": "The event must end after it starts, on the same day.",
+      "event_in_past": "The event must start in the future.",
+      "event_contact_info": "Remove phone numbers, emails and links.",
+      "event_cancelled": "This event is cancelled and cannot be changed.",
+      "event_ended": "This event has ended and cannot be changed.",
+      "validation_error": "Check the fields and try again."
+    },
+    "cancelSheet": {
+      "title": "Cancel this event?",
+      "reason": "Reason (optional, staff only)",
+      "hint": "Members will see it marked as cancelled. This cannot be undone.",
+      "confirm": "Cancel event",
+      "keep": "Keep event"
+    }
+  },
+  "kiosk": {
+    "title": "Scan to check in",
+    "hint": "Open the BOSS app, then Home, then Check in",
+    "qrAlt": "Member check-in code",
+    "reconnecting": "Reconnecting…",
+    "keepOn": "Keep this screen on",
+    "exit": "Exit"
   }
 }

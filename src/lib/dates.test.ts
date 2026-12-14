@@ -9,6 +9,7 @@ import {
   thisWeekStart,
   todayIst,
   tomorrow,
+  relativeDay,
 } from './dates';
 
 describe('dates', () => {
@@ -50,5 +51,14 @@ describe('formatRelative', () => {
     expect(formatRelative('2026-12-11T07:00:00Z', 'en', now)).toBe('3 hours ago');
     expect(formatRelative('2026-12-10T09:00:00Z', 'en', now)).toBe('yesterday');
     expect(formatRelative('2026-12-01T09:00:00Z', 'en', now)).toMatch(/Dec/);
+  });
+});
+
+describe('relativeDay', () => {
+  it('names today and tomorrow from the server date, else null', () => {
+    expect(relativeDay('2026-12-14', '2026-12-14')).toBe('today');
+    expect(relativeDay('2026-12-15', '2026-12-14')).toBe('tomorrow');
+    expect(relativeDay('2026-12-16', '2026-12-14')).toBeNull();
+    expect(relativeDay('2027-01-01', '2026-12-31')).toBe('tomorrow');
   });
 });
