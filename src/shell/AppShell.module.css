@@ -95,7 +95,10 @@
   display: inline-flex;
 }
 
+/* The tab bar sits on the surface, so the same chip gets an edge and brighter text to stay visible. */
 .tabIcon .count {
+  border: 1px solid var(--border-strong);
+  color: var(--on-secondary);
   position: absolute;
   top: -6px;
   left: 14px;
@@ -106,10 +109,10 @@
   min-width: 18px;
   padding: 0 5px;
   border-radius: var(--radius-sm);
-  background: var(--warning);
-  color: var(--on-warning);
+  background: var(--secondary);
+  color: var(--sidebar-text);
   font-size: var(--text-12);
-  font-weight: 700;
+  font-weight: 600;
   line-height: 18px;
   text-align: center;
 }

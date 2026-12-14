@@ -29,7 +29,7 @@ export function RosterSummary({ week }: { week: RosterWeek }) {
           shortCells.length ? (
             <Badge tone="warning">{t('roster.kpi.short', { count: shortCells.length })}</Badge>
           ) : (
-            <Badge tone="success">{t('roster.kpi.covered')}</Badge>
+            <Badge>{t('roster.kpi.covered')}</Badge>
           )
         }
       />

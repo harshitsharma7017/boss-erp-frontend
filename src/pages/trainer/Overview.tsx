@@ -88,9 +88,7 @@ export function TrainerOverview() {
           }
           badge={
             roster.data && (
-              <Badge tone="success">
-                {t('trainer.shiftsScheduled', { count: scheduled.length })}
-              </Badge>
+              <Badge>{t('trainer.shiftsScheduled', { count: scheduled.length })}</Badge>
             )
           }
         />

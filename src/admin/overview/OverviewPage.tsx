@@ -215,7 +215,7 @@ export function OverviewPage() {
         <StatCard
           label={t('overview.checkedIn')}
           value={counts ? `${counts.checkedIn} / ${counts.scheduled}` : '–'}
-          badge={<Badge tone="success">{t('overview.today')}</Badge>}
+          badge={<Badge>{t('overview.today')}</Badge>}
         />
         <StatCard
           label={t('overview.attendance')}

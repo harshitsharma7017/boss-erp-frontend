@@ -52,13 +52,10 @@
 }
 
 .review {
-  padding: 2px 8px;
-  border-radius: var(--radius-sm);
-  background: var(--warning);
-  color: var(--on-warning);
+  color: var(--text);
   font-size: var(--text-12);
   font-weight: 600;
-  text-decoration: none;
+  text-decoration: underline;
 }
 
 .legend {
@@ -184,28 +181,21 @@
   gap: 2px;
   padding: var(--space-3) var(--space-4);
   border: 1px solid var(--border);
+  border-left-width: 3px;
   border-radius: var(--radius);
   font-size: var(--text-13);
 }
 
+/* Quiet rows on the card surface; only the left edge and the icon carry the tone. */
 .alert-warning {
-  background: var(--warning-container);
-  color: var(--on-warning-container);
-  border-color: color-mix(in srgb, var(--warning) 45%, transparent);
+  border-left-color: var(--warning);
 }
 
 .alert-critical {
-  background: var(--critical-container);
-  color: var(--on-critical-container);
-  border-color: color-mix(in srgb, var(--critical) 45%, transparent);
+  border-left-color: var(--critical);
 }
 
-.alert-neutral {
-  background: var(--surface-2);
-  color: var(--text);
-}
-
-.alert-neutral span {
+.alert > span {
   color: var(--text-2);
 }
 
@@ -219,6 +209,7 @@
 
 .alertTitle > svg {
   flex: none;
+  color: var(--warning-text);
 }
 
 .alertLink {
