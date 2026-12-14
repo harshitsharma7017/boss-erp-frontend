@@ -127,6 +127,12 @@ const M_HOME: NavItem = {
   shortKey: 'nav.homeShort',
   icon: House,
 };
+const M_CHECKIN: NavItem = {
+  to: '/member/check-in',
+  labelKey: 'nav.checkIn',
+  shortKey: 'nav.checkIn',
+  icon: ScanLine,
+};
 const M_FEED: NavItem = {
   to: '/member/feed',
   labelKey: 'nav.communityFeed',
@@ -190,7 +196,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionCommunity',
-            items: [M_HOME, M_FEED, M_BUDDY, M_BOOK, M_SAVED, NOTIFICATIONS('/member')],
+            items: [M_HOME, M_FEED, M_BUDDY, M_BOOK, M_CHECKIN, M_SAVED, NOTIFICATIONS('/member')],
           },
         ],
         // Home, Community, Partners, Alerts, then More (member dashboard decision).

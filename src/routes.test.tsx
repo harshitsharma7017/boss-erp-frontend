@@ -118,6 +118,7 @@ describe('navigation', () => {
       'Community Feed',
       'Partner Matching',
       'Joint Booking',
+      'Check in',
       'Saved posts',
       'Notifications',
     ]);

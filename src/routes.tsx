@@ -70,6 +70,11 @@ export const routes: RouteObject[] = [
           import('./pages/member/feed/NewPostPage').then((m) => ({ Component: m.default })),
       },
       { path: 'feed/posts/:id', element: <PostDetailPage /> },
+      {
+        path: 'check-in',
+        lazy: () =>
+          import('./pages/member/checkin/CheckInPage').then((m) => ({ Component: m.default })),
+      },
       { path: 'buddy', element: <BuddyHome /> },
       { path: 'buddy/invites', element: <BuddyHome view="invites" /> },
       { path: 'buddy/matches', element: <BuddyHome view="matches" /> },

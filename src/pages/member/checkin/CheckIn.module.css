@@ -1,0 +1,74 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 560px;
+}
+
+.live {
+  min-height: 1.5em;
+}
+
+.ok {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--border);
+  border-left: 3px solid currentColor;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--success-text);
+}
+
+.ok span {
+  color: var(--text);
+}
+
+.error {
+  color: var(--critical-text);
+}
+
+.start {
+  align-self: flex-start;
+}
+
+.history {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.heading {
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.day,
+.done {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  max-width: 44px;
+  border-radius: 50%;
+}
+
+.day {
+  border: 1px solid var(--field-border);
+}
+
+/* Filled gold dot plus a check glyph: never colour alone. */
+.done {
+  background: var(--primary);
+  color: var(--on-primary);
+}
