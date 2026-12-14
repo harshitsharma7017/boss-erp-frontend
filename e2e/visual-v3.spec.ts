@@ -32,6 +32,9 @@ const ADMIN: Shot[] = [
   { name: 'roster', path: '/admin/roster' },
   { name: 'shift-settings', path: '/admin/shift-settings' },
   { name: 'attendance', path: '/admin/attendance' },
+  { name: 'attendance-members', path: '/admin/attendance?tab=members' },
+  { name: 'events', path: '/admin/events' },
+  { name: 'check-in-display', path: '/admin/check-in-display' },
   { name: 'requests', path: '/admin/requests' },
   { name: 'users', path: '/admin/users' },
   { name: 'community', path: '/admin/community' },
@@ -59,6 +62,18 @@ const TRAINER: Shot[] = [
 ];
 
 const MEMBER: Shot[] = [
+  { name: 'home', path: '/member/home' },
+  { name: 'check-in', path: '/member/check-in' },
+  { name: 'events', path: '/member/events' },
+  {
+    name: 'event-detail',
+    path: '/member/events',
+    action: (page) =>
+      page
+        .getByRole('link', { name: /HYROX Bootcamp/ })
+        .first()
+        .click(),
+  },
   { name: 'feed', path: '/member/feed' },
   { name: 'feed-new', path: '/member/feed/new' },
   { name: 'post-detail', path: 'POST' },

@@ -23,7 +23,7 @@ export default function EventDetailPage() {
   return (
     <Page
       icon={CalendarHeart}
-      title={e?.title ?? t('events.title')}
+      title={t('events.title')}
       actions={
         <LinkButton to="/member/events" icon={ArrowLeft} size="sm">
           {t('events.back')}
