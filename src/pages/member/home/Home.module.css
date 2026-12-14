@@ -26,6 +26,8 @@
 .more {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: var(--touch-target);
   min-height: var(--touch-target);
   color: var(--primary-text);
   font-size: var(--text-13);
