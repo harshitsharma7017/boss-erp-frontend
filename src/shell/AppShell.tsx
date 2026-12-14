@@ -182,6 +182,8 @@ export function AppShell() {
                 className={styles.tabImg}
                 src={`/icons/nav/${item.tabIcon}.png`}
                 alt=""
+                fetchPriority="low"
+                decoding="async"
                 width={24}
                 height={24}
               />
