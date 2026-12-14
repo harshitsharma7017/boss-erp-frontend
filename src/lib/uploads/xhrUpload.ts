@@ -10,7 +10,7 @@ interface Body {
 /** Multipart upload with progress (fetch cannot report upload progress). Resolves to the media id. */
 export async function xhrUpload(args: {
   blob: Blob;
-  kind: Kind;
+  kind: Kind | 'event';
   clientId: string;
   /** Defaults to the member endpoint; staff use `/admin/media/upload`. */
   path?: string;

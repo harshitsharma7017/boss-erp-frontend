@@ -83,6 +83,13 @@ const MODERATION: NavItem = {
   badge: 'reports',
 };
 
+const A_EVENTS: NavItem = {
+  to: '/admin/events',
+  labelKey: 'nav.events',
+  shortKey: 'nav.events',
+  icon: CalendarDays,
+};
+
 const A_COMMUNITY: NavItem = {
   to: '/admin/community',
   labelKey: 'nav.community',
@@ -176,7 +183,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionOperations',
             items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
           },
-          { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, MODERATION] },
+          { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };
@@ -184,7 +191,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
       return {
         sections: [
           { labelKey: 'nav.sectionOperations', items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE] },
-          { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, MODERATION] },
+          { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE],
       };

@@ -61,6 +61,7 @@ describe('route guards', () => {
       'Attendance',
       'Swap & Day-off',
       'Community',
+      'Events',
       'Moderation',
     ]);
     // v3 (D7): two presentation groups, same items and permissions.
@@ -82,6 +83,7 @@ describe('route guards', () => {
       'Weekly Roster',
       'Attendance',
       'Community',
+      'Events',
       'Moderation',
     ]);
     expect([...nav.querySelectorAll('p')].map((p) => p.textContent)).toEqual([
@@ -156,7 +158,14 @@ describe('navigation', () => {
       within(dialog)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Shift Management', 'Swap & Day-off', 'Community', 'Moderation', 'Profile']);
+    ).toEqual([
+      'Shift Management',
+      'Swap & Day-off',
+      'Community',
+      'Events',
+      'Moderation',
+      'Profile',
+    ]);
     expect(
       within(dialog).getByRole('button', { name: /Switch to light mode/ }),
     ).toBeInTheDocument();
