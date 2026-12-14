@@ -4,8 +4,9 @@ import { api } from '../../lib/api';
 import { todayIst } from '../../lib/dates';
 
 /** Today's board refreshes every minute; other days are static. */
-export const useBoard = (date: string) =>
+export const useBoard = (date: string, enabled = true) =>
   useQuery({
+    enabled,
     queryKey: ['attendance', 'board', date],
     queryFn: () => api<AttendanceBoard>(`/attendance?date=${date}`),
     refetchInterval: date === todayIst() ? 60_000 : false,

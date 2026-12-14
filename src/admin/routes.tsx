@@ -1,6 +1,7 @@
 import { Navigate, Outlet, Route, Routes } from 'react-router';
 import { RequireRole } from '../components/RequireRole';
 import { AttendanceBoard } from './attendance/AttendanceBoard';
+import { CheckInDisplayPage } from './checkin/CheckInDisplayPage';
 import { AdminPostDetail } from './community/AdminPostDetail';
 import { CommunityPage } from './community/CommunityPage';
 import { EventsAdminPage } from './events/EventsAdminPage';
@@ -20,6 +21,8 @@ import { Profile } from '../pages/Profile';
 export function Component() {
   return (
     <Routes>
+      {/* The desk kiosk: full screen, outside the app shell. */}
+      <Route path="check-in-display" element={<CheckInDisplayPage />} />
       <Route element={<AppShell />}>
         <Route path="overview" element={<OverviewPage />} />
         <Route path="roster" element={<RosterPage />} />

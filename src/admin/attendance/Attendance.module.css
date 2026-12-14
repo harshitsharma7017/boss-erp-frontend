@@ -188,3 +188,29 @@
     min-height: var(--touch-target);
   }
 }
+
+.membersHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.checkInRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+}
+
+.checkInRow > span:nth-child(2) {
+  flex: 1;
+}
+
+.voided {
+  color: var(--text-2);
+  text-decoration: line-through;
+}
