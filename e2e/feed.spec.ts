@@ -10,7 +10,8 @@ async function login(page: Page, email: string) {
   await page.getByLabel('Email').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(PASSWORD);
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await expect(page).toHaveURL(/\/member\/feed$/);
+  await expect(page).toHaveURL(/\/member\/home$/);
+  await page.goto('/member/feed');
 }
 
 test('a member posts a photo, likes it by double tap, saves it and finds it in Saved', async ({

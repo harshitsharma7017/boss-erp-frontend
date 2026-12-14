@@ -6,6 +6,7 @@ import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
 import { Profile } from './pages/Profile';
 import { FeedPage } from './pages/member/feed/FeedPage';
+import { HomePage } from './pages/member/home/HomePage';
 import { SavedPage } from './pages/member/feed/SavedPage';
 import { PostDetailPage } from './pages/member/feed/PostDetailPage';
 import { BuddyHome } from './pages/member/buddy/BuddyHome';
@@ -60,7 +61,8 @@ export const routes: RouteObject[] = [
       </RequireRole>
     ),
     children: [
-      { index: true, element: <Navigate to="feed" replace /> },
+      { index: true, element: <Navigate to="home" replace /> },
+      { path: 'home', element: <HomePage /> },
       { path: 'feed', element: <FeedPage /> },
       {
         path: 'feed/new',

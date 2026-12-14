@@ -20,6 +20,6 @@ export function homePathFor(role: Role): string {
     case 'trainer':
       return '/trainer/overview';
     case 'member':
-      return '/member/feed';
+      return '/member/home';
   }
 }

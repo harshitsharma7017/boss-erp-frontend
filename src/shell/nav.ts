@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CalendarDays,
   Clock,
+  House,
   LayoutDashboard,
   MessageSquare,
   MessagesSquare,
@@ -120,10 +121,16 @@ const NOTIFICATIONS = (base: string): NavItem => ({
   badge: 'unread',
 });
 
+const M_HOME: NavItem = {
+  to: '/member/home',
+  labelKey: 'nav.home',
+  shortKey: 'nav.homeShort',
+  icon: House,
+};
 const M_FEED: NavItem = {
   to: '/member/feed',
   labelKey: 'nav.communityFeed',
-  shortKey: 'nav.feedShort',
+  shortKey: 'nav.communityShort',
   icon: MessageSquare,
 };
 const M_BUDDY: NavItem = {
@@ -183,10 +190,11 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionCommunity',
-            items: [M_FEED, M_BUDDY, M_BOOK, M_SAVED, NOTIFICATIONS('/member')],
+            items: [M_HOME, M_FEED, M_BUDDY, M_BOOK, M_SAVED, NOTIFICATIONS('/member')],
           },
         ],
-        tabs: [M_FEED, M_BUDDY, M_BOOK, NOTIFICATIONS('/member')],
+        // Home, Community, Partners, Alerts, then More (member dashboard decision).
+        tabs: [M_HOME, M_FEED, M_BUDDY, NOTIFICATIONS('/member')],
       };
   }
 }

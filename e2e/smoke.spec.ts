@@ -7,7 +7,7 @@ const USERS = {
   owner: { email: 'owner@boss.local', home: /\/admin\/overview$/ },
   admin: { email: 'admin@boss.local', home: /\/admin\/overview$/ },
   trainer: { email: 'rahul@boss.local', home: /\/trainer\/overview$/ },
-  member: { email: 'aarav@boss.local', home: /\/member\/feed$/ },
+  member: { email: 'aarav@boss.local', home: /\/member\/home$/ },
 } as const;
 
 async function login(page: Page, email: string, password = PASSWORD) {
@@ -19,6 +19,8 @@ async function login(page: Page, email: string, password = PASSWORD) {
 
 const sidebar = (page: Page) => page.locator('aside');
 const tabs = (page: Page) => page.getByRole('navigation', { name: 'Primary' });
+// Sidebar links per role (members: Home, Community, Partners, Booking, Saved, Alerts).
+const NAV_COUNT = { trainer: 5, member: 6 } as const;
 
 for (const role of ['owner', 'admin'] as const) {
   test(`${role} signs in and sees the sidebar layout`, async ({ page }) => {
@@ -37,7 +39,7 @@ for (const role of ['trainer', 'member'] as const) {
   test(`${role} signs in and sees only their own navigation`, async ({ page }) => {
     await login(page, USERS[role].email);
     await expect(page).toHaveURL(USERS[role].home);
-    await expect(tabs(page).getByRole('link')).toHaveCount(5);
+    await expect(tabs(page).getByRole('link')).toHaveCount(NAV_COUNT[role]);
     await expect(sidebar(page).getByRole('link', { name: 'Staff Directory' })).toHaveCount(0);
   });
 }
@@ -84,6 +86,6 @@ test('owner creates a member who must change the temporary password at first log
   await page.getByLabel('New password', { exact: true }).fill(next);
   await page.getByLabel('Confirm new password').fill(next);
   await page.getByRole('button', { name: 'Change password' }).click();
-  await expect(page).toHaveURL(/\/member\/feed$/);
-  await expect(tabs(page).getByRole('link')).toHaveCount(5);
+  await expect(page).toHaveURL(USERS.member.home);
+  await expect(tabs(page).getByRole('link')).toHaveCount(NAV_COUNT.member);
 });

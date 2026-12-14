@@ -10,7 +10,7 @@ describe('role landing pages', () => {
     ['owner', '/admin/overview', 'Operations overview'],
     ['admin', '/admin/overview', 'Operations overview'],
     ['trainer', '/trainer/overview', 'Trainer portal'],
-    ['member', '/member/feed', 'Community'],
+    ['member', '/member/home', /^Good (morning|afternoon|evening), Test$/],
   ] as const)('%s lands on %s', async (role, path, heading) => {
     mockFetch(asRole(role));
     const router = renderApp('/');
@@ -20,7 +20,7 @@ describe('role landing pages', () => {
 
   it.each([
     ['trainer', '/trainer', '/trainer/overview'],
-    ['member', '/member', '/member/feed'],
+    ['member', '/member', '/member/home'],
   ] as const)('%s at %s (no subpath) redirects to %s', async (role, from, to) => {
     mockFetch(asRole(role));
     const router = renderApp(from);
@@ -46,7 +46,7 @@ describe('route guards', () => {
   it('members cannot open trainer screens and trainers cannot open member screens', async () => {
     mockFetch(asRole('member'));
     const router = renderApp('/trainer/scan');
-    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/home'));
   });
 
   it('owner sees every operations link; admin only the allowed ones (decision 5)', async () => {
@@ -109,11 +109,12 @@ describe('navigation', () => {
     expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
   });
 
-  it('member sidebar: Community first, then Gym Buddy, booking, saved posts and notifications', async () => {
+  it('member sidebar: Home first, then Community, Gym Buddy, booking, saved posts and notifications', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect(links(nav)).toEqual([
+      'Home',
       'Community Feed',
       'Partner Matching',
       'Joint Booking',
@@ -125,7 +126,14 @@ describe('navigation', () => {
       '/member/notifications',
     );
     const tabs = screen.getByRole('navigation', { name: 'Main tabs' });
-    expect(tabs.querySelectorAll('a, button').length).toBeLessThanOrEqual(5);
+    // H-01: Home, Community, Partners, Alerts, More.
+    expect([...tabs.querySelectorAll('a, button')].map((el) => el.textContent)).toEqual([
+      'Home',
+      'Community',
+      'Partners',
+      'Alerts',
+      'More',
+    ]);
   });
 
   it('the brand subtitle says Operations ERP for staff and Community for members', async () => {
@@ -248,7 +256,7 @@ describe('login', () => {
     await user.clear(screen.getByLabelText('Confirm new password'));
     await user.type(screen.getByLabelText('Confirm new password'), 'a-brand-new-passphrase');
     await user.click(screen.getByRole('button', { name: 'Change password' }));
-    await waitFor(() => expect(router.state.location.pathname).toBe('/member/feed'));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/home'));
   });
 
   it('redirects a mustChangePassword session from any guarded route', async () => {
