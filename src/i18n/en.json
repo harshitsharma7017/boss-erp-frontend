@@ -1829,7 +1829,8 @@
       "note": "Note",
       "next": "Next follow-up",
       "save": "Save follow-up",
-      "counter": "{{count}}/{{max}}"
+      "counter": "{{count}}/{{max}}",
+      "saved": "Follow-up saved"
     },
     "lose": {
       "title": "Mark lost",

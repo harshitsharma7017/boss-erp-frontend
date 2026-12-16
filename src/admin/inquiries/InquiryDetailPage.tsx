@@ -1,0 +1,239 @@
+import { useState, type ReactNode } from 'react';
+import { Link, useNavigate, useParams } from 'react-router';
+import { useTranslation } from 'react-i18next';
+import { Ban, Pencil, Trash2 } from 'lucide-react';
+import type { Inquiry } from '@contract';
+import { Loading } from '../../components/Loading';
+import { Page } from '../../components/ui/Page';
+import { Button, Card, IconButton } from '../../components/ui/ui';
+import { ApiError } from '../../lib/api';
+import { useAuth } from '../../lib/auth';
+import { formatDate, formatTime } from '../../lib/dates';
+import { formatPhone } from '../../lib/phone';
+import { ConfirmSheet } from '../community/ConfirmSheet';
+import { FollowUpForm } from './FollowUpForm';
+import { DueBadge, InquiryStatusBadge } from './InquiryBadges';
+import { InquiryFormSheet } from './InquiryFormSheet';
+import { LoseSheet } from './LoseSheet';
+import { formatInstantDay } from './inquiryFormat';
+import { inquiryErrorMessage } from './inquiryErrors';
+import { useInquiry, useInquiryMutations } from './inquiriesQueries';
+import styles from './Inquiries.module.css';
+
+const BACK = '/admin/inquiries';
+
+function Summary({ inquiry, onEdit }: { inquiry: Inquiry; onEdit: () => void }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const open = inquiry.status === 'new' || inquiry.status === 'follow_up';
+  const label = (key: string) => t(`inquiries.detail.labels.${key}`);
+  const rows: ([string, ReactNode] | null)[] = [
+    inquiry.phone
+      ? [
+          label('mobile'),
+          <a key="tel" href={`tel:${inquiry.phone}`}>
+            {formatPhone(inquiry.phone)}
+          </a>,
+        ]
+      : null,
+    inquiry.email
+      ? [
+          label('email'),
+          <a key="mail" href={`mailto:${inquiry.email}`}>
+            {inquiry.email}
+          </a>,
+        ]
+      : null,
+    [label('source'), t(`inquiries.source.${inquiry.source}`)],
+    inquiry.goal ? [label('goal'), t(`inquiries.goal.${inquiry.goal}`)] : null,
+    inquiry.preferredTime ? [label('time'), t(`inquiries.time.${inquiry.preferredTime}`)] : null,
+    inquiry.gender ? [label('gender'), t(`buddy.gender.${inquiry.gender}`)] : null,
+    inquiry.dateOfBirth ? [label('dob'), formatDate(inquiry.dateOfBirth, lang)] : null,
+    open && inquiry.followUpOn ? [label('followUp'), formatDate(inquiry.followUpOn, lang)] : null,
+  ];
+  const facts = rows.filter((x) => x !== null);
+
+  return (
+    <Card as="section" className={styles.summary} aria-labelledby="inq-summary-title">
+      <div className={styles.summaryTop}>
+        <h2 id="inq-summary-title">{inquiry.name}</h2>
+        <div className={styles.badges}>
+          <InquiryStatusBadge status={inquiry.status} />
+          <DueBadge due={inquiry.due} />
+          {open && <IconButton icon={Pencil} label={t('inquiries.detail.edit')} onClick={onEdit} />}
+        </div>
+      </div>
+      <dl className={styles.facts}>
+        {facts.map(([term, value]) => (
+          <div key={term}>
+            <dt>{term}</dt>
+            <dd>{value}</dd>
+          </div>
+        ))}
+      </dl>
+      {inquiry.status === 'lost' && (
+        <p className={styles.closedNote}>
+          {inquiry.lostReason && (
+            <span>
+              {t('inquiries.detail.lostBecause', {
+                reason: t(`inquiries.lostReason.${inquiry.lostReason}`),
+              })}
+            </span>
+          )}
+          {inquiry.lostNote && <span className={styles.muted}>{inquiry.lostNote}</span>}
+        </p>
+      )}
+      {inquiry.status === 'enrolled' && inquiry.member && (
+        <p className={styles.closedNote}>
+          <Link to="/admin/users?role=member">
+            {t('inquiries.detail.enrolledAs', { name: inquiry.member.firstName })}
+          </Link>
+        </p>
+      )}
+      <p className={inquiry.notes ? styles.notes : styles.muted}>
+        {inquiry.notes || t('inquiries.detail.noNotes')}
+      </p>
+      <p className={styles.hint}>
+        {t('inquiries.detail.createdBy', {
+          name: inquiry.createdBy.firstName,
+          date: formatInstantDay(inquiry.createdAt, lang),
+        })}
+      </p>
+    </Card>
+  );
+}
+
+function History({ inquiry }: { inquiry: Inquiry }) {
+  const { t, i18n } = useTranslation();
+  const lang = i18n.language;
+  const when = (iso: string) => `${formatInstantDay(iso, lang)}, ${formatTime(iso, lang)}`;
+  return (
+    <Card as="section" className={styles.section} aria-labelledby="inq-history-title">
+      <h2 id="inq-history-title">{t('inquiries.detail.history')}</h2>
+      <ol className={styles.history}>
+        {inquiry.followUps.map((f) => (
+          <li key={f.id} className={styles.entry}>
+            <span className={styles.entryHead}>
+              <span>{when(f.at)}</span>
+              <span>{t('inquiries.detail.by', { name: f.by.firstName })}</span>
+            </span>
+            <p className={styles.entryNote}>{f.note}</p>
+            <span className={styles.muted}>
+              {t('inquiries.detail.next', { date: formatDate(f.nextFollowUpOn, lang) })}
+            </span>
+          </li>
+        ))}
+        <li className={styles.entry}>
+          <span className={styles.entryHead}>
+            <span>{when(inquiry.createdAt)}</span>
+            <span>{t('inquiries.detail.by', { name: inquiry.createdBy.firstName })}</span>
+          </span>
+          <p className={styles.entryNote}>{t('inquiries.detail.created')}</p>
+        </li>
+      </ol>
+    </Card>
+  );
+}
+
+/** One inquiry: details, follow-up log, and its actions (Mark lost, Delete for the owner). */
+export function InquiryDetailPage() {
+  const { t } = useTranslation();
+  const { id = '' } = useParams();
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  const query = useInquiry(id);
+  const inquiry = query.data;
+  const { remove } = useInquiryMutations();
+  const [editing, setEditing] = useState<number | null>(null);
+  const [losing, setLosing] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [notice, setNotice] = useState('');
+  const open = inquiry?.status === 'new' || inquiry?.status === 'follow_up';
+
+  const actions = inquiry && (
+    <>
+      {open && (
+        <Button icon={Ban} compact onClick={() => setLosing(true)}>
+          {t('inquiries.detail.lose')}
+        </Button>
+      )}
+      {user?.role === 'owner' && (
+        <Button icon={Trash2} compact onClick={() => setDeleting(true)}>
+          {t('inquiries.detail.delete')}
+        </Button>
+      )}
+    </>
+  );
+
+  return (
+    <Page title={inquiry?.name ?? t('inquiries.title')} backTo={BACK} actions={actions}>
+      {query.isPending && <Loading />}
+      {query.isError &&
+        (query.error instanceof ApiError && query.error.status === 404 ? (
+          <Card className={styles.summary}>
+            <p role="alert">{t('inquiries.detail.notFound')}</p>
+            <Link to={BACK}>{t('inquiries.detail.backToList')}</Link>
+          </Card>
+        ) : (
+          <Card className={styles.summary}>
+            <p role="alert">{t('inquiries.detail.loadError')}</p>
+            <div>
+              <Button onClick={() => void query.refetch()}>{t('common.retry')}</Button>
+            </div>
+          </Card>
+        ))}
+      {inquiry && (
+        <div className={styles.detail}>
+          <p role="status" className={styles.notice}>
+            {notice}
+          </p>
+          <Summary inquiry={inquiry} onEdit={() => setEditing(Date.now())} />
+          {open && <FollowUpForm inquiryId={inquiry.id} />}
+          <History inquiry={inquiry} />
+        </div>
+      )}
+
+      {inquiry && editing !== null && (
+        <InquiryFormSheet
+          key={editing}
+          open
+          inquiry={inquiry}
+          onClose={() => setEditing(null)}
+          onSaved={() => {
+            setEditing(null);
+            setNotice(t('inquiries.form.saved'));
+          }}
+        />
+      )}
+      {inquiry && (
+        <LoseSheet
+          open={losing}
+          inquiryId={inquiry.id}
+          onClose={() => setLosing(false)}
+          onDone={() => setLosing(false)}
+        />
+      )}
+      <ConfirmSheet
+        open={deleting}
+        title={t('inquiries.delete.title')}
+        body={t('inquiries.delete.body')}
+        confirmLabel={t('inquiries.delete.confirm')}
+        danger
+        pending={remove.isPending}
+        error={deleteError}
+        onClose={() => {
+          setDeleting(false);
+          setDeleteError(null);
+        }}
+        onConfirm={() => {
+          setDeleteError(null);
+          remove.mutate(id, {
+            onSuccess: () => void navigate(BACK, { replace: true }),
+            onError: (err) => setDeleteError(inquiryErrorMessage(t, err)),
+          });
+        }}
+      />
+    </Page>
+  );
+}

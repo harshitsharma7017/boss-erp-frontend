@@ -8,6 +8,7 @@ import type { Inquiry, InquiryListItem } from '@contract';
 import '../../i18n';
 import { AuthProvider } from '../../lib/auth';
 import { InquiriesPage } from './InquiriesPage';
+import { InquiryDetailPage } from './InquiryDetailPage';
 
 export const listItem = (over: Partial<InquiryListItem> = {}): InquiryListItem => ({
   id: 'i1',
@@ -54,7 +55,7 @@ export function renderInquiries(path: string) {
           <Where />
           <Routes>
             <Route path="/admin/inquiries" element={<InquiriesPage />} />
-            <Route path="/admin/inquiries/:id" element={<p>Detail page</p>} />
+            <Route path="/admin/inquiries/:id" element={<InquiryDetailPage />} />
             <Route path="/admin/users" element={<p>Staff Directory page</p>} />
           </Routes>
         </MemoryRouter>
