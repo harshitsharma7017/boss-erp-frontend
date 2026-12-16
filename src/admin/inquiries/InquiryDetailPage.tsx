@@ -1,7 +1,7 @@
 import { useState, type ReactNode } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { Ban, Pencil, Trash2 } from 'lucide-react';
+import { Ban, Info, Pencil, Trash2, UserPlus } from 'lucide-react';
 import type { Inquiry } from '@contract';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
@@ -11,6 +11,8 @@ import { useAuth } from '../../lib/auth';
 import { formatDate, formatTime } from '../../lib/dates';
 import { formatPhone } from '../../lib/phone';
 import { ConfirmSheet } from '../community/ConfirmSheet';
+import { TempPasswordReveal } from '../users/TempPasswordReveal';
+import { EnrollSheet } from './EnrollSheet';
 import { FollowUpForm } from './FollowUpForm';
 import { DueBadge, InquiryStatusBadge } from './InquiryBadges';
 import { InquiryFormSheet } from './InquiryFormSheet';
@@ -103,6 +105,49 @@ function Summary({ inquiry, onEdit }: { inquiry: Inquiry; onEdit: () => void }) 
   );
 }
 
+/** An existing member has this mobile or email: link the inquiry to them instead of enrolling. */
+function MatchBanner({
+  inquiry,
+  onLinked,
+}: {
+  inquiry: Inquiry;
+  onLinked: (name: string) => void;
+}) {
+  const { t } = useTranslation();
+  const { link } = useInquiryMutations();
+  const [error, setError] = useState<string | null>(null);
+  if (!inquiry.match) return null;
+  const match = inquiry.match;
+  return (
+    <div role="status" className={styles.banner}>
+      <span className={styles.bannerText}>
+        <Info size={16} aria-hidden="true" />
+        {t('inquiries.detail.matchBanner', { name: match.firstName })}
+      </span>
+      <Button
+        disabled={link.isPending}
+        onClick={() => {
+          setError(null);
+          link.mutate(
+            { id: inquiry.id, userId: match.id },
+            {
+              onSuccess: () => onLinked(match.firstName),
+              onError: (err) => setError(inquiryErrorMessage(t, err)),
+            },
+          );
+        }}
+      >
+        {t('inquiries.detail.link', { name: match.firstName })}
+      </Button>
+      {error && (
+        <p role="alert" className={styles.error}>
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}
+
 function History({ inquiry }: { inquiry: Inquiry }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
@@ -145,6 +190,9 @@ export function InquiryDetailPage() {
   const inquiry = query.data;
   const { remove } = useInquiryMutations();
   const [editing, setEditing] = useState<number | null>(null);
+  const [enrolling, setEnrolling] = useState<number | null>(null);
+  // The temporary password lives only in this state: shown once, gone on Done, navigation or reload.
+  const [reveal, setReveal] = useState<{ email: string; password: string } | null>(null);
   const [losing, setLosing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -153,6 +201,11 @@ export function InquiryDetailPage() {
 
   const actions = inquiry && (
     <>
+      {open && (
+        <Button variant="primary" icon={UserPlus} compact onClick={() => setEnrolling(Date.now())}>
+          {t('inquiries.detail.enroll')}
+        </Button>
+      )}
       {open && (
         <Button icon={Ban} compact onClick={() => setLosing(true)}>
           {t('inquiries.detail.lose')}
@@ -188,6 +241,20 @@ export function InquiryDetailPage() {
           <p role="status" className={styles.notice}>
             {notice}
           </p>
+          {reveal && (
+            <TempPasswordReveal
+              key={reveal.password}
+              email={reveal.email}
+              password={reveal.password}
+              onDone={() => setReveal(null)}
+            />
+          )}
+          {open && (
+            <MatchBanner
+              inquiry={inquiry}
+              onLinked={(name) => setNotice(t('inquiries.detail.linked', { name }))}
+            />
+          )}
           <Summary inquiry={inquiry} onEdit={() => setEditing(Date.now())} />
           {open && <FollowUpForm inquiryId={inquiry.id} />}
           <History inquiry={inquiry} />
@@ -203,6 +270,22 @@ export function InquiryDetailPage() {
           onSaved={() => {
             setEditing(null);
             setNotice(t('inquiries.form.saved'));
+          }}
+        />
+      )}
+      {inquiry && enrolling !== null && (
+        <EnrollSheet
+          key={enrolling}
+          open
+          inquiry={inquiry}
+          onClose={() => setEnrolling(null)}
+          onEnrolled={(r) => {
+            setEnrolling(null);
+            setReveal(r);
+          }}
+          onLinked={(member) => {
+            setEnrolling(null);
+            setNotice(t('inquiries.detail.linked', { name: member.firstName }));
           }}
         />
       )}
