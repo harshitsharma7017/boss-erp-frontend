@@ -37,6 +37,8 @@ const ADMIN: Shot[] = [
   { name: 'check-in-display', path: '/admin/check-in-display' },
   { name: 'requests', path: '/admin/requests' },
   { name: 'users', path: '/admin/users' },
+  { name: 'inquiries', path: '/admin/inquiries' },
+  { name: 'inquiry-detail', path: 'INQUIRY' },
   { name: 'community', path: '/admin/community' },
   { name: 'moderation', path: '/admin/moderation' },
   { name: 'profile', path: '/admin/profile' },
@@ -119,6 +121,7 @@ const ROLES = {
 
 let postId = '';
 let matchId = '';
+let inquiryId = '';
 
 /** Idempotent data for screens that are empty on a fresh seed: a match, a booking, a pending request. */
 test.beforeAll(async ({ baseURL }) => {
@@ -142,6 +145,15 @@ test.beforeAll(async ({ baseURL }) => {
     matchId = matches[0]!.id;
   } finally {
     await Promise.all([aarav.dispose(), kabir.dispose()]);
+  }
+  const owner = await apiLogin(baseURL!, 'owner@boss.local');
+  try {
+    const { inquiries } = await owner.get<{ inquiries: { id: string }[] }>(
+      '/admin/inquiries?view=open',
+    );
+    inquiryId = inquiries[0]?.id ?? '';
+  } finally {
+    await owner.dispose();
   }
 });
 
@@ -228,7 +240,9 @@ for (const [vpName, vp] of Object.entries(VIEWPORTS)) {
                 ? `/member/feed/posts/${postId}`
                 : shot.path === 'MATCH'
                   ? `/member/buddy/matches/${matchId}`
-                  : shot.path;
+                  : shot.path === 'INQUIRY'
+                    ? `/admin/inquiries/${inquiryId}`
+                    : shot.path;
             await page.goto(target);
             await settle(page);
             if (shot.action) {
