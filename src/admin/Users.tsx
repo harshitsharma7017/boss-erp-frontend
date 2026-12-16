@@ -25,6 +25,7 @@ import { useShiftName } from '../lib/shiftCatalog';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useRosterWeek } from './roster/rosterQueries';
 import { MemberDetailsSheet } from './users/MemberDetailsSheet';
+import { TempPasswordReveal } from './users/TempPasswordReveal';
 import styles from './Users.module.css';
 
 // Mirrors the API rules (the API enforces them): who the viewer may create or manage.
@@ -83,7 +84,6 @@ export function Users() {
   const [error, setError] = useState<string | null>(null);
   // The temporary password lives only in this state: shown once, gone on dismiss or reload.
   const [reveal, setReveal] = useState<Reveal | null>(null);
-  const [copied, setCopied] = useState(false);
 
   const list = useQuery({
     queryKey: ['users'],
@@ -105,7 +105,6 @@ export function Users() {
       }),
     onSuccess: ({ user, temporaryPassword }) => {
       setReveal({ email: user.email, password: temporaryPassword });
-      setCopied(false);
       setEmail('');
       setFirstName('');
       setPhone('');
@@ -128,7 +127,6 @@ export function Users() {
       ),
     onSuccess: (r) => {
       setReveal(r);
-      setCopied(false);
       void refresh();
     },
     onError: () => setError(t('common.retry')),
@@ -146,12 +144,6 @@ export function Users() {
     if (!phoneSchema.safeParse(`+91${phone}`).success) return setError(t('users.invalidPhone'));
     setError(null);
     create.mutate();
-  }
-
-  async function copy() {
-    if (!reveal) return;
-    await navigator.clipboard.writeText(reveal.password);
-    setCopied(true);
   }
 
   const users = list.data?.users ?? [];
@@ -251,18 +243,12 @@ export function Users() {
       }
     >
       {reveal && (
-        <section className={styles.reveal} role="status" aria-label={t('users.tempTitle')}>
-          <h2>{t('users.tempTitle')}</h2>
-          <p>{t('users.tempFor', { email: reveal.email })}</p>
-          <code className={styles.code}>{reveal.password}</code>
-          <p className={styles.note}>{t('users.tempNote')}</p>
-          <div className={styles.row}>
-            <Button variant="primary" onClick={() => void copy()}>
-              {copied ? t('users.copied') : t('users.copy')}
-            </Button>
-            <Button onClick={() => setReveal(null)}>{t('users.done')}</Button>
-          </div>
-        </section>
+        <TempPasswordReveal
+          key={reveal.password}
+          email={reveal.email}
+          password={reveal.password}
+          onDone={() => setReveal(null)}
+        />
       )}
 
       <Sheet open={addOpen} onClose={() => setAddOpen(false)} title={t('users.add')}>

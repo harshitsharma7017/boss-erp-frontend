@@ -34,28 +34,6 @@
   background: color-mix(in srgb, var(--critical) 22%, var(--critical-container));
 }
 
-.reveal {
-  padding: var(--space-4);
-  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
-  border: 1px solid var(--highlight-border);
-  border-radius: var(--radius-card);
-}
-
-.reveal h2 {
-  font-size: var(--text-16);
-  font-weight: 600;
-}
-
-.code {
-  display: block;
-  margin: var(--space-3) 0;
-  font-family: var(--font-mono);
-  font-size: var(--text-24);
-  letter-spacing: 0.05em;
-  user-select: all;
-  overflow-wrap: anywhere;
-}
-
 .note {
   color: var(--text-2);
 }
