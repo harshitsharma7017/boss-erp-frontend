@@ -43,6 +43,7 @@
 .name {
   display: inline-flex;
   align-items: center;
+  min-width: var(--touch-target);
   min-height: var(--touch-target);
   overflow-wrap: anywhere;
   color: var(--text);
@@ -342,8 +343,12 @@ textarea.input {
 }
 
 .notice {
-  min-height: 1.2em;
   margin: 0;
   color: var(--success-text);
   font-size: var(--text-13);
+}
+
+/* The status line is always in the DOM for screen readers; empty, it takes no room in the column. */
+.detail > .notice:empty {
+  margin-bottom: calc(var(--space-4) * -1);
 }
