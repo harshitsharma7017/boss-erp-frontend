@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CalendarDays,
   CalendarHeart,
+  ClipboardList,
   Clock,
   House,
   LayoutDashboard,
@@ -22,7 +23,7 @@ import {
 } from 'lucide-react';
 import type { Role } from '@contract';
 
-export type BadgeKey = 'pending' | 'unread' | 'invites' | 'reports';
+export type BadgeKey = 'pending' | 'unread' | 'invites' | 'reports' | 'followUps';
 
 export interface NavItem {
   to: string;
@@ -56,6 +57,14 @@ const STAFF: NavItem = {
   shortKey: 'nav.staffShort',
   icon: Users,
   tabIcon: 'staff',
+};
+/** Front-desk inquiries (owner and admin). Not a tab: the bottom bar stays at five. */
+const INQUIRIES: NavItem = {
+  to: '/admin/inquiries',
+  labelKey: 'nav.inquiries',
+  shortKey: 'nav.inquiriesShort',
+  icon: ClipboardList,
+  badge: 'followUps',
 };
 const ROSTER: NavItem = {
   to: '/admin/roster',
@@ -218,7 +227,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
+            items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
           },
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
@@ -227,7 +236,10 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
     case 'admin':
       return {
         sections: [
-          { labelKey: 'nav.sectionOperations', items: [OVERVIEW, STAFF, ROSTER, ATTENDANCE] },
+          {
+            labelKey: 'nav.sectionOperations',
+            items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, ATTENDANCE],
+          },
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, MODERATION],

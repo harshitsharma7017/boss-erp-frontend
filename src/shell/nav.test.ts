@@ -72,4 +72,25 @@ describe('navFor', () => {
     expect(navFor('owner').tabs.at(-1)?.badge).toBe('pending');
     expect(navFor('admin').tabs.at(-1)?.badge).toBe('reports');
   });
+
+  it('lists Inquiries after Staff Directory for owner and admin only, as a sidebar item with the due badge', () => {
+    const operations = (role: Role) =>
+      navFor(role)
+        .sections.flatMap((x) => x.items)
+        .map((i) => i.to);
+    for (const role of ['owner', 'admin'] as const) {
+      const all = operations(role);
+      expect(all.indexOf('/admin/inquiries')).toBe(all.indexOf('/admin/users') + 1);
+      const item = navFor(role)
+        .sections.flatMap((x) => x.items)
+        .find((i) => i.to === '/admin/inquiries');
+      expect(item).toMatchObject({ labelKey: 'nav.inquiries', badge: 'followUps' });
+      // Not a tab: the bottom bar stays at five and needs no new icon.
+      expect(item?.tabIcon).toBeUndefined();
+      expect(navFor(role).tabs.map((i) => i.to)).not.toContain('/admin/inquiries');
+    }
+    for (const role of ['trainer', 'member'] as const) {
+      expect(operations(role).some((to) => to.includes('inquiries'))).toBe(false);
+    }
+  });
 });

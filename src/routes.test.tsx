@@ -1,6 +1,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { inquiry } from './admin/inquiries/inquiryTestKit';
 import { asRole, mockFetch, renderApp, signedOut } from './test/render';
 
 afterEach(() => vi.unstubAllGlobals());
@@ -56,6 +57,7 @@ describe('route guards', () => {
     expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
       'Overview',
       'Staff Directory',
+      'Inquiries',
       'Weekly Roster',
       'Shift Management',
       'Attendance',
@@ -80,6 +82,7 @@ describe('route guards', () => {
     expect(labels).toEqual([
       'Overview',
       'Staff Directory',
+      'Inquiries',
       'Weekly Roster',
       'Attendance',
       'Community',
@@ -247,6 +250,7 @@ describe('navigation', () => {
     ).toEqual([
       'Overview',
       'Staff Directory',
+      'Inquiries',
       'Weekly Roster',
       'Shift Management',
       'Attendance',
@@ -449,5 +453,67 @@ describe('unread badges', () => {
     expect(
       await screen.findAllByRole('link', { name: 'Partner Matching, 2 invites' }),
     ).toHaveLength(2);
+  });
+});
+
+describe('inquiries (INQ-15, INQ-17)', () => {
+  const due = {
+    'GET /api/admin/inquiries?view=due': () => ({ body: { inquiries: [], nextCursor: null } }),
+  };
+
+  it.each(['owner', 'admin'] as const)('%s reaches the list and a detail page', async (role) => {
+    mockFetch({
+      ...asRole(role),
+      ...due,
+      'GET /api/admin/inquiries/i1': () => ({ body: { inquiry: inquiry({ name: 'Ananya Rao' }) } }),
+    });
+    const router = renderApp('/admin/inquiries');
+    expect(await screen.findByRole('heading', { name: 'Inquiries' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/admin/inquiries');
+    await act(() => router.navigate('/admin/inquiries/i1'));
+    expect(await screen.findByRole('region', { name: 'Ananya Rao' })).toBeInTheDocument();
+  });
+
+  it.each(['trainer', 'member'] as const)('%s is redirected away from inquiries', async (role) => {
+    mockFetch(asRole(role));
+    const router = renderApp('/admin/inquiries');
+    await waitFor(() => expect(router.state.location.pathname).not.toMatch(/^\/admin/));
+    expect(screen.queryByRole('link', { name: /Inquiries/ })).not.toBeInTheDocument();
+  });
+
+  it('the nav badge reads "Inquiries, 2 due", and refreshes after a follow-up (INQ-17)', async () => {
+    let count = 2;
+    const withFollowUp = inquiry({ id: 'i1', followUps: [] });
+    mockFetch({
+      ...asRole('owner'),
+      'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
+      'GET /api/admin/inquiries/due-count': () => ({ body: { count } }),
+      'GET /api/admin/inquiries/i1': () => ({ body: { inquiry: withFollowUp } }),
+      'POST /api/admin/inquiries/i1/follow-ups': () => {
+        count = 1;
+        return { status: 201, body: { inquiry: withFollowUp } };
+      },
+    });
+    renderApp('/admin/inquiries/i1');
+    const nav = await screen.findByRole('navigation', { name: 'Primary' });
+    expect(await within(nav).findByRole('link', { name: 'Inquiries, 2 due' })).toHaveAttribute(
+      'href',
+      '/admin/inquiries',
+    );
+    const form = await screen.findByRole('region', { name: 'Add follow-up' });
+    await userEvent.type(within(form).getByLabelText('Note'), 'Called');
+    await userEvent.click(within(form).getByRole('button', { name: 'Save follow-up' }));
+    expect(await within(nav).findByRole('link', { name: 'Inquiries, 1 due' })).toBeInTheDocument();
+  });
+
+  it('owner and admin see Inquiries in the phone Menu drawer too', async () => {
+    mockFetch(asRole('admin'));
+    renderApp('/admin/overview');
+    await userEvent.click(await screen.findByRole('button', { name: 'Menu' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Menu' });
+    expect(within(dialog).getByRole('link', { name: 'Inquiries' })).toHaveAttribute(
+      'href',
+      '/admin/inquiries',
+    );
   });
 });

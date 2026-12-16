@@ -5,6 +5,8 @@ import { CheckInDisplayPage } from './checkin/CheckInDisplayPage';
 import { AdminPostDetail } from './community/AdminPostDetail';
 import { CommunityPage } from './community/CommunityPage';
 import { EventsAdminPage } from './events/EventsAdminPage';
+import { InquiriesPage } from './inquiries/InquiriesPage';
+import { InquiryDetailPage } from './inquiries/InquiryDetailPage';
 import { ModerationPage } from './moderation/ModerationPage';
 import { OverviewPage } from './overview/OverviewPage';
 import { RequestsPage } from './requests/RequestsPage';
@@ -32,6 +34,8 @@ export function Component() {
         <Route path="community/posts/:id" element={<AdminPostDetail />} />
         <Route path="events" element={<EventsAdminPage />} />
         <Route path="users" element={<Users />} />
+        <Route path="inquiries" element={<InquiriesPage />} />
+        <Route path="inquiries/:id" element={<InquiryDetailPage />} />
         <Route path="profile" element={<Profile />} />
         {/* Owner only (decision 5) */}
         <Route

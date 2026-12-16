@@ -6,6 +6,7 @@ import { useAuth } from '../lib/auth';
 import { profilePathFor } from '../lib/home';
 import { useUnreadCount } from '../lib/notifications';
 import { usePendingCount } from '../lib/pendingCount';
+import { useDueInquiryCount } from '../admin/inquiries/inquiriesQueries';
 import { useOpenReportCount } from '../admin/moderation/moderationQueries';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useUploadQueueBoot } from '../lib/uploads/useUploads';
@@ -32,6 +33,7 @@ const BADGE_LABEL = {
   unread: 'nav.withUnread',
   invites: 'nav.withInvites',
   reports: 'nav.withReports',
+  followUps: 'nav.withFollowUps',
 } as const;
 
 function Count({ n }: { n: number }) {
@@ -58,6 +60,7 @@ export function AppShell() {
   const invites = useInviteCount(user?.role === 'member');
   const staff = user?.role === 'owner' || user?.role === 'admin';
   const reports = useOpenReportCount(staff).data ?? 0;
+  const followUps = useDueInquiryCount(staff).data ?? 0;
   const { pathname } = useLocation();
   const desktop = useMediaQuery('(min-width: 1024px)');
   // Pages that fill the app bar's right side (actions, Back); with none the avatar goes there.
@@ -71,7 +74,13 @@ export function AppShell() {
 
   const { sections, tabs } = navFor(user.role);
   const activeTab = tabs.findIndex((i) => pathname === i.to || pathname.startsWith(`${i.to}/`));
-  const badges = { pending, unread, invites, reports: staff ? reports : 0 };
+  const badges = {
+    pending,
+    unread,
+    invites,
+    reports: staff ? reports : 0,
+    followUps: staff ? followUps : 0,
+  };
   const countFor = (item: NavItem) => (item.badge ? badges[item.badge] : 0);
   const label = (item: NavItem) =>
     countFor(item)
