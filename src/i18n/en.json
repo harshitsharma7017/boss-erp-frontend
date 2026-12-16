@@ -78,7 +78,10 @@
     "communityShort": "Community",
     "events": "Events",
     "checkIn": "Check in",
-    "diet": "Diet"
+    "diet": "Diet",
+    "inquiries": "Inquiries",
+    "inquiriesShort": "Inquiries",
+    "withFollowUps": "{{label}}, {{count}} due"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -512,7 +515,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen and diet needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet and inquiries needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -1687,6 +1690,184 @@
       "rate_limited": "Too many requests. Wait a moment and try again.",
       "network": "You're offline or the connection dropped. Try again.",
       "generic": "Something went wrong. Try again."
+    }
+  },
+  "inquiries": {
+    "title": "Inquiries",
+    "new": "New inquiry",
+    "search": "Search name or mobile",
+    "tabs": {
+      "label": "Inquiry lists",
+      "due": "Due",
+      "open": "Open",
+      "enrolled": "Enrolled",
+      "lost": "Lost"
+    },
+    "empty": {
+      "due": "No follow-ups due today",
+      "open": "No open inquiries",
+      "enrolled": "No enrolled inquiries yet",
+      "lost": "No lost inquiries"
+    },
+    "none": "No inquiries match.",
+    "more": "Load more",
+    "loadError": "Could not load inquiries.",
+    "closed": {
+      "enrolled": "Enrolled {{date}}",
+      "lost": "Lost {{date}}"
+    },
+    "status": {
+      "new": "New",
+      "follow_up": "Follow-up",
+      "enrolled": "Enrolled",
+      "lost": "Lost"
+    },
+    "source": {
+      "walk_in": "Walk-in",
+      "phone": "Phone",
+      "referral": "Referral",
+      "social": "Social media",
+      "other": "Other"
+    },
+    "goal": {
+      "fat_loss": "Fat loss",
+      "muscle_gain": "Muscle gain",
+      "strength": "Strength",
+      "general_fitness": "General fitness",
+      "other": "Other"
+    },
+    "time": {
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "flexible": "Flexible"
+    },
+    "lostReason": {
+      "price": "Price",
+      "timing": "Timing",
+      "location": "Location",
+      "joined_elsewhere": "Joined elsewhere",
+      "not_interested": "Not interested",
+      "unreachable": "Unreachable",
+      "other": "Other"
+    },
+    "due": {
+      "overdue": "Overdue",
+      "today": "Today"
+    },
+    "columns": {
+      "name": "Name",
+      "mobile": "Mobile",
+      "source": "Source",
+      "interest": "Interest",
+      "followUp": "Follow-up",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "form": {
+      "titleNew": "New inquiry",
+      "titleEdit": "Edit inquiry",
+      "name": "Name",
+      "mobile": "Mobile number",
+      "email": "Email (optional)",
+      "source": "Source",
+      "sourcePick": "Choose",
+      "goal": "Goal (optional)",
+      "time": "Preferred time (optional)",
+      "gender": "Gender (optional)",
+      "dob": "Date of birth (optional)",
+      "notes": "Notes (optional)",
+      "followUpOn": "Follow up on",
+      "notGiven": "Not given",
+      "notesHint": "Don't record health or medical details here.",
+      "mobileHint": "Tell them we use this number only to follow up about joining, and delete it on request.",
+      "dobHint": "For under-18s, record a parent's name and number.",
+      "create": "Save inquiry",
+      "save": "Save changes",
+      "cancel": "Cancel",
+      "retry": "Retry",
+      "failed": "Could not save the inquiry. Try again.",
+      "counter": "{{count}}/{{max}}",
+      "openExisting": "Open it",
+      "saved": "Details saved"
+    },
+    "detail": {
+      "edit": "Edit inquiry details",
+      "created": "Inquiry created",
+      "by": "by {{name}}",
+      "next": "Next: {{date}}",
+      "enrolledAs": "Enrolled as {{name}}",
+      "lostBecause": "Lost: {{reason}}",
+      "matchBanner": "{{name}} is already a member with this mobile or email.",
+      "link": "Link to {{name}}",
+      "summary": "Details",
+      "history": "History",
+      "enroll": "Enroll",
+      "lose": "Mark lost",
+      "delete": "Delete",
+      "loadError": "Could not load this inquiry.",
+      "notFound": "This inquiry no longer exists.",
+      "backToList": "Back to inquiries",
+      "createdBy": "Created by {{name}} on {{date}}",
+      "followUpDue": "Follow up {{date}}",
+      "noNotes": "No notes",
+      "linked": "Linked to {{name}}.",
+      "labels": {
+        "mobile": "Mobile",
+        "email": "Email",
+        "source": "Source",
+        "goal": "Goal",
+        "time": "Preferred time",
+        "gender": "Gender",
+        "dob": "Date of birth",
+        "notes": "Notes",
+        "followUp": "Follow-up"
+      }
+    },
+    "followUp": {
+      "title": "Add follow-up",
+      "note": "Note",
+      "next": "Next follow-up",
+      "save": "Save follow-up",
+      "counter": "{{count}}/{{max}}"
+    },
+    "lose": {
+      "title": "Mark lost",
+      "reason": "Reason",
+      "note": "Note (optional)",
+      "confirm": "Mark lost",
+      "purgeNote": "Lost inquiries are deleted after 180 days.",
+      "cancel": "Cancel"
+    },
+    "enroll": {
+      "title": "Enroll as member",
+      "firstName": "First name",
+      "firstNameHint": "Shown to other members in Community and Gym Buddy.",
+      "email": "Email (used to sign in)",
+      "mobile": "Mobile number",
+      "gender": "Gender",
+      "dob": "Date of birth",
+      "submit": "Enroll member",
+      "cancel": "Cancel"
+    },
+    "delete": {
+      "title": "Delete inquiry",
+      "body": "Delete this inquiry and its history? This can't be undone.",
+      "confirm": "Delete"
+    },
+    "errors": {
+      "inquiry_exists": "An open inquiry already has this number.",
+      "inquiry_closed": "This inquiry is closed and can't be changed.",
+      "already_enrolled": "Already enrolled. If the password wasn't handed over, reset it in Staff Directory.",
+      "member_exists": "{{name}} is already a member.",
+      "contact_in_use": "This mobile or email is used by another account.",
+      "link_not_allowed": "This inquiry can't be linked to that member.",
+      "follow_up_date_invalid": "Pick a date from today to 365 days ahead.",
+      "follow_up_limit": "This inquiry has reached the limit of 100 follow-ups.",
+      "inquiry_not_found": "This inquiry no longer exists.",
+      "validation_error": "Check the fields and try again.",
+      "generic": "Something went wrong. Try again.",
+      "openStaff": "Open Staff Directory"
     }
   }
 }

@@ -78,7 +78,10 @@
     "communityShort": "कम्युनिटी",
     "events": "इवेंट",
     "checkIn": "चेक-इन",
-    "diet": "आहार"
+    "diet": "आहार",
+    "inquiries": "पूछताछ",
+    "inquiriesShort": "पूछताछ",
+    "withFollowUps": "{{label}}, {{count}} बाकी"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -512,7 +515,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen and diet needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet and inquiries needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -1687,6 +1690,184 @@
       "rate_limited": "बहुत ज़्यादा अनुरोध। थोड़ा रुककर फिर कोशिश करें।",
       "network": "आप ऑफ़लाइन हैं या कनेक्शन टूट गया। फिर कोशिश करें।",
       "generic": "कुछ गड़बड़ हो गई। फिर कोशिश करें।"
+    }
+  },
+  "inquiries": {
+    "title": "पूछताछ",
+    "new": "नई पूछताछ",
+    "search": "नाम या मोबाइल से खोजें",
+    "tabs": {
+      "label": "पूछताछ की सूचियाँ",
+      "due": "बाकी",
+      "open": "खुली",
+      "enrolled": "जुड़े",
+      "lost": "छूटे"
+    },
+    "empty": {
+      "due": "आज कोई फ़ॉलो-अप बाकी नहीं",
+      "open": "कोई खुली पूछताछ नहीं",
+      "enrolled": "अभी कोई पूछताछ सदस्य नहीं बनी",
+      "lost": "कोई छूटी पूछताछ नहीं"
+    },
+    "none": "कोई पूछताछ नहीं मिली।",
+    "more": "और दिखाएँ",
+    "loadError": "पूछताछ लोड नहीं हो सकी।",
+    "closed": {
+      "enrolled": "जुड़े {{date}}",
+      "lost": "छूटी {{date}}"
+    },
+    "status": {
+      "new": "नई",
+      "follow_up": "फ़ॉलो-अप",
+      "enrolled": "सदस्य बने",
+      "lost": "छूटी"
+    },
+    "source": {
+      "walk_in": "सीधे आए",
+      "phone": "फ़ोन",
+      "referral": "रेफ़रल",
+      "social": "सोशल मीडिया",
+      "other": "अन्य"
+    },
+    "goal": {
+      "fat_loss": "वज़न घटाना",
+      "muscle_gain": "मसल बढ़ाना",
+      "strength": "ताकत",
+      "general_fitness": "सामान्य फ़िटनेस",
+      "other": "अन्य"
+    },
+    "time": {
+      "morning": "सुबह",
+      "afternoon": "दोपहर",
+      "evening": "शाम",
+      "flexible": "कभी भी"
+    },
+    "lostReason": {
+      "price": "कीमत",
+      "timing": "समय",
+      "location": "जगह",
+      "joined_elsewhere": "कहीं और जुड़े",
+      "not_interested": "रुचि नहीं",
+      "unreachable": "संपर्क नहीं हुआ",
+      "other": "अन्य"
+    },
+    "due": {
+      "overdue": "देर हो चुकी",
+      "today": "आज"
+    },
+    "columns": {
+      "name": "नाम",
+      "mobile": "मोबाइल",
+      "source": "स्रोत",
+      "interest": "रुचि",
+      "followUp": "फ़ॉलो-अप",
+      "status": "स्थिति",
+      "actions": "कार्रवाइयां"
+    },
+    "form": {
+      "titleNew": "नई पूछताछ",
+      "titleEdit": "पूछताछ बदलें",
+      "name": "नाम",
+      "mobile": "मोबाइल नंबर",
+      "email": "ईमेल (वैकल्पिक)",
+      "source": "स्रोत",
+      "sourcePick": "चुनें",
+      "goal": "लक्ष्य (वैकल्पिक)",
+      "time": "पसंदीदा समय (वैकल्पिक)",
+      "gender": "लिंग (वैकल्पिक)",
+      "dob": "जन्मतिथि (वैकल्पिक)",
+      "notes": "नोट्स (वैकल्पिक)",
+      "followUpOn": "फ़ॉलो-अप की तारीख",
+      "notGiven": "नहीं बताया",
+      "notesHint": "यहाँ सेहत या मेडिकल जानकारी न लिखें।",
+      "mobileHint": "उन्हें बताएँ कि यह नंबर सिर्फ़ जुड़ने के फ़ॉलो-अप के लिए इस्तेमाल होता है और माँगने पर हटा दिया जाता है।",
+      "dobHint": "18 साल से कम उम्र के लिए माता-पिता का नाम और नंबर लिखें।",
+      "create": "पूछताछ सहेजें",
+      "save": "बदलाव सहेजें",
+      "cancel": "रद्द करें",
+      "retry": "फिर कोशिश करें",
+      "failed": "पूछताछ सहेज नहीं सके। फिर कोशिश करें।",
+      "counter": "{{count}}/{{max}}",
+      "openExisting": "उसे खोलें",
+      "saved": "विवरण सहेजा गया"
+    },
+    "detail": {
+      "edit": "पूछताछ का विवरण बदलें",
+      "created": "पूछताछ दर्ज हुई",
+      "by": "{{name}} द्वारा",
+      "next": "अगला: {{date}}",
+      "enrolledAs": "{{name}} के रूप में सदस्य बने",
+      "lostBecause": "छूटी: {{reason}}",
+      "matchBanner": "{{name}} इसी मोबाइल या ईमेल के साथ पहले से सदस्य हैं।",
+      "link": "{{name}} से जोड़ें",
+      "summary": "विवरण",
+      "history": "इतिहास",
+      "enroll": "सदस्य बनाएँ",
+      "lose": "छूटी मानें",
+      "delete": "हटाएँ",
+      "loadError": "यह पूछताछ लोड नहीं हो सकी।",
+      "notFound": "यह पूछताछ अब मौजूद नहीं है।",
+      "backToList": "पूछताछ पर वापस",
+      "createdBy": "{{name}} ने {{date}} को दर्ज की",
+      "followUpDue": "फ़ॉलो-अप {{date}}",
+      "noNotes": "कोई नोट नहीं",
+      "linked": "{{name}} से जोड़ी गई।",
+      "labels": {
+        "mobile": "मोबाइल",
+        "email": "ईमेल",
+        "source": "स्रोत",
+        "goal": "लक्ष्य",
+        "time": "पसंदीदा समय",
+        "gender": "लिंग",
+        "dob": "जन्मतिथि",
+        "notes": "नोट्स",
+        "followUp": "फ़ॉलो-अप"
+      }
+    },
+    "followUp": {
+      "title": "फ़ॉलो-अप जोड़ें",
+      "note": "नोट",
+      "next": "अगला फ़ॉलो-अप",
+      "save": "फ़ॉलो-अप सहेजें",
+      "counter": "{{count}}/{{max}}"
+    },
+    "lose": {
+      "title": "छूटी मानें",
+      "reason": "कारण",
+      "note": "नोट (वैकल्पिक)",
+      "confirm": "छूटी मानें",
+      "purgeNote": "छूटी हुई पूछताछ 180 दिन बाद हटा दी जाती हैं।",
+      "cancel": "रद्द करें"
+    },
+    "enroll": {
+      "title": "सदस्य बनाएँ",
+      "firstName": "पहला नाम",
+      "firstNameHint": "कम्युनिटी और जिम बडी में दूसरे सदस्यों को दिखता है।",
+      "email": "ईमेल (साइन इन के लिए)",
+      "mobile": "मोबाइल नंबर",
+      "gender": "लिंग",
+      "dob": "जन्मतिथि",
+      "submit": "सदस्य बनाएँ",
+      "cancel": "रद्द करें"
+    },
+    "delete": {
+      "title": "पूछताछ हटाएँ",
+      "body": "इस पूछताछ और उसका इतिहास हटाएँ? इसे वापस नहीं किया जा सकता।",
+      "confirm": "हटाएँ"
+    },
+    "errors": {
+      "inquiry_exists": "इस नंबर की एक खुली पूछताछ पहले से है।",
+      "inquiry_closed": "यह पूछताछ बंद है और बदली नहीं जा सकती।",
+      "already_enrolled": "पहले से सदस्य बन चुके हैं। पासवर्ड नहीं दिया गया हो तो स्टाफ़ डायरेक्टरी में रीसेट करें।",
+      "member_exists": "{{name}} पहले से सदस्य हैं।",
+      "contact_in_use": "यह मोबाइल या ईमेल किसी और खाते में इस्तेमाल हो रहा है।",
+      "link_not_allowed": "यह पूछताछ उस सदस्य से नहीं जोड़ी जा सकती।",
+      "follow_up_date_invalid": "आज से 365 दिन आगे तक की तारीख चुनें।",
+      "follow_up_limit": "इस पूछताछ में 100 फ़ॉलो-अप की सीमा पूरी हो चुकी है।",
+      "inquiry_not_found": "यह पूछताछ अब मौजूद नहीं है।",
+      "validation_error": "फ़ील्ड जाँचें और फिर कोशिश करें।",
+      "generic": "कुछ गड़बड़ हो गई। फिर कोशिश करें।",
+      "openStaff": "स्टाफ़ डायरेक्टरी खोलें"
     }
   }
 }
