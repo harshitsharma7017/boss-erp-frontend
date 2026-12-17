@@ -10,7 +10,7 @@ import { useAuth } from '../../lib/auth';
 import { addDays, formatDate, todayIst } from '../../lib/dates';
 import { formatInr } from '../../lib/money';
 import { useMediaQuery } from '../../lib/useMediaQuery';
-import { VoidBadge } from './MembershipBadges';
+import { VoidBadge } from '../../components/MembershipBadges';
 import { VoidSheet } from './VoidSheet';
 import { Field } from './FinanceFields';
 import { usePaymentMutations, usePayments } from './financeQueries';

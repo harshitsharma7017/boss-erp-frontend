@@ -4,7 +4,7 @@
 import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import type { Catalog, MemberRow, MembershipSummary, PaymentRow } from '@contract';
+import type { Catalog, MemberRow, MembershipSummary, PaymentRow, TrainerLoad } from '@contract';
 import '../../i18n';
 import { AuthProvider } from '../../lib/auth';
 import { mockFetch } from '../../test/render';
@@ -13,6 +13,8 @@ import { MemberDetailPage } from './MemberDetailPage';
 import { MembersPage } from './MembersPage';
 import { PaymentsPage } from './PaymentsPage';
 import { ReceiptPage } from './ReceiptPage';
+import { TrainerClientsPage } from './TrainerClientsPage';
+import { TrainerLoadPage } from './TrainerLoadPage';
 
 type Handler = Parameters<typeof mockFetch>[0][string];
 export type Handlers = Record<string, Handler>;
@@ -182,6 +184,16 @@ export const payment = (over: Partial<PaymentRow> = {}): PaymentRow => ({
   ...over,
 });
 
+export const trainerLoad = (over: Partial<TrainerLoad> = {}): TrainerLoad => ({
+  limit: 25,
+  trainers: [
+    { trainer: rahul, clients: 27, over: true },
+    { trainer: neha, clients: 3, over: false },
+  ],
+  anyOver: true,
+  ...over,
+});
+
 export const authAs = (role: 'owner' | 'admin' | 'trainer' | 'member'): Handlers => ({
   'GET /api/auth/me': () => ({
     body: {
@@ -218,6 +230,8 @@ export function renderFinance(path: string) {
             <Route path="/admin/members/:id" element={<MemberDetailPage />} />
             <Route path="/admin/payments" element={<PaymentsPage />} />
             <Route path="/admin/payments/:id/receipt" element={<ReceiptPage />} />
+            <Route path="/admin/trainers" element={<TrainerLoadPage />} />
+            <Route path="/admin/trainers/:id" element={<TrainerClientsPage />} />
             <Route path="/admin/users" element={<p>Staff Directory page</p>} />
           </Routes>
         </MemoryRouter>

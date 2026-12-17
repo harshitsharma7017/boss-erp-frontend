@@ -81,4 +81,32 @@ describe('admin overview', () => {
     expect(screen.queryByRole('button', { name: 'Show gym QR' })).not.toBeInTheDocument();
     expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/requests'))).toBe(false);
   });
+
+  it('puts a trainer over the client limit first, with an Add trainer link (ANA-02 UI)', async () => {
+    mockFetch({
+      ...asRole('owner'),
+      ...data,
+      'GET /api/admin/trainers/load': () => ({
+        body: {
+          limit: 1,
+          anyOver: true,
+          trainers: [
+            { trainer: { id: 't1', firstName: 'Rahul', role: 'trainer' }, clients: 2, over: true },
+          ],
+        },
+      }),
+    });
+    renderApp('/admin/overview');
+    const attention = await screen.findByRole('region', { name: 'Attention required' });
+    const items = await within(attention).findAllByRole('listitem');
+    expect(items[0]).toHaveTextContent(
+      'Rahul has 2 clients (limit 1). Add a trainer or move clients.',
+    );
+    expect(within(items[0]!).getByRole('link', { name: /Add trainer/ })).toHaveAttribute(
+      'href',
+      '/admin/users?add=trainer',
+    );
+    // The other alerts are still there.
+    expect(within(attention).getByText('Late check-in: Neha')).toBeInTheDocument();
+  });
 });

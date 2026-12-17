@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, Ban, CircleCheck, Clock, Hourglass } from 'lucide-react';
 import type { MembershipState, RenewalState } from '@contract';
-import { Badge, type Tone } from '../../components/ui/ui';
+import { Badge, type Tone } from './ui/ui';
 
 const STATE_ICON = { upcoming: Hourglass, active: CircleCheck, expired: Clock, void: Ban } as const;
 const STATE_TONE: Record<MembershipState, Tone> = {

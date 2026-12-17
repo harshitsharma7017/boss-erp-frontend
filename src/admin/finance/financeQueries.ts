@@ -2,6 +2,7 @@
 import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   BatchDto,
+  BusinessSettings,
   Catalog,
   CreateBatch,
   CreateMembership,
@@ -21,6 +22,8 @@ import type {
   PlanDto,
   RecordPayment,
   Receipt,
+  TrainerClients,
+  TrainerLoad,
   UpdateBatch,
   UpdateMembership,
   UpdateMode,
@@ -200,3 +203,32 @@ export const usePayments = (range: { from: string; to: string } | null, enabled 
     getNextPageParam: (last) => last.nextCursor ?? undefined,
     retry: false,
   });
+
+/** Clients per trainer against the gym-wide limit, and whether anyone is over it (owner and admin). */
+export const useTrainerLoad = () =>
+  useQuery({
+    queryKey: [...FINANCE_KEY, 'trainer-load'],
+    queryFn: () => api<TrainerLoad>('/admin/trainers/load'),
+    retry: false,
+  });
+
+/** One trainer's current clients and past ones with from and to (no money, no phone). */
+export const useTrainerClients = (id: string) =>
+  useQuery({
+    queryKey: [...FINANCE_KEY, 'trainer-clients', id],
+    queryFn: () => api<TrainerClients>(`/admin/trainers/${id}/clients`),
+    retry: false,
+  });
+
+/** Owner only: the gym-wide client limit per trainer. */
+export function useTrainerLimitMutation() {
+  const refresh = useRefreshFinance();
+  return useMutation({
+    mutationFn: (trainerClientLimit: number) =>
+      api<BusinessSettings>('/admin/business-settings', {
+        method: 'PATCH',
+        body: { trainerClientLimit },
+      }),
+    onSuccess: refresh,
+  });
+}

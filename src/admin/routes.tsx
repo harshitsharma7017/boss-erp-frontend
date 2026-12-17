@@ -10,6 +10,8 @@ import { MemberDetailPage } from './finance/MemberDetailPage';
 import { MembersPage } from './finance/MembersPage';
 import { PaymentsPage } from './finance/PaymentsPage';
 import { ReceiptPage } from './finance/ReceiptPage';
+import { TrainerClientsPage } from './finance/TrainerClientsPage';
+import { TrainerLoadPage } from './finance/TrainerLoadPage';
 import { InquiriesPage } from './inquiries/InquiriesPage';
 import { InquiryDetailPage } from './inquiries/InquiryDetailPage';
 import { ModerationPage } from './moderation/ModerationPage';
@@ -43,6 +45,8 @@ export function Component() {
         <Route path="members" element={<MembersPage />} />
         <Route path="members/:id" element={<MemberDetailPage />} />
         <Route path="payments" element={<PaymentsPage />} />
+        <Route path="trainers" element={<TrainerLoadPage />} />
+        <Route path="trainers/:id" element={<TrainerClientsPage />} />
         <Route path="payments/:id/receipt" element={<ReceiptPage />} />
         <Route path="inquiries" element={<InquiriesPage />} />
         <Route path="inquiries/:id" element={<InquiryDetailPage />} />

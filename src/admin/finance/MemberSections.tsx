@@ -7,7 +7,7 @@ import { formatDate } from '../../lib/dates';
 import { formatInr } from '../../lib/money';
 import { MembershipStatus, OwesBadge } from './MemberRowParts';
 import { useEndsText } from './useEndsText';
-import { VoidBadge } from './MembershipBadges';
+import { VoidBadge } from '../../components/MembershipBadges';
 import styles from './Finance.module.css';
 
 /** Membership facts as a definition list: plan, dates, batch, trainer, price, paid and balance. */

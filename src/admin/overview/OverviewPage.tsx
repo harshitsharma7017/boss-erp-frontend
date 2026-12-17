@@ -26,6 +26,7 @@ import { useAuth } from '../../lib/auth';
 import { lateByText, rowStatus } from '../../lib/attendanceStatus';
 import { formatDay, formatHours, formatTime, thisWeekStart, todayIst } from '../../lib/dates';
 import { useBoard } from '../attendance/attendanceQueries';
+import { useTrainerLoad } from '../finance/financeQueries';
 import { GymQrSheet } from '../attendance/GymQrSheet';
 import { DecisionSheet } from '../requests/DecisionSheet';
 import { usePendingRequests } from '../requests/requestsQueries';
@@ -94,6 +95,7 @@ type Attention = {
   title: string;
   text?: string;
   link?: string;
+  linkLabel?: string;
 };
 
 /** The overview home for owner and admin (Stitch "Operations Overview"). */
@@ -105,6 +107,7 @@ export function OverviewPage() {
   const roster = useRosterWeek(weekStart);
   const board = useBoard(todayIst());
   const pending = usePendingRequests(isOwner);
+  const trainerLoad = useTrainerLoad();
   const [qrOpen, setQrOpen] = useState(false);
   const [selected, setSelected] = useState<RequestDto | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -172,6 +175,21 @@ export function OverviewPage() {
       link: '/admin/requests',
     });
   }
+  // A trainer over the client limit comes first: it needs a decision (add a trainer or move clients).
+  const over = trainerLoad.data?.trainers.filter((x) => x.over) ?? [];
+  attention.unshift(
+    ...over.map((x): Attention => ({
+      key: `tl${x.trainer.id}`,
+      tone: 'warning',
+      title: t('overview.trainerOverLimit', {
+        name: x.trainer.firstName,
+        count: x.clients,
+        limit: trainerLoad.data?.limit ?? 0,
+      }),
+      link: '/admin/users?add=trainer',
+      linkLabel: t('trainers.addTrainer'),
+    })),
+  );
   const shown = attention.slice(0, 6);
 
   return (
@@ -285,9 +303,10 @@ export function OverviewPage() {
                   {a.text && <span>{a.text}</span>}
                   {a.link && (
                     <Link to={a.link} className={styles.alertLink}>
-                      {a.tone === 'warning' && isOwner
-                        ? t('overview.assignCoverage')
-                        : t('overview.open')}{' '}
+                      {a.linkLabel ??
+                        (a.tone === 'warning' && isOwner
+                          ? t('overview.assignCoverage')
+                          : t('overview.open'))}{' '}
                       <ArrowRight size={12} aria-hidden="true" />
                     </Link>
                   )}

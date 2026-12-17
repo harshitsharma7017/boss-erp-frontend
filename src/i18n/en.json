@@ -575,7 +575,8 @@
     "approvals": "Pending approvals",
     "approvalsSub": "Recent shift swap and day-off requests",
     "viewAll": "View all ({{count}})",
-    "moreAlerts": "+{{count}} more in the roster"
+    "moreAlerts": "+{{count}} more in the roster",
+    "trainerOverLimit": "{{name}} has {{count}} clients (limit {{limit}}). Add a trainer or move clients."
   },
   "trainer": {
     "title": "Trainer portal",
@@ -2270,6 +2271,46 @@
       "membership_start": "Membership started",
       "reassigned": "Changed",
       "membership_void": "Membership voided"
-    }
+    },
+    "title": "Trainer load",
+    "clientsTitle": "Clients",
+    "clientsOf": "Clients of {{name}}",
+    "limit": "Client limit",
+    "limitLabel": "Most clients per trainer",
+    "limitHint": "The same limit applies to every trainer. A trainer is over the limit with more clients than this.",
+    "limitInvalid": "The limit must be a whole number from 1 to {{max}}.",
+    "saveLimit": "Save limit",
+    "limitSaved": "Limit saved: {{limit}} clients per trainer.",
+    "limitIs": "Each trainer can have up to {{limit}} clients. Only the owner can change this.",
+    "overBanner": "{{name}} has {{count}} clients (limit {{limit}}). Add a trainer or move clients.",
+    "over": "Over limit",
+    "within": "Within limit",
+    "none": "No trainers yet.",
+    "clientsOfLimit": "{{count}} clients, limit {{limit}}",
+    "columns": {
+      "trainer": "Trainer",
+      "clients": "Clients",
+      "limit": "Limit",
+      "status": "Status"
+    },
+    "current_one": "Current client ({{count}})",
+    "current_other": "Current clients ({{count}})",
+    "past_one": "Past client ({{count}})",
+    "past_other": "Past clients ({{count}})",
+    "empty": {
+      "current": "No current clients",
+      "past": "No past clients"
+    },
+    "clientColumns": {
+      "name": "Client",
+      "plan": "Plan",
+      "batch": "Batch",
+      "ends": "Ends",
+      "with": "With this trainer",
+      "status": "Status",
+      "reason": "Why it ended"
+    },
+    "withRange": "With this trainer {{range}}",
+    "tableLabel": "{{list}}, table"
   }
 }
