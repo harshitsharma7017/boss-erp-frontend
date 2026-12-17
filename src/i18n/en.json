@@ -102,7 +102,8 @@
     "installCta": "Install",
     "dismiss": "Not now",
     "iosSteps": "Tap Share, then Add to Home Screen.",
-    "offline": "You are offline. Showing saved data."
+    "offline": "You are offline. Showing saved data.",
+    "languageFailed": "Hindi could not be loaded. Showing English."
   },
   "changePassword": {
     "title": "Change password",

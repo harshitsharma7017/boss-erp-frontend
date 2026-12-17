@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import i18n from '../i18n';
+import i18n, { setLanguage } from '../i18n';
 import { lateByText } from './attendanceStatus';
 
 describe('lateByText', () => {
@@ -12,7 +12,8 @@ describe('lateByText', () => {
     expect(lateByText(i18n.getFixedT('en'), minutes)).toBe(text);
   });
 
-  it('reads in Hindi too', () => {
+  it('reads in Hindi too', async () => {
+    await setLanguage('hi');
     expect(lateByText(i18n.getFixedT('hi'), 395)).toBe('6 घं 35 मिनट देर');
   });
 });
