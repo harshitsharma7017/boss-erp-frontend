@@ -53,8 +53,15 @@ function setup(
   return { f, onClose };
 }
 
+/** Sets the device clock: the sheet preselects the slot from the local hour. */
+function atHour(hour: number) {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 14, hour, 30));
+}
+
 beforeEach(() => {
   post.mockReset();
+  atHour(12); // Lunch, so no test depends on the hour it runs at
   vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
 });
 afterEach(() => {
@@ -64,18 +71,33 @@ afterEach(() => {
 
 describe('AddMealSheet: the slot', () => {
   it.each([
-    ['2026-12-14T03:00:00Z', 'Breakfast'], // 08:30 IST
-    ['2026-12-14T07:00:00Z', 'Lunch'], // 12:30 IST
-    ['2026-12-14T11:00:00Z', 'Other'], // 16:30 IST
-    ['2026-12-14T15:00:00Z', 'Dinner'], // 20:30 IST
-  ])('preselects by the device hour (%s is %s)', (iso, slot) => {
-    // The default is the device's local hour, so build the time from local hours.
-    const h = { Breakfast: 8, Lunch: 12, Other: 17, Dinner: 21 }[slot]!;
-    vi.useFakeTimers({ toFake: ['Date'] });
-    vi.setSystemTime(new Date(2026, 11, 14, h, 30));
+    [8, 'Breakfast'],
+    [12, 'Lunch'],
+    [17, 'Other'],
+    [21, 'Dinner'],
+  ])('preselects by the device hour (%i:30 is %s)', (hour, slot) => {
+    atHour(hour);
     setup();
     expect(screen.getByRole('radio', { name: slot })).toBeChecked();
-    expect(iso).toBeTruthy();
+  });
+
+  it('opened at 17:30 (Other), it shows the name field and a name or another slot unlocks it', async () => {
+    atHour(17);
+    const user = userEvent.setup();
+    setup();
+    const photoButton = screen.getByRole('button', { name: 'Take or choose a photo' });
+    const byHand = screen.getByRole('button', { name: 'Add by hand' });
+    expect(screen.getByLabelText('Meal name')).toBeVisible();
+    expect(photoButton).toBeDisabled();
+    expect(byHand).toBeDisabled();
+    await user.type(screen.getByLabelText('Meal name'), 'Evening snack');
+    expect(photoButton).toBeEnabled();
+    expect(byHand).toBeEnabled();
+    await user.clear(screen.getByLabelText('Meal name'));
+    expect(byHand).toBeDisabled();
+    await user.click(screen.getByRole('radio', { name: 'Dinner' }));
+    expect(photoButton).toBeEnabled();
+    expect(byHand).toBeEnabled();
   });
 
   it('preselects the slot it was opened from', () => {
