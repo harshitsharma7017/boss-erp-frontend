@@ -54,8 +54,10 @@ describe('no page header bars', () => {
     expect(back).toHaveAttribute('href', '/member/events');
     await user.click(back);
     await waitFor(() => expect(router.state.location.pathname).toBe('/member/events'));
-    // The events list is a top-level page: no Back there.
-    expect(screen.queryByRole('link', { name: 'Back' })).not.toBeInTheDocument();
+    // The events list is a top-level page: no Back there (the router's URL changes before the page does).
+    await waitFor(() =>
+      expect(screen.queryByRole('link', { name: 'Back' })).not.toBeInTheDocument(),
+    );
   });
 
   it('Back steps back one entry when the previous entry is inside the app', async () => {
