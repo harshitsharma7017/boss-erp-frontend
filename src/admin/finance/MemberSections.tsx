@@ -5,7 +5,8 @@ import type { AssignmentRow, MemberDetail, MembershipSummary, PaymentRow } from 
 import { Badge, Button, Card } from '../../components/ui/ui';
 import { formatDate } from '../../lib/dates';
 import { formatInr } from '../../lib/money';
-import { MembershipStatus, OwesBadge, useEndsText } from './MemberRowParts';
+import { MembershipStatus, OwesBadge } from './MemberRowParts';
+import { useEndsText } from './useEndsText';
 import { VoidBadge } from './MembershipBadges';
 import styles from './Finance.module.css';
 

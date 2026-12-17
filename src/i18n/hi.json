@@ -196,7 +196,9 @@
       "community": "कम्युनिटी"
     },
     "membership": "सदस्यता",
-    "membershipOf": "{{name}} की सदस्यता"
+    "membershipOf": "{{name}} की सदस्यता",
+    "membershipStarted": "{{name}} की सदस्यता शुरू हुई।",
+    "openMembership": "सदस्यता खोलें"
   },
   "shift": {
     "MORNING": "सुबह",
@@ -1838,7 +1840,9 @@
         "dob": "जन्मतिथि",
         "notes": "नोट्स",
         "followUp": "फ़ॉलो-अप"
-      }
+      },
+      "startMembership": "{{name}} की सदस्यता शुरू करें",
+      "membershipStarted": "{{name}} की सदस्यता शुरू हुई।"
     },
     "followUp": {
       "title": "फ़ॉलो-अप जोड़ें",
@@ -1941,7 +1945,10 @@
       "discount": "ऑफ़र की छूट",
       "priceTotal": "देय कीमत",
       "planRequired": "प्लान चुनें।",
-      "startRequired": "शुरू होने की तारीख़ चुनें।"
+      "startRequired": "शुरू होने की तारीख़ चुनें।",
+      "section": "सदस्यता",
+      "payNow": "अभी भुगतान लें",
+      "unavailable": "प्लान लोड नहीं हो सके। आप बिना सदस्यता के सदस्य जोड़ सकते हैं और बाद में शुरू कर सकते हैं।"
     },
     "sheet": {
       "loading": "सदस्यता",

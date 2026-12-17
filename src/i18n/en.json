@@ -196,7 +196,9 @@
       "community": "Community"
     },
     "membership": "Membership",
-    "membershipOf": "Membership of {{name}}"
+    "membershipOf": "Membership of {{name}}",
+    "membershipStarted": "Membership started for {{name}}.",
+    "openMembership": "Open membership"
   },
   "shift": {
     "MORNING": "Morning",
@@ -1838,7 +1840,9 @@
         "dob": "Date of birth",
         "notes": "Notes",
         "followUp": "Follow-up"
-      }
+      },
+      "startMembership": "Start membership for {{name}}",
+      "membershipStarted": "Membership started for {{name}}."
     },
     "followUp": {
       "title": "Add follow-up",
@@ -1941,7 +1945,10 @@
       "discount": "Offer discount",
       "priceTotal": "Price to pay",
       "planRequired": "Choose a plan.",
-      "startRequired": "Choose a start date."
+      "startRequired": "Choose a start date.",
+      "section": "Membership",
+      "payNow": "Take a payment now",
+      "unavailable": "Plans could not be loaded. You can add the member without a membership and start one later."
     },
     "sheet": {
       "loading": "Membership",

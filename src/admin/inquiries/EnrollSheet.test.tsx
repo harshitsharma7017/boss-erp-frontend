@@ -2,6 +2,8 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asRole, mockFetch } from '../../test/render';
+import { todayIst } from '../../lib/dates';
+import { catalog, membership } from '../finance/financeTestKit';
 import { firstWord } from './inquiryFormat';
 import { inquiry, renderInquiries } from './inquiryTestKit';
 
@@ -117,6 +119,48 @@ describe('Enroll sheet', () => {
     renderInquiries('/admin/inquiries/k1');
     await screen.findByRole('region', { name: 'Kabir S.' });
     expect(screen.queryByText('Tmp-Secret-123')).not.toBeInTheDocument();
+  });
+
+  it('after enrolling, Start membership opens the membership sheet for the new member (FIN-03)', async () => {
+    const withMember = { ...enrolled, member: { id: 'u9', firstName: 'Kabir' } };
+    let done = false;
+    const f = mockFetch(
+      base(kabir, {
+        'GET /api/admin/inquiries/k1': () => ({ body: { inquiry: done ? withMember : kabir } }),
+        'GET /api/admin/catalog': () => ({ body: catalog() }),
+        'POST /api/admin/inquiries/k1/enroll': () => {
+          done = true;
+          return {
+            status: 201,
+            body: {
+              inquiry: withMember,
+              user: { id: 'u9', email: 'kabir.s@example.com', firstName: 'Kabir', role: 'member' },
+              temporaryPassword: 'Tmp-Secret-123',
+            },
+          };
+        },
+        'POST /api/admin/memberships': () => ({
+          status: 201,
+          body: { membership: membership(), warnings: [] },
+        }),
+      }),
+    );
+    renderInquiries('/admin/inquiries/k1');
+    await fillAndSubmit(await openEnroll());
+    await userEvent.click(
+      await screen.findByRole('button', { name: 'Start membership for Kabir' }),
+    );
+    const sheet = await screen.findByRole('dialog', { name: 'Start membership for Kabir' });
+    expect(within(sheet).getByLabelText('Starts on')).toHaveValue(todayIst());
+    await within(sheet).findByRole('option', { name: 'Gym' });
+    await userEvent.click(within(sheet).getByRole('button', { name: 'Save membership' }));
+    expect(await screen.findByText('Membership started for Kabir.')).toBeInTheDocument();
+    expect(sent(f, 'POST', '/api/admin/memberships')[0]).toMatchObject({
+      memberId: 'u9',
+      planId: 'p-gym1',
+      startDate: todayIst(),
+    });
+    expect(screen.queryByRole('button', { name: 'Start membership for Kabir' })).toBeNull();
   });
 
   it('offers Link on member_exists and sends the member id (INQ-10, INQ-11)', async () => {

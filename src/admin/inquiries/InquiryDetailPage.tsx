@@ -8,10 +8,11 @@ import { Page } from '../../components/ui/Page';
 import { Button, Card, IconButton } from '../../components/ui/ui';
 import { ApiError } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { formatDate, formatTime } from '../../lib/dates';
+import { formatDate, formatTime, todayIst } from '../../lib/dates';
 import { formatPhone } from '../../lib/phone';
 import { ConfirmSheet } from '../community/ConfirmSheet';
 import { TempPasswordReveal } from '../users/TempPasswordReveal';
+import { MembershipSheet } from '../finance/MembershipSheet';
 import { EnrollSheet } from './EnrollSheet';
 import { FollowUpForm } from './FollowUpForm';
 import { DueBadge, InquiryStatusBadge } from './InquiryBadges';
@@ -193,6 +194,9 @@ export function InquiryDetailPage() {
   const [enrolling, setEnrolling] = useState<number | null>(null);
   // The temporary password lives only in this state: shown once, gone on Done, navigation or reload.
   const [reveal, setReveal] = useState<{ email: string; password: string } | null>(null);
+  // Right after enrolling: offer to start a membership for the new member.
+  const [justEnrolled, setJustEnrolled] = useState(false);
+  const [starting, setStarting] = useState(false);
   const [losing, setLosing] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
@@ -249,6 +253,11 @@ export function InquiryDetailPage() {
               onDone={() => setReveal(null)}
             />
           )}
+          {justEnrolled && inquiry.member && (
+            <Button variant="primary" onClick={() => setStarting(true)}>
+              {t('inquiries.detail.startMembership', { name: inquiry.member.firstName })}
+            </Button>
+          )}
           {open && (
             <MatchBanner
               inquiry={inquiry}
@@ -282,10 +291,23 @@ export function InquiryDetailPage() {
           onEnrolled={(r) => {
             setEnrolling(null);
             setReveal(r);
+            setJustEnrolled(true);
           }}
           onLinked={(member) => {
             setEnrolling(null);
             setNotice(t('inquiries.detail.linked', { name: member.firstName }));
+          }}
+        />
+      )}
+      {inquiry?.member && starting && (
+        <MembershipSheet
+          member={inquiry.member}
+          suggestedStart={todayIst()}
+          onClose={() => setStarting(false)}
+          onSaved={() => {
+            setStarting(false);
+            setJustEnrolled(false);
+            setNotice(t('inquiries.detail.membershipStarted', { name: inquiry.member!.firstName }));
           }}
         />
       )}

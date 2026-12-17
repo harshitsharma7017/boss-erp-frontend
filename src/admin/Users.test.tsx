@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { thisWeekStart, todayIst } from '../lib/dates';
 import { asRole, mockFetch, renderApp } from '../test/render';
+import { catalog, membership } from './finance/financeTestKit';
 
 afterEach(() => vi.unstubAllGlobals());
 
@@ -366,5 +367,166 @@ describe('Staff Directory: member gender, DOB and women-only verification (Sprin
     renderApp('/admin/users');
     await screen.findByText('Rahul');
     expect(screen.queryByRole('button', { name: /Member details for/ })).not.toBeInTheDocument();
+  });
+});
+
+describe('Add member with a membership (FIN-03 UI)', () => {
+  const withCatalog = (extra: Record<string, () => { status?: number; body: unknown }> = {}) => ({
+    ...asRole('admin'),
+    'GET /api/users': () => ({ body: { users } }),
+    'GET /api/admin/catalog': () => ({ body: catalog() }),
+    ...extra,
+  });
+  const created = (warnings: string[] = []) => ({
+    status: 201,
+    body: {
+      user: row('9', 'Nia', 'member'),
+      temporaryPassword: 'Abcdefghjk2345',
+      membership: membership({
+        id: 'ms9',
+        trainer: { id: '3', firstName: 'Rahul', role: 'trainer' },
+      }),
+      payment: null,
+      warnings,
+    },
+  });
+  async function fillMember(user: ReturnType<typeof userEvent.setup>) {
+    await user.type(await screen.findByLabelText('Email'), 'nia@boss.local');
+    await user.type(screen.getByLabelText('First name'), 'Nia');
+    await user.selectOptions(screen.getByLabelText('Gender'), 'female');
+    await user.type(screen.getByLabelText('Date of birth'), '1998-05-04');
+    await user.type(screen.getByLabelText('Mobile number'), '9876543210');
+  }
+
+  it('choosing Pilates fills in plan, batch, trainer and fee, then adds the member, membership and payment in one step', async () => {
+    const f = mockFetch(withCatalog({ 'POST /api/admin/members': () => created() }));
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    await fillMember(user);
+    const mode = await screen.findByLabelText('Mode');
+    expect(within(mode).getByRole('option', { selected: true })).toHaveTextContent(
+      'No membership yet',
+    );
+    expect(screen.queryByLabelText('Plan')).toBeNull();
+    await user.selectOptions(mode, 'm-pil');
+    const sheet = screen.getByRole('dialog', { name: 'Add user' });
+    expect(
+      within(within(sheet).getByLabelText('Plan')).getByRole('option', { selected: true }),
+    ).toHaveTextContent('3 months · ₹8,000');
+    expect(
+      within(within(sheet).getByLabelText('Batch')).getByRole('option', { selected: true }),
+    ).toHaveTextContent('Pilates 7 AM');
+    expect(within(sheet).getByLabelText('Price')).toHaveTextContent('Price to pay₹8,000');
+    await user.click(within(sheet).getByLabelText('Take a payment now'));
+    expect(within(sheet).getByLabelText('Amount')).toHaveValue('8000');
+    await user.click(within(sheet).getByRole('button', { name: 'Create user' }));
+
+    const reveal = await screen.findByRole('status', { name: /temporary/i });
+    expect(within(reveal).getByText('Abcdefghjk2345')).toBeInTheDocument();
+    const post = f.mock.calls.find(([u]) => String(u) === '/api/admin/members')!;
+    const body = JSON.parse(String(post[1]!.body));
+    expect(body.user).toEqual({
+      email: 'nia@boss.local',
+      firstName: 'Nia',
+      phone: '+919876543210',
+      gender: 'female',
+      dateOfBirth: '1998-05-04',
+    });
+    expect(body.membership).toMatchObject({ planId: 'p-pil3', batchId: 'b-pil-am', offerId: null });
+    expect(body.membership.startDate).toBe(todayIst());
+    expect(body.payment).toMatchObject({
+      amountPaise: 800000,
+      method: 'cash',
+      receivedOn: todayIst(),
+    });
+    expect(body.membership.clientId).not.toBe(body.payment.clientId);
+    expect(await screen.findByRole('link', { name: 'Open membership' })).toHaveAttribute(
+      'href',
+      '/admin/members/9',
+    );
+  });
+
+  it('with no mode it is the unchanged POST /users', async () => {
+    const f = mockFetch(
+      withCatalog({
+        'POST /api/users': () => ({
+          status: 201,
+          body: { user: row('9', 'Nia', 'member'), temporaryPassword: 'Abcdefghjk2345' },
+        }),
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    await fillMember(user);
+    await screen.findByLabelText('Mode');
+    await user.click(screen.getByRole('button', { name: 'Create user' }));
+    await screen.findByText('Abcdefghjk2345');
+    expect(f.mock.calls.some(([u]) => String(u) === '/api/admin/members')).toBe(false);
+    expect(f.mock.calls.some(([u, i]) => String(u) === '/api/users' && i?.method === 'POST')).toBe(
+      true,
+    );
+    expect(screen.queryByRole('link', { name: 'Open membership' })).toBeNull();
+  });
+
+  it('a membership error keeps the sheet open with its message and sends nothing else', async () => {
+    mockFetch(
+      withCatalog({
+        'POST /api/admin/members': () => ({
+          status: 409,
+          body: { error: { code: 'batch_full', message: 'x' } },
+        }),
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    await fillMember(user);
+    await user.selectOptions(await screen.findByLabelText('Mode'), 'm-gym');
+    await user.click(screen.getByRole('button', { name: 'Create user' }));
+    expect(await screen.findByText(/That batch is full/)).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Add user' })).toBeInTheDocument();
+    expect(screen.queryByText('Abcdefghjk2345')).toBeNull();
+  });
+
+  it('an existing email is still reported as in use', async () => {
+    mockFetch(
+      withCatalog({
+        'POST /api/admin/members': () => ({
+          status: 409,
+          body: { error: { code: 'contact_in_use', message: 'x' } },
+        }),
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp('/admin/users');
+    await user.click(await screen.findByRole('button', { name: 'Add user' }));
+    await fillMember(user);
+    await user.selectOptions(await screen.findByLabelText('Mode'), 'm-gym');
+    await user.click(screen.getByRole('button', { name: 'Create user' }));
+    expect(await screen.findByText(/already exists|already in use|exists/i)).toBeInTheDocument();
+  });
+
+  it('?add=trainer opens the sheet with Trainer chosen and no membership section', async () => {
+    mockFetch(withCatalog());
+    renderApp('/admin/users?add=trainer');
+    const role = await screen.findByLabelText('Role');
+    expect(role).toHaveValue('trainer');
+    expect(screen.queryByLabelText('Mode')).toBeNull();
+  });
+
+  it('Staff Directory member rows link to their membership', async () => {
+    mockFetch(withCatalog());
+    renderApp('/admin/users');
+    await screen.findByText('Rahul');
+    const rows = screen.getAllByRole('row');
+    const aarav = rows.find((r) => within(r).queryByText('Aarav'))!;
+    expect(within(aarav).getByRole('link', { name: 'Membership of Aarav' })).toHaveAttribute(
+      'href',
+      '/admin/members/4',
+    );
+    const rahul = rows.find((r) => within(r).queryByText('Rahul'))!;
+    expect(within(rahul).queryByRole('link', { name: /Membership of/ })).toBeNull();
   });
 });

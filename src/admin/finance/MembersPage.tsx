@@ -16,7 +16,8 @@ import {
 } from '../../components/ui/ui';
 import { formatDate } from '../../lib/dates';
 import { useMediaQuery } from '../../lib/useMediaQuery';
-import { MembershipStatus, OwesBadge, useEndsText } from './MemberRowParts';
+import { MembershipStatus, OwesBadge } from './MemberRowParts';
+import { useEndsText } from './useEndsText';
 import { useMembers, useTrainerOptions } from './financeQueries';
 import styles from './Finance.module.css';
 

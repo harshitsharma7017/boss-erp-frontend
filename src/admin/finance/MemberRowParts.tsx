@@ -23,14 +23,3 @@ export function MembershipStatus({ m }: { m: MembershipSummary }) {
     </>
   );
 }
-
-/** "Ends Sat 9 Jan" plus "in 3 days" or "Ended 4 days ago", from the API's `daysLeft`. */
-export function useEndsText() {
-  const { t } = useTranslation();
-  return (daysLeft: number) =>
-    daysLeft === 0
-      ? t('membership.endsToday')
-      : daysLeft > 0
-        ? t('membership.daysLeft', { count: daysLeft })
-        : t('membership.daysAgo', { count: -daysLeft });
-}

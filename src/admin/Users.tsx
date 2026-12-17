@@ -1,9 +1,15 @@
-import { useState, type FormEvent } from 'react';
-import { useSearchParams } from 'react-router';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Link, useSearchParams } from 'react-router';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { UserPlus, Users as UsersIcon } from 'lucide-react';
-import { phoneSchema, type Role, type UserListItem } from '@contract';
+import {
+  phoneSchema,
+  type CreateMemberResponse,
+  type CreateMemberWithMembership,
+  type Role,
+  type UserListItem,
+} from '@contract';
 import { Sheet } from '../components/Sheet';
 import { Page } from '../components/ui/Page';
 import {
@@ -25,6 +31,9 @@ import { formatHours, thisWeekStart, todayIst } from '../lib/dates';
 import { useShiftName } from '../lib/shiftCatalog';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useRosterWeek } from './roster/rosterQueries';
+import { financeErrorCode, financeErrorMessage } from './finance/financeErrors';
+import { FINANCE_KEY } from './finance/financeQueries';
+import { NewMemberMembership, type NewMembershipHandle } from './finance/NewMemberMembership';
 import { MemberDetailsSheet } from './users/MemberDetailsSheet';
 import { TempPasswordReveal } from './users/TempPasswordReveal';
 import styles from './Users.module.css';
@@ -43,8 +52,20 @@ interface Reveal {
   password: string;
 }
 
+type PlainCreate = { user: UserListItem; temporaryPassword: string };
+
+/** A form mistake found before sending: an i18n key (and its values) to show as the error. */
+class FormProblem extends Error {
+  constructor(
+    readonly key: string,
+    readonly values?: Record<string, string>,
+  ) {
+    super(key);
+  }
+}
+
 export function Users() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const { user: viewer } = useAuth();
   const queryClient = useQueryClient();
   const manageable = (viewer && MANAGES[viewer.role]) || [];
@@ -85,6 +106,35 @@ export function Users() {
   const [error, setError] = useState<string | null>(null);
   // The temporary password lives only in this state: shown once, gone on dismiss or reload.
   const [reveal, setReveal] = useState<Reveal | null>(null);
+  // Set when a membership was started with the member: a link to the member, and any warning.
+  const [started, setStarted] = useState<{
+    id: string;
+    name: string;
+    overLimit: string | null;
+  } | null>(null);
+  // The membership section of the sheet (members only) hands its request bodies over through this.
+  const membership = useRef<NewMembershipHandle>(null);
+
+  // ?add=trainer (the Add trainer prompts) or ?add=member opens the sheet with that role chosen.
+  const addParam = params.get('add');
+  const wanted = (['trainer', 'member', 'admin'] as const).find((r) => r === addParam);
+  const [seenAdd, setSeenAdd] = useState<string | null>(null);
+  if (wanted && wanted !== seenAdd && manageable.includes(wanted)) {
+    setSeenAdd(wanted);
+    setRole(wanted);
+    setAddOpen(true);
+  }
+  useEffect(() => {
+    if (!addParam) return;
+    setParams(
+      (p) => {
+        const n = new URLSearchParams(p);
+        n.delete('add');
+        return n;
+      },
+      { replace: true },
+    );
+  }, [addParam, setParams]);
 
   const list = useQuery({
     queryKey: ['users'],
@@ -93,19 +143,51 @@ export function Users() {
   const refresh = () => queryClient.invalidateQueries({ queryKey: ['users'] });
 
   const create = useMutation({
-    mutationFn: () =>
-      api<{ user: UserListItem; temporaryPassword: string }>('/users', {
+    mutationFn: async (): Promise<CreateMemberResponse | PlainCreate> => {
+      const user = {
+        email: email.trim(),
+        firstName: firstName.trim(),
+        phone: `+91${phone}`,
+        gender,
+        dateOfBirth: dob,
+      };
+      const built = role === 'member' ? membership.current?.build() : null;
+      if (built && 'error' in built) throw new FormProblem(built.error, built.values);
+      if (built) {
+        // A mode was chosen: one atomic step (member, membership and the first payment).
+        const body = {
+          user,
+          membership: built.membership,
+          ...(built.payment ? { payment: built.payment } : {}),
+        } as CreateMemberWithMembership;
+        return api<CreateMemberResponse>('/admin/members', { method: 'POST', body });
+      }
+      return api<PlainCreate>('/users', {
         method: 'POST',
         body: {
-          email: email.trim(),
-          firstName: firstName.trim(),
+          email: user.email,
+          firstName: user.firstName,
           role,
-          phone: `+91${phone}`,
+          phone: user.phone,
           ...(role === 'member' ? { gender, dateOfBirth: dob } : {}),
         },
-      }),
-    onSuccess: ({ user, temporaryPassword }) => {
+      });
+    },
+    onSuccess: (res) => {
+      const { user, temporaryPassword } = res;
       setReveal({ email: user.email, password: temporaryPassword });
+      const made = 'warnings' in res && res.membership ? res : null;
+      setStarted(
+        made
+          ? {
+              id: user.id,
+              name: user.firstName,
+              overLimit: made.warnings.includes('trainer_over_limit')
+                ? (made.membership?.trainer?.firstName ?? '')
+                : null,
+            }
+          : null,
+      );
       setEmail('');
       setFirstName('');
       setPhone('');
@@ -114,10 +196,19 @@ export function Users() {
       setError(null);
       setAddOpen(false);
       void refresh();
+      if (made) void queryClient.invalidateQueries({ queryKey: FINANCE_KEY });
     },
     onError: (err) =>
       setError(
-        err instanceof ApiError && err.status === 409 ? t('users.exists') : t('common.retry'),
+        err instanceof FormProblem
+          ? t(err.key, err.values ?? {})
+          : err instanceof ApiError &&
+              financeErrorCode(err) &&
+              financeErrorCode(err) !== 'contact_in_use'
+            ? financeErrorMessage(t, err, i18n.language)
+            : err instanceof ApiError && err.status === 409
+              ? t('users.exists')
+              : t('common.retry'),
       ),
   });
 
@@ -261,7 +352,21 @@ export function Users() {
         />
       )}
 
-      <Sheet open={addOpen} onClose={() => setAddOpen(false)} title={t('users.add')}>
+      {started && (
+        <p role="status" className={styles.note}>
+          {t('users.membershipStarted', { name: started.name })}{' '}
+          <Link to={`/admin/members/${started.id}`}>{t('users.openMembership')}</Link>
+          {started.overLimit !== null && (
+            <>
+              {' '}
+              {t('membership.warnings.trainer_over_limit', { name: started.overLimit })}{' '}
+              <Link to="/admin/users?add=trainer">{t('trainers.addTrainer')}</Link>
+            </>
+          )}
+        </p>
+      )}
+
+      <Sheet open={addOpen} onClose={() => setAddOpen(false)} title={t('users.add')} tall>
         <form onSubmit={onSubmit} className={styles.form} aria-label={t('users.add')}>
           <label htmlFor="u-email">{t('login.email')}</label>
           <input
@@ -338,6 +443,7 @@ export function Users() {
               <p id="u-dob-hint" className={styles.note}>
                 {t('users.memberDetails.createHint')}
               </p>
+              <NewMemberMembership ref={membership} />
             </>
           )}
           {error && (
