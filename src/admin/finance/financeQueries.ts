@@ -1,5 +1,5 @@
 // Imports only `api` and the contract (shell chunks may import from here).
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import type {
   BatchDto,
   Catalog,
@@ -10,10 +10,14 @@ import type {
   CreateMode,
   CreateOffer,
   CreatePlan,
+  MemberDetail,
   MembershipResponse,
+  MembersPage,
+  MemberView,
   ModeDto,
   OfferDto,
   PaymentResponse,
+  PaymentsPage,
   PlanDto,
   RecordPayment,
   Receipt,
@@ -150,5 +154,49 @@ export const useReceipt = (id: string, scope: 'admin' | 'member') =>
       api<Receipt>(
         scope === 'admin' ? `/admin/payments/${id}/receipt` : `/members/me/payments/${id}/receipt`,
       ),
+    retry: false,
+  });
+
+/** The members console: a view (all, due, dues and so on), a search and an optional trainer, 20 a page. */
+export const useMembers = (view: MemberView, q: string, trainerId: string) =>
+  useInfiniteQuery({
+    queryKey: [...FINANCE_KEY, 'members', view, q, trainerId],
+    queryFn: ({ pageParam }) => {
+      const params = new URLSearchParams({ view });
+      if (q) params.set('q', q);
+      if (trainerId) params.set('trainerId', trainerId);
+      if (pageParam) params.set('cursor', pageParam);
+      return api<MembersPage>(`/admin/members?${params}`);
+    },
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
+    retry: false,
+  });
+
+/** One member for staff: the only response with a phone number. */
+export const useMemberDetail = (id: string) =>
+  useQuery({
+    queryKey: [...FINANCE_KEY, 'member', id],
+    queryFn: () => api<MemberDetail>(`/admin/members/${id}`),
+    retry: false,
+  });
+
+/** The payment ledger. Owner: any range (default the last 30 days); admin: today only (`from` = `to` = today). */
+export const usePayments = (range: { from: string; to: string } | null, enabled = true) =>
+  useInfiniteQuery({
+    enabled,
+    queryKey: [...FINANCE_KEY, 'payments', range?.from ?? '', range?.to ?? ''],
+    queryFn: ({ pageParam }) => {
+      const params = new URLSearchParams();
+      if (range) {
+        params.set('from', range.from);
+        params.set('to', range.to);
+      }
+      if (pageParam) params.set('cursor', pageParam);
+      const qs = params.toString();
+      return api<PaymentsPage>(`/admin/payments${qs ? `?${qs}` : ''}`);
+    },
+    initialPageParam: undefined as string | undefined,
+    getNextPageParam: (last) => last.nextCursor ?? undefined,
     retry: false,
   });

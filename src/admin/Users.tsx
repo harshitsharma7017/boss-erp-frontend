@@ -12,6 +12,7 @@ import {
   Button,
   Card,
   EmptyState,
+  LinkButton,
   SearchInput,
   SelectField,
   Table,
@@ -197,6 +198,15 @@ export function Users() {
           >
             {t('users.memberDetails.action')}
           </Button>
+        )}
+        {u.role === 'member' && (
+          <LinkButton
+            size="sm"
+            to={`/admin/members/${u.id}`}
+            aria-label={t('users.membershipOf', { name: u.firstName })}
+          >
+            {t('users.membership')}
+          </LinkButton>
         )}
         <Button size="sm" onClick={() => reset.mutate(u)}>
           {t('users.reset')}

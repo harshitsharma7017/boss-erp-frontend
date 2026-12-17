@@ -9,6 +9,10 @@ import '../../i18n';
 import { AuthProvider } from '../../lib/auth';
 import { mockFetch } from '../../test/render';
 import { CatalogPage } from './CatalogPage';
+import { MemberDetailPage } from './MemberDetailPage';
+import { MembersPage } from './MembersPage';
+import { PaymentsPage } from './PaymentsPage';
+import { ReceiptPage } from './ReceiptPage';
 
 type Handler = Parameters<typeof mockFetch>[0][string];
 export type Handlers = Record<string, Handler>;
@@ -210,6 +214,10 @@ export function renderFinance(path: string) {
           <Where />
           <Routes>
             <Route path="/admin/catalog" element={<CatalogPage />} />
+            <Route path="/admin/members" element={<MembersPage />} />
+            <Route path="/admin/members/:id" element={<MemberDetailPage />} />
+            <Route path="/admin/payments" element={<PaymentsPage />} />
+            <Route path="/admin/payments/:id/receipt" element={<ReceiptPage />} />
             <Route path="/admin/users" element={<p>Staff Directory page</p>} />
           </Routes>
         </MemoryRouter>

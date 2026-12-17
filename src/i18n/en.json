@@ -194,7 +194,9 @@
       "unrestricted": "Gym Buddy allowed again.",
       "unrestrictError": "Could not update.",
       "community": "Community"
-    }
+    },
+    "membership": "Membership",
+    "membershipOf": "Membership of {{name}}"
   },
   "shift": {
     "MORNING": "Morning",
@@ -1951,6 +1953,19 @@
       "saveExisting": "Save existing membership",
       "priorPaid": "Already paid before this app (optional)",
       "priorPaidHint": "Money taken before this app. It reduces what is still owed and is not counted as income."
+    },
+    "facts": {
+      "period": "Period",
+      "left": "Time left",
+      "priorPaid": "Paid before this app",
+      "paid": "Paid",
+      "balance": "Balance",
+      "paidShort": "{{amount}} paid"
+    },
+    "edit": {
+      "title": "Change {{name}}'s membership",
+      "followBatch": "Use the new batch's trainer",
+      "startLocked": "The start date cannot change once money has been recorded."
     }
   },
   "payments": {
@@ -1987,6 +2002,24 @@
       "recordedBy": "Received by",
       "print": "Print receipt",
       "notFound": "Could not load this receipt."
+    },
+    "title": "Payments",
+    "today": "Today's collections",
+    "from": "From",
+    "to": "To",
+    "total": "Total received",
+    "todayTotal": "Collected today",
+    "none": "No payments in this range.",
+    "noneToday": "No payments today.",
+    "void": "Void",
+    "voidRow": "Void receipt {{receipt}}",
+    "columns": {
+      "receipt": "Receipt",
+      "member": "Member",
+      "date": "Date",
+      "method": "Method",
+      "by": "Received by",
+      "amount": "Amount"
     }
   },
   "finance": {
@@ -2153,6 +2186,83 @@
       "allPlans": "Every plan",
       "percentOff": "{{value}}% off",
       "flatOff": "{{value}} off"
+    }
+  },
+  "members": {
+    "title": "Members",
+    "add": "Add member",
+    "search": "Search name or mobile",
+    "more": "Load more",
+    "none": "No members match.",
+    "owes": "Owes {{amount}}",
+    "noMembership": "No membership",
+    "endsOn": "Ends {{date}}",
+    "trainerFilter": "Trainer: {{name}}",
+    "clearTrainer": "Show all trainers",
+    "tabs": {
+      "label": "Member lists",
+      "all": "All",
+      "active": "Active",
+      "due": "Due",
+      "overdue": "Overdue",
+      "lapsed": "Lapsed",
+      "none": "No membership",
+      "dues": "Dues"
+    },
+    "empty": {
+      "all": "No members yet",
+      "active": "No active members",
+      "due": "Nobody is due for renewal",
+      "overdue": "Nobody is overdue",
+      "lapsed": "Nobody has lapsed",
+      "none": "Every member has a membership",
+      "dues": "Nobody owes anything"
+    },
+    "columns": {
+      "name": "Member",
+      "plan": "Plan",
+      "ends": "Ends",
+      "status": "Status",
+      "trainer": "Trainer",
+      "balance": "Balance"
+    },
+    "detail": {
+      "title": "Member",
+      "notFound": "This member no longer exists.",
+      "mobile": "Mobile",
+      "email": "Email",
+      "start": "Start membership",
+      "existing": "Record existing membership",
+      "current": "Current membership",
+      "noMembership": "This member has no membership yet.",
+      "renew": "Renew",
+      "recordPayment": "Record payment",
+      "change": "Change trainer or batch",
+      "voidMembership": "Void membership",
+      "voidMembershipIntro": "This marks the membership void and keeps it in the history. Void its payments first if it has any.",
+      "history": "Membership history",
+      "renewedFrom": "Renewed from the membership that ended {{date}}",
+      "voidReason": "Voided: {{reason}}",
+      "payments": "Payments",
+      "noPayments": "No payments yet.",
+      "voidPayment": "Void payment",
+      "voidPaymentIntro": "Void receipt {{receipt}}? It stays on the list marked VOID and its amount is no longer counted.",
+      "trainers": "Trainer history",
+      "untilNow": "now",
+      "savedMembership": "Membership saved.",
+      "savedRenewal": "Renewal saved.",
+      "savedChange": "Changes saved.",
+      "savedPayment": "Payment recorded. Receipt {{receipt}}.",
+      "voidedMembership": "Membership voided.",
+      "voidedPayment": "Receipt {{receipt}} voided."
+    }
+  },
+  "trainers": {
+    "addTrainer": "Add trainer",
+    "reason": {
+      "membership_start": "Membership started",
+      "reassigned": "Changed",
+      "membership_void": "Membership voided"
     }
   }
 }

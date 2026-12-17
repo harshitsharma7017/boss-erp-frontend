@@ -6,6 +6,10 @@ import { AdminPostDetail } from './community/AdminPostDetail';
 import { CommunityPage } from './community/CommunityPage';
 import { EventsAdminPage } from './events/EventsAdminPage';
 import { CatalogPage } from './finance/CatalogPage';
+import { MemberDetailPage } from './finance/MemberDetailPage';
+import { MembersPage } from './finance/MembersPage';
+import { PaymentsPage } from './finance/PaymentsPage';
+import { ReceiptPage } from './finance/ReceiptPage';
 import { InquiriesPage } from './inquiries/InquiriesPage';
 import { InquiryDetailPage } from './inquiries/InquiryDetailPage';
 import { ModerationPage } from './moderation/ModerationPage';
@@ -36,6 +40,10 @@ export function Component() {
         <Route path="events" element={<EventsAdminPage />} />
         <Route path="users" element={<Users />} />
         <Route path="catalog" element={<CatalogPage />} />
+        <Route path="members" element={<MembersPage />} />
+        <Route path="members/:id" element={<MemberDetailPage />} />
+        <Route path="payments" element={<PaymentsPage />} />
+        <Route path="payments/:id/receipt" element={<ReceiptPage />} />
         <Route path="inquiries" element={<InquiriesPage />} />
         <Route path="inquiries/:id" element={<InquiryDetailPage />} />
         <Route path="profile" element={<Profile />} />
