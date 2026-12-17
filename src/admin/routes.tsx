@@ -5,6 +5,7 @@ import { CheckInDisplayPage } from './checkin/CheckInDisplayPage';
 import { AdminPostDetail } from './community/AdminPostDetail';
 import { CommunityPage } from './community/CommunityPage';
 import { EventsAdminPage } from './events/EventsAdminPage';
+import { CatalogPage } from './finance/CatalogPage';
 import { InquiriesPage } from './inquiries/InquiriesPage';
 import { InquiryDetailPage } from './inquiries/InquiryDetailPage';
 import { ModerationPage } from './moderation/ModerationPage';
@@ -34,6 +35,7 @@ export function Component() {
         <Route path="community/posts/:id" element={<AdminPostDetail />} />
         <Route path="events" element={<EventsAdminPage />} />
         <Route path="users" element={<Users />} />
+        <Route path="catalog" element={<CatalogPage />} />
         <Route path="inquiries" element={<InquiriesPage />} />
         <Route path="inquiries/:id" element={<InquiryDetailPage />} />
         <Route path="profile" element={<Profile />} />

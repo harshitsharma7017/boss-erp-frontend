@@ -1976,5 +1976,120 @@
       "forbidden": "You do not have access to this.",
       "not_found": "This no longer exists."
     }
+  },
+  "catalog": {
+    "title": "Plans and offers",
+    "tabs": {
+      "label": "Plans and offers",
+      "plans": "Plans",
+      "modes": "Modes",
+      "batches": "Batches",
+      "offers": "Offers"
+    },
+    "addTab": {
+      "plans": "Add plan",
+      "modes": "Add mode",
+      "batches": "Add batch",
+      "offers": "Add offer"
+    },
+    "readOnly": "Only the owner can change plans and offers.",
+    "empty": {
+      "plans": "No plans yet",
+      "modes": "No modes yet",
+      "batches": "No batches yet",
+      "offers": "No offers yet"
+    },
+    "columns": {
+      "name": "Name",
+      "mode": "Mode",
+      "duration": "Duration",
+      "fee": "Fee",
+      "status": "Status",
+      "defaultPlan": "Default plan",
+      "defaultBatch": "Default batch",
+      "schedule": "Schedule",
+      "trainer": "Trainer",
+      "enrolled": "Enrolled",
+      "discount": "Discount",
+      "window": "Valid",
+      "plans": "Plans",
+      "actions": "Actions"
+    },
+    "active": "Active",
+    "archived": "Archived",
+    "activeLabel": "Active (untick to archive)",
+    "edit": "Edit",
+    "editRow": "Edit {{name}}",
+    "save": "Save",
+    "months_one": "{{count}} month",
+    "months_other": "{{count}} months",
+    "enrolledOf": "{{enrolled}} of {{capacity}}",
+    "everyDay": "Every day",
+    "days": {
+      "1": "Mon",
+      "2": "Tue",
+      "3": "Wed",
+      "4": "Thu",
+      "5": "Fri",
+      "6": "Sat",
+      "7": "Sun"
+    },
+    "mode": {
+      "add": "Add mode",
+      "edit": "Edit mode",
+      "name": "Mode name",
+      "nameRequired": "Enter a name.",
+      "defaultPlan": "Default plan",
+      "defaultBatch": "Default batch",
+      "defaultHint": "Choosing this mode when selling fills in its default plan, batch, trainer and fee. Each can still be changed.",
+      "none": "None"
+    },
+    "plan": {
+      "add": "Add plan",
+      "edit": "Edit plan",
+      "mode": "Mode",
+      "name": "Plan name",
+      "nameRequired": "Enter a name.",
+      "months": "Months",
+      "monthsInvalid": "Months must be a whole number from 1 to {{max}}.",
+      "fee": "Fee",
+      "feeHint": "A new fee applies to future sales only. Memberships already sold keep the fee they were sold at."
+    },
+    "batch": {
+      "add": "Add batch",
+      "edit": "Edit batch",
+      "mode": "Mode",
+      "name": "Batch name",
+      "nameRequired": "Enter a name.",
+      "days": "Days",
+      "daysRequired": "Choose at least one day.",
+      "start": "Starts",
+      "end": "Ends",
+      "trainer": "Trainer",
+      "capacity": "Capacity",
+      "capacityInvalid": "Capacity must be a whole number from 1 to {{max}}."
+    },
+    "offer": {
+      "add": "Add offer",
+      "edit": "Edit offer",
+      "name": "Offer name",
+      "nameRequired": "Enter a name.",
+      "kind": "Type",
+      "kinds": {
+        "percent": "Percent off",
+        "flat": "Flat amount off"
+      },
+      "valuePercent": "Percent",
+      "valueFlat": "Amount off",
+      "percentInvalid": "Percent must be a whole number from 1 to 100.",
+      "validFrom": "Valid from",
+      "validTo": "Valid until",
+      "datesRequired": "Choose the first and last day.",
+      "plans": "Plans it applies to",
+      "plansHint": "Tick none to apply it to every plan. Staff choose the offer when selling; it is never applied automatically.",
+      "allPlans": "Every plan",
+      "percentOff": "{{value}}% off",
+      "flatOff": "{{value}} off"
+    }
   }
 }

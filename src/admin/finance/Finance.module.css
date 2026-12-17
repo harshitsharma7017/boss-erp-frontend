@@ -1,0 +1,281 @@
+/* Shared by the finance screens: lists, cards, forms in sheets. Tokens only. */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.filters {
+  padding: var(--space-3) var(--space-4);
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.cardTop,
+.cardLine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.cardLine {
+  justify-content: flex-start;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-width: var(--touch-target);
+  min-height: var(--touch-target);
+  overflow-wrap: anywhere;
+  color: var(--text);
+  font-size: var(--text-15);
+  font-weight: 600;
+}
+
+.tel {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--primary-text);
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--text-2);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--warning-container);
+  border-left: 3px solid var(--warning);
+  border-radius: var(--radius-sm);
+  color: var(--on-warning-container);
+  font-weight: 600;
+}
+
+.bannerText {
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 200px;
+}
+
+.bannerLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: inherit;
+  text-decoration: underline;
+}
+
+.notice {
+  margin: 0;
+  color: var(--success-text);
+  font-size: var(--text-13);
+}
+
+/* Forms in sheets */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field > label,
+.legend {
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.input {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  font: inherit;
+}
+
+textarea.input {
+  min-height: 0;
+  resize: vertical;
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
+}
+
+/* 16px fields on phones: iOS zooms into anything smaller. */
+@media (max-width: 767px) {
+  .input {
+    font-size: 16px;
+  }
+}
+
+.moneyRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+}
+
+.moneyRow .input {
+  flex: 1;
+  min-width: 0;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.error {
+  margin: 0;
+  color: var(--critical-text);
+  font-size: var(--text-14);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-text);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: 0;
+  padding: var(--space-3);
+  background: var(--surface-2);
+  border-radius: var(--radius);
+}
+
+.summary div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.summary dt {
+  color: var(--text-2);
+}
+
+.summary dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.total {
+  font-weight: 700;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.section h2 {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 700;
+  line-height: var(--lh-16);
+}
