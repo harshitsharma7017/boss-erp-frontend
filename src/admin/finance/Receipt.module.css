@@ -1,0 +1,127 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 520px;
+}
+
+.receipt {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  color: var(--text);
+}
+
+.head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.gym {
+  margin: 0;
+  font-size: var(--text-18);
+  font-weight: 700;
+}
+
+.kind {
+  margin: 0;
+  color: var(--text-2);
+}
+
+.no {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.void {
+  display: inline-flex;
+  align-self: flex-start;
+  padding: var(--space-1) var(--space-3);
+  border: 2px solid var(--critical-text);
+  border-radius: var(--radius-sm);
+  color: var(--critical-text);
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.rows dt {
+  color: var(--text-2);
+}
+
+.rows dd {
+  margin: 0;
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+@media print {
+  /* Print only the receipt, not the app around it. */
+  :global(body *) {
+    visibility: hidden;
+  }
+
+  .receipt,
+  .receipt * {
+    visibility: visible;
+  }
+
+  .receipt {
+    position: fixed;
+    inset: 0 0 auto 0;
+    max-width: none;
+    padding: 1.5cm;
+    border: 0;
+    /* hex-ok: a printed receipt is black on white paper (4.5:1 contrast) */
+    background: #fff;
+    /* hex-ok: black text on white paper */
+    color: #000;
+  }
+
+  .receipt .rows dt,
+  .receipt .kind {
+    /* hex-ok: dark grey on white paper, above 4.5:1 */
+    color: #333;
+  }
+
+  .void {
+    /* hex-ok: printed void mark, black on white paper */
+    color: #000;
+    /* hex-ok: printed void mark, black on white paper */
+    border-color: #000;
+  }
+
+  .actions {
+    display: none;
+  }
+}

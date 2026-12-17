@@ -1922,7 +1922,36 @@
     "daysAgo_other": "Ended {{count}} days ago",
     "noTrainer": "No trainer",
     "noBatch": "No batch",
-    "noOffer": "No offer"
+    "noOffer": "No offer",
+    "fields": {
+      "mode": "Mode",
+      "none": "No membership yet",
+      "choose": "Choose a plan",
+      "plan": "Plan",
+      "batch": "Batch",
+      "full": "full",
+      "trainer": "Trainer",
+      "start": "Starts on",
+      "offer": "Offer",
+      "note": "Note (optional)",
+      "price": "Price",
+      "fee": "Fee",
+      "discount": "Offer discount",
+      "priceTotal": "Price to pay",
+      "planRequired": "Choose a plan.",
+      "startRequired": "Choose a start date."
+    },
+    "sheet": {
+      "loading": "Membership",
+      "start": "Start membership for {{name}}",
+      "renew": "Renew membership for {{name}}",
+      "existing": "Record existing membership for {{name}}",
+      "existingHint": "For a member who joined before this app. It is not counted as a sale or as income.",
+      "save": "Save membership",
+      "saveExisting": "Save existing membership",
+      "priorPaid": "Already paid before this app (optional)",
+      "priorPaidHint": "Money taken before this app. It reduces what is still owed and is not counted as income."
+    }
   },
   "payments": {
     "method": {
@@ -1930,6 +1959,34 @@
       "upi": "UPI",
       "card": "Card",
       "bank_transfer": "Bank transfer"
+    },
+    "amount": "Amount",
+    "methodLabel": "Method",
+    "receivedOn": "Received on",
+    "reference": "Reference (optional)",
+    "referenceHint": "Transaction ID (UTR) or the last 4 digits. Not a UPI ID or a phone number.",
+    "dateRequired": "Choose the date received.",
+    "sheet": {
+      "title": "Record payment for {{name}}",
+      "save": "Record payment",
+      "balance": "{{plan}}: {{balance}} still to pay."
+    },
+    "receipt": {
+      "title": "Payment receipt",
+      "void": "VOID",
+      "date": "Date",
+      "member": "Member",
+      "plan": "Plan",
+      "period": "Period",
+      "method": "Method",
+      "reference": "Reference",
+      "amount": "Amount received",
+      "price": "Plan price",
+      "paidToDate": "Paid so far",
+      "balance": "Balance",
+      "recordedBy": "Received by",
+      "print": "Print receipt",
+      "notFound": "Could not load this receipt."
     }
   },
   "finance": {
@@ -1975,6 +2032,12 @@
       "validation_error": "Check the details and try again.",
       "forbidden": "You do not have access to this.",
       "not_found": "This no longer exists."
+    },
+    "void": {
+      "confirm": "Void",
+      "reason": "Reason",
+      "hint": "Kept with the record. Up to 200 characters.",
+      "reasonRequired": "Enter a reason."
     }
   },
   "catalog": {
