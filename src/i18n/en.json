@@ -616,7 +616,7 @@
       "hint": "Only you ever see your rank. Turning this off also removes you from other members' counts.",
       "failed": "Could not save. Try again."
     },
-    "membershipLine": "Gold · Gym",
+    "membershipLine": "{{mode}} · {{plan}}",
     "logOut": "Log out",
     "photo": {
       "change": "Change photo",
@@ -690,7 +690,9 @@
     },
     "prefs": {
       "title": "Preferences"
-    }
+    },
+    "membershipNone": "No active membership",
+    "membershipUpcoming": "{{plan}} starts {{date}}"
   },
   "buddy": {
     "title": "Gym Buddy",
@@ -1974,6 +1976,20 @@
       "title": "Change {{name}}'s membership",
       "followBatch": "Use the new batch's trainer",
       "startLocked": "The start date cannot change once money has been recorded."
+    },
+    "my": {
+      "current": "Current membership",
+      "upcoming": "Starts next",
+      "history": "Earlier memberships",
+      "payments": "Payments",
+      "noPayments": "No payments yet.",
+      "none": "You have no active membership. Ask at the front desk to start or renew one.",
+      "payAtDesk": "Pay the balance at the front desk.",
+      "renewal": {
+        "due": "Your membership ends on {{date}} ({{when}}). Renew at the front desk.",
+        "overdue": "Your membership ended on {{date}}. Renew at the front desk.",
+        "lapsed": "Your membership ended on {{date}}. Ask at the front desk to start a new one."
+      }
     }
   },
   "payments": {

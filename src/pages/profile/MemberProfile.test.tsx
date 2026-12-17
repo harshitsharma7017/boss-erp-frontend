@@ -36,6 +36,32 @@ const handlers = (best = 9, extra: Record<string, never | (() => { body: unknown
   ...asRole('member'),
   'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
   'GET /api/members/me/preferences': () => ({ body: { rankingOptOut: false } }),
+  'GET /api/members/me/membership': () => ({
+    body: {
+      current: {
+        id: 'ms1',
+        plan: { name: '3 months', modeName: 'Pilates', durationMonths: 3 },
+        startDate: '2026-12-01',
+        endDate: '2027-02-28',
+        state: 'active',
+        renewal: null,
+        daysLeft: 73,
+        batchLabel: null,
+        trainer: null,
+        offer: null,
+        feePaise: 800000,
+        discountPaise: 0,
+        pricePaise: 800000,
+        paidPaise: 800000,
+        balancePaise: 0,
+        soldOn: '2026-12-01',
+      },
+      upcoming: null,
+      history: [],
+      trainer: null,
+      batchLabel: null,
+    },
+  }),
   'GET /api/check-ins/me?days=84': () => ({
     body: { today: TODAY, dates: VISITS, streak: streak(best) },
   }),
@@ -45,7 +71,7 @@ const handlers = (best = 9, extra: Record<string, never | (() => { body: unknown
 async function open(best?: number, extra = {}) {
   const fetchMock = mockFetch(handlers(best, extra));
   renderApp('/member/profile');
-  await screen.findByText('Gold · Gym');
+  await screen.findByRole('link', { name: 'Pilates · 3 months' });
   return { fetchMock, user: userEvent.setup() };
 }
 

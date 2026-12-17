@@ -28,6 +28,14 @@
   font-weight: 600;
 }
 
+.membershipLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: inherit;
+  text-decoration: underline;
+}
+
 .name {
   font-size: var(--text-32);
   font-weight: 700;

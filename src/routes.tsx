@@ -49,6 +49,11 @@ export const routes: RouteObject[] = [
       { path: 'requests', element: <RequestsTab /> },
       { path: 'requests/new', element: <NewRequest /> },
       { path: 'scan', element: <Scan /> },
+      {
+        path: 'clients',
+        lazy: () =>
+          import('./pages/trainer/clients/ClientsPage').then((m) => ({ Component: m.default })),
+      },
       { path: 'notifications', element: <NotificationsPage /> },
       { path: 'profile', element: <Profile /> },
     ],
@@ -96,6 +101,20 @@ export const routes: RouteObject[] = [
       {
         path: 'diet',
         lazy: () => import('./pages/member/diet/DietPage').then((m) => ({ Component: m.default })),
+      },
+      {
+        path: 'membership',
+        lazy: () =>
+          import('./pages/member/membership/MembershipPage').then((m) => ({
+            Component: m.default,
+          })),
+      },
+      {
+        path: 'payments/:id/receipt',
+        lazy: () =>
+          import('./pages/member/membership/MemberReceiptPage').then((m) => ({
+            Component: m.default,
+          })),
       },
       { path: 'buddy', element: <BuddyHome /> },
       { path: 'buddy/invites', element: <BuddyHome view="invites" /> },
