@@ -19,8 +19,9 @@ async function login(page: Page, email: string, password = PASSWORD) {
 
 const sidebar = (page: Page) => page.locator('aside');
 const tabs = (page: Page) => page.getByRole('navigation', { name: 'Primary' });
-// Sidebar links per role (members: Home, Community, Partners, Booking, Events, Challenges, Saved, Alerts; Check in is the centre tab only).
-const NAV_COUNT = { trainer: 5, member: 8 } as const;
+// Sidebar links per role (trainer: Portal, Roster, My clients, Requests, Scan, Alerts; members: Home, Diet, Membership,
+// Community, Partners, Booking, Events, Challenges, Saved, Alerts; Check in is the centre tab only).
+const NAV_COUNT = { trainer: 6, member: 10 } as const;
 
 for (const role of ['owner', 'admin'] as const) {
   test(`${role} signs in and sees the sidebar layout`, async ({ page }) => {
