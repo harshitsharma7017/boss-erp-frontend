@@ -1,4 +1,4 @@
-import { act, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { inquiry } from './admin/inquiries/inquiryTestKit';
@@ -62,6 +62,10 @@ describe('route guards', () => {
       'Shift Management',
       'Attendance',
       'Swap & Day-off',
+      'Members',
+      'Payments',
+      'Plans and offers',
+      'Trainer load',
       'Community',
       'Events',
       'Moderation',
@@ -69,6 +73,7 @@ describe('route guards', () => {
     // v3 (D7): two presentation groups, same items and permissions.
     expect([...nav.querySelectorAll('p')].map((p) => p.textContent)).toEqual([
       'Operations',
+      'Business',
       'Community',
     ]);
   });
@@ -85,14 +90,94 @@ describe('route guards', () => {
       'Inquiries',
       'Weekly Roster',
       'Attendance',
+      'Members',
+      'Payments',
+      'Plans and offers',
+      'Trainer load',
       'Community',
       'Events',
       'Moderation',
     ]);
     expect([...nav.querySelectorAll('p')].map((p) => p.textContent)).toEqual([
       'Operations',
+      'Business',
       'Community',
     ]);
+  });
+});
+
+describe('finance routes (X-01 UI)', () => {
+  it.each([
+    ['owner', '/admin/members'],
+    ['admin', '/admin/payments'],
+    ['admin', '/admin/catalog'],
+    ['owner', '/admin/trainers'],
+  ] as const)('%s can reach %s', async (role, path) => {
+    mockFetch({
+      ...asRole(role),
+      'GET /api/admin/members': () => ({ body: { items: [], nextCursor: null } }),
+    });
+    const router = renderApp(path);
+    await screen.findByRole('navigation', { name: 'Primary' });
+    expect(router.state.location.pathname).toBe(path);
+  });
+
+  it.each(['trainer', 'member'] as const)(
+    '%s cannot reach members, payments, catalog or trainer load',
+    async (role) => {
+      mockFetch(asRole(role));
+      for (const path of [
+        '/admin/members',
+        '/admin/payments',
+        '/admin/catalog',
+        '/admin/trainers',
+      ]) {
+        const router = renderApp(path);
+        await waitFor(() => expect(router.state.location.pathname).not.toMatch(/^\/admin/));
+      }
+    },
+  );
+
+  it('a trainer reaches My clients and not the member Membership page', async () => {
+    mockFetch({
+      ...asRole('trainer'),
+      'GET /api/trainer/clients': () => ({ body: { current: [], past: [] } }),
+    });
+    const router = renderApp('/trainer/clients');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/clients'));
+    await router.navigate('/member/membership');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/trainer/overview'));
+  });
+
+  it('a member reaches Membership and not the trainer clients', async () => {
+    mockFetch({
+      ...asRole('member'),
+      'GET /api/members/me/membership': () => ({
+        body: { current: null, upcoming: null, history: [], trainer: null, batchLabel: null },
+      }),
+      'GET /api/members/me/payments': () => ({ body: { payments: [] } }),
+    });
+    const router = renderApp('/member/membership');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/membership'));
+    await router.navigate('/trainer/clients');
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/home'));
+  });
+
+  it('the bottom tab bars stay at five tabs for every role', async () => {
+    for (const [role, path] of [
+      ['owner', '/admin/members'],
+      ['admin', '/admin/members'],
+      ['trainer', '/trainer/overview'],
+    ] as const) {
+      mockFetch({
+        ...asRole(role),
+        'GET /api/admin/members': () => ({ body: { items: [], nextCursor: null } }),
+      });
+      renderApp(path);
+      const tabs = await screen.findByRole('navigation', { name: 'Main tabs' });
+      expect(tabs.querySelectorAll('a, button')).toHaveLength(5);
+      cleanup();
+    }
   });
 });
 
@@ -106,6 +191,7 @@ describe('navigation', () => {
     expect(links(nav)).toEqual([
       'Trainer Portal',
       'My roster',
+      'My clients',
       'Requests',
       'Scan',
       'Notifications',
@@ -121,6 +207,7 @@ describe('navigation', () => {
     expect(links(nav)).toEqual([
       'Home',
       'Diet',
+      'Membership',
       'Community Feed',
       'Partner Matching',
       'Joint Booking',
@@ -255,6 +342,10 @@ describe('navigation', () => {
       'Shift Management',
       'Attendance',
       'Swap & Day-off',
+      'Members',
+      'Payments',
+      'Plans and offers',
+      'Trainer load',
       'Community',
       'Events',
       'Moderation',

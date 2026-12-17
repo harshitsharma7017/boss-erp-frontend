@@ -93,4 +93,40 @@ describe('navFor', () => {
       expect(operations(role).some((to) => to.includes('inquiries'))).toBe(false);
     }
   });
+
+  const sections = (role: Role) =>
+    navFor(role).sections.map((x) => [x.labelKey, x.items.map((i) => i.to)] as const);
+
+  it('gives owner and admin a Business section after Operations, with no tabs and no dead links', () => {
+    for (const role of ['owner', 'admin'] as const) {
+      const all = sections(role);
+      expect(all.map(([k]) => k)).toEqual([
+        'nav.sectionOperations',
+        'nav.sectionBusiness',
+        'nav.sectionCommunity',
+      ]);
+      expect(all[1]?.[1]).toEqual([
+        '/admin/members',
+        '/admin/payments',
+        '/admin/catalog',
+        '/admin/trainers',
+      ]);
+      const tabs = navFor(role).tabs.map((t) => t.to);
+      for (const to of all[1]?.[1] ?? []) expect(tabs).not.toContain(to);
+    }
+  });
+
+  it('gives the trainer My clients and the member Membership as drawer items only', () => {
+    const t = sections('trainer').flatMap(([, to]) => to);
+    expect(t).toContain('/trainer/clients');
+    const m = sections('member').flatMap(([, to]) => to);
+    expect(m).toContain('/member/membership');
+    expect(m.indexOf('/member/membership')).toBeGreaterThan(m.indexOf('/member/home'));
+    for (const role of ['trainer', 'member'] as const) {
+      expect(sections(role).map(([k]) => k)).not.toContain('nav.sectionBusiness');
+      expect(navFor(role).tabs.map((x) => x.to)).not.toEqual(
+        expect.arrayContaining(['/trainer/clients', '/member/membership']),
+      );
+    }
+  });
 });

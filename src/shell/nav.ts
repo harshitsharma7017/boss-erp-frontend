@@ -7,7 +7,12 @@ import {
   CalendarHeart,
   ClipboardList,
   Clock,
+  Gauge,
   House,
+  IdCard,
+  Receipt,
+  Tags,
+  UsersRound,
   LayoutDashboard,
   MessageSquare,
   MessagesSquare,
@@ -65,6 +70,35 @@ const INQUIRIES: NavItem = {
   shortKey: 'nav.inquiriesShort',
   icon: ClipboardList,
   badge: 'followUps',
+};
+/** Business: members, payments and the catalogue (owner and admin). Sidebar and drawer only, never tabs. */
+const MEMBERS: NavItem = {
+  to: '/admin/members',
+  labelKey: 'nav.members',
+  shortKey: 'nav.membersShort',
+  icon: UsersRound,
+};
+const PAYMENTS: NavItem = {
+  to: '/admin/payments',
+  labelKey: 'nav.payments',
+  shortKey: 'nav.paymentsShort',
+  icon: Receipt,
+};
+const CATALOG: NavItem = {
+  to: '/admin/catalog',
+  labelKey: 'nav.catalog',
+  shortKey: 'nav.catalogShort',
+  icon: Tags,
+};
+const TRAINER_LOAD: NavItem = {
+  to: '/admin/trainers',
+  labelKey: 'nav.trainerLoad',
+  shortKey: 'nav.trainerLoadShort',
+  icon: Gauge,
+};
+const BUSINESS: NavSection = {
+  labelKey: 'nav.sectionBusiness',
+  items: [MEMBERS, PAYMENTS, CATALOG, TRAINER_LOAD],
 };
 const ROSTER: NavItem = {
   to: '/admin/roster',
@@ -132,6 +166,12 @@ const T_ROSTER: NavItem = {
   icon: CalendarDays,
   tabIcon: 'roster',
 };
+const T_CLIENTS: NavItem = {
+  to: '/trainer/clients',
+  labelKey: 'nav.clients',
+  shortKey: 'nav.clientsShort',
+  icon: UsersRound,
+};
 const T_REQUESTS: NavItem = {
   to: '/trainer/requests',
   labelKey: 'nav.requests',
@@ -161,6 +201,12 @@ const M_HOME: NavItem = {
   shortKey: 'nav.homeShort',
   icon: House,
   tabIcon: 'home',
+};
+const M_MEMBERSHIP: NavItem = {
+  to: '/member/membership',
+  labelKey: 'nav.membership',
+  shortKey: 'nav.membershipShort',
+  icon: IdCard,
 };
 const M_DIET: NavItem = {
   to: '/member/diet',
@@ -229,6 +275,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionOperations',
             items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
           },
+          BUSINESS,
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, REQUESTS],
@@ -240,6 +287,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionOperations',
             items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, ATTENDANCE],
           },
+          BUSINESS,
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, MODERATION],
@@ -249,7 +297,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionTrainer',
-            items: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
+            items: [T_OVERVIEW, T_ROSTER, T_CLIENTS, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
           },
         ],
         tabs: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
@@ -262,6 +310,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             items: [
               M_HOME,
               M_DIET,
+              M_MEMBERSHIP,
               M_FEED,
               M_BUDDY,
               M_BOOK,
