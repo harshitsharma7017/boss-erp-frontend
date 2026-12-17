@@ -81,7 +81,21 @@
     "diet": "आहार",
     "inquiries": "पूछताछ",
     "inquiriesShort": "पूछताछ",
-    "withFollowUps": "{{label}}, {{count}} बाकी"
+    "withFollowUps": "{{label}}, {{count}} बाकी",
+    "sectionBusiness": "व्यवसाय",
+    "members": "सदस्य",
+    "membersShort": "सदस्य",
+    "payments": "भुगतान",
+    "paymentsShort": "भुगतान",
+    "catalog": "प्लान और ऑफ़र",
+    "catalogShort": "प्लान",
+    "trainerLoad": "ट्रेनर का भार",
+    "trainerLoadShort": "ट्रेनर",
+    "clients": "मेरे क्लाइंट",
+    "clientsShort": "क्लाइंट",
+    "membership": "सदस्यता",
+    "membershipShort": "सदस्यता",
+    "withOverLimit": "{{label}}, {{count}} सीमा से ऊपर"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -515,7 +529,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet and inquiries needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -1869,6 +1883,98 @@
       "validation_error": "फ़ील्ड जाँचें और फिर कोशिश करें।",
       "generic": "कुछ गड़बड़ हो गई। फिर कोशिश करें।",
       "openStaff": "स्टाफ़ डायरेक्टरी खोलें"
+    }
+  },
+  "money": {
+    "rupees": "₹",
+    "amountHint": "रुपये में राशि, जैसे 1500 या 1500.50",
+    "invalid": "रुपये में राशि लिखें, अधिकतम 2 दशमलव।",
+    "tooLarge": "राशि बहुत बड़ी है।",
+    "free": "मुफ़्त"
+  },
+  "membership": {
+    "state": {
+      "upcoming": "आने वाली",
+      "active": "चालू",
+      "expired": "समाप्त",
+      "void": "रद्द"
+    },
+    "renewal": {
+      "due": "देय",
+      "overdue": "अतिदेय",
+      "lapsed": "समाप्त हो चुकी"
+    },
+    "kind": {
+      "new": "नई",
+      "renewal": "नवीनीकरण"
+    },
+    "source": {
+      "sale": "बिक्री",
+      "migrated": "पहले से"
+    },
+    "warnings": {
+      "trainer_over_limit": "{{name}} के पास अब सीमा से ज़्यादा क्लाइंट हैं। ट्रेनर जोड़ें या क्लाइंट बदलें।"
+    },
+    "endsToday": "आज समाप्त",
+    "daysLeft_one": "{{count}} दिन बाकी",
+    "daysLeft_other": "{{count}} दिन बाकी",
+    "daysAgo_one": "{{count}} दिन पहले समाप्त",
+    "daysAgo_other": "{{count}} दिन पहले समाप्त",
+    "noTrainer": "कोई ट्रेनर नहीं",
+    "noBatch": "कोई बैच नहीं",
+    "noOffer": "कोई ऑफ़र नहीं"
+  },
+  "payments": {
+    "method": {
+      "cash": "नकद",
+      "upi": "यूपीआई",
+      "card": "कार्ड",
+      "bank_transfer": "बैंक ट्रांसफ़र"
+    }
+  },
+  "finance": {
+    "loadError": "यह लोड नहीं हो सका। फिर कोशिश करें।",
+    "errors": {
+      "generic": "कुछ गड़बड़ हो गई। फिर कोशिश करें।",
+      "name_taken": "यह नाम पहले से इस्तेमाल में है।",
+      "mode_mismatch": "प्लान, बैच या ट्रेनर इस मोड का नहीं है।",
+      "time_invalid": "30 मिनट के अंतर पर शुरू और खत्म का समय चुनें; खत्म का समय शुरू के बाद हो।",
+      "trainer_invalid": "कोई सक्रिय ट्रेनर चुनें।",
+      "offer_dates_invalid": "ऑफ़र शुरू होने के दिन या उसके बाद खत्म होना चाहिए।",
+      "plan_invalid": "इसी मोड का प्लान चुनें।",
+      "plan_inactive": "वह प्लान संग्रहित है।",
+      "batch_inactive": "वह बैच संग्रहित है।",
+      "mode_not_found": "वह मोड अब मौजूद नहीं है।",
+      "plan_not_found": "वह प्लान अब मौजूद नहीं है।",
+      "batch_not_found": "वह बैच अब मौजूद नहीं है।",
+      "offer_not_found": "वह ऑफ़र अब मौजूद नहीं है।",
+      "member_not_found": "वह सदस्य अब मौजूद नहीं है।",
+      "membership_not_found": "वह सदस्यता अब मौजूद नहीं है।",
+      "payment_not_found": "वह भुगतान अब मौजूद नहीं है।",
+      "trainer_not_found": "वह ट्रेनर अब मौजूद नहीं है।",
+      "membership_overlap": "इस सदस्य की उन तारीखों के लिए पहले से सदस्यता है।",
+      "batch_full": "वह बैच भरा है। क्षमता बढ़ाएँ या दूसरा बैच चुनें।",
+      "already_renewed": "इस सदस्यता का नवीनीकरण हो चुका है।",
+      "previous_invalid": "जिस सदस्यता से नवीनीकरण करना है वह सही नहीं है।",
+      "offer_not_applicable": "यह ऑफ़र इस प्लान या तारीख़ पर लागू नहीं है।",
+      "sale_date_invalid": "बिक्री की तारीख़ 30 दिन पीछे तक हो सकती है, भविष्य की नहीं।",
+      "owner_only": "यह सिर्फ़ मालिक कर सकते हैं।",
+      "prior_paid_invalid": "पहले चुकाई राशि कीमत से ज़्यादा नहीं हो सकती।",
+      "membership_void": "यह सदस्यता रद्द है।",
+      "start_locked": "भुगतान दर्ज होने के बाद शुरू की तारीख़ नहीं बदल सकती।",
+      "has_payments": "पहले इसके भुगतान रद्द करें, फिर सदस्यता रद्द करें।",
+      "has_renewal": "इस सदस्यता का नवीनीकरण हो चुका है, इसलिए इसे रद्द नहीं किया जा सकता।",
+      "already_void": "यह पहले से रद्द है।",
+      "overpayment": "यह बकाया {{balance}} से ज़्यादा है।",
+      "reference_not_allowed": "लेन-देन आईडी (UTR) या आख़िरी 4 अंक लिखें, यूपीआई आईडी या फ़ोन नंबर नहीं।",
+      "payment_date_invalid": "भुगतान की तारीख़ 30 दिन पीछे तक हो सकती है, भविष्य की नहीं।",
+      "range_not_allowed": "आप सिर्फ़ आज के भुगतान देख सकते हैं।",
+      "range_invalid": "अधिकतम एक साल की सही तारीख़ सीमा चुनें।",
+      "invalid_cursor": "सूची बदल गई है। फिर से लोड करें।",
+      "contact_in_use": "वह ईमेल या मोबाइल नंबर पहले से इस्तेमाल में है।",
+      "validation_error": "जानकारी जाँचें और फिर कोशिश करें।",
+      "forbidden": "आपको इसकी अनुमति नहीं है।",
+      "not_found": "यह अब मौजूद नहीं है।"
     }
   }
 }

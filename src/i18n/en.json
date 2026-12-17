@@ -81,7 +81,21 @@
     "diet": "Diet",
     "inquiries": "Inquiries",
     "inquiriesShort": "Inquiries",
-    "withFollowUps": "{{label}}, {{count}} due"
+    "withFollowUps": "{{label}}, {{count}} due",
+    "sectionBusiness": "Business",
+    "members": "Members",
+    "membersShort": "Members",
+    "payments": "Payments",
+    "paymentsShort": "Payments",
+    "catalog": "Plans and offers",
+    "catalogShort": "Plans",
+    "trainerLoad": "Trainer load",
+    "trainerLoadShort": "Trainers",
+    "clients": "My clients",
+    "clientsShort": "Clients",
+    "membership": "Membership",
+    "membershipShort": "Membership",
+    "withOverLimit": "{{label}}, {{count}} over limit"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -515,7 +529,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet and inquiries needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -1869,6 +1883,98 @@
       "validation_error": "Check the fields and try again.",
       "generic": "Something went wrong. Try again.",
       "openStaff": "Open Staff Directory"
+    }
+  },
+  "money": {
+    "rupees": "₹",
+    "amountHint": "Amount in rupees, for example 1500 or 1500.50",
+    "invalid": "Enter an amount in rupees, with up to 2 decimals.",
+    "tooLarge": "The amount is too large.",
+    "free": "Free"
+  },
+  "membership": {
+    "state": {
+      "upcoming": "Upcoming",
+      "active": "Active",
+      "expired": "Ended",
+      "void": "Void"
+    },
+    "renewal": {
+      "due": "Due",
+      "overdue": "Overdue",
+      "lapsed": "Lapsed"
+    },
+    "kind": {
+      "new": "New",
+      "renewal": "Renewal"
+    },
+    "source": {
+      "sale": "Sale",
+      "migrated": "Existing"
+    },
+    "warnings": {
+      "trainer_over_limit": "{{name}} now has more clients than the limit. Add a trainer or move clients."
+    },
+    "endsToday": "Ends today",
+    "daysLeft_one": "{{count}} day left",
+    "daysLeft_other": "{{count}} days left",
+    "daysAgo_one": "Ended {{count}} day ago",
+    "daysAgo_other": "Ended {{count}} days ago",
+    "noTrainer": "No trainer",
+    "noBatch": "No batch",
+    "noOffer": "No offer"
+  },
+  "payments": {
+    "method": {
+      "cash": "Cash",
+      "upi": "UPI",
+      "card": "Card",
+      "bank_transfer": "Bank transfer"
+    }
+  },
+  "finance": {
+    "loadError": "Could not load this. Try again.",
+    "errors": {
+      "generic": "Something went wrong. Try again.",
+      "name_taken": "That name is already used.",
+      "mode_mismatch": "The plan, batch or trainer does not belong to that mode.",
+      "time_invalid": "Choose a start and end time in 30-minute steps, with the end after the start.",
+      "trainer_invalid": "Choose a trainer who is active.",
+      "offer_dates_invalid": "The offer must end on or after the day it starts.",
+      "plan_invalid": "Choose a plan from this mode.",
+      "plan_inactive": "That plan is archived.",
+      "batch_inactive": "That batch is archived.",
+      "mode_not_found": "That mode no longer exists.",
+      "plan_not_found": "That plan no longer exists.",
+      "batch_not_found": "That batch no longer exists.",
+      "offer_not_found": "That offer no longer exists.",
+      "member_not_found": "That member no longer exists.",
+      "membership_not_found": "That membership no longer exists.",
+      "payment_not_found": "That payment no longer exists.",
+      "trainer_not_found": "That trainer no longer exists.",
+      "membership_overlap": "This member already has a membership for those dates.",
+      "batch_full": "That batch is full. Raise its capacity or choose another batch.",
+      "already_renewed": "This membership has already been renewed.",
+      "previous_invalid": "The membership to renew from is not valid.",
+      "offer_not_applicable": "That offer does not apply to this plan or date.",
+      "sale_date_invalid": "The sale date can be up to 30 days back, and not in the future.",
+      "owner_only": "Only the owner can do this.",
+      "prior_paid_invalid": "The amount already paid cannot be more than the price.",
+      "membership_void": "This membership is void.",
+      "start_locked": "The start date cannot change once payments are recorded.",
+      "has_payments": "Void its payments first, then void the membership.",
+      "has_renewal": "This membership has been renewed, so it cannot be voided.",
+      "already_void": "This is already void.",
+      "overpayment": "That is more than the balance of {{balance}}.",
+      "reference_not_allowed": "Enter a transaction ID (UTR) or the last 4 digits, not a UPI ID or a phone number.",
+      "payment_date_invalid": "The payment date can be up to 30 days back, and not in the future.",
+      "range_not_allowed": "You can only see today's payments.",
+      "range_invalid": "Choose a valid date range of at most a year.",
+      "invalid_cursor": "The list changed. Reload it.",
+      "contact_in_use": "That email or mobile number is already in use.",
+      "validation_error": "Check the details and try again.",
+      "forbidden": "You do not have access to this.",
+      "not_found": "This no longer exists."
     }
   }
 }
