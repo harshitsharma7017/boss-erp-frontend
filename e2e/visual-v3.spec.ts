@@ -39,6 +39,10 @@ const ADMIN: Shot[] = [
   { name: 'users', path: '/admin/users' },
   { name: 'inquiries', path: '/admin/inquiries' },
   { name: 'inquiry-detail', path: 'INQUIRY' },
+  { name: 'members', path: '/admin/members' },
+  { name: 'payments', path: '/admin/payments' },
+  { name: 'catalog', path: '/admin/catalog' },
+  { name: 'trainer-load', path: '/admin/trainers' },
   { name: 'community', path: '/admin/community' },
   { name: 'moderation', path: '/admin/moderation' },
   { name: 'profile', path: '/admin/profile' },
@@ -59,12 +63,14 @@ const TRAINER: Shot[] = [
   { name: 'requests', path: '/trainer/requests' },
   { name: 'requests-new', path: '/trainer/requests/new' },
   { name: 'scan', path: '/trainer/scan' },
+  { name: 'clients', path: '/trainer/clients' },
   { name: 'notifications', path: '/trainer/notifications' },
   { name: 'profile', path: '/trainer/profile' },
 ];
 
 const MEMBER: Shot[] = [
   { name: 'home', path: '/member/home' },
+  { name: 'membership', path: '/member/membership' },
   { name: 'diet', path: '/member/diet' },
   { name: 'check-in', path: '/member/check-in' },
   { name: 'events', path: '/member/events' },
