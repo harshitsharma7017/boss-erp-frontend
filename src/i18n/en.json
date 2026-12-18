@@ -2344,7 +2344,8 @@
       "label": "Renewal lists",
       "due": "Due",
       "overdue": "Overdue",
-      "lapsed": "Lapsed"
+      "lapsed": "Lapsed",
+      "counted": "{{label}} ({{count}})"
     },
     "truncated": "Showing the first {{shown}} of {{total}}.",
     "openMembers": "See everyone in Members",

@@ -107,12 +107,27 @@ describe('navFor', () => {
       ]);
       expect(all[1]?.[1]).toEqual([
         '/admin/members',
+        '/admin/renewals',
         '/admin/payments',
         '/admin/catalog',
         '/admin/trainers',
       ]);
       const tabs = navFor(role).tabs.map((t) => t.to);
       for (const to of all[1]?.[1] ?? []) expect(tabs).not.toContain(to);
+    }
+  });
+
+  it('puts the renewals badge on Renewals, for owner and admin, and not in the bottom bar', () => {
+    for (const role of ['owner', 'admin'] as const) {
+      const item = navFor(role)
+        .sections.flatMap((x) => x.items)
+        .find((i) => i.to === '/admin/renewals');
+      expect(item).toMatchObject({ labelKey: 'nav.renewals', badge: 'renewals' });
+      expect(item?.tabIcon).toBeUndefined();
+      expect(navFor(role).tabs.map((i) => i.to)).not.toContain('/admin/renewals');
+    }
+    for (const role of ['trainer', 'member'] as const) {
+      expect(sections(role).flatMap(([, to]) => to)).not.toContain('/admin/renewals');
     }
   });
 

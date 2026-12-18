@@ -4,7 +4,14 @@
 import { render } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
-import type { Catalog, MemberRow, MembershipSummary, PaymentRow, TrainerLoad } from '@contract';
+import type {
+  Catalog,
+  MemberRow,
+  MembershipSummary,
+  PaymentRow,
+  RenewalRow,
+  TrainerLoad,
+} from '@contract';
 import '../../i18n';
 import { AuthProvider } from '../../lib/auth';
 import { mockFetch } from '../../test/render';
@@ -12,6 +19,7 @@ import { CatalogPage } from './CatalogPage';
 import { MemberDetailPage } from './MemberDetailPage';
 import { MembersPage } from './MembersPage';
 import { PaymentsPage } from './PaymentsPage';
+import { RenewalsPage } from './RenewalsPage';
 import { ReceiptPage } from './ReceiptPage';
 import { TrainerClientsPage } from './TrainerClientsPage';
 import { TrainerLoadPage } from './TrainerLoadPage';
@@ -168,6 +176,15 @@ export const memberRow = (over: Partial<MemberRow> = {}): MemberRow => ({
   ...over,
 });
 
+/** A renewals row: Aarav, due in 3 days, with a mobile, no reminder and no contact yet. */
+export const renewalRow = (over: Partial<RenewalRow> = {}): RenewalRow => ({
+  membership: membership({ renewal: 'due', daysLeft: 3, balancePaise: 0, paidPaise: 150000 }),
+  member: { id: 'u1', firstName: 'Aarav', phone: '+919000000011', status: 'active' },
+  lastReminder: null,
+  lastContact: null,
+  ...over,
+});
+
 export const payment = (over: Partial<PaymentRow> = {}): PaymentRow => ({
   id: 'pay1',
   receiptNo: 'BOSS/2026-27/000001',
@@ -228,6 +245,7 @@ export function renderFinance(path: string) {
             <Route path="/admin/catalog" element={<CatalogPage />} />
             <Route path="/admin/members" element={<MembersPage />} />
             <Route path="/admin/members/:id" element={<MemberDetailPage />} />
+            <Route path="/admin/renewals" element={<RenewalsPage />} />
             <Route path="/admin/payments" element={<PaymentsPage />} />
             <Route path="/admin/payments/:id/receipt" element={<ReceiptPage />} />
             <Route path="/admin/trainers" element={<TrainerLoadPage />} />

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type {
+  AnchorHTMLAttributes,
   ButtonHTMLAttributes,
   InputHTMLAttributes,
   KeyboardEvent,
@@ -75,6 +76,35 @@ export function LinkButton({
       {Icon && <Icon size={14} aria-hidden="true" />}
       {compact ? <span className={styles.compactLabel}>{children}</span> : children}
     </Link>
+  );
+}
+
+/** A plain anchor (an outside link such as wa.me or sms:) that looks like a Button. */
+export function AnchorButton({
+  variant = 'secondary',
+  size = 'md',
+  icon: Icon,
+  className,
+  children,
+  ...rest
+}: AnchorHTMLAttributes<HTMLAnchorElement> & {
+  variant?: Variant;
+  size?: 'md' | 'sm';
+  icon?: LucideIcon;
+}) {
+  return (
+    <a
+      className={cx(
+        styles.btn,
+        variant !== 'secondary' && styles[variant],
+        size === 'sm' && styles.sm,
+        className,
+      )}
+      {...rest}
+    >
+      {Icon && <Icon size={14} aria-hidden="true" />}
+      {children}
+    </a>
   );
 }
 

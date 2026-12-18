@@ -63,6 +63,7 @@ describe('route guards', () => {
       'Attendance',
       'Swap & Day-off',
       'Members',
+      'Renewals',
       'Payments',
       'Plans and offers',
       'Trainer load',
@@ -91,6 +92,7 @@ describe('route guards', () => {
       'Weekly Roster',
       'Attendance',
       'Members',
+      'Renewals',
       'Payments',
       'Plans and offers',
       'Trainer load',
@@ -110,6 +112,8 @@ describe('finance routes (X-01 UI)', () => {
   it.each([
     ['owner', '/admin/members'],
     ['admin', '/admin/payments'],
+    ['admin', '/admin/renewals'],
+    ['owner', '/admin/renewals'],
     ['admin', '/admin/catalog'],
     ['owner', '/admin/trainers'],
   ] as const)('%s can reach %s', async (role, path) => {
@@ -123,11 +127,12 @@ describe('finance routes (X-01 UI)', () => {
   });
 
   it.each(['trainer', 'member'] as const)(
-    '%s cannot reach members, payments, catalog or trainer load',
+    '%s cannot reach members, renewals, payments, catalog or trainer load',
     async (role) => {
       mockFetch(asRole(role));
       for (const path of [
         '/admin/members',
+        '/admin/renewals',
         '/admin/payments',
         '/admin/catalog',
         '/admin/trainers',
@@ -343,6 +348,7 @@ describe('navigation', () => {
       'Attendance',
       'Swap & Day-off',
       'Members',
+      'Renewals',
       'Payments',
       'Plans and offers',
       'Trainer load',
@@ -595,6 +601,21 @@ describe('inquiries (INQ-15, INQ-17)', () => {
     await userEvent.type(within(form).getByLabelText('Note'), 'Called');
     await userEvent.click(within(form).getByRole('button', { name: 'Save follow-up' }));
     expect(await within(nav).findByRole('link', { name: 'Inquiries, 1 due' })).toBeInTheDocument();
+  });
+
+  it('the Renewals badge reads the due plus overdue count, for owner and admin only (FIN-10)', async () => {
+    const counts = { 'GET /api/admin/renewals/count': () => ({ body: { due: 1, overdue: 2 } }) };
+    mockFetch({ ...asRole('admin'), ...counts });
+    renderApp('/admin/overview');
+    const nav = await screen.findByRole('navigation', { name: 'Primary' });
+    expect(
+      await within(nav).findByRole('link', { name: 'Renewals, 3 due or overdue' }),
+    ).toHaveAttribute('href', '/admin/renewals');
+    cleanup();
+    const f = mockFetch({ ...asRole('trainer'), ...counts });
+    renderApp('/trainer/overview');
+    await screen.findByRole('navigation', { name: 'Primary' });
+    expect(f.mock.calls.map(([u]) => String(u))).not.toContain('/api/admin/renewals/count');
   });
 
   it('owner and admin see Inquiries in the phone Menu drawer too', async () => {

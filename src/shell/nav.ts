@@ -11,6 +11,7 @@ import {
   House,
   IdCard,
   Receipt,
+  RefreshCw,
   Tags,
   UsersRound,
   LayoutDashboard,
@@ -28,7 +29,7 @@ import {
 } from 'lucide-react';
 import type { Role } from '@contract';
 
-export type BadgeKey = 'pending' | 'unread' | 'invites' | 'reports' | 'followUps';
+export type BadgeKey = 'pending' | 'unread' | 'invites' | 'reports' | 'followUps' | 'renewals';
 
 export interface NavItem {
   to: string;
@@ -78,6 +79,14 @@ const MEMBERS: NavItem = {
   shortKey: 'nav.membersShort',
   icon: UsersRound,
 };
+/** Due plus overdue members; the badge is the sum. */
+const RENEWALS: NavItem = {
+  to: '/admin/renewals',
+  labelKey: 'nav.renewals',
+  shortKey: 'nav.renewalsShort',
+  icon: RefreshCw,
+  badge: 'renewals',
+};
 const PAYMENTS: NavItem = {
   to: '/admin/payments',
   labelKey: 'nav.payments',
@@ -98,7 +107,7 @@ const TRAINER_LOAD: NavItem = {
 };
 const BUSINESS: NavSection = {
   labelKey: 'nav.sectionBusiness',
-  items: [MEMBERS, PAYMENTS, CATALOG, TRAINER_LOAD],
+  items: [MEMBERS, RENEWALS, PAYMENTS, CATALOG, TRAINER_LOAD],
 };
 const ROSTER: NavItem = {
   to: '/admin/roster',
