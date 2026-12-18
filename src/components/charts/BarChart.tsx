@@ -9,7 +9,7 @@ export type BarTone = 'income' | 'expense';
 export interface BarSeries {
   id: string;
   name: string;
-  /** Paise. Negative values are allowed. */
+  /** Paise, or counts when the chart sets `minStep` 1. Negative values are allowed. */
   values: number[];
   tone: BarTone;
   /** Draw the hatch over the bars (the second channel for expenses). */
@@ -78,6 +78,7 @@ export function BarChart({
   formatAxis,
   lossName,
   labelLast,
+  minStep,
   tableId,
   tableCaption,
   firstHeader,
@@ -92,6 +93,8 @@ export function BarChart({
   lossName?: string;
   /** Print the value above or below the latest bar of a single series. */
   labelLast?: boolean;
+  /** The smallest axis step: 100 (₹1, the default) for paise, 1 for a chart of counts. */
+  minStep?: number;
   /** A visible table elsewhere on the page that carries the same figures. */
   tableId?: string;
   /** The hidden table's caption and first column header; not needed with `tableId`. */
@@ -111,7 +114,7 @@ export function BarChart({
     return () => watch.disconnect();
   }, []);
   const all = series.flatMap((s) => s.values);
-  const scale = niceScale(all);
+  const scale = niceScale(all, 4, minStep);
   const axisMax = Math.max(Math.abs(scale.min), Math.abs(scale.max));
   const axisLabels = scale.ticks.map((tick) => formatAxis(tick, axisMax));
   const axisW = Math.ceil(Math.max(...axisLabels.map((l) => l.length)) * 6.8) + 12;

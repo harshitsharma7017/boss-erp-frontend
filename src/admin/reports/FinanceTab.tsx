@@ -1,29 +1,20 @@
-import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { TrendingDown, TrendingUp } from 'lucide-react';
-import { EXPENSE_CATEGORIES, REPORT_MAX_MONTHS, type FinanceReport } from '@contract';
-import { BarChart, type BarCategory } from '../../components/charts/BarChart';
+import { EXPENSE_CATEGORIES, type FinanceReport } from '@contract';
+import { BarChart } from '../../components/charts/BarChart';
 import { Loading } from '../../components/Loading';
 import { Badge, Button, Card, StatCard, Table } from '../../components/ui/ui';
 import { ApiError } from '../../lib/api';
-import { addMonths, formatMonth, todayIst } from '../../lib/dates';
+import { formatMonth } from '../../lib/dates';
 import { formatInr, formatInrAxis } from '../../lib/money';
-import { Field } from '../finance/FinanceFields';
 import fin from '../finance/Finance.module.css';
+import { monthCategories } from './monthCategories';
+import { RangeCard } from './RangeCard';
+import { useReportRange } from './reportRange';
 import { useFinanceReport } from './reportsQueries';
 import styles from './Reports.module.css';
 
-const MONTH = /^\d{4}-(0[1-9]|1[0-2])$/;
-const PICKER_MONTHS = 36;
-const DEFAULT_MONTHS = 6;
 const TABLE_ID = 'finance-months';
-
-/** Whole months from `from` to `to`, both included. */
-const span = (from: string, to: string) => {
-  const [fy, fm] = from.split('-').map(Number) as [number, number];
-  const [ty, tm] = to.split('-').map(Number) as [number, number];
-  return (ty - fy) * 12 + (tm - fm) + 1;
-};
 
 /** Profit as words as well as a sign: "Loss" in a critical badge, or nothing extra for a profit. */
 function LossBadge({ paise }: { paise: number }) {
@@ -45,73 +36,15 @@ function LossBadge({ paise }: { paise: number }) {
 export function FinanceTab() {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
-  const [params, setParams] = useSearchParams();
-  const current = todayIst().slice(0, 7);
-  const askedTo = params.get('to') ?? '';
-  const to = MONTH.test(askedTo) && askedTo <= current ? askedTo : current;
-  const askedFrom = params.get('from') ?? '';
-  const from = MONTH.test(askedFrom) ? askedFrom : addMonths(to, 1 - DEFAULT_MONTHS);
-  const rangeOk = from <= to && span(from, to) <= REPORT_MAX_MONTHS;
+  const { from, to, rangeOk } = useReportRange();
   const report = useFinanceReport(from, to, rangeOk);
-  const options = Array.from({ length: PICKER_MONTHS }, (_, i) => addMonths(current, -i));
-  // A range from the address may start before the picker's list; keep it selectable.
-  const fromOptions = options.includes(from) ? options : [from, ...options];
-  const setRange = (next: { from?: string; to?: string }) =>
-    setParams(
-      (prev) => {
-        const q = new URLSearchParams(prev);
-        q.set('from', next.from ?? from);
-        q.set('to', next.to ?? to);
-        return q;
-      },
-      { replace: true },
-    );
 
   const data = report.data;
   const failedRange = report.error instanceof ApiError && report.error.code === 'range_invalid';
 
   return (
     <div className={fin.panel}>
-      <Card className={fin.filters}>
-        <fieldset className={styles.range}>
-          <legend className="sr-only">{t('analytics.finance.range')}</legend>
-          <div className={fin.twoCols}>
-            <Field id="rep-from" label={t('analytics.finance.from')}>
-              <select
-                id="rep-from"
-                className={fin.input}
-                value={from}
-                onChange={(e) => setRange({ from: e.target.value })}
-              >
-                {fromOptions.map((m) => (
-                  <option key={m} value={m}>
-                    {formatMonth(m, lang)}
-                  </option>
-                ))}
-              </select>
-            </Field>
-            <Field id="rep-to" label={t('analytics.finance.to')}>
-              <select
-                id="rep-to"
-                className={fin.input}
-                value={to}
-                onChange={(e) => setRange({ to: e.target.value })}
-              >
-                {options.map((m) => (
-                  <option key={m} value={m}>
-                    {formatMonth(m, lang)}
-                  </option>
-                ))}
-              </select>
-            </Field>
-          </div>
-        </fieldset>
-        {(!rangeOk || failedRange) && (
-          <p role="alert" className={fin.error}>
-            {t('analytics.finance.rangeInvalid')}
-          </p>
-        )}
-      </Card>
+      <RangeCard invalid={!rangeOk || failedRange} />
 
       {rangeOk && report.isPending && <Loading />}
       {rangeOk && report.isError && !failedRange && (
@@ -141,17 +74,7 @@ function Report({ data, lang }: { data: FinanceReport; lang: string }) {
         ? t('analytics.finance.result.loss', { amount: money(-paise) })
         : t('analytics.finance.result.even');
   const { totals } = data;
-  // The axis says "Jul"; the year goes under the first month and every January, "so far" under this month.
-  const categories: BarCategory[] = data.months.map((m, i) => ({
-    key: m.month,
-    label: formatMonth(m.month, lang, 'month'),
-    title: `${formatMonth(m.month, lang)}${m.partial ? ` ${soFar}` : ''}`,
-    ...(m.partial
-      ? { note: soFar }
-      : i === 0 || m.month.endsWith('-01')
-        ? { note: m.month.slice(0, 4) }
-        : {}),
-  }));
+  const categories = monthCategories(data.months, lang, soFar);
   const chartProps = {
     categories,
     formatValue: money,

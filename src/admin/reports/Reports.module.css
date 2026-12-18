@@ -56,3 +56,51 @@
     max-width: 96px;
   }
 }
+
+/* A rate with its "x of y" under it, and the words when nothing ended. */
+.rate {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rate strong {
+  font-size: var(--text-15);
+}
+
+.sub {
+  color: var(--text-2);
+  font-size: var(--text-13);
+  white-space: nowrap;
+}
+
+.none {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.sourceNote {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+}
+
+.links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--primary-text);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.subHead {
+  margin: var(--space-4) 0 var(--space-1);
+  font-size: var(--text-14);
+}
