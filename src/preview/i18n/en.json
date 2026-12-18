@@ -1,0 +1,9 @@
+{
+  "common": {
+    "addedNotSaved": "Added to this preview (not saved)",
+    "changedNotSaved": "Changed in this preview (not saved)",
+    "removedNotSaved": "Removed from this preview (not saved)",
+    "loading": "Loading the sample…",
+    "loadError": "Could not load the sample. Try again."
+  }
+}
