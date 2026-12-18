@@ -124,7 +124,7 @@ describe('Reports, Finance tab (FIN-16 UI)', () => {
     }
   });
 
-  it('has a month-by-month table: Loss and so far in words, a total row, and the dues labelled as a closing balance', async () => {
+  it('has a month-by-month table with profit or loss and dues straight after the month (a phone shows them first): Loss and so far in words, a total row, and the dues labelled as a closing balance', async () => {
     mockFetch(base());
     renderFinance('/admin/reports');
     const table = await tableIn(/Income, expenses, profit or loss, billed and amount owed/);
@@ -132,7 +132,7 @@ describe('Reports, Finance tab (FIN-16 UI)', () => {
       within(table)
         .getAllByRole('columnheader')
         .map((h) => h.textContent),
-    ).toEqual(['Month', 'Income', 'Expenses', 'Profit or loss', 'Billed', 'Owed at month end']);
+    ).toEqual(['Month', 'Profit or loss', 'Owed at month end', 'Income', 'Expenses', 'Billed']);
     const dec = within(table).getByRole('row', { name: /^December 2026\s*so far/ });
     expect(within(dec).getByText('so far')).toBeInTheDocument();
     expect(within(dec).getByText('-₹92,500')).toBeInTheDocument();

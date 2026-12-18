@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { formatInr, formatInrCompact } from '../../lib/money';
+import { formatInr, formatInrAxis } from '../../lib/money';
 import { BarChart, type BarSeries } from './BarChart';
 
 const categories = [
@@ -27,7 +27,7 @@ const profit: BarSeries = {
 const props = {
   categories,
   formatValue: (p: number) => formatInr(p, 'en'),
-  formatAxis: (p: number) => formatInrCompact(p, 'en'),
+  formatAxis: (p: number, max: number) => formatInrAxis(p, max, 'en'),
   tableCaption: 'Table',
   firstHeader: 'Month',
 };

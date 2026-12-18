@@ -7,7 +7,7 @@ import { Loading } from '../../components/Loading';
 import { Badge, Button, Card, StatCard, Table } from '../../components/ui/ui';
 import { ApiError } from '../../lib/api';
 import { addMonths, formatMonth, todayIst } from '../../lib/dates';
-import { formatInr, formatInrCompact } from '../../lib/money';
+import { formatInr, formatInrAxis } from '../../lib/money';
 import { Field } from '../finance/FinanceFields';
 import fin from '../finance/Finance.module.css';
 import { useFinanceReport } from './reportsQueries';
@@ -155,7 +155,7 @@ function Report({ data, lang }: { data: FinanceReport; lang: string }) {
   const chartProps = {
     categories,
     formatValue: money,
-    formatAxis: (p: number) => formatInrCompact(p, lang),
+    formatAxis: (p: number, max: number) => formatInrAxis(p, max, lang),
     tableId: TABLE_ID,
   };
   const overspent = data.months.filter((m) => m.expensesPaise > m.incomePaise).length;
@@ -267,11 +267,11 @@ function Report({ data, lang }: { data: FinanceReport; lang: string }) {
           <thead>
             <tr>
               <th scope="col">{t('analytics.finance.month')}</th>
+              <th scope="col">{t('analytics.finance.profitOrLoss')}</th>
+              <th scope="col">{t('analytics.finance.dues')}</th>
               <th scope="col">{t('analytics.finance.income')}</th>
               <th scope="col">{t('analytics.finance.expenses')}</th>
-              <th scope="col">{t('analytics.finance.profitOrLoss')}</th>
               <th scope="col">{t('analytics.finance.billed')}</th>
-              <th scope="col">{t('analytics.finance.dues')}</th>
             </tr>
           </thead>
           <tbody>
@@ -283,34 +283,34 @@ function Report({ data, lang }: { data: FinanceReport; lang: string }) {
                     {m.partial && <Badge>{soFar}</Badge>}
                   </span>
                 </th>
-                <td className={fin.num}>{money(m.incomePaise)}</td>
-                <td className={fin.num}>{money(m.expensesPaise)}</td>
                 <td>
                   <span className={fin.badges}>
                     <span className={fin.num}>{money(m.profitPaise)}</span>
                     <LossBadge paise={m.profitPaise} />
                   </span>
                 </td>
-                <td className={fin.num}>{money(m.billedPaise)}</td>
                 <td className={fin.num}>{money(m.duesOutstandingPaise)}</td>
+                <td className={fin.num}>{money(m.incomePaise)}</td>
+                <td className={fin.num}>{money(m.expensesPaise)}</td>
+                <td className={fin.num}>{money(m.billedPaise)}</td>
               </tr>
             ))}
           </tbody>
           <tfoot>
             <tr className={styles.totalRow}>
               <th scope="row">{t('analytics.finance.total')}</th>
-              <td className={fin.num}>{money(totals.incomePaise)}</td>
-              <td className={fin.num}>{money(totals.expensesPaise)}</td>
               <td>
                 <span className={fin.badges}>
                   <span className={fin.num}>{money(totals.profitPaise)}</span>
                   <LossBadge paise={totals.profitPaise} />
                 </span>
               </td>
-              <td className={fin.num}>{money(totals.billedPaise)}</td>
               <td className={fin.num}>
                 {t('analytics.finance.closing', { amount: money(totals.closingDuesPaise) })}
               </td>
+              <td className={fin.num}>{money(totals.incomePaise)}</td>
+              <td className={fin.num}>{money(totals.expensesPaise)}</td>
+              <td className={fin.num}>{money(totals.billedPaise)}</td>
             </tr>
           </tfoot>
         </Table>

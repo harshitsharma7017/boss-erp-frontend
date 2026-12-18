@@ -86,7 +86,8 @@ export function BarChart({
   categories: BarCategory[];
   series: BarSeries[];
   formatValue: (paise: number) => string;
-  formatAxis: (paise: number) => string;
+  /** A tick or label in the unit of `axisMax` (the largest value on the axis): one unit per axis. */
+  formatAxis: (paise: number, axisMax: number) => string;
   /** The word for a negative value ("Loss"). Used in the legend and in the label on the latest bar. */
   lossName?: string;
   /** Print the value above or below the latest bar of a single series. */
@@ -111,7 +112,8 @@ export function BarChart({
   }, []);
   const all = series.flatMap((s) => s.values);
   const scale = niceScale(all);
-  const axisLabels = scale.ticks.map(formatAxis);
+  const axisMax = Math.max(Math.abs(scale.min), Math.abs(scale.max));
+  const axisLabels = scale.ticks.map((tick) => formatAxis(tick, axisMax));
   const axisW = Math.ceil(Math.max(...axisLabels.map((l) => l.length)) * 6.8) + 12;
   const n = series.length;
   // The printed value on the latest bar is centred on it and can reach past the last slot.
@@ -190,7 +192,7 @@ export function BarChart({
                       {(s.hatch || loss) && <path d={d} fill={`url(#${hatchId})`} />}
                       {labelLast && n === 1 && i === lastIndex && (
                         <ValueLabel
-                          text={loss ? `${lossName} ${formatAxis(-v)}` : formatAxis(v)}
+                          text={loss ? `${lossName} ${formatAxis(-v, -v)}` : formatAxis(v, v)}
                           center={bx + BAR / 2}
                           y={v < 0 ? by + 15 : by - 5}
                         />

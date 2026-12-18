@@ -29,12 +29,40 @@ export function parseRupees(input: string): number | null {
 export const rupeesText = (paise: number): string =>
   paise % 100 === 0 ? String(paise / 100) : (paise / 100).toFixed(2);
 
-/** "₹12K", "₹1.5L", "-₹3K": the short form for chart axes (display only). */
-export function formatInrCompact(paise: number, lang: string): string {
-  return new Intl.NumberFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
-    style: 'currency',
-    currency: 'INR',
-    notation: 'compact',
-    maximumFractionDigits: 1,
-  }).format(paise / 100);
+export type AxisUnit = 'rupee' | 'thousand' | 'lakh' | 'crore';
+
+const UNIT_PAISE: Record<AxisUnit, number> = {
+  rupee: 100,
+  thousand: 100_000,
+  lakh: 10_000_000,
+  crore: 1_000_000_000,
+};
+const UNIT_SUFFIX: Record<'en' | 'hi', Record<AxisUnit, string>> = {
+  en: { rupee: '', thousand: 'K', lakh: 'L', crore: 'Cr' },
+  hi: { rupee: '', thousand: ' हज़ार', lakh: ' लाख', crore: ' करोड़' },
+};
+
+/**
+ * One unit for a whole chart axis, from its largest value: crore from ₹1 Cr, lakh from ₹1 L, thousands
+ * from ₹1,000, plain rupees below that.
+ */
+export function axisUnitFor(maxAbsPaise: number): AxisUnit {
+  const m = Math.abs(maxAbsPaise);
+  if (m >= UNIT_PAISE.crore) return 'crore';
+  if (m >= UNIT_PAISE.lakh) return 'lakh';
+  if (m >= UNIT_PAISE.thousand) return 'thousand';
+  return 'rupee';
+}
+
+/**
+ * A chart tick or label in the unit of `axisMaxPaise`: "₹0.5L", "₹1.5L" on one axis, never "₹50K"
+ * beside "₹1L". A negative value keeps its minus sign. Display only.
+ */
+export function formatInrAxis(paise: number, axisMaxPaise: number, lang: string): string {
+  const unit = axisUnitFor(axisMaxPaise);
+  const key = lang === 'hi' ? 'hi' : 'en';
+  const number = new Intl.NumberFormat(key === 'hi' ? 'hi-IN' : 'en-IN', {
+    maximumFractionDigits: 2,
+  }).format(Math.abs(paise) / UNIT_PAISE[unit]);
+  return `${paise < 0 ? '-' : ''}₹${number}${paise === 0 ? '' : UNIT_SUFFIX[key][unit]}`;
 }

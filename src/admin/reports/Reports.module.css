@@ -38,9 +38,21 @@
   background: var(--surface-2);
 }
 
+/* On a phone the month and the profit or loss column stay in view together: the month wraps onto two
+   lines, headings may wrap, and the other columns scroll. */
 @media (max-width: 767px) {
   .tableCard th,
   .tableCard td {
     padding: var(--space-2) var(--space-3);
+  }
+
+  .tableCard thead th,
+  .tableCard th:first-child {
+    white-space: normal;
+  }
+
+  .tableCard th:first-child {
+    min-width: 76px;
+    max-width: 96px;
   }
 }
