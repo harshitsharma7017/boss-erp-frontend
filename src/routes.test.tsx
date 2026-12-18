@@ -67,6 +67,7 @@ describe('route guards', () => {
       'Payments',
       'Plans and offers',
       'Trainer load',
+      'Expenses',
       'Community',
       'Events',
       'Moderation',
@@ -116,6 +117,7 @@ describe('finance routes (X-01 UI)', () => {
     ['owner', '/admin/renewals'],
     ['admin', '/admin/catalog'],
     ['owner', '/admin/trainers'],
+    ['owner', '/admin/expenses'],
   ] as const)('%s can reach %s', async (role, path) => {
     mockFetch({
       ...asRole(role),
@@ -142,6 +144,20 @@ describe('finance routes (X-01 UI)', () => {
       }
     },
   );
+
+  it('sends the admin, trainer and member away from the owner-only Expenses page', async () => {
+    for (const [role, home] of [
+      ['admin', '/admin/overview'],
+      ['trainer', '/trainer/overview'],
+      ['member', '/member/home'],
+    ] as const) {
+      mockFetch(asRole(role));
+      const router = renderApp('/admin/expenses');
+      await waitFor(() => expect(router.state.location.pathname).toBe(home));
+      expect(screen.queryByRole('link', { name: 'Expenses' })).toBeNull();
+      cleanup();
+    }
+  });
 
   it('a trainer reaches My clients and not the member Membership page', async () => {
     mockFetch({
@@ -352,6 +368,7 @@ describe('navigation', () => {
       'Payments',
       'Plans and offers',
       'Trainer load',
+      'Expenses',
       'Community',
       'Events',
       'Moderation',

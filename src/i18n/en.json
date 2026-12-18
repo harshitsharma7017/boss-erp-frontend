@@ -2441,7 +2441,8 @@
     "voidRow": "Void {{category}} expense of {{amount}} on {{date}}",
     "voidTitle": "Void expense",
     "voidIntro": "Void the {{category}} expense of {{amount}} on {{date}}? It stays in the list marked Void and is no longer counted.",
-    "voidReason": "Voided: {{reason}}"
+    "voidReason": "Voided: {{reason}}",
+    "saved": "Expense added."
   },
   "analytics": {
     "title": "Reports",

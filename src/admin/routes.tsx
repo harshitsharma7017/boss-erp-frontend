@@ -5,6 +5,7 @@ import { CheckInDisplayPage } from './checkin/CheckInDisplayPage';
 import { AdminPostDetail } from './community/AdminPostDetail';
 import { CommunityPage } from './community/CommunityPage';
 import { EventsAdminPage } from './events/EventsAdminPage';
+import { ExpensesPage } from './finance/ExpensesPage';
 import { CatalogPage } from './finance/CatalogPage';
 import { MemberDetailPage } from './finance/MemberDetailPage';
 import { MembersPage } from './finance/MembersPage';
@@ -63,6 +64,7 @@ export function Component() {
         >
           <Route path="requests" element={<RequestsPage />} />
           <Route path="shift-settings" element={<ShiftSettingsPage />} />
+          <Route path="expenses" element={<ExpensesPage />} />
         </Route>
         <Route path="*" element={<Navigate to="/admin/overview" replace />} />
       </Route>

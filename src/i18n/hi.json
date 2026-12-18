@@ -2441,7 +2441,8 @@
     "voidRow": "{{date}} का {{amount}} का {{category}} खर्च रद्द करें",
     "voidTitle": "खर्च रद्द करें",
     "voidIntro": "{{date}} का {{amount}} का {{category}} खर्च रद्द करें? वह सूची में \"रद्द\" के निशान के साथ रहेगा और गिना नहीं जाएगा।",
-    "voidReason": "रद्द: {{reason}}"
+    "voidReason": "रद्द: {{reason}}",
+    "saved": "खर्च जोड़ा गया।"
   },
   "analytics": {
     "title": "रिपोर्ट",

@@ -8,6 +8,7 @@ import {
   ClipboardList,
   Clock,
   Gauge,
+  HandCoins,
   House,
   IdCard,
   Receipt,
@@ -105,10 +106,17 @@ const TRAINER_LOAD: NavItem = {
   shortKey: 'nav.trainerLoadShort',
   icon: Gauge,
 };
-const BUSINESS: NavSection = {
-  labelKey: 'nav.sectionBusiness',
-  items: [MEMBERS, RENEWALS, PAYMENTS, CATALOG, TRAINER_LOAD],
+/** Owner only: what the gym spends. */
+const EXPENSES: NavItem = {
+  to: '/admin/expenses',
+  labelKey: 'nav.expenses',
+  shortKey: 'nav.expensesShort',
+  icon: HandCoins,
 };
+const business = (owner: boolean): NavSection => ({
+  labelKey: 'nav.sectionBusiness',
+  items: [MEMBERS, RENEWALS, PAYMENTS, CATALOG, TRAINER_LOAD, ...(owner ? [EXPENSES] : [])],
+});
 const ROSTER: NavItem = {
   to: '/admin/roster',
   labelKey: 'nav.weeklyRoster',
@@ -284,7 +292,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionOperations',
             items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
           },
-          BUSINESS,
+          business(true),
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, REQUESTS],
@@ -296,7 +304,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionOperations',
             items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, ATTENDANCE],
           },
-          BUSINESS,
+          business(false),
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, MODERATION],

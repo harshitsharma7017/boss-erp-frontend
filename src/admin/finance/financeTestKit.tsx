@@ -6,6 +6,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router';
 import type {
   Catalog,
+  ExpenseRow,
   MemberRow,
   MembershipSummary,
   PaymentRow,
@@ -16,6 +17,7 @@ import '../../i18n';
 import { AuthProvider } from '../../lib/auth';
 import { mockFetch } from '../../test/render';
 import { CatalogPage } from './CatalogPage';
+import { ExpensesPage } from './ExpensesPage';
 import { MemberDetailPage } from './MemberDetailPage';
 import { MembersPage } from './MembersPage';
 import { PaymentsPage } from './PaymentsPage';
@@ -201,6 +203,21 @@ export const payment = (over: Partial<PaymentRow> = {}): PaymentRow => ({
   ...over,
 });
 
+export const expense = (over: Partial<ExpenseRow> = {}): ExpenseRow => ({
+  id: 'ex1',
+  date: '2026-12-01',
+  category: 'rent',
+  amountPaise: 6000000,
+  note: '',
+  channel: null,
+  campaign: null,
+  recordedBy: ME.owner,
+  voided: false,
+  voidReason: null,
+  createdAt: '2026-12-01T05:00:00.000Z',
+  ...over,
+});
+
 export const trainerLoad = (over: Partial<TrainerLoad> = {}): TrainerLoad => ({
   limit: 25,
   trainers: [
@@ -246,6 +263,7 @@ export function renderFinance(path: string) {
             <Route path="/admin/members" element={<MembersPage />} />
             <Route path="/admin/members/:id" element={<MemberDetailPage />} />
             <Route path="/admin/renewals" element={<RenewalsPage />} />
+            <Route path="/admin/expenses" element={<ExpensesPage />} />
             <Route path="/admin/payments" element={<PaymentsPage />} />
             <Route path="/admin/payments/:id/receipt" element={<ReceiptPage />} />
             <Route path="/admin/trainers" element={<TrainerLoadPage />} />

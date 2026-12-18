@@ -111,9 +111,21 @@ describe('navFor', () => {
         '/admin/payments',
         '/admin/catalog',
         '/admin/trainers',
+        ...(role === 'owner' ? ['/admin/expenses'] : []),
       ]);
       const tabs = navFor(role).tabs.map((t) => t.to);
       for (const to of all[1]?.[1] ?? []) expect(tabs).not.toContain(to);
+    }
+  });
+
+  it('lists Expenses for the owner only, in the drawer and sidebar and never in the bottom bar', () => {
+    const owner = sections('owner').flatMap(([, to]) => to);
+    expect(owner).toContain('/admin/expenses');
+    for (const role of ['admin', 'trainer', 'member'] as const) {
+      expect(sections(role).flatMap(([, to]) => to)).not.toContain('/admin/expenses');
+    }
+    for (const role of ['owner', 'admin', 'trainer', 'member'] as const) {
+      expect(navFor(role).tabs.map((x) => x.to)).not.toContain('/admin/expenses');
     }
   });
 
