@@ -45,6 +45,8 @@ const ADMIN: Shot[] = [
   { name: 'payments', path: '/admin/payments' },
   { name: 'catalog', path: '/admin/catalog' },
   { name: 'trainer-load', path: '/admin/trainers' },
+  { name: 'expenses', path: '/admin/expenses' },
+  { name: 'reports', path: '/admin/reports' },
   { name: 'community', path: '/admin/community' },
   { name: 'moderation', path: '/admin/moderation' },
   { name: 'profile', path: '/admin/profile' },
