@@ -95,7 +95,10 @@
     "clientsShort": "Clients",
     "membership": "Membership",
     "membershipShort": "Membership",
-    "withOverLimit": "{{label}}, {{count}} over limit"
+    "withOverLimit": "{{label}}, {{count}} over limit",
+    "renewals": "Renewals",
+    "renewalsShort": "Renewals",
+    "withRenewals": "{{label}}, {{count}} due or overdue"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -521,7 +524,12 @@
     "content_moderated_post": "Your post was removed for breaking the community guidelines.",
     "content_moderated_story": "Your story was removed for breaking the community guidelines.",
     "content_moderated_comment": "Your comment was removed for breaking the community guidelines.",
-    "groupCommunity": "Community"
+    "groupCommunity": "Community",
+    "renewal_reminder_d7": "Your {{plan}} membership ends in 7 days, on {{date}}. Renew at the front desk.",
+    "renewal_reminder_d3": "Your {{plan}} membership ends in 3 days, on {{date}}. Renew at the front desk.",
+    "renewal_reminder_d0": "Your {{plan}} membership ends today ({{date}}). Renew at the front desk.",
+    "renewal_reminder_overdue": "Your {{plan}} membership ended on {{date}}. Renew at the front desk.",
+    "groupMembership": "Membership"
   },
   "push": {
     "title": "Notifications on this phone",
@@ -534,7 +542,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load) needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -2329,5 +2337,46 @@
     },
     "withRange": "With this trainer {{range}}",
     "tableLabel": "{{list}}, table"
+  },
+  "renewals": {
+    "title": "Renewals",
+    "tabs": {
+      "label": "Renewal lists",
+      "due": "Due",
+      "overdue": "Overdue",
+      "lapsed": "Lapsed"
+    },
+    "truncated": "Showing the first {{shown}} of {{total}}.",
+    "openMembers": "See everyone in Members",
+    "stage": {
+      "d7": "7 days before",
+      "d3": "3 days before",
+      "d0": "on the end date",
+      "overdue": "the day after"
+    },
+    "reminder": {
+      "sent": "App reminder sent {{date}} ({{stage}})",
+      "none": "No app reminder sent yet",
+      "suspended": "Suspended: no app reminders are sent."
+    },
+    "contact": {
+      "whatsapp": "WhatsApp opened by {{name}} on {{date}}",
+      "sms": "SMS opened by {{name}} on {{date}}",
+      "call": "{{name}} contacted them by phone on {{date}}",
+      "none": "Nobody has contacted them yet"
+    },
+    "actions": {
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "renew": "Renew",
+      "whatsappFor": "WhatsApp {{name}}",
+      "smsFor": "SMS {{name}}",
+      "renewFor": "Renew {{name}}"
+    },
+    "noPhone": "No mobile number on file.",
+    "logFailed": "The link opened, but this contact could not be logged.",
+    "renewed": "Renewal saved for {{name}}.",
+    "messageText": "Hi {{name}}, your {{plan}} membership at BOSS Fitness ends on {{date}}. Please renew at the front desk. Thank you!",
+    "messageText_ended": "Hi {{name}}, your {{plan}} membership at BOSS Fitness ended on {{date}}. Please renew at the front desk. Thank you!"
   }
 }

@@ -95,7 +95,10 @@
     "clientsShort": "क्लाइंट",
     "membership": "सदस्यता",
     "membershipShort": "सदस्यता",
-    "withOverLimit": "{{label}}, {{count}} सीमा से ऊपर"
+    "withOverLimit": "{{label}}, {{count}} सीमा से ऊपर",
+    "renewals": "नवीनीकरण",
+    "renewalsShort": "नवीनीकरण",
+    "withRenewals": "{{label}}, {{count}} देय या अतिदेय"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -521,7 +524,12 @@
     "content_moderated_post": "सामुदायिक नियम तोड़ने के कारण आपकी पोस्ट हटा दी गई।",
     "content_moderated_story": "सामुदायिक नियम तोड़ने के कारण आपकी स्टोरी हटा दी गई।",
     "content_moderated_comment": "सामुदायिक नियम तोड़ने के कारण आपकी टिप्पणी हटा दी गई।",
-    "groupCommunity": "कम्युनिटी"
+    "groupCommunity": "कम्युनिटी",
+    "renewal_reminder_d7": "आपकी {{plan}} सदस्यता 7 दिन में, {{date}} को समाप्त होगी। फ्रंट डेस्क पर नवीनीकरण करवाएँ।",
+    "renewal_reminder_d3": "आपकी {{plan}} सदस्यता 3 दिन में, {{date}} को समाप्त होगी। फ्रंट डेस्क पर नवीनीकरण करवाएँ।",
+    "renewal_reminder_d0": "आपकी {{plan}} सदस्यता आज ({{date}}) समाप्त हो रही है। फ्रंट डेस्क पर नवीनीकरण करवाएँ।",
+    "renewal_reminder_overdue": "आपकी {{plan}} सदस्यता {{date}} को समाप्त हो गई। फ्रंट डेस्क पर नवीनीकरण करवाएँ।",
+    "groupMembership": "सदस्यता"
   },
   "push": {
     "title": "इस फ़ोन पर सूचनाएं",
@@ -534,7 +542,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load) needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -2329,5 +2337,46 @@
     },
     "withRange": "इस ट्रेनर के साथ {{range}}",
     "tableLabel": "{{list}}, तालिका"
+  },
+  "renewals": {
+    "title": "नवीनीकरण",
+    "tabs": {
+      "label": "नवीनीकरण सूचियाँ",
+      "due": "देय",
+      "overdue": "अतिदेय",
+      "lapsed": "समाप्त हो चुकी"
+    },
+    "truncated": "{{total}} में से पहले {{shown}} दिख रहे हैं।",
+    "openMembers": "सभी को सदस्य पेज पर देखें",
+    "stage": {
+      "d7": "7 दिन पहले",
+      "d3": "3 दिन पहले",
+      "d0": "समाप्ति के दिन",
+      "overdue": "अगले दिन"
+    },
+    "reminder": {
+      "sent": "ऐप रिमाइंडर {{date}} को भेजा गया ({{stage}})",
+      "none": "अभी तक कोई ऐप रिमाइंडर नहीं भेजा गया",
+      "suspended": "निलंबित: ऐप रिमाइंडर नहीं भेजे जाते।"
+    },
+    "contact": {
+      "whatsapp": "{{name}} ने {{date}} को WhatsApp खोला",
+      "sms": "{{name}} ने {{date}} को SMS खोला",
+      "call": "{{name}} ने {{date}} को फ़ोन पर संपर्क किया",
+      "none": "अभी तक किसी ने संपर्क नहीं किया"
+    },
+    "actions": {
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "renew": "नवीनीकरण",
+      "whatsappFor": "{{name}} को WhatsApp करें",
+      "smsFor": "{{name}} को SMS करें",
+      "renewFor": "{{name}} का नवीनीकरण"
+    },
+    "noPhone": "मोबाइल नंबर दर्ज नहीं है।",
+    "logFailed": "लिंक खुल गया, पर यह संपर्क दर्ज नहीं हो सका।",
+    "renewed": "{{name}} का नवीनीकरण सहेजा गया।",
+    "messageText": "नमस्ते {{name}}, BOSS Fitness में आपकी {{plan}} सदस्यता {{date}} को समाप्त हो रही है। कृपया फ्रंट डेस्क पर नवीनीकरण करवाएँ। धन्यवाद!",
+    "messageText_ended": "नमस्ते {{name}}, BOSS Fitness में आपकी {{plan}} सदस्यता {{date}} को समाप्त हो गई। कृपया फ्रंट डेस्क पर नवीनीकरण करवाएँ। धन्यवाद!"
   }
 }
