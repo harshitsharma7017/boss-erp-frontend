@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { LogOut } from 'lucide-react';
@@ -14,8 +15,15 @@ import { Badges } from './Badges';
 import { CheckInHeatmap } from './CheckInHeatmap';
 import { DetailsCard } from './DetailsCard';
 import { PasswordCard, RankingSwitch } from './shared';
-import { XpCard } from './XpCard';
+import { previewEnabled } from '../../preview/flag';
+import { previewLazy } from '../../preview/previewLazy';
 import styles from './MemberProfile.module.css';
+
+// Sample level card linking to the Levels page (task 12). The test is inline so a production build drops the chunk.
+const XpLinkCard =
+  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1'
+    ? previewLazy(() => import('../member/levels/XpLinkCard'))
+    : null;
 
 /** Member profile: header, XP, badges, check-in heatmap, details, password, then preferences and log out. */
 export function MemberProfile() {
@@ -61,7 +69,11 @@ export function MemberProfile() {
           </AvatarMenu>
         </header>
 
-        <XpCard />
+        {XpLinkCard && previewEnabled() && (
+          <Suspense fallback={null}>
+            <XpLinkCard />
+          </Suspense>
+        )}
         <Badges bestStreak={checkIns.data?.streak.best} />
         {checkIns.data ? (
           <CheckInHeatmap today={checkIns.data.today} dates={checkIns.data.dates} />

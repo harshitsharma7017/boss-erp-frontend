@@ -14,6 +14,10 @@ function member(): RouteObject[] {
       path: 'progress',
       lazy: () => previewRoute(() => import('../pages/member/progress/ProgressPage')),
     },
+    {
+      path: 'levels',
+      lazy: () => previewRoute(() => import('../pages/member/levels/LevelsPage')),
+    },
   ];
 }
 function trainer(): RouteObject[] {

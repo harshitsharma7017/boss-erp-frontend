@@ -16,7 +16,8 @@
       "section": "Coming soon",
       "team": "Team",
       "work": "My work",
-      "progress": "Progress"
+      "progress": "Progress",
+      "levels": "Levels"
     },
     "badges": {
       "names": {
@@ -686,14 +687,6 @@
         "network": "No connection. Try again.",
         "generic": "Something went wrong. Try again."
       }
-    },
-    "xp": {
-      "level": "Level {{level}} · {{title}}",
-      "rank": "Contender",
-      "total": "{{xp}} XP",
-      "toNext": "{{xp}} to Level {{level}}",
-      "progress": "XP progress",
-      "how": "Earn XP for check-ins, streaks and challenges"
     },
     "badges": {
       "title": "Badges",

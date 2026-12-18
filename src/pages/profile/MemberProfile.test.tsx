@@ -82,16 +82,12 @@ describe('Member profile', () => {
     expect(screen.getAllByText('Test').length).toBeGreaterThan(0); // the big name
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual([
-      'Level 7 · Contender',
       'Badges',
       'Check-ins',
       'Full details',
       'Change password',
       'Preferences',
     ]);
-    expect(screen.getByText('2,340 XP')).toBeInTheDocument();
-    expect(screen.getByText('660 to Level 8')).toBeInTheDocument();
-    expect(screen.getByText('Earn XP for check-ins, streaks and challenges')).toBeInTheDocument();
     const logout = screen.getByRole('button', { name: 'Log out' });
     const prefs = screen.getByRole('heading', { name: 'Preferences' });
     expect(prefs.compareDocumentPosition(logout) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -222,6 +218,14 @@ describe('Member profile', () => {
     expect(within(badges).getAllByRole('listitem')).toHaveLength(10);
   });
 
+  it('shows the sample level card as a link to the Levels page', async () => {
+    await open();
+    const link = await screen.findByRole('link', { name: /Level 7 · 2,340 XP/ });
+    expect(link).toHaveAttribute('href', '/member/levels');
+    expect(link).toHaveTextContent('660 XP to Level 8');
+    expect(within(link).getByText('Sample data')).toBeInTheDocument();
+  });
+
   it('locks the streak badge below 21 days', async () => {
     await open(9);
     const badges = screen.getByRole('region', { name: /Badges/ });
@@ -234,6 +238,7 @@ describe('Member profile', () => {
     await open(9);
     await screen.findByRole('heading', { name: 'Check-ins' });
     expect(screen.queryByRole('region', { name: /Badges/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /XP/ })).not.toBeInTheDocument();
     vi.unstubAllEnvs();
   });
 });

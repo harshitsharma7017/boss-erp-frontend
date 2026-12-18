@@ -1,0 +1,138 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 720px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.levelCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--xp-bg);
+  border: 1px solid var(--rich-border);
+  border-radius: var(--radius-card);
+  color: var(--rich-text);
+}
+
+.levelName {
+  margin: 0;
+  color: var(--rich-text-2);
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.xpTotal {
+  margin: 0;
+  font-size: var(--text-32);
+  font-weight: 700;
+  line-height: var(--lh-32);
+  font-variant-numeric: tabular-nums;
+}
+
+.xpNext {
+  margin: 0;
+  font-size: var(--text-14);
+  font-weight: 600;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--touch-target);
+  padding: var(--space-2) 0;
+  border-top: 1px solid var(--border);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.muted {
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.plus {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rank {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.who {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.me {
+  padding-inline: var(--space-3);
+  margin-inline: calc(var(--space-3) * -1);
+  background: var(--gold-tint);
+  border-radius: var(--radius);
+  border-top-color: transparent;
+}
+
+.you {
+  margin-inline-start: var(--space-2);
+}
+
+.foot {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+/* The Profile link card (it also wears the Profile's XP card look). */
+.linkCard {
+  color: var(--rich-text);
+  text-decoration: none;
+}
+
+.linkTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}

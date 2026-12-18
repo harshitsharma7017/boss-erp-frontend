@@ -226,5 +226,40 @@
         "down_2kg": "Be 2 kg lighter than your first weight."
       }
     }
+  },
+  "levels": {
+    "title": "Levels",
+    "level": "Level {{level}}",
+    "xp": "{{xp}} XP",
+    "card": "Level {{level}} · {{xp}} XP",
+    "progress": "XP progress",
+    "toNext": "{{xp}} XP to Level {{level}}",
+    "rules": {
+      "title": "How you earn XP",
+      "check_in": "Check in",
+      "streak_day": "Each day of your streak",
+      "meal": "Each meal logged (up to {{n}} a day)",
+      "measurement": "A measurement each week",
+      "badge": "Earning a badge",
+      "challenge": "Completing a challenge",
+      "sample": "These rules are examples and may change."
+    },
+    "recent": {
+      "title": "Recent XP",
+      "today": "Today",
+      "check_in": "Check-in",
+      "streak_day": "Streak day",
+      "meal_dinner": "Dinner logged",
+      "measurement": "Measurement added",
+      "badge": "Badge: {{name}}"
+    },
+    "board": {
+      "title": "Leaderboard",
+      "tabsLabel": "Leaderboard period",
+      "month": "This month",
+      "allTime": "All time",
+      "you": "You",
+      "footnote": "Members who turned off gym ranking in Profile are not listed."
+    }
   }
 }
