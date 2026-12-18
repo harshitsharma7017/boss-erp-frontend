@@ -1,0 +1,18 @@
+import type { Role } from '@contract';
+import type { NavItem, NavSection } from '../shell/nav';
+import { previewEnabled } from './flag';
+
+// Each preview page adds its item here (label in the main json under preview.nav). No count badges and no
+// bottom tabs. When a page is wired to a real API its item moves to its planned section in shell/nav.ts.
+const ITEMS: Record<Role, NavItem[]> = {
+  owner: [],
+  admin: [],
+  trainer: [],
+  member: [],
+};
+
+/** The "Coming soon" drawer and sidebar section for a role: last in the list, absent when the flag is off or it has no items. */
+export function previewSections(role: Role): NavSection[] {
+  const items = ITEMS[role];
+  return previewEnabled() && items.length > 0 ? [{ labelKey: 'preview.nav.section', items }] : [];
+}

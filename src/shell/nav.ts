@@ -30,6 +30,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { Role } from '@contract';
+import { previewSections } from '../preview/nav';
 
 export type BadgeKey = 'pending' | 'unread' | 'invites' | 'reports' | 'followUps' | 'renewals';
 
@@ -309,6 +310,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
           },
           business(true),
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
+          ...previewSections('owner'),
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, REQUESTS],
       };
@@ -321,6 +323,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
           },
           business(false),
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
+          ...previewSections('admin'),
         ],
         tabs: [OVERVIEW, ROSTER, STAFF, ATTENDANCE, MODERATION],
       };
@@ -331,6 +334,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionTrainer',
             items: [T_OVERVIEW, T_ROSTER, T_CLIENTS, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
           },
+          ...previewSections('trainer'),
         ],
         tabs: [T_OVERVIEW, T_ROSTER, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
       };
@@ -352,6 +356,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
               NOTIFICATIONS('/member'),
             ],
           },
+          ...previewSections('member'),
         ],
         tabs: [M_HOME, M_FEED, M_CHECKIN, M_BUDDY, NOTIFICATIONS('/member')],
       };

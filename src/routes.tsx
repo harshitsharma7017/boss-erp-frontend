@@ -21,6 +21,7 @@ import { RequestsTab } from './pages/trainer/requests/RequestsTab';
 import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
 import { TrainerOverview } from './pages/trainer/Overview';
+import { memberPreviewRoutes, publicPreviewRoutes, trainerPreviewRoutes } from './preview/routes';
 
 export const routes: RouteObject[] = [
   { path: '/', element: <RootRedirect /> },
@@ -56,6 +57,7 @@ export const routes: RouteObject[] = [
       },
       { path: 'notifications', element: <NotificationsPage /> },
       { path: 'profile', element: <Profile /> },
+      ...trainerPreviewRoutes(),
     ],
   },
   {
@@ -127,6 +129,8 @@ export const routes: RouteObject[] = [
       { path: 'saved', element: <SavedPage /> },
       { path: 'profile', element: <Profile /> },
       { path: 'notifications', element: <NotificationsPage /> },
+      ...memberPreviewRoutes(),
     ],
   },
+  ...publicPreviewRoutes(),
 ];

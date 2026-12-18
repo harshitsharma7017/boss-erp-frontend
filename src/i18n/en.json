@@ -11,6 +11,9 @@
       "alt": "Sample code, not valid for entry",
       "sample": "Sample",
       "newIn": "New code in {{n}} s"
+    },
+    "nav": {
+      "section": "Coming soon"
     }
   },
   "app": {

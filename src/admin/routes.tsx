@@ -31,6 +31,11 @@ const ReportsPage = lazy(() =>
   import('./reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
 );
 import { Profile } from '../pages/Profile';
+import {
+  adminKioskPreviewRoutes,
+  adminOwnerPreviewRoutes,
+  adminPreviewRoutes,
+} from '../preview/adminRoutes';
 
 /**
  * All owner/admin screens live behind this module, which the router loads with `lazy`,
@@ -41,6 +46,7 @@ export function Component() {
     <Routes>
       {/* The desk kiosk: full screen, outside the app shell. */}
       <Route path="check-in-display" element={<CheckInDisplayPage />} />
+      {adminKioskPreviewRoutes()}
       <Route element={<AppShell />}>
         <Route path="overview" element={<OverviewPage />} />
         <Route path="roster" element={<RosterPage />} />
@@ -61,6 +67,7 @@ export function Component() {
         <Route path="inquiries" element={<InquiriesPage />} />
         <Route path="inquiries/:id" element={<InquiryDetailPage />} />
         <Route path="profile" element={<Profile />} />
+        {adminPreviewRoutes()}
         {/* Owner only (decision 5) */}
         <Route
           element={
@@ -72,6 +79,7 @@ export function Component() {
           <Route path="requests" element={<RequestsPage />} />
           <Route path="shift-settings" element={<ShiftSettingsPage />} />
           <Route path="expenses" element={<ExpensesPage />} />
+          {adminOwnerPreviewRoutes()}
           <Route
             path="reports"
             element={
