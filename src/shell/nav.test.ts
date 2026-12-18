@@ -94,8 +94,11 @@ describe('navFor', () => {
     }
   });
 
+  // The "Coming soon" preview section has its own tests (src/preview/wiring.test.tsx).
   const sections = (role: Role) =>
-    navFor(role).sections.map((x) => [x.labelKey, x.items.map((i) => i.to)] as const);
+    navFor(role)
+      .sections.filter((x) => x.labelKey !== 'preview.nav.section')
+      .map((x) => [x.labelKey, x.items.map((i) => i.to)] as const);
 
   it('gives owner and admin a Business section after Operations, with no tabs and no dead links', () => {
     for (const role of ['owner', 'admin'] as const) {

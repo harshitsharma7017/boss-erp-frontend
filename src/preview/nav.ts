@@ -1,12 +1,21 @@
+import { UsersRound } from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
 
 // Each preview page adds its item here (label in the main json under preview.nav). No count badges and no
 // bottom tabs. When a page is wired to a real API its item moves to its planned section in shell/nav.ts.
+const item = (to: string, key: string, icon: NavItem['icon']): NavItem => ({
+  to,
+  labelKey: `preview.nav.${key}`,
+  shortKey: `preview.nav.${key}`,
+  icon,
+});
+const TEAM = item('/admin/team', 'team', UsersRound);
+
 const ITEMS: Record<Role, NavItem[]> = {
-  owner: [],
-  admin: [],
+  owner: [TEAM],
+  admin: [TEAM],
   trainer: [],
   member: [],
 };

@@ -4,7 +4,13 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { inquiry } from './admin/inquiries/inquiryTestKit';
 import { asRole, mockFetch, renderApp, signedOut } from './test/render';
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
+});
+
+// Tests that list every nav link run with the preview pages off; the Coming soon section has its own tests.
+const withoutPreview = () => vi.stubEnv('DEV', false);
 
 describe('role landing pages', () => {
   it.each([
@@ -51,6 +57,7 @@ describe('route guards', () => {
   });
 
   it('owner sees every operations link; admin only the allowed ones (decision 5)', async () => {
+    withoutPreview();
     mockFetch(asRole('owner'));
     renderApp('/admin/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
@@ -82,6 +89,7 @@ describe('route guards', () => {
   });
 
   it('admin has no Requests or Shift Management and is redirected from them', async () => {
+    withoutPreview();
     mockFetch(asRole('admin'));
     const router = renderApp('/admin/shift-settings');
     await waitFor(() => expect(router.state.location.pathname).toBe('/admin/overview'));
@@ -346,6 +354,7 @@ describe('navigation', () => {
   });
 
   it('the header Menu opens a drawer with every item, the theme toggle and sign out; a link closes it', async () => {
+    withoutPreview();
     mockFetch(asRole('owner'));
     const user = userEvent.setup();
     const router = renderApp('/admin/roster');

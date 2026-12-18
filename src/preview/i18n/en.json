@@ -5,5 +5,53 @@
     "removedNotSaved": "Removed from this preview (not saved)",
     "loading": "Loading the sample…",
     "loadError": "Could not load the sample. Try again."
+  },
+  "team": {
+    "title": "Team",
+    "tabsLabel": "Team sections",
+    "tabs": {
+      "tasks": "Tasks"
+    },
+    "tasks": {
+      "new": "New task",
+      "statusLabel": "Task status",
+      "columns": {
+        "plan": "Plan",
+        "in_progress": "In progress",
+        "done": "Done"
+      },
+      "empty": "No tasks here.",
+      "assignedTo": "Assigned to {{name}}",
+      "due": "Due {{date}}",
+      "dueToday": "Due today",
+      "noDue": "No due date",
+      "doneOn": "Done {{date}}",
+      "overdue": "Overdue",
+      "moveTo": "Move to…",
+      "moveLabel": "Move “{{title}}” to",
+      "edit": "Edit",
+      "editLabel": "Edit “{{title}}”",
+      "delete": "Delete",
+      "deleteLabel": "Delete “{{title}}”",
+      "createdBy": "Added by {{name}}",
+      "sheet": {
+        "newTitle": "New task",
+        "editTitle": "Edit task",
+        "title": "Title",
+        "titleHint": "Up to {{max}} characters",
+        "note": "Note (optional)",
+        "noteHint": "Up to {{max}} characters",
+        "assignee": "Assigned to",
+        "due": "Due date (optional)",
+        "add": "Add task",
+        "save": "Save task",
+        "titleRequired": "Enter a title for the task."
+      },
+      "confirm": {
+        "title": "Delete this task?",
+        "body": "“{{title}}” will be removed from this preview.",
+        "yes": "Delete task"
+      }
+    }
   }
 }

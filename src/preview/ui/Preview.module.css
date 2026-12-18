@@ -1,0 +1,146 @@
+/* Shared by the preview pages: forms in sheets, progress bars, status notes. Tokens only. */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field > label,
+.legend {
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.input {
+  min-height: var(--touch-target);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-2);
+  color: var(--text);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  font: inherit;
+  min-width: 0;
+}
+
+textarea.input {
+  min-height: 0;
+  resize: vertical;
+}
+
+.input:focus-visible {
+  border-color: var(--primary-text);
+}
+
+/* 16px fields on phones: iOS zooms into anything smaller. */
+@media (max-width: 767px) {
+  .input {
+    font-size: 16px;
+  }
+}
+
+.prefixRow {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.prefix {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 var(--space-3);
+  background: var(--surface-2);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+}
+
+.prefixRow .input {
+  flex: 1;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.hint {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.error {
+  margin: 0;
+  color: var(--critical-text);
+  font-size: var(--text-14);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  background: var(--success-container);
+  color: var(--on-success-container);
+  border-radius: var(--radius-card);
+  font-size: var(--text-14);
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target);
+}
+
+.check input {
+  width: 20px;
+  height: 20px;
+  accent-color: var(--primary-text);
+}
+
+.bar {
+  height: 8px;
+  overflow: hidden;
+  background: var(--xp-track);
+  border-radius: var(--radius-chip);
+}
+
+.fill {
+  display: block;
+  width: calc(var(--ratio, 0) * 100%);
+  height: 100%;
+  background: var(--primary);
+  border-radius: var(--radius-chip);
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.muted {
+  color: var(--text-2);
+}

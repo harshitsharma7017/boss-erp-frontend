@@ -13,7 +13,8 @@
       "newIn": "New code in {{n}} s"
     },
     "nav": {
-      "section": "Coming soon"
+      "section": "Coming soon",
+      "team": "Team"
     }
   },
   "app": {
