@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   addDays,
+  addMonths,
+  formatMonth,
   formatHours,
   formatRelative,
   formatSlot,
@@ -60,5 +62,20 @@ describe('relativeDay', () => {
     expect(relativeDay('2026-12-15', '2026-12-14')).toBe('tomorrow');
     expect(relativeDay('2026-12-16', '2026-12-14')).toBeNull();
     expect(relativeDay('2027-01-01', '2026-12-31')).toBe('tomorrow');
+  });
+});
+
+describe('months', () => {
+  it('formats a month in short and long form', () => {
+    expect(formatMonth('2026-12', 'en', 'short')).toBe('Dec 26');
+    expect(formatMonth('2026-12', 'en')).toBe('December 2026');
+    expect(formatMonth('2026-12', 'hi')).toContain('2026');
+  });
+
+  it('steps across year ends', () => {
+    expect(addMonths('2026-01', -1)).toBe('2025-12');
+    expect(addMonths('2026-12', 1)).toBe('2027-01');
+    expect(addMonths('2026-12', -23)).toBe('2025-01');
+    expect(addMonths('2026-12', 0)).toBe('2026-12');
   });
 });

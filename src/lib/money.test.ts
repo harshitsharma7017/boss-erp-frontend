@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { MONEY_MAX_PAISE } from '@contract';
-import { formatInr, parseRupees, rupeesText } from './money';
+import { formatInr, formatInrCompact, parseRupees, rupeesText } from './money';
 
 describe('formatInr', () => {
   it('groups the Indian way and drops .00', () => {
@@ -45,5 +45,18 @@ describe('rupeesText', () => {
     for (const paise of [0, 100, 150050, 12000000, 5]) {
       expect(parseRupees(rupeesText(paise))).toBe(paise);
     }
+  });
+});
+
+describe('formatInrCompact', () => {
+  it('shortens for chart axes, with a minus sign for a loss', () => {
+    expect(formatInrCompact(0, 'en')).toBe('₹0');
+    expect(formatInrCompact(1200000, 'en')).toBe('₹12K');
+    expect(formatInrCompact(15000000, 'en')).toBe('₹1.5L');
+    expect(formatInrCompact(-300000, 'en')).toBe('-₹3K');
+  });
+
+  it('formats a negative full amount with a minus sign', () => {
+    expect(formatInr(-7800000, 'en')).toBe('-₹78,000');
   });
 });

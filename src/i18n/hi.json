@@ -98,7 +98,11 @@
     "withOverLimit": "{{label}}, {{count}} सीमा से ऊपर",
     "renewals": "नवीनीकरण",
     "renewalsShort": "नवीनीकरण",
-    "withRenewals": "{{label}}, {{count}} देय या अतिदेय"
+    "withRenewals": "{{label}}, {{count}} देय या अतिदेय",
+    "expenses": "खर्च",
+    "expensesShort": "खर्च",
+    "reports": "रिपोर्ट",
+    "reportsShort": "रिपोर्ट"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -542,7 +546,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals) needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals, expenses and the finance report) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",
@@ -2097,7 +2101,10 @@
       "contact_in_use": "वह ईमेल या मोबाइल नंबर पहले से इस्तेमाल में है।",
       "validation_error": "जानकारी जाँचें और फिर कोशिश करें।",
       "forbidden": "आपको इसकी अनुमति नहीं है।",
-      "not_found": "यह अब मौजूद नहीं है।"
+      "not_found": "यह अब मौजूद नहीं है।",
+      "channel_not_allowed": "चैनल या कैंपेन सिर्फ़ मार्केटिंग खर्च पर लग सकता है।",
+      "date_invalid": "तारीख़ आने वाले दिन की नहीं हो सकती।",
+      "expense_not_found": "यह खर्च अब मौजूद नहीं है।"
     },
     "void": {
       "confirm": "रद्द करें",
@@ -2379,5 +2386,106 @@
     "renewed": "{{name}} का नवीनीकरण सहेजा गया।",
     "messageText": "नमस्ते {{name}}, BOSS Fitness में आपकी {{plan}} सदस्यता {{date}} को समाप्त हो रही है। कृपया फ्रंट डेस्क पर नवीनीकरण करवाएँ। धन्यवाद!",
     "messageText_ended": "नमस्ते {{name}}, BOSS Fitness में आपकी {{plan}} सदस्यता {{date}} को समाप्त हो गई। कृपया फ्रंट डेस्क पर नवीनीकरण करवाएँ। धन्यवाद!"
+  },
+  "expenses": {
+    "title": "खर्च",
+    "add": "खर्च जोड़ें",
+    "filters": "खर्च के फ़िल्टर",
+    "month": "महीना",
+    "prevMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "thisMonth": "यह महीना",
+    "category": "श्रेणी",
+    "allCategories": "सभी श्रेणियाँ",
+    "total": "{{month}} में खर्च",
+    "totalIn": "{{month}} में {{category}} पर खर्च",
+    "none": "इस महीने कोई खर्च दर्ज नहीं है।",
+    "noneCategory": "इस महीने इस तरह का कोई खर्च नहीं है।",
+    "columns": {
+      "date": "तारीख़",
+      "category": "श्रेणी",
+      "details": "ब्योरा",
+      "by": "किसने दर्ज किया",
+      "amount": "राशि"
+    },
+    "categories": {
+      "rent": "किराया",
+      "salaries": "वेतन",
+      "utilities": "बिजली-पानी आदि",
+      "equipment": "उपकरण",
+      "marketing": "मार्केटिंग",
+      "maintenance": "रखरखाव",
+      "other": "अन्य"
+    },
+    "channels": {
+      "meta_ads": "Meta विज्ञापन",
+      "google_ads": "Google विज्ञापन",
+      "print": "प्रिंट",
+      "other": "अन्य"
+    },
+    "sheet": {
+      "title": "खर्च जोड़ें",
+      "save": "खर्च सहेजें",
+      "date": "तारीख़",
+      "amount": "राशि",
+      "note": "नोट (वैकल्पिक)",
+      "noteHint": "नोट सिर्फ़ आप देख सकते हैं। अधिकतम 200 अक्षर।",
+      "channel": "चैनल",
+      "channelChoose": "चैनल चुनें",
+      "channelRequired": "चुनें कि मार्केटिंग का पैसा कहाँ गया।",
+      "campaign": "कैंपेन (वैकल्पिक)",
+      "campaignHint": "वह विज्ञापन कैंपेन जिस पर यह पैसा लगा।",
+      "dateRequired": "खर्च की तारीख़ चुनें।"
+    },
+    "void": "रद्द करें",
+    "voidRow": "{{date}} का {{amount}} का {{category}} खर्च रद्द करें",
+    "voidTitle": "खर्च रद्द करें",
+    "voidIntro": "{{date}} का {{amount}} का {{category}} खर्च रद्द करें? वह सूची में \"रद्द\" के निशान के साथ रहेगा और गिना नहीं जाएगा।",
+    "voidReason": "रद्द: {{reason}}"
+  },
+  "analytics": {
+    "title": "रिपोर्ट",
+    "tabsLabel": "रिपोर्ट",
+    "finance": {
+      "tab": "वित्त",
+      "range": "दिखाए जाने वाले महीने",
+      "from": "से",
+      "to": "तक",
+      "rangeInvalid": "ऐसे महीने चुनें जो आगे की ओर हों और 24 महीनों से ज़्यादा न हों।",
+      "income": "आय",
+      "expenses": "खर्च",
+      "profit": "मुनाफ़ा",
+      "loss": "घाटा",
+      "even": "बराबर",
+      "profitOrLoss": "मुनाफ़ा या घाटा",
+      "billed": "बिल की राशि",
+      "dues": "महीने के अंत में बकाया",
+      "month": "महीना",
+      "total": "कुल",
+      "soFar": "अब तक",
+      "totals": "दिखाए गए महीनों का कुल",
+      "owedAt": "{{month}} के अंत में बकाया",
+      "owedNow": "आज का बकाया ({{month}} अब तक)",
+      "closing": "अंतिम: {{amount}}",
+      "incomeVsExpenses": "महीने के अनुसार आय और खर्च",
+      "profitByMonth": "महीने के अनुसार मुनाफ़ा या घाटा",
+      "monthByMonth": "महीने दर महीने",
+      "byCategory": "श्रेणी के अनुसार खर्च",
+      "category": "श्रेणी",
+      "tableCaption": "हर महीने की आय, खर्च, मुनाफ़ा या घाटा, बिल की राशि और बकाया",
+      "categoryCaption": "हर महीने श्रेणी के अनुसार खर्च",
+      "chartTableIncome": "हर महीने की आय और खर्च",
+      "chartTableProfit": "हर महीने का मुनाफ़ा या घाटा",
+      "result": {
+        "profit": "{{amount}} का मुनाफ़ा",
+        "loss": "{{amount}} का घाटा",
+        "even": "बराबर"
+      },
+      "summaryIncome": "महीने के अनुसार आय और खर्च, {{from}} से {{to}} तक। आय {{income}}, खर्च {{expenses}}। {{total}} में से {{n}} महीनों में कमाई से ज़्यादा खर्च हुआ।",
+      "summaryProfit": "महीने के अनुसार मुनाफ़ा या घाटा, {{from}} से {{to}} तक। कुल मिलाकर: {{overall}}। सबसे ताज़ा महीना, {{month}}{{soFar}}: {{latest}}।",
+      "duesNote": "महीने के अंत का बकाया एक शेष राशि है, आवक-जावक नहीं, इसलिए महीनों में जोड़ा नहीं जाता। मौजूदा महीना आज तक का है। देर से रद्द करने या पिछली तारीख़ के भुगतान से पिछले महीने बदल सकते हैं।",
+      "noData": "इन महीनों में कोई आय या खर्च नहीं है।",
+      "loadError": "रिपोर्ट लोड नहीं हो सकी। फिर कोशिश करें।"
+    }
   }
 }

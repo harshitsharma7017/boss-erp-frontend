@@ -47,6 +47,22 @@ export const formatDate = (date: string, lang: string): string =>
     month: 'short',
   }).format(new Date(`${date}T00:00:00Z`));
 
+/** "Dec 26" (short) or "December 2026" (long) for a month "YYYY-MM". */
+export function formatMonth(month: string, lang: string, style: 'short' | 'long' = 'long'): string {
+  return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
+    timeZone: 'UTC',
+    month: style,
+    year: style === 'short' ? '2-digit' : 'numeric',
+  }).format(new Date(`${month}-01T00:00:00Z`));
+}
+
+/** The month before or after `month` ("2026-01" and -1 give "2025-12"). */
+export function addMonths(month: string, n: number): string {
+  const [y, m] = month.split('-').map(Number) as [number, number];
+  const index = y * 12 + (m - 1) + n;
+  return `${Math.floor(index / 12)}-${String((index % 12) + 1).padStart(2, '0')}`;
+}
+
 /** "48", "48.5": minutes as hours for display. */
 export const formatHours = (minutes: number): string =>
   String(Math.round((minutes / 60) * 100) / 100);

@@ -98,7 +98,11 @@
     "withOverLimit": "{{label}}, {{count}} over limit",
     "renewals": "Renewals",
     "renewalsShort": "Renewals",
-    "withRenewals": "{{label}}, {{count}} due or overdue"
+    "withRenewals": "{{label}}, {{count}} due or overdue",
+    "expenses": "Expenses",
+    "expensesShort": "Expenses",
+    "reports": "Reports",
+    "reportsShort": "Reports"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -542,7 +546,7 @@
     "error": "Could not turn on notifications. Try again."
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals) needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals, expenses and the finance report) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "Switch to dark mode",
@@ -2097,7 +2101,10 @@
       "contact_in_use": "That email or mobile number is already in use.",
       "validation_error": "Check the details and try again.",
       "forbidden": "You do not have access to this.",
-      "not_found": "This no longer exists."
+      "not_found": "This no longer exists.",
+      "channel_not_allowed": "A channel or campaign can only be set on a Marketing expense.",
+      "date_invalid": "The date cannot be in the future.",
+      "expense_not_found": "That expense no longer exists."
     },
     "void": {
       "confirm": "Void",
@@ -2379,5 +2386,106 @@
     "renewed": "Renewal saved for {{name}}.",
     "messageText": "Hi {{name}}, your {{plan}} membership at BOSS Fitness ends on {{date}}. Please renew at the front desk. Thank you!",
     "messageText_ended": "Hi {{name}}, your {{plan}} membership at BOSS Fitness ended on {{date}}. Please renew at the front desk. Thank you!"
+  },
+  "expenses": {
+    "title": "Expenses",
+    "add": "Add expense",
+    "filters": "Expense filters",
+    "month": "Month",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "thisMonth": "This month",
+    "category": "Category",
+    "allCategories": "All categories",
+    "total": "Spent in {{month}}",
+    "totalIn": "Spent in {{month}} on {{category}}",
+    "none": "No expenses recorded for this month.",
+    "noneCategory": "No expenses of this kind this month.",
+    "columns": {
+      "date": "Date",
+      "category": "Category",
+      "details": "Details",
+      "by": "Recorded by",
+      "amount": "Amount"
+    },
+    "categories": {
+      "rent": "Rent",
+      "salaries": "Salaries",
+      "utilities": "Utilities",
+      "equipment": "Equipment",
+      "marketing": "Marketing",
+      "maintenance": "Maintenance",
+      "other": "Other"
+    },
+    "channels": {
+      "meta_ads": "Meta ads",
+      "google_ads": "Google ads",
+      "print": "Print",
+      "other": "Other"
+    },
+    "sheet": {
+      "title": "Add expense",
+      "save": "Save expense",
+      "date": "Date",
+      "amount": "Amount",
+      "note": "Note (optional)",
+      "noteHint": "Only you can see notes. Up to 200 characters.",
+      "channel": "Channel",
+      "channelChoose": "Choose a channel",
+      "channelRequired": "Choose where the marketing money went.",
+      "campaign": "Campaign (optional)",
+      "campaignHint": "The ad campaign this money paid for.",
+      "dateRequired": "Choose the date of the expense."
+    },
+    "void": "Void",
+    "voidRow": "Void {{category}} expense of {{amount}} on {{date}}",
+    "voidTitle": "Void expense",
+    "voidIntro": "Void the {{category}} expense of {{amount}} on {{date}}? It stays in the list marked Void and is no longer counted.",
+    "voidReason": "Voided: {{reason}}"
+  },
+  "analytics": {
+    "title": "Reports",
+    "tabsLabel": "Reports",
+    "finance": {
+      "tab": "Finance",
+      "range": "Months to show",
+      "from": "From",
+      "to": "To",
+      "rangeInvalid": "Choose months that run forwards and cover at most 24 months.",
+      "income": "Income",
+      "expenses": "Expenses",
+      "profit": "Profit",
+      "loss": "Loss",
+      "even": "Break-even",
+      "profitOrLoss": "Profit or loss",
+      "billed": "Billed",
+      "dues": "Owed at month end",
+      "month": "Month",
+      "total": "Total",
+      "soFar": "so far",
+      "totals": "Totals for the months shown",
+      "owedAt": "Owed at the end of {{month}}",
+      "owedNow": "Owed today ({{month}} so far)",
+      "closing": "Closing: {{amount}}",
+      "incomeVsExpenses": "Income and expenses by month",
+      "profitByMonth": "Profit or loss by month",
+      "monthByMonth": "Month by month",
+      "byCategory": "Expenses by category",
+      "category": "Category",
+      "tableCaption": "Income, expenses, profit or loss, billed and amount owed for each month",
+      "categoryCaption": "Expenses by category for each month",
+      "chartTableIncome": "Income and expenses for each month",
+      "chartTableProfit": "Profit or loss for each month",
+      "result": {
+        "profit": "profit of {{amount}}",
+        "loss": "loss of {{amount}}",
+        "even": "break-even"
+      },
+      "summaryIncome": "Income and expenses by month, {{from}} to {{to}}. Income {{income}}, expenses {{expenses}}. Spent more than earned in {{n}} of {{total}} months.",
+      "summaryProfit": "Profit or loss by month, {{from}} to {{to}}. Overall: {{overall}}. Latest month, {{month}}{{soFar}}: {{latest}}.",
+      "duesNote": "Owed at month end is a balance, not a flow, so it is not added up across months. The current month is as of today. Past months can change after a late void or a payment dated back.",
+      "noData": "No income or expenses in these months.",
+      "loadError": "Could not load the report. Try again."
+    }
   }
 }

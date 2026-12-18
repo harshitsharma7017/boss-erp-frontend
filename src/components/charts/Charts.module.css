@@ -1,0 +1,106 @@
+/* Report charts: tokens only (--chart-* live in tokens.css). SVG text wears text tokens, never a series colour. */
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.scroller {
+  overflow-x: auto;
+  max-width: 100%;
+  border-radius: var(--radius-sm);
+}
+
+.scroller svg {
+  display: block;
+}
+
+.income {
+  fill: var(--chart-income);
+  background-color: var(--chart-income);
+}
+
+.expense {
+  fill: var(--chart-expense);
+  background-color: var(--chart-expense);
+}
+
+.loss {
+  fill: var(--chart-loss);
+  background-color: var(--chart-loss);
+}
+
+.hatchLine {
+  stroke: var(--surface);
+  stroke-opacity: 0.5;
+}
+
+.grid {
+  stroke: var(--chart-grid);
+  stroke-width: 1;
+}
+
+.baseline {
+  stroke: var(--chart-axis);
+  stroke-width: 1.5;
+}
+
+.hit {
+  fill: transparent;
+}
+
+.tick,
+.cat,
+.note,
+.valueLabel {
+  fill: var(--text-2);
+  font-size: var(--text-12);
+  font-family: var(--font-sans);
+}
+
+.cat {
+  fill: var(--text);
+}
+
+.valueLabel {
+  fill: var(--text);
+  font-weight: 600;
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text);
+  font-size: var(--text-13);
+}
+
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.swatch {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+}
+
+/* The same hatch as the bars: surface-coloured diagonals over the fill. */
+.hatched {
+  background-image: repeating-linear-gradient(
+    45deg,
+    transparent 0 2px,
+    color-mix(in srgb, var(--surface) 50%, transparent) 2px 4px
+  );
+}

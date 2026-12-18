@@ -28,3 +28,13 @@ export function parseRupees(input: string): number | null {
 /** Paise as the text of an amount field: "1500" or "1500.50". */
 export const rupeesText = (paise: number): string =>
   paise % 100 === 0 ? String(paise / 100) : (paise / 100).toFixed(2);
+
+/** "₹12K", "₹1.5L", "-₹3K": the short form for chart axes (display only). */
+export function formatInrCompact(paise: number, lang: string): string {
+  return new Intl.NumberFormat(lang === 'hi' ? 'hi-IN' : 'en-IN', {
+    style: 'currency',
+    currency: 'INR',
+    notation: 'compact',
+    maximumFractionDigits: 1,
+  }).format(paise / 100);
+}

@@ -130,6 +130,16 @@
   --bar-evening: #d9b98a;
   --bar-short: #e55353;
 
+  /* Report charts (components/charts): income gold, expenses bronze with a hatch, loss critical with a
+     hatch. Validated with the dataviz validator against --surface (CVD and normal-vision distance, 3:1
+     contrast); the muted brand hues sit below its chroma floor, so values are also labelled in words
+     and every chart has a table. */
+  --chart-income: #d9b98a;
+  --chart-expense: #a9803f;
+  --chart-loss: var(--critical);
+  --chart-grid: var(--border);
+  --chart-axis: var(--border-strong);
+
   /* Fonts: Inter (Latin), JetBrains Mono (times, hours), Noto Sans Devanagari (Hindi) */
   --font-sans: 'Inter Variable', 'Noto Sans Devanagari', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'Noto Sans Devanagari', ui-monospace, monospace;
@@ -300,6 +310,8 @@
 
   --bar-evening: #9c7a45;
   --bar-short: #a8302f;
+  --chart-income: #a9803f;
+  --chart-expense: #6b4a1c;
 
   --rich-bg: #0b0a09;
   --rich-border: #231f1a;
