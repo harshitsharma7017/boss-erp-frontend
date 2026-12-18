@@ -66,10 +66,10 @@
 .valueLabel {
   fill: var(--text);
   font-weight: 600;
-  paint-order: stroke;
-  stroke: var(--surface);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+}
+
+.pill {
+  fill: var(--surface);
 }
 
 .legend {

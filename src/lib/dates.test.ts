@@ -69,6 +69,7 @@ describe('months', () => {
   it('formats a month in short and long form', () => {
     expect(formatMonth('2026-12', 'en', 'short')).toBe('Dec 26');
     expect(formatMonth('2026-12', 'en')).toBe('December 2026');
+    expect(formatMonth('2026-12', 'en', 'month')).toBe('Dec');
     expect(formatMonth('2026-12', 'hi')).toContain('2026');
   });
 

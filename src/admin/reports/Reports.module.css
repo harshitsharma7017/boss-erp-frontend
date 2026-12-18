@@ -23,3 +23,24 @@
   border-top: 2px solid var(--border-strong);
   font-weight: 700;
 }
+
+/* The month column stays in view while the other columns scroll on a phone. */
+.tableCard th:first-child,
+.tableCard td:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: var(--surface);
+}
+
+.tableCard thead th:first-child,
+.tableCard tfoot th:first-child {
+  background: var(--surface-2);
+}
+
+@media (max-width: 767px) {
+  .tableCard th,
+  .tableCard td {
+    padding: var(--space-2) var(--space-3);
+  }
+}

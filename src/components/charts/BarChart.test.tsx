@@ -6,7 +6,7 @@ import { BarChart, type BarSeries } from './BarChart';
 const categories = [
   { key: '2026-10', label: 'Oct 26' },
   { key: '2026-11', label: 'Nov 26' },
-  { key: '2026-12', label: 'Dec 26', note: 'so far' },
+  { key: '2026-12', label: 'Dec', title: 'Dec 26 so far', note: 'so far' },
 ];
 const income: BarSeries = { id: 'in', name: 'Income', values: [0, 250000, 400000], tone: 'income' };
 const expenses: BarSeries = {

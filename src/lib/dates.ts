@@ -47,12 +47,16 @@ export const formatDate = (date: string, lang: string): string =>
     month: 'short',
   }).format(new Date(`${date}T00:00:00Z`));
 
-/** "Dec 26" (short) or "December 2026" (long) for a month "YYYY-MM". */
-export function formatMonth(month: string, lang: string, style: 'short' | 'long' = 'long'): string {
+/** "Dec 26" (short), "December 2026" (long) or just "Dec" (month) for a month "YYYY-MM". */
+export function formatMonth(
+  month: string,
+  lang: string,
+  style: 'short' | 'long' | 'month' = 'long',
+): string {
   return new Intl.DateTimeFormat(lang === 'en' ? 'en-GB' : lang, {
     timeZone: 'UTC',
-    month: style,
-    year: style === 'short' ? '2-digit' : 'numeric',
+    month: style === 'long' ? 'long' : 'short',
+    year: style === 'long' ? 'numeric' : style === 'short' ? '2-digit' : undefined,
   }).format(new Date(`${month}-01T00:00:00Z`));
 }
 

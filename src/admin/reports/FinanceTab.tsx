@@ -141,10 +141,16 @@ function Report({ data, lang }: { data: FinanceReport; lang: string }) {
         ? t('analytics.finance.result.loss', { amount: money(-paise) })
         : t('analytics.finance.result.even');
   const { totals } = data;
-  const categories: BarCategory[] = data.months.map((m) => ({
+  // The axis says "Jul"; the year goes under the first month and every January, "so far" under this month.
+  const categories: BarCategory[] = data.months.map((m, i) => ({
     key: m.month,
-    label: formatMonth(m.month, lang, 'short'),
-    ...(m.partial ? { note: soFar } : {}),
+    label: formatMonth(m.month, lang, 'month'),
+    title: `${formatMonth(m.month, lang)}${m.partial ? ` ${soFar}` : ''}`,
+    ...(m.partial
+      ? { note: soFar }
+      : i === 0 || m.month.endsWith('-01')
+        ? { note: m.month.slice(0, 4) }
+        : {}),
   }));
   const chartProps = {
     categories,
@@ -251,7 +257,11 @@ function Report({ data, lang }: { data: FinanceReport; lang: string }) {
         </>
       )}
 
-      <Card as="section" className={fin.section} aria-labelledby="months-h">
+      <Card
+        as="section"
+        className={`${fin.section} ${styles.tableCard}`}
+        aria-labelledby="months-h"
+      >
         <h2 id="months-h">{t('analytics.finance.monthByMonth')}</h2>
         <Table id={TABLE_ID} label={t('analytics.finance.tableCaption')}>
           <thead>

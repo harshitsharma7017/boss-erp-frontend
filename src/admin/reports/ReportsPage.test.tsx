@@ -105,11 +105,23 @@ describe('Reports, Finance tab (FIN-16 UI)', () => {
     // The legend says Loss in words.
     expect(screen.getAllByText('Loss').length).toBeGreaterThan(1);
     expect(document.getElementById('finance-months')?.tagName).toBe('TABLE');
-    // December is labelled "so far" on the chart axis as well.
-    expect([...document.querySelectorAll('svg text.note')].map((n) => n.textContent)).toEqual([
-      'so far',
-      'so far',
-    ]);
+    // The axis names the month ("Jul"), puts the year under the first one, and says "so far" under December.
+    const charts = [...document.querySelectorAll('svg')].filter((x) => x.querySelector('text.cat'));
+    expect(charts).toHaveLength(2);
+    for (const svg of charts) {
+      expect([...svg.querySelectorAll('text.cat')].map((n) => n.textContent)).toEqual([
+        'Jul',
+        'Aug',
+        'Sept',
+        'Oct',
+        'Nov',
+        'Dec',
+      ]);
+      expect([...svg.querySelectorAll('text.note')].map((n) => n.textContent)).toEqual([
+        '2026',
+        'so far',
+      ]);
+    }
   });
 
   it('has a month-by-month table: Loss and so far in words, a total row, and the dues labelled as a closing balance', async () => {
