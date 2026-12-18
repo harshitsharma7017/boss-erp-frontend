@@ -1,4 +1,18 @@
 {
+  "preview": {
+    "sampleTag": "Sample data",
+    "notice": "Preview: the figures on this page are examples, not your data. Nothing here is saved or sent.",
+    "action": {
+      "title": "Not sent",
+      "body": "This is a preview. Nothing was sent and no call was made. When this is live, this button will {{what}}.",
+      "close": "Close"
+    },
+    "code": {
+      "alt": "Sample code, not valid for entry",
+      "sample": "Sample",
+      "newIn": "New code in {{n}} s"
+    }
+  },
   "app": {
     "name": "BOSS Fitness",
     "loading": "Loading",
