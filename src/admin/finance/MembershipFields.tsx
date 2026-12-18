@@ -149,22 +149,25 @@ export function MembershipFields({
               onChange={(e) => form.set('note', e.target.value)}
             />
           </Field>
-          <dl className={styles.summary} role="group" aria-label={t('membership.fields.price')}>
-            <div>
-              <dt>{t('membership.fields.fee')}</dt>
-              <dd>{formatInr(form.feePaise, lang)}</dd>
-            </div>
-            {form.discountPaise > 0 && (
+          {/* The group role sits on a wrapper: on the <dl> it hid the list from its dt and dd. */}
+          <div role="group" aria-label={t('membership.fields.price')}>
+            <dl className={styles.summary}>
               <div>
-                <dt>{t('membership.fields.discount')}</dt>
-                <dd>−{formatInr(form.discountPaise, lang)}</dd>
+                <dt>{t('membership.fields.fee')}</dt>
+                <dd>{formatInr(form.feePaise, lang)}</dd>
               </div>
-            )}
-            <div className={styles.total}>
-              <dt>{t('membership.fields.priceTotal')}</dt>
-              <dd>{formatInr(form.pricePaise, lang)}</dd>
-            </div>
-          </dl>
+              {form.discountPaise > 0 && (
+                <div>
+                  <dt>{t('membership.fields.discount')}</dt>
+                  <dd>−{formatInr(form.discountPaise, lang)}</dd>
+                </div>
+              )}
+              <div className={styles.total}>
+                <dt>{t('membership.fields.priceTotal')}</dt>
+                <dd>{formatInr(form.pricePaise, lang)}</dd>
+              </div>
+            </dl>
+          </div>
         </>
       )}
     </>

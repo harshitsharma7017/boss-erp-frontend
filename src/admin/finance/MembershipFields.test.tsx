@@ -44,6 +44,9 @@ describe('MembershipFields (FIN-02 UI)', () => {
     expect(screen.getByLabelText('Starts on')).toHaveValue('2027-01-05');
     const price = screen.getByRole('group', { name: 'Price' });
     expect(price).toHaveTextContent('₹1,500');
+    // The terms and values sit in a real list (axe: dlitem), under the labelled group.
+    expect(price.querySelectorAll('dl > div > dt').length).toBeGreaterThan(0);
+    expect(price.querySelectorAll('dl > div > dd').length).toBeGreaterThan(0);
   });
 
   it('choosing Pilates fills in the Pilates plan, batch, trainer and fee; each stays editable', async () => {
