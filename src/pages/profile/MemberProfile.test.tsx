@@ -206,23 +206,35 @@ describe('Member profile', () => {
     expect(card).toHaveTextContent('5 visits in the last 12 weeks.');
   });
 
-  it('shows the streak badge as earned only from the real best streak', async () => {
+  it('shows the ten planned badges as sample data, with the streak badge earned only from the real best streak', async () => {
     await open(21);
     const badges = screen.getByRole('region', { name: /Badges/ });
-    await within(badges).findByText('4 of 6');
+    await within(badges).findByText('8 of 10');
+    expect(within(badges).getByText('Sample data')).toBeInTheDocument();
     const item = (name: string) => within(badges).getByText(name).closest('li')!;
     expect(item('21-day streak')).toHaveTextContent('earned');
     expect(item('Protein pro')).toHaveTextContent('earned');
+    expect(item('First visit')).toHaveTextContent('earned');
     expect(item('100 check-ins')).toHaveTextContent('locked');
-    expect(item('Pilates path')).toHaveTextContent('locked');
-    expect(within(badges).getAllByRole('listitem')).toHaveLength(6);
+    expect(item('Diet week')).toHaveTextContent('locked');
+    expect(within(badges).queryByText('Hydration hero')).not.toBeInTheDocument();
+    expect(within(badges).queryByText('Pilates path')).not.toBeInTheDocument();
+    expect(within(badges).getAllByRole('listitem')).toHaveLength(10);
   });
 
   it('locks the streak badge below 21 days', async () => {
     await open(9);
     const badges = screen.getByRole('region', { name: /Badges/ });
-    await within(badges).findByText('3 of 6');
+    await within(badges).findByText('7 of 10');
     expect(within(badges).getByText('21-day streak').closest('li')).toHaveTextContent('locked');
+  });
+
+  it('hides the badges card when the preview flag is off', async () => {
+    vi.stubEnv('DEV', false);
+    await open(9);
+    await screen.findByRole('heading', { name: 'Check-ins' });
+    expect(screen.queryByRole('region', { name: /Badges/ })).not.toBeInTheDocument();
+    vi.unstubAllEnvs();
   });
 });
 

@@ -117,8 +117,16 @@
 }
 
 /* Shared card header: title left, meta or action right */
+.headEnd {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
 .cardHead {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
@@ -149,6 +157,12 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+@media (min-width: 768px) {
+  .badges {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
 }
 
 .badge {
