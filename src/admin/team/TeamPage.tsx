@@ -7,10 +7,13 @@ import { Button, Tabs, type TabItem } from '../../components/ui/ui';
 import { useAuth } from '../../lib/auth';
 import { SampleTag } from '../../preview/ui/SampleTag';
 import { STAFF, TASK_PEOPLE, sampleViewer } from './demoData';
+import { KpiTargetsTab } from './KpiTargetsTab';
+import { MyTargetsTab } from './MyTargetsTab';
+import { StaffTargetsTab } from './StaffTargetsTab';
 import { TasksTab } from './TasksTab';
 import styles from './Team.module.css';
 
-type TabId = 'tasks';
+type TabId = 'tasks' | 'targets' | 'kpi' | 'mine';
 
 /**
  * Owner and admin: the team's tasks (and, with the next commits, staff targets, KPI targets and "my targets").
@@ -22,10 +25,11 @@ export default function TeamPage() {
   const role = user?.role === 'owner' ? 'owner' : 'admin';
   const viewer = sampleViewer(role);
   const [params, setParams] = useSearchParams();
-  const tabs: TabId[] = ['tasks'];
+  // Owner: Tasks, Staff targets, KPI targets. Admin: Tasks, My targets.
+  const tabs: TabId[] = role === 'owner' ? ['tasks', 'targets', 'kpi'] : ['tasks', 'mine'];
   const asked = params.get('tab');
   const tab = tabs.find((x) => x === asked) ?? tabs[0]!;
-  const [adding, setAdding] = useState(false);
+  const [adding, setAdding] = useState<'task' | 'target' | null>(null);
   // An admin can give tasks to themself and the trainers only; the owner to anyone.
   const people =
     role === 'owner' ? TASK_PEOPLE : [STAFF[0]!, ...STAFF.filter((p) => p.role === 'trainer')];
@@ -35,36 +39,47 @@ export default function TeamPage() {
     <Page
       title={t('team.title')}
       actions={
-        <Button variant="primary" icon={Plus} compact onClick={() => setAdding(true)}>
-          {t('team.tasks.new')}
-        </Button>
+        tab === 'tasks' ? (
+          <Button variant="primary" icon={Plus} compact onClick={() => setAdding('task')}>
+            {t('team.tasks.new')}
+          </Button>
+        ) : tab === 'targets' ? (
+          <Button variant="primary" icon={Plus} compact onClick={() => setAdding('target')}>
+            {t('team.targets.add')}
+          </Button>
+        ) : undefined
       }
     >
       <div className={styles.page}>
         <div>
           <SampleTag />
         </div>
-        {tabs.length > 1 && (
-          <Tabs
-            items={items}
-            value={tab}
-            onChange={(id) => setParams({ tab: id }, { replace: true })}
-            label={t('team.tabsLabel')}
-            idPrefix="team"
-          />
-        )}
+        <Tabs
+          items={items}
+          value={tab}
+          onChange={(id) => setParams({ tab: id }, { replace: true })}
+          label={t('team.tabsLabel')}
+          idPrefix="team"
+        />
         <div
-          role={tabs.length > 1 ? 'tabpanel' : undefined}
+          role="tabpanel"
           id="team-panel"
-          aria-labelledby={tabs.length > 1 ? `team-tab-${tab}` : undefined}
+          aria-labelledby={`team-tab-${tab}`}
           className={styles.page}
         >
-          <TasksTab
-            viewer={viewer}
-            people={people}
-            adding={adding}
-            onAddClose={() => setAdding(false)}
-          />
+          {tab === 'tasks' && (
+            <TasksTab
+              viewer={viewer}
+              people={people}
+              adding={adding === 'task'}
+              onAddClose={() => setAdding(null)}
+            />
+          )}
+          {tab === 'targets' && (
+            <StaffTargetsTab adding={adding === 'target'} onAddClose={() => setAdding(null)} />
+          )}
+          {tab === 'kpi' && <KpiTargetsTab />}
+          {tab === 'mine' && <MyTargetsTab />}
         </div>
       </div>
     </Page>

@@ -10,7 +10,10 @@
     "title": "Team",
     "tabsLabel": "Team sections",
     "tabs": {
-      "tasks": "Tasks"
+      "tasks": "Tasks",
+      "targets": "Staff targets",
+      "kpi": "KPI targets",
+      "mine": "My targets"
     },
     "tasks": {
       "new": "New task",
@@ -52,6 +55,77 @@
         "body": "“{{title}}” will be removed from this preview.",
         "yes": "Delete task"
       }
+    },
+    "month": {
+      "prev": "Previous month",
+      "next": "Next month"
+    },
+    "targets": {
+      "add": "Add target",
+      "empty": "No targets this month",
+      "metrics": {
+        "memberships_sold": "Memberships sold",
+        "renewals_sold": "Renewals sold",
+        "leads_converted": "Leads converted",
+        "collections": "Collections",
+        "active_clients": "Active clients",
+        "custom": "Custom target"
+      },
+      "figures": "{{actual}} of {{target}}",
+      "progressText": "{{actual}} of {{target}}, {{percent}} percent",
+      "percent": "{{n}}%",
+      "edit": "Edit",
+      "editLabel": "Edit {{label}} for {{name}}",
+      "delete": "Delete",
+      "deleteLabel": "Delete {{label}} for {{name}}",
+      "newNote": "A new target starts at 0. Actual figures come from the system when this is live.",
+      "sheet": {
+        "addTitle": "Add target",
+        "editTitle": "Edit target",
+        "staff": "Staff member",
+        "metric": "What to count",
+        "label": "Name of the target",
+        "labelHint": "For example: PT sessions delivered",
+        "target": "Target",
+        "targetHintCount": "A whole number, 1 or more.",
+        "targetHintMoney": "In rupees, for the month.",
+        "add": "Add target",
+        "save": "Save target",
+        "labelRequired": "Give the custom target a name.",
+        "targetInvalid": "Enter a target of 1 or more."
+      },
+      "confirm": {
+        "title": "Delete this target?",
+        "body": "“{{label}}” for {{name}} will be removed from this preview.",
+        "yes": "Delete target"
+      }
+    },
+    "mine": {
+      "title": "My targets this month",
+      "empty": "You have no targets this month.",
+      "customNote": "The system counts memberships, collections and leads. You update custom targets yourself.",
+      "progress": "Progress so far",
+      "update": "Update progress",
+      "invalid": "Enter a whole number, 0 or more."
+    },
+    "kpi": {
+      "intro": "Targets for the month. Leave a box empty for no target.",
+      "names": {
+        "revenue": "Revenue",
+        "new_members": "New members",
+        "renewal_rate": "Renewal rate",
+        "active_members": "Active members",
+        "avg_daily_checkins": "Average daily check-ins",
+        "lead_conversion": "Lead conversion",
+        "collection_rate": "Collection rate"
+      },
+      "perDay": "per day",
+      "copy": "Copy from last month",
+      "copyNone": "Last month has no targets to copy.",
+      "save": "Save targets",
+      "invalid": "Enter a number of 0 or more for {{name}}.",
+      "percentMax": "{{name}} can be at most 100.",
+      "note": "Overview tiles use fixed sample figures in this preview."
     }
   }
 }

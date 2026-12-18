@@ -19,8 +19,11 @@ describe('Team page: Tasks', () => {
     await renderPreview(<TeamPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Team' })).toBeInTheDocument();
     expect(screen.getByText('Sample data')).toBeInTheDocument();
-    // One section so far: no tab row for it.
-    expect(screen.queryByRole('tablist', { name: 'Team sections' })).not.toBeInTheDocument();
+    expect(
+      within(screen.getByRole('tablist', { name: 'Team sections' }))
+        .getAllByRole('tab')
+        .map((x) => x.textContent),
+    ).toEqual(['Tasks', 'Staff targets', 'KPI targets']);
     const tabs = screen.getByRole('tablist', { name: 'Task status' });
     expect(
       within(tabs)
