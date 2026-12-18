@@ -104,3 +104,28 @@
     color-mix(in srgb, var(--surface) 50%, transparent) 2px 4px
   );
 }
+
+/* Line chart (weight): scales with its box. */
+.lineBox {
+  width: 100%;
+}
+
+.lineSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.line {
+  fill: none;
+  stroke: var(--chart-income);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.dot {
+  fill: var(--chart-income);
+  stroke: var(--surface);
+  stroke-width: 1.5;
+}
