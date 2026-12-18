@@ -32,7 +32,12 @@ function inShell(): ReactElement[] {
   ];
 }
 function ownerOnly(): ReactElement[] {
-  return [];
+  return [
+    page(
+      'messaging',
+      previewLazy(() => import('../admin/messaging/MessagingPage')),
+    ),
+  ];
 }
 function outsideShell(): ReactElement[] {
   return [

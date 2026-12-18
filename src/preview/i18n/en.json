@@ -453,5 +453,58 @@
     "tip": "Turn up your screen brightness at the desk.",
     "sample": "Sample: the desk cannot scan this yet. Use Check in to scan the desk screen.",
     "toCheckIn": "Go to Check in"
+  },
+  "messaging": {
+    "title": "Messaging",
+    "test": "Send test message",
+    "testWhat": "send a test message on the channel you pick",
+    "channels": {
+      "title": "Channels",
+      "whatsapp": "WhatsApp",
+      "sms": "SMS",
+      "noProvider": "Not connected: no provider chosen",
+      "notConnected": "Not connected"
+    },
+    "events": {
+      "title": "Messages by event",
+      "event": "Event",
+      "inApp": "In-app",
+      "push": "Push",
+      "whatsapp": "WhatsApp plan",
+      "whatsappFor": "WhatsApp for {{event}}",
+      "whatsappOn": "On",
+      "whatsappOff": "Off",
+      "note": "In-app and push work today for the events marked On. The WhatsApp switches only record your plan: nothing is sent until a provider is connected."
+    },
+    "channelState": {
+      "on": "On",
+      "planned": "Planned"
+    },
+    "event": {
+      "shift_changed": "Shift changed",
+      "request_approved": "Request approved",
+      "request_declined": "Request declined",
+      "renewal_d7": "Renewal, 7 days before",
+      "renewal_d3": "Renewal, 3 days before",
+      "renewal_d0": "Renewal, last day",
+      "renewal_overdue": "Renewal, overdue",
+      "absence_member": "Absence, to the member",
+      "absence_trainer": "Absence, to the trainer"
+    },
+    "templates": {
+      "title": "Message templates",
+      "status": "Draft, needs provider approval",
+      "en": "English",
+      "hi": "Hindi"
+    },
+    "optIn": {
+      "title": "Trainer opt-in",
+      "count": "Trainers opted in: {{opted}} of {{total}}.",
+      "note": "Opt-in comes with the provider."
+    },
+    "log": {
+      "title": "Delivery log",
+      "empty": "Nothing has been sent: no provider is connected."
+    }
   }
 }
