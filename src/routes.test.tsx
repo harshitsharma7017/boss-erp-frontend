@@ -235,6 +235,7 @@ describe('navigation', () => {
   });
 
   it('member sidebar: Home first, then Community, Gym Buddy, booking, saved posts and notifications (no Check in, it is the centre tab)', async () => {
+    withoutPreview();
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });

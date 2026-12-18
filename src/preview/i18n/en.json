@@ -147,5 +147,84 @@
     "noTargets": "You have no targets this month.",
     "tasks": "My tasks",
     "noTasks": "You have no tasks."
+  },
+  "progress": {
+    "title": "My progress",
+    "weight": {
+      "title": "Weight",
+      "latest": "Latest: {{kg}} kg on {{date}}",
+      "down": "Down {{kg}} kg since your first weight",
+      "up": "Up {{kg}} kg since your first weight",
+      "same": "No change since your first weight",
+      "chartLabel": "Weight in kilograms: {{first}} kg on {{from}}, {{last}} kg on {{to}}",
+      "valueHeader": "Weight (kg)",
+      "dateHeader": "Date",
+      "add": "Add measurement",
+      "empty": "No measurements yet. Add your first one.",
+      "recent": "Recent measurements",
+      "bodyFat": "Body fat {{n}}%",
+      "waist": "Waist {{n}} cm",
+      "byStaff": "Recorded by staff",
+      "delete": "Delete",
+      "deleteLabel": "Delete the measurement of {{date}}",
+      "addNote": "Summary figures and badges update when this is live."
+    },
+    "sheet": {
+      "title": "Add measurement",
+      "date": "Date",
+      "dateHint": "Any day in the last 30 days.",
+      "weight": "Weight (kg)",
+      "weightHint": "Weigh at the same time of day.",
+      "bodyFat": "Body fat % (optional)",
+      "waist": "Waist in cm (optional)",
+      "save": "Save measurement",
+      "dateInvalid": "Pick a date in the last 30 days.",
+      "weightInvalid": "Enter a weight from 20 to 300 kg.",
+      "bodyFatInvalid": "Body fat must be between 3 and 60.",
+      "waistInvalid": "Waist must be between 30 and 250 cm."
+    },
+    "attendance": {
+      "title": "Attendance",
+      "visits": "{{n}} visits in the last 30 days ({{prev}} the 30 before)",
+      "streak": "Streak: {{n}} days"
+    },
+    "diet": {
+      "title": "Diet",
+      "logged": "Logged {{n}} of 7 days",
+      "onGoal": "On goal {{n}} of 7",
+      "protein": "Protein goal met {{n}} of 30 days"
+    },
+    "insights": {
+      "title": "AI suggestions",
+      "intro": "Short suggestions from your visits, meals and measurements.",
+      "show": "Show sample insights",
+      "hide": "Hide",
+      "disclaimer": "AI suggestions, not medical advice. Check with your trainer or doctor before big changes.",
+      "sampleNote": "These are sample suggestions, not made for you.",
+      "nextStep": "Next step",
+      "consentTitle": "Before the suggestions",
+      "consentBody": "To make suggestions, an AI service reads your visit counts, meal logs and body measurements. It does not get your name or phone number. You can take your agreement back at any time in Profile.",
+      "consentVersion": "Agreement text: {{version}}",
+      "consentNote": "Your agreement is not recorded in this preview.",
+      "agree": "Agree"
+    },
+    "badges": {
+      "title": "Badges",
+      "count": "{{earned}} of {{total}}",
+      "earnedOn": "Earned {{date}}",
+      "locked": "Locked",
+      "rules": {
+        "first_visit": "Check in for the first time.",
+        "visits_10": "Check in 10 times.",
+        "visits_50": "Check in 50 times.",
+        "hundred": "Check in 100 times.",
+        "streak21": "Keep a 21-day check-in streak.",
+        "early": "Check in before 7 am, 5 times.",
+        "diet_week": "Log your meals 7 days in a row.",
+        "protein": "Meet your protein goal on 5 days.",
+        "tracker_4w": "Add a measurement in 4 different weeks.",
+        "down_2kg": "Be 2 kg lighter than your first weight."
+      }
+    }
   }
 }

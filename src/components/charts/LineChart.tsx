@@ -14,7 +14,7 @@ export interface LinePoint {
 const W = 360;
 const H = 200;
 const LEFT = 40;
-const RIGHT = 16;
+const RIGHT = 24;
 const TOP = 16;
 const BOTTOM = 34;
 
@@ -66,7 +66,12 @@ export function LineChart({
               <title>{`${p.title}: ${formatValue(p.value)}`}</title>
               <circle cx={x(i)} cy={y(p.value)} r={i === n - 1 ? 4.5 : 3} className={styles.dot} />
               {(i % every === 0 || i === n - 1) && (i === n - 1 || n - 1 - i >= every) && (
-                <text x={x(i)} y={H - BOTTOM + 18} textAnchor="middle" className={styles.cat}>
+                <text
+                  x={x(i)}
+                  y={H - BOTTOM + 18}
+                  textAnchor={i === n - 1 && n > 1 ? 'end' : 'middle'}
+                  className={styles.cat}
+                >
                   {p.label}
                 </text>
               )}
@@ -74,8 +79,9 @@ export function LineChart({
           ))}
           {last && (
             <text
-              x={x(n - 1)}
-              y={y(last.value) - 10}
+              x={x(n - 1) - 8}
+              // Beside a falling line the label goes under it, beside a rising one above it: never on the line.
+              y={y(last.value) + (n > 1 && points[n - 2]!.value > last.value ? 20 : -10)}
               textAnchor="end"
               className={styles.valueLabel}
             >

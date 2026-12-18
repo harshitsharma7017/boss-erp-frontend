@@ -108,6 +108,7 @@
 /* Line chart (weight): scales with its box. */
 .lineBox {
   width: 100%;
+  max-width: 560px;
 }
 
 .lineSvg {

@@ -15,7 +15,18 @@
     "nav": {
       "section": "Coming soon",
       "team": "Team",
-      "work": "My work"
+      "work": "My work",
+      "progress": "Progress"
+    },
+    "badges": {
+      "names": {
+        "first_visit": "First visit",
+        "visits_10": "10 visits",
+        "visits_50": "50 visits",
+        "diet_week": "Diet week",
+        "tracker_4w": "4-week tracker",
+        "down_2kg": "2 kg down"
+      }
     }
   },
   "app": {
