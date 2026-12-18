@@ -40,6 +40,8 @@ const ADMIN: Shot[] = [
   { name: 'inquiries', path: '/admin/inquiries' },
   { name: 'inquiry-detail', path: 'INQUIRY' },
   { name: 'members', path: '/admin/members' },
+  { name: 'renewals', path: '/admin/renewals' },
+  { name: 'renewals-overdue', path: '/admin/renewals?view=overdue' },
   { name: 'payments', path: '/admin/payments' },
   { name: 'catalog', path: '/admin/catalog' },
   { name: 'trainer-load', path: '/admin/trainers' },
