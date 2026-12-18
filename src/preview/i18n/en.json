@@ -402,5 +402,36 @@
     "level": "You reached Level {{level}}",
     "absentMember": "{{name}} has not checked in for {{days}} days (last visit {{date}})",
     "shift": "Shift change on {{day}}: Evening 16:00–22:00. Will also come on WhatsApp once connected."
+  },
+  "absences": {
+    "title": "Absences",
+    "rule": {
+      "title": "The rule",
+      "body": "A member with an active membership who has not checked in for 3 days in a row. Alert to the member and their trainer, in-app and push, once per absence, between 09:00 and 21:00."
+    },
+    "tabsLabel": "Absences",
+    "tabs": {
+      "away": "Away now",
+      "back": "Back this week"
+    },
+    "lastVisit": "Last visit {{date}}",
+    "neverVisited": "No visit since joining on {{date}}",
+    "daysAway_one": "{{count}} day away",
+    "daysAway_other": "{{count}} days away",
+    "trainer": "Trainer: {{name}}",
+    "alert": "Alert: {{text}}",
+    "sent": "sent {{when}}",
+    "sentTo": "sent {{when}}, to {{to}}",
+    "today": "today",
+    "and": "and",
+    "remind": "Remind on WhatsApp",
+    "whatsappWhat": "send {{name}} a WhatsApp reminder",
+    "markContacted": "Mark contacted",
+    "undoContacted": "Undo contacted",
+    "contacted": "Contacted",
+    "backOn_one": "Back on {{date}} after {{count}} day",
+    "backOn_other": "Back on {{date}} after {{count}} days",
+    "footnote": "Meera has no active membership, so she is not tracked.",
+    "renewalsLink": "See Renewals"
   }
 }

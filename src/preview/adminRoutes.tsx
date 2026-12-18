@@ -25,6 +25,10 @@ function inShell(): ReactElement[] {
       'team',
       previewLazy(() => import('../admin/team/TeamPage')),
     ),
+    page(
+      'absences',
+      previewLazy(() => import('../admin/absences/AbsencesPage')),
+    ),
   ];
 }
 function ownerOnly(): ReactElement[] {

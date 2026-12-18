@@ -1,4 +1,12 @@
-import { ClipboardList, Droplets, ListChecks, Star, TrendingUp, UsersRound } from 'lucide-react';
+import {
+  ClipboardList,
+  Droplets,
+  ListChecks,
+  Star,
+  TrendingUp,
+  UserX,
+  UsersRound,
+} from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
@@ -12,6 +20,7 @@ const item = (to: string, key: string, icon: NavItem['icon']): NavItem => ({
   icon,
 });
 const TEAM = item('/admin/team', 'team', UsersRound);
+const ABSENCES = item('/admin/absences', 'absences', UserX);
 const WORK = item('/trainer/work', 'work', ListChecks);
 const PROGRESS = item('/member/progress', 'progress', TrendingUp);
 const LEVELS = item('/member/levels', 'levels', Star);
@@ -19,8 +28,8 @@ const WATER = item('/member/water', 'water', Droplets);
 const PLAN = item('/member/plan', 'plan', ClipboardList);
 
 const ITEMS: Record<Role, NavItem[]> = {
-  owner: [TEAM],
-  admin: [TEAM],
+  owner: [TEAM, ABSENCES],
+  admin: [TEAM, ABSENCES],
   trainer: [WORK],
   member: [PROGRESS, LEVELS, WATER, PLAN],
 };
