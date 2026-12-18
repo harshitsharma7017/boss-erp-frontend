@@ -35,4 +35,15 @@ describe('niceScale', () => {
   it('never goes below one rupee a step', () => {
     expect(niceScale([100]).step).toBeGreaterThanOrEqual(100);
   });
+
+  it('keeps a count axis on whole numbers (minStep 1)', () => {
+    expect(niceScale([0, 1], 4, 1).ticks).toEqual([0, 1]);
+    expect(niceScale([3, 1], 4, 1).ticks).toEqual([0, 1, 2, 3]);
+    for (const max of [1, 2, 3, 5, 7, 9, 12, 25, 40, 130]) {
+      const s = niceScale([max, 0], 4, 1);
+      expect(s.ticks.every(Number.isInteger), String(max)).toBe(true);
+      expect(s.max).toBeGreaterThanOrEqual(max);
+      expect(s.ticks.length).toBeLessThanOrEqual(8);
+    }
+  });
 });

@@ -66,3 +66,11 @@ export function formatInrAxis(paise: number, axisMaxPaise: number, lang: string)
   }).format(Math.abs(paise) / UNIT_PAISE[unit]);
   return `${paise < 0 ? '-' : ''}₹${number}${paise === 0 ? '' : UNIT_SUFFIX[key][unit]}`;
 }
+
+/** A share between 0 and 1 as a whole percent, in Latin digits like every other figure ("33%"). */
+export function formatPercent(rate: number, lang: string): string {
+  return new Intl.NumberFormat(lang === 'hi' ? 'hi-IN-u-nu-latn' : 'en-IN', {
+    style: 'percent',
+    maximumFractionDigits: 0,
+  }).format(rate);
+}

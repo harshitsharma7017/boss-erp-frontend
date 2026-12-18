@@ -1,0 +1,9 @@
+id,created_time,campaign_name,full_name,email,phone_number
+seed-meta-1,2026-11-12T12:00:00+05:30,New Year Transformation,Ritika Sample,,+919000100011
+fx-preview-1,2026-12-17T09:00:00+05:30,New Year Transformation,Fixture Lead One,,+919000100031
+fx-preview-2,2026-12-17T09:05:00+05:30,Pilates Launch,Fixture Lead Two,,p:+919000100032
+fx-preview-3,2026-12-17T09:10:00+05:30,Pilates Launch,Fixture Lead Three,,+919000100033
+fx-preview-4,2026-12-17T09:15:00+05:30,Pilates Launch,,,+919000100034
+fx-preview-5,2026-12-17T09:20:00+05:30,New Year Transformation,Fixture Lead Five,,12345
+fx-preview-6,2026-12-17T09:25:00+05:30,Pilates Launch,Fixture Member Row,,+919000000021
+fx-preview-7,2026-12-17T09:30:00+05:30,Pilates Launch,Fixture Open Row,,+919000100001

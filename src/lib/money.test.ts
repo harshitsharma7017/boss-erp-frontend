@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { MONEY_MAX_PAISE } from '@contract';
-import { formatInr, axisUnitFor, formatInrAxis, parseRupees, rupeesText } from './money';
+import {
+  formatInr,
+  formatPercent,
+  axisUnitFor,
+  formatInrAxis,
+  parseRupees,
+  rupeesText,
+} from './money';
 
 describe('formatInr', () => {
   it('groups the Indian way and drops .00', () => {
@@ -96,5 +103,14 @@ describe('formatInrAxis', () => {
   it('writes the unit in Hindi', () => {
     expect(formatInrAxis(15_000_000, 15_000_000, 'hi')).toBe('₹1.5 लाख');
     expect(formatInrAxis(5_000_000, 15_000_000, 'hi')).toBe('₹0.5 लाख');
+  });
+});
+
+describe('formatPercent', () => {
+  it('rounds to a whole percent', () => {
+    expect(formatPercent(0.5, 'en')).toBe('50%');
+    expect(formatPercent(1 / 3, 'en')).toBe('33%');
+    expect(formatPercent(0, 'en')).toBe('0%');
+    expect(formatPercent(1, 'hi')).toMatch(/^100\s?%$/);
   });
 });

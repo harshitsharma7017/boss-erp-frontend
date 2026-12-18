@@ -1988,8 +1988,10 @@
         "missing_file": "Choose a file first.",
         "rate_limited": "Too many imports this hour. Try again later.",
         "forbidden": "You can't import leads.",
-        "generic": "The file could not be imported. Try again."
-      }
+        "generic": "The file could not be imported. Try again.",
+        "missing_columns": "The file is missing a required column. Export the leads from Meta again."
+      },
+      "previewSummary": "File checked. {{created}} new leads can be added. {{skipped}} rows will be skipped."
     }
   },
   "money": {
@@ -2613,7 +2615,7 @@
     },
     "leads": {
       "tab": "Leads",
-      "sourceNote": "Not synced from Meta. Leads come from the Lead Ads CSV that staff upload on the Inquiries page, and from inquiries typed in by hand. Spend comes from expenses tagged Meta ads.",
+      "sourceNote": "Leads come from the Lead Ads CSV that staff upload on the Inquiries page, and from inquiries typed in by hand. Spend comes from expenses tagged Meta ads.",
       "openInquiries": "Open Inquiries",
       "openExpenses": "Open Expenses",
       "metaLeads": "Meta ads leads",
@@ -2641,7 +2643,9 @@
       "unassignedText": "Spend with no campaign: {{spend}}. Leads with no campaign: {{leads}}.",
       "unassignedHint": "Add the campaign name when you record the expense, so spend and leads match up.",
       "noData": "No leads or Meta ads spend in these months.",
-      "loadError": "Could not load the leads report. Try again."
+      "loadError": "Could not load the leads report. Try again.",
+      "notSynced": "Not synced from Meta",
+      "metaEnrolled": "Meta ads leads enrolled"
     }
   }
 }

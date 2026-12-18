@@ -1,8 +1,15 @@
 import { useEffect, useState } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ClipboardList, Plus } from 'lucide-react';
-import { INQUIRY_SEARCH, INQUIRY_VIEWS, type InquiryListItem, type InquiryView } from '@contract';
+import { ClipboardList, Plus, Upload } from 'lucide-react';
+import {
+  INQUIRY_SEARCH,
+  INQUIRY_VIEWS,
+  type ImportResult,
+  type InquiryListItem,
+  type InquiryView,
+} from '@contract';
 import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState, SearchInput, Table, Tabs } from '../../components/ui/ui';
@@ -11,8 +18,9 @@ import { formatPhone } from '../../lib/phone';
 import { useMediaQuery } from '../../lib/useMediaQuery';
 import { DueBadge, InquiryStatusBadge } from './InquiryBadges';
 import { formatInstantDay } from './inquiryFormat';
+import { ImportLeadsSheet } from './ImportLeadsSheet';
 import { InquiryFormSheet } from './InquiryFormSheet';
-import { useInquiries } from './inquiriesQueries';
+import { INQUIRIES_KEY, useInquiries } from './inquiriesQueries';
 import styles from './Inquiries.module.css';
 
 const DEBOUNCE_MS = 300;
@@ -29,6 +37,9 @@ export function InquiriesPage() {
   const q = urlQ.length >= INQUIRY_SEARCH.min ? urlQ : '';
   const [search, setSearch] = useState(urlQ);
   const [creating, setCreating] = useState<number | null>(null);
+  const [importing, setImporting] = useState(false);
+  const [notice, setNotice] = useState('');
+  const queryClient = useQueryClient();
 
   // Debounced into ?q (so Back and deep links work); one character waits for the second.
   useEffect(() => {
@@ -93,6 +104,32 @@ export function InquiriesPage() {
     ) : (
       '–'
     );
+  const source = (i: InquiryListItem) => (
+    <span className={styles.stack}>
+      <span>{t(`inquiries.source.${i.source}`)}</span>
+      {i.campaign && <span className={styles.muted}>{i.campaign}</span>}
+    </span>
+  );
+  // Imported leads are due today: show them on the Due list, and say what happened in words.
+  const imported = (r: ImportResult) => {
+    setImporting(false);
+    setNotice(
+      r.invalid.length > 0
+        ? t('inquiries.import.doneSkipped', { count: r.created, skipped: r.total - r.created })
+        : t('inquiries.import.done', { count: r.created }),
+    );
+    void queryClient.invalidateQueries({ queryKey: INQUIRIES_KEY });
+    setParams(
+      (p) => {
+        const n = new URLSearchParams(p);
+        n.delete('view');
+        n.delete('q');
+        return n;
+      },
+      { replace: true },
+    );
+    setSearch('');
+  };
   const name = (i: InquiryListItem) => (
     <Link className={styles.name} to={`/admin/inquiries/${i.id}`}>
       {i.name}
@@ -103,11 +140,20 @@ export function InquiriesPage() {
     <Page
       title={t('inquiries.title')}
       actions={
-        <Button variant="primary" icon={Plus} compact onClick={() => setCreating(Date.now())}>
-          {t('inquiries.new')}
-        </Button>
+        <>
+          <Button icon={Upload} compact onClick={() => setImporting(true)}>
+            {t('inquiries.import.action')}
+          </Button>
+          <Button variant="primary" icon={Plus} compact onClick={() => setCreating(Date.now())}>
+            {t('inquiries.new')}
+          </Button>
+        </>
       }
     >
+      {/* Always in the page, so the result of an import is announced when it appears. */}
+      <p role="status" className={notice ? styles.notice : styles.noticeEmpty}>
+        {notice}
+      </p>
       <Tabs<InquiryView>
         label={t('inquiries.tabs.label')}
         idPrefix="inquiries"
@@ -165,7 +211,7 @@ export function InquiriesPage() {
                   <tr key={i.id}>
                     <th scope="row">{name(i)}</th>
                     <td className="mono">{phone(i)}</td>
-                    <td>{t(`inquiries.source.${i.source}`)}</td>
+                    <td>{source(i)}</td>
                     <td>{interest(i)}</td>
                     <td>{followUp(i)}</td>
                     <td>
@@ -188,7 +234,7 @@ export function InquiriesPage() {
                 <div className={styles.cardLine}>{followUp(i)}</div>
                 <div className={styles.cardLine}>
                   {i.phone && <span className="mono">{phone(i)}</span>}
-                  <span>{t(`inquiries.source.${i.source}`)}</span>
+                  {source(i)}
                   <span>{interest(i)}</span>
                 </div>
               </Card>
@@ -202,6 +248,11 @@ export function InquiriesPage() {
         )}
       </div>
 
+      <ImportLeadsSheet
+        open={importing}
+        onClose={() => setImporting(false)}
+        onImported={imported}
+      />
       {creating !== null && (
         <InquiryFormSheet
           key={creating}
