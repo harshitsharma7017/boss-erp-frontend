@@ -588,7 +588,7 @@
     "error": "सूचनाएं चालू नहीं हो सकीं। फिर कोशिश करें।"
   },
   "meta": {
-    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals, expenses and the finance report) needs review by a native speaker."
+    "hiReview": "The Hindi text for requests, attendance, scan, notifications, push, Gym Buddy, booking, blocking, reporting, moderation, comments, Community, Home, streaks, rank, check-in, events, the check-in screen, diet, inquiries and finance (membership, payments, plans and offers, trainer load, renewals, expenses and the finance report), and the sample preview screens (Team, My work, the Overview tiles, Progress, Levels, Water, My plan, Absences, AI calls, Messaging, the staff code and entry pass previews, the sample alerts and the public website) needs review by a native speaker."
   },
   "theme": {
     "switchToDark": "डार्क मोड चालू करें",

@@ -52,6 +52,16 @@ const ADMIN: Shot[] = [
   { name: 'community', path: '/admin/community' },
   { name: 'moderation', path: '/admin/moderation' },
   { name: 'profile', path: '/admin/profile' },
+  // Sample-data preview pages (docs/preview-pages-plan.md).
+  { name: 'preview-team', path: '/admin/team' },
+  { name: 'preview-team-targets', path: '/admin/team?tab=targets' },
+  { name: 'preview-team-kpi', path: '/admin/team?tab=kpi' },
+  { name: 'preview-absences', path: '/admin/absences' },
+  { name: 'preview-ai-calls', path: '/admin/ai-calls' },
+  { name: 'preview-ai-calls-settings', path: '/admin/ai-calls?tab=settings' },
+  { name: 'preview-messaging', path: '/admin/messaging' },
+  { name: 'preview-staff-code', path: '/admin/staff-code-preview' },
+  { name: 'preview-site', path: '/site' },
   {
     name: 'dialog-gym-qr',
     path: '/admin/overview',
@@ -72,6 +82,7 @@ const TRAINER: Shot[] = [
   { name: 'clients', path: '/trainer/clients' },
   { name: 'notifications', path: '/trainer/notifications' },
   { name: 'profile', path: '/trainer/profile' },
+  { name: 'preview-work', path: '/trainer/work' },
 ];
 
 const MEMBER: Shot[] = [
@@ -123,6 +134,11 @@ const MEMBER: Shot[] = [
   { name: 'saved', path: '/member/saved' },
   { name: 'notifications', path: '/member/notifications' },
   { name: 'profile', path: '/member/profile' },
+  { name: 'preview-progress', path: '/member/progress' },
+  { name: 'preview-levels', path: '/member/levels' },
+  { name: 'preview-water', path: '/member/water' },
+  { name: 'preview-plan', path: '/member/plan' },
+  { name: 'preview-pass', path: '/member/pass' },
 ];
 
 const ROLES = {
