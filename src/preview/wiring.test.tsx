@@ -28,6 +28,11 @@ describe('preview wiring', () => {
     },
   );
 
+  it('with the flag on the sample website is a top-level route, outside any role guard', () => {
+    expect(publicPreviewRoutes().map((r) => r.path)).toEqual(['/site']);
+    expect(publicPreviewRoutes()[0]).not.toHaveProperty('element');
+  });
+
   it('with the flag off there is no section, no nav item and no route', () => {
     vi.stubEnv('DEV', false);
     vi.stubEnv('VITE_PREVIEW_PAGES', '');

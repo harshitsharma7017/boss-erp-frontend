@@ -573,5 +573,87 @@
       "test": "Place a test call",
       "testWhat": "place a test call to the receptionist"
     }
+  },
+  "site": {
+    "documentTitle": "BOSS Fitness, Gandhipark (preview)",
+    "navLabel": "Website sections",
+    "nav": {
+      "programmes": "Programmes",
+      "timings": "Timings",
+      "coaches": "Coaches",
+      "plans": "Plans",
+      "enquire": "Enquire"
+    },
+    "notice": "This website is a preview and is not live.",
+    "hero": "BOSS Fitness, Gandhipark: strength, Pilates and HYROX",
+    "heroSub": "Train with coaches who know your name. Visit the front desk for a free trial.",
+    "programmes": {
+      "title": "Programmes",
+      "gym": {
+        "name": "Gym",
+        "text": "Strength and cardio floor with coaches on every shift."
+      },
+      "pilates": {
+        "name": "Pilates",
+        "text": "Small mat and equipment classes for core, posture and mobility."
+      },
+      "hyrox": {
+        "name": "HYROX bootcamp",
+        "text": "Group sessions that build running and workout stamina together."
+      }
+    },
+    "timings": {
+      "title": "Timings",
+      "monSat": "Monday to Saturday",
+      "sun": "Sunday"
+    },
+    "coaches": {
+      "title": "Coaches",
+      "strength": "Strength",
+      "pilates": "Pilates",
+      "fatLoss": "Fat loss",
+      "nutrition": "Nutrition coaching",
+      "hyrox": "HYROX"
+    },
+    "plans": {
+      "title": "Plans",
+      "gym1": "Gym, 1 month",
+      "gym3": "Gym, 3 months",
+      "gym6": "Gym, 6 months",
+      "pilates3": "Pilates, 3 months",
+      "fees": "Ask at the desk for fees."
+    },
+    "form": {
+      "title": "Send an enquiry",
+      "intro": "Tell us a little and we will call you back. In this preview nothing is sent.",
+      "name": "Your name",
+      "mobile": "Mobile number (10 digits)",
+      "goal": "Goal",
+      "notSure": "Not sure yet",
+      "goals": {
+        "fat_loss": "Lose fat",
+        "muscle_gain": "Build muscle",
+        "strength": "Get stronger",
+        "general_fitness": "General fitness"
+      },
+      "time": "Preferred time",
+      "noPreference": "No preference",
+      "times": {
+        "morning": "Morning",
+        "evening": "Evening"
+      },
+      "message": "Message (optional)",
+      "counter": "{{n}} of {{max}}",
+      "trap": "Leave this empty",
+      "consent": "BOSS Fitness may contact me about membership",
+      "submit": "Send enquiry",
+      "nameError": "Enter your name.",
+      "mobileError": "Enter a valid 10-digit Indian mobile number.",
+      "consentError": "Tick the box so we may contact you.",
+      "notSent": "Not sent. This website is a preview, so your enquiry did not reach us. Please visit the front desk."
+    },
+    "address": "Boss Gandhipark (sample address)",
+    "phone": "Phone: {{phone}} (sample)",
+    "privacy": "Privacy note: to be published by the gym."
   }
 }

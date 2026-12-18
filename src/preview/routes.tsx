@@ -41,7 +41,7 @@ function trainer(): RouteObject[] {
   ];
 }
 function site(): RouteObject[] {
-  return [];
+  return [{ path: '/site', lazy: () => previewRoute(() => import('../site/SitePage')) }];
 }
 
 export const memberPreviewRoutes = (): RouteObject[] =>
