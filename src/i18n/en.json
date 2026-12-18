@@ -1761,7 +1761,8 @@
       "phone": "Phone",
       "referral": "Referral",
       "social": "Social media",
-      "other": "Other"
+      "other": "Other",
+      "meta_ads": "Meta ads"
     },
     "goal": {
       "fat_loss": "Fat loss",
@@ -1823,7 +1824,9 @@
       "failed": "Could not save the inquiry. Try again.",
       "counter": "{{count}}/{{max}}",
       "openExisting": "Open it",
-      "saved": "Details saved"
+      "saved": "Details saved",
+      "campaign": "Campaign (optional)",
+      "campaignHint": "The Meta ads campaign this lead came from."
     },
     "detail": {
       "edit": "Edit inquiry details",
@@ -1855,7 +1858,8 @@
         "gender": "Gender",
         "dob": "Date of birth",
         "notes": "Notes",
-        "followUp": "Follow-up"
+        "followUp": "Follow-up",
+        "campaign": "Campaign"
       },
       "startMembership": "Start membership for {{name}}",
       "membershipStarted": "Membership started for {{name}}."
@@ -1904,7 +1908,60 @@
       "inquiry_not_found": "This inquiry no longer exists.",
       "validation_error": "Check the fields and try again.",
       "generic": "Something went wrong. Try again.",
-      "openStaff": "Open Staff Directory"
+      "openStaff": "Open Staff Directory",
+      "campaign_not_allowed": "A campaign can only be set when the source is Meta ads."
+    },
+    "import": {
+      "action": "Import Meta leads",
+      "title": "Import Meta leads",
+      "intro": "Upload the Lead Ads CSV exported from Meta (up to {{rows}} leads, 1 MB). New leads are added as Meta ads inquiries, due today. Nothing is synced from Meta.",
+      "file": "Lead Ads CSV file",
+      "fileHint": "Choose a .csv file. It is checked first, and nothing is added until you press Import.",
+      "checking": "Checking the file...",
+      "importing": "Importing...",
+      "previewTitle": "What the import will do",
+      "resultTitle": "What the import did",
+      "rows": "Rows in the file",
+      "created": "New leads to add",
+      "createdDone": "New leads added",
+      "externalLeadId": "Already imported before",
+      "openInquiry": "Already an open inquiry",
+      "member": "Already a member",
+      "suppressed": "Skipped (removed earlier)",
+      "invalid": "Rows with problems",
+      "tableCaption": "The rows of the file, by what happens to each",
+      "invalidTitle": "Rows with problems",
+      "invalidHint": "Row 1 is the header row. Fix these in the file, or leave them out.",
+      "invalidRow": "Row {{row}}: {{reason}}",
+      "invalidMore": "and {{count}} more rows with problems",
+      "reasons": {
+        "no_name": "no name",
+        "bad_phone": "not a valid Indian mobile number",
+        "bad_email": "not a valid email address",
+        "duplicate_in_file": "the same lead appears twice in the file",
+        "save_failed": "could not be saved"
+      },
+      "missing": "The file has no {{columns}} column. Export the leads from Meta again.",
+      "missingColumns": {
+        "name": "name",
+        "phone": "phone number"
+      },
+      "nothingNew": "There is nothing new to add.",
+      "submit": "Import new leads ({{count}})",
+      "close": "Close",
+      "done": "{{count}} leads added. They are in Due today.",
+      "doneSkipped": "{{count}} leads added. {{skipped}} rows were not added. They are in Due today.",
+      "noneAdded": "No leads were added.",
+      "errors": {
+        "csv_too_large_rows": "The file has more than {{max}} leads. Split it and import it in parts.",
+        "csv_too_large_bytes": "The file is larger than 1 MB. Split it and import it in parts.",
+        "csv_malformed": "This file could not be read as a CSV. Export it from Meta again.",
+        "not_csv": "This is not a CSV file.",
+        "missing_file": "Choose a file first.",
+        "rate_limited": "Too many imports this hour. Try again later.",
+        "forbidden": "You can't import leads.",
+        "generic": "The file could not be imported. Try again."
+      }
     }
   },
   "money": {
@@ -2487,6 +2544,76 @@
       "duesNote": "Owed at month end is a balance, not a flow, so it is not added up across months. The current month is as of today. Past months can change after a late void or a payment dated back.",
       "noData": "No income or expenses in these months.",
       "loadError": "Could not load the report. Try again."
+    },
+    "sales": {
+      "tab": "Sales",
+      "sold": "Memberships sold",
+      "billed": "Billed",
+      "discounts": "Discounts given",
+      "conversion": "3-month to 1-year",
+      "conversionOf": "{{toYear}} of {{ended}} ended",
+      "noneEnded": "None ended",
+      "new": "New",
+      "renewals": "Renewals",
+      "month": "Month",
+      "byMonth": "Memberships sold by month",
+      "monthTable": "Sales by month",
+      "monthCaption": "New memberships, renewals, billed and discounts for each month",
+      "summary": "Memberships sold by month, {{from}} to {{to}}. {{new}} new and {{renewals}} renewals, {{billed}} billed.",
+      "noSales": "No memberships were sold in these months.",
+      "total": "Total",
+      "offers": "Result of each offer",
+      "offersCaption": "Memberships sold, discount, net price and money collected for each offer",
+      "offer": "Offer",
+      "noOffer": "No offer",
+      "count": "Sold",
+      "gross": "Before discount",
+      "discount": "Discount",
+      "net": "Net price",
+      "collected": "Collected",
+      "offersNote": "Offers are chosen at the sale. Collected is what has been paid on those memberships so far, on any date.",
+      "conversionTitle": "3-month members who moved to 1 year",
+      "conversionRule": "Of the 3-month memberships that ended in each month, how many renewed into 12 months or more. A membership that ended in the last 30 days can still renew. Past months can rise later.",
+      "conversionCaption": "For each month, the 3-month memberships that ended and what they renewed into",
+      "rate": "Moved to 1 year",
+      "ended": "Ended",
+      "toYear": "To 12 months or more",
+      "toOther": "To a shorter plan",
+      "notRenewed": "Not renewed",
+      "pending": "Can still renew",
+      "loadError": "Could not load the sales report. Try again."
+    },
+    "leads": {
+      "tab": "Leads",
+      "sourceNote": "Not synced from Meta. Leads come from the Lead Ads CSV that staff upload on the Inquiries page, and from inquiries typed in by hand. Spend comes from expenses tagged Meta ads.",
+      "openInquiries": "Open Inquiries",
+      "openExpenses": "Open Expenses",
+      "metaLeads": "Meta ads leads",
+      "spend": "Meta ads spend",
+      "cpl": "Cost per lead",
+      "enrolled": "Enrolled",
+      "cplReason": {
+        "no_leads": "No leads yet",
+        "no_spend": "No spend entered"
+      },
+      "month": "Month",
+      "total": "Total",
+      "allLeads": "All leads",
+      "byMonth": "Leads by month",
+      "summary": "Leads by month, {{from}} to {{to}}. {{total}} leads in all, {{meta}} from Meta ads.",
+      "bySource": "Leads by source",
+      "bySourceCaption": "Leads from each source for each month",
+      "metaByMonth": "Meta ads by month",
+      "metaCaption": "Meta ads leads, enrolled, spend and cost per lead for each month",
+      "campaigns": "Meta ads campaigns",
+      "campaignsCaption": "Leads, enrolled, spend and cost per lead for each campaign over the months shown",
+      "campaign": "Campaign",
+      "noCampaigns": "No Meta ads campaigns in these months.",
+      "unassigned": "Not tied to a campaign",
+      "unassignedText": "Spend with no campaign: {{spend}}. Leads with no campaign: {{leads}}.",
+      "unassignedHint": "Add the campaign name when you record the expense, so spend and leads match up.",
+      "noData": "No leads or Meta ads spend in these months.",
+      "loadError": "Could not load the leads report. Try again."
     }
   }
 }

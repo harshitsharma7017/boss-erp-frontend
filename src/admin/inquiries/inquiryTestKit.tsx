@@ -16,6 +16,7 @@ export const listItem = (over: Partial<InquiryListItem> = {}): InquiryListItem =
   phone: '+919000100001',
   email: null,
   source: 'walk_in',
+  campaign: null,
   goal: 'fat_loss',
   preferredTime: 'evening',
   status: 'new',
