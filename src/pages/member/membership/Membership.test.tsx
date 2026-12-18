@@ -89,6 +89,20 @@ describe('Member membership page (FIN-08 UI)', () => {
     expect(screen.queryByText('Pay the balance at the front desk.')).toBeNull();
   });
 
+  it('shows the overdue notice after the end date, with no money in it (FIN-13)', async () => {
+    mockFetch(
+      handlers(
+        mine({
+          current: item({ state: 'expired', renewal: 'overdue', daysLeft: -2, balancePaise: 0 }),
+        }),
+      ),
+    );
+    renderApp('/member/membership');
+    const note = await screen.findByText(/Your membership ended on .*\. Renew at the front desk\./);
+    expect(note).toHaveAttribute('role', 'status');
+    expect(note.textContent).not.toMatch(/₹/);
+  });
+
   it('says so when there is no active membership, and lists upcoming and earlier plans', async () => {
     mockFetch(
       handlers(

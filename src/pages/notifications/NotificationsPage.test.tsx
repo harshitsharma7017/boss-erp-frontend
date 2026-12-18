@@ -153,3 +153,62 @@ describe('T5 notifications', () => {
     });
   });
 });
+
+describe('Renewal reminders (FIN-13)', () => {
+  const reminder = (id: string, stage: string, endDate: string, readAt: string | null = null) =>
+    item(
+      id,
+      'renewal_reminder',
+      { membershipId: 'ms1', stage, endDate, planName: '3 months' },
+      readAt,
+    );
+  const stages = [
+    reminder('11', 'd7', '2026-12-25'),
+    reminder('12', 'd3', '2026-12-25'),
+    reminder('13', 'd0', '2026-12-25'),
+    reminder('14', 'overdue', '2026-12-25'),
+  ];
+
+  it('renders each stage from i18n under the Membership label, with the plan and end date and no amounts', async () => {
+    mockFetch({ ...asRole('member'), ...list(stages, 4) });
+    renderApp('/member/notifications');
+    expect(
+      await screen.findByText(
+        'Your 3 months membership ends in 7 days, on Fri 25 Dec. Renew at the front desk.',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/ends in 3 days, on Fri 25 Dec/)).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        'Your 3 months membership ends today (Fri 25 Dec). Renew at the front desk.',
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('Your 3 months membership ended on Fri 25 Dec. Renew at the front desk.'),
+    ).toBeInTheDocument();
+    expect(screen.getAllByRole('button', { name: /^Membership ?Your 3 months/ })).toHaveLength(4);
+    expect(document.body.textContent).not.toMatch(/₹|Gym Buddy/);
+    expect(screen.getAllByText('Unread')).toHaveLength(4);
+  });
+
+  it('opens the Membership page and marks the reminder read', async () => {
+    const f = mockFetch({
+      ...asRole('member'),
+      ...list([stages[0]!], 1),
+      'POST /api/notifications/11/read': () => ({ body: { unreadCount: 0 } }),
+      'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
+      'GET /api/members/me/membership': () => ({
+        body: { current: null, upcoming: null, history: [], trainer: null, batchLabel: null },
+      }),
+      'GET /api/members/me/payments': () => ({ body: { payments: [] } }),
+    });
+    const router = renderApp('/member/notifications');
+    await userEvent.click(await screen.findByRole('button', { name: /ends in 7 days/ }));
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/membership'));
+    expect(
+      f.mock.calls.some(
+        ([u, i]) => String(u).endsWith('/notifications/11/read') && i?.method === 'POST',
+      ),
+    ).toBe(true);
+  });
+});

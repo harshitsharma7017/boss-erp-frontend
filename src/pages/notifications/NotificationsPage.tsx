@@ -8,6 +8,7 @@ import {
   CheckCheck,
   CalendarCheck,
   CalendarClock,
+  IdCard,
   MessageCircle,
   ShieldAlert,
   ChevronRight,
@@ -18,7 +19,7 @@ import { Loading } from '../../components/Loading';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
 import { api } from '../../lib/api';
-import { formatDay, formatSegments } from '../../lib/dates';
+import { formatDate, formatDay, formatSegments } from '../../lib/dates';
 import { sessionWhen } from '../member/buddy/buddyLabels';
 import { useShiftName } from '../../lib/shiftCatalog';
 import { UNREAD_KEY } from '../../lib/notifications';
@@ -75,6 +76,13 @@ function renderText(
   if (n.type === 'content_moderated') {
     return t(`notifications.content_moderated_${n.payload.targetType}`);
   }
+  if (n.type === 'renewal_reminder') {
+    // The text comes from the stage; there are no amounts in the payload.
+    return t(`notifications.renewal_reminder_${n.payload.stage}`, {
+      plan: n.payload.planName,
+      date: formatDate(n.payload.endDate, lang),
+    });
+  }
   return t('notifications.other');
 }
 
@@ -93,13 +101,18 @@ function communityLink(n: NotificationDto): string | null {
   return `/member/feed/posts/${postId}?comments=1&focus=${commentId}`;
 }
 
+/** A renewal reminder opens the member's Membership page. */
+function membershipLink(n: NotificationDto): string | null {
+  return n.type === 'renewal_reminder' ? '/member/membership' : null;
+}
+
 const isCommunity = (n: NotificationDto) =>
   n.type === 'comment_on_post' || n.type === 'content_moderated';
 
 /** T5: notifications for trainers and members. Tapping an item marks it read. */
 /** Unread dot colour by category (v3): shift changes amber, requests blue, buddy and community gold. */
 function categoryOf(type: NotificationDto['type']): 'catShift' | 'catRequest' | 'catSocial' {
-  if (type === 'shift_changed') return 'catShift';
+  if (type === 'shift_changed' || type === 'renewal_reminder') return 'catShift';
   if (type === 'request_approved' || type === 'request_declined') return 'catRequest';
   return 'catSocial';
 }
@@ -177,8 +190,10 @@ export function NotificationsPage() {
                           ? MessageCircle
                           : n.type === 'content_moderated'
                             ? ShieldAlert
-                            : ArrowLeftRight;
-              const link = buddyLink(n) ?? communityLink(n);
+                            : n.type === 'renewal_reminder'
+                              ? IdCard
+                              : ArrowLeftRight;
+              const link = buddyLink(n) ?? communityLink(n) ?? membershipLink(n);
               return (
                 <li key={n.id}>
                   <button
@@ -201,6 +216,8 @@ export function NotificationsPage() {
                     <span className={styles.text}>
                       {isCommunity(n) ? (
                         <span className={styles.group}>{t('notifications.groupCommunity')}</span>
+                      ) : n.type === 'renewal_reminder' ? (
+                        <span className={styles.group}>{t('notifications.groupMembership')}</span>
                       ) : (
                         link && (
                           <span className={styles.group}>{t('notifications.groupBuddy')}</span>
