@@ -282,5 +282,117 @@
     "reminders": "Reminders",
     "remindersValue": "Every {{hours}} hours, {{from}} to {{to}}",
     "soon": "Reminders come with the water feature. Nothing is set on your phone."
+  },
+  "plan": {
+    "title": "My plan",
+    "formTitle": "Tell us about you",
+    "field": {
+      "goal": "Goal",
+      "days": "Days a week",
+      "level": "Level",
+      "mode": "Mode",
+      "food": "Food"
+    },
+    "goal": {
+      "lose_fat": "Lose fat",
+      "build_muscle": "Build muscle",
+      "get_fitter": "Get fitter",
+      "stay_active": "Stay active"
+    },
+    "daysValue": "{{n}} days a week",
+    "level": {
+      "beginner": "Beginner",
+      "intermediate": "Intermediate"
+    },
+    "mode": {
+      "gym": "Gym",
+      "pilates": "Pilates"
+    },
+    "food": {
+      "veg": "Vegetarian",
+      "egg": "Eggetarian",
+      "nonveg": "Non-vegetarian"
+    },
+    "make": "Make my sample plan",
+    "disclaimer": "General guidance, not medical advice. Ask your trainer before starting.",
+    "resultTitle": "Your sample plan",
+    "notSaved": "Sample plan, not saved.",
+    "levelNote": {
+      "beginner": "Start light and keep 1 or 2 reps in hand.",
+      "intermediate": "Add a little weight when the last set feels easy."
+    },
+    "share": "Share with trainer",
+    "shareWhat": "send this plan to your trainer",
+    "workoutTitle": "Workout week",
+    "warmup": "Start with a 10-minute warm-up.",
+    "dietTitle": "Food for one day",
+    "goalKcal": "Goal: about {{kcal}} kcal a day",
+    "mealFigures": "about {{kcal}} kcal, {{protein}} g protein",
+    "dietNote": "A sample day. Portions change with your goal.",
+    "slot": {
+      "breakfast": "Breakfast",
+      "snack": "Snack",
+      "lunch": "Lunch",
+      "evening": "Evening",
+      "dinner": "Dinner"
+    },
+    "session": {
+      "push": "Push",
+      "pull": "Pull",
+      "legs": "Legs",
+      "full": "Full body and core",
+      "cardio": "Cardio and stretching",
+      "pilatesCore": "Pilates core",
+      "pilatesLegs": "Pilates legs and glutes",
+      "pilatesFlow": "Pilates full-body flow",
+      "pilatesMobility": "Pilates mobility"
+    },
+    "ex": {
+      "benchPress": "Bench press",
+      "shoulderPress": "Shoulder press",
+      "inclineDumbbellPress": "Incline dumbbell press",
+      "tricepsPushdown": "Triceps pushdown",
+      "latPulldown": "Lat pulldown",
+      "seatedRow": "Seated row",
+      "facePull": "Face pull",
+      "bicepsCurl": "Biceps curl",
+      "squat": "Squat",
+      "legPress": "Leg press",
+      "romanianDeadlift": "Romanian deadlift",
+      "calfRaise": "Calf raise",
+      "gobletSquat": "Goblet squat",
+      "pushUp": "Push-up",
+      "dumbbellRow": "Dumbbell row",
+      "plank": "Plank",
+      "treadmillIntervals": "Treadmill intervals",
+      "rowing": "Rowing machine",
+      "stretching": "Stretching",
+      "hundred": "The hundred",
+      "rollUp": "Roll-up",
+      "singleLegStretch": "Single-leg stretch",
+      "glutesBridge": "Glute bridge",
+      "sideLegLift": "Side leg lift",
+      "clamshell": "Clamshell",
+      "wallSit": "Wall sit",
+      "catCow": "Cat and cow",
+      "swan": "Swan",
+      "teaser": "Teaser",
+      "sidePlank": "Side plank",
+      "spineStretch": "Spine stretch",
+      "childsPose": "Child's pose"
+    },
+    "meal": {
+      "vegBreakfast": "Poha with peanuts and curd",
+      "fruitNuts": "Banana and 10 almonds",
+      "vegLunch": "2 roti, dal, paneer bhurji, salad",
+      "vegEvening": "Sprouts chaat",
+      "vegDinner": "Jeera rice, rajma, cucumber raita",
+      "eggBreakfast": "3-egg omelette with 2 toast",
+      "eggLunch": "2 roti, dal, egg curry (2 eggs), salad",
+      "eggEvening": "2 boiled eggs and cucumber",
+      "eggDinner": "Vegetable pulao, egg bhurji, curd",
+      "nonvegLunch": "2 roti, dal, chicken curry (150 g), salad",
+      "nonvegDinner": "Grilled chicken, rice, stir-fried vegetables"
+    }
   }
 }
