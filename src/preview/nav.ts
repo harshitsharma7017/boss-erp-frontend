@@ -3,6 +3,7 @@ import {
   Droplets,
   ListChecks,
   MessageSquareText,
+  PhoneCall,
   Star,
   TrendingUp,
   UserX,
@@ -23,6 +24,7 @@ const item = (to: string, key: string, icon: NavItem['icon']): NavItem => ({
 const TEAM = item('/admin/team', 'team', UsersRound);
 const ABSENCES = item('/admin/absences', 'absences', UserX);
 const MESSAGING = item('/admin/messaging', 'messaging', MessageSquareText);
+const AI_CALLS = item('/admin/ai-calls', 'aiCalls', PhoneCall);
 const WORK = item('/trainer/work', 'work', ListChecks);
 const PROGRESS = item('/member/progress', 'progress', TrendingUp);
 const LEVELS = item('/member/levels', 'levels', Star);
@@ -30,8 +32,8 @@ const WATER = item('/member/water', 'water', Droplets);
 const PLAN = item('/member/plan', 'plan', ClipboardList);
 
 const ITEMS: Record<Role, NavItem[]> = {
-  owner: [TEAM, ABSENCES, MESSAGING],
-  admin: [TEAM, ABSENCES],
+  owner: [TEAM, ABSENCES, AI_CALLS, MESSAGING],
+  admin: [TEAM, ABSENCES, AI_CALLS],
   trainer: [WORK],
   member: [PROGRESS, LEVELS, WATER, PLAN],
 };

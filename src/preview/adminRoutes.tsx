@@ -29,6 +29,10 @@ function inShell(): ReactElement[] {
       'absences',
       previewLazy(() => import('../admin/absences/AbsencesPage')),
     ),
+    page(
+      'ai-calls',
+      previewLazy(() => import('../admin/ai-calls/AiCallsPage')),
+    ),
   ];
 }
 function ownerOnly(): ReactElement[] {

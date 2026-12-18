@@ -506,5 +506,72 @@
       "title": "Delivery log",
       "empty": "Nothing has been sent: no provider is connected."
     }
+  },
+  "aiCalls": {
+    "title": "AI calls",
+    "intro": "What the AI receptionist would do with calls to the gym. Callers' numbers are always masked.",
+    "tabsLabel": "AI calls sections",
+    "tabs": {
+      "calls": "Calls",
+      "settings": "Settings"
+    },
+    "filtersLabel": "Calls shown",
+    "filters": {
+      "all": "All",
+      "leads": "Leads",
+      "notLeads": "Not leads"
+    },
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "genuine": "Genuine",
+    "notLead": "Not a lead",
+    "length": "Length {{time}}",
+    "afterHours": "After hours",
+    "caller": "Caller {{number}}",
+    "language": "Language: {{language}}",
+    "languages": {
+      "en": "English",
+      "hi": "Hindi"
+    },
+    "topic": {
+      "pilates": "Pilates",
+      "weightLoss": "weight loss"
+    },
+    "timeOfDay": {
+      "evenings": "evenings",
+      "mornings": "mornings"
+    },
+    "outcome": {
+      "lead": "Would be saved as a lead: {{name}}, {{topic}}, {{when}}",
+      "not_lead": "Not a lead: a loan offer",
+      "existing": "Existing member ({{name}}), renewal question, passed to the front desk",
+      "voicemail": "Voicemail, callback requested"
+    },
+    "transcript": {
+      "open": "View transcript",
+      "title": "Call transcript",
+      "note": "A sample call. The assistant says it is an AI and that the call is recorded.",
+      "assistant": "Assistant (AI)",
+      "caller": "Caller",
+      "close": "Close"
+    },
+    "settings": {
+      "title": "Receptionist settings",
+      "receptionist": "AI receptionist",
+      "on": "On",
+      "languages": "Languages",
+      "rule": "Rule",
+      "ruleValue": "Never quote fees; offer a trial and a callback",
+      "handoff": "Hand-off to",
+      "handoffValue": "Front desk (sample)",
+      "from": "Answers from",
+      "to": "Answers until",
+      "greeting": "Greeting",
+      "hoursError": "Enter a start time before the end time.",
+      "greetingError": "Enter a greeting.",
+      "save": "Save settings",
+      "test": "Place a test call",
+      "testWhat": "place a test call to the receptionist"
+    }
   }
 }
