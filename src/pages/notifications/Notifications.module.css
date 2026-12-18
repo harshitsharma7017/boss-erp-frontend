@@ -126,3 +126,45 @@
   font-size: var(--text-12);
   font-weight: 600;
 }
+
+/* Sample alerts (preview): a collapsed block under the real list. Items are plain text, not buttons. */
+.sample {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+
+.sampleSummary {
+  display: list-item;
+  list-style-position: inside;
+  min-height: var(--touch-target);
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-2);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sampleBody {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-4);
+}
+
+.sampleList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sampleItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--text-2);
+}

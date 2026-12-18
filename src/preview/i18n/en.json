@@ -394,5 +394,13 @@
       "nonvegLunch": "2 roti, dal, chicken curry (150 g), salad",
       "nonvegDinner": "Grilled chicken, rice, stir-fried vegetables"
     }
+  },
+  "alerts": {
+    "summary": "Coming soon: sample alerts",
+    "missed": "We missed you, {{name}}: {{days}} days since your last visit. See you today?",
+    "badge": "You earned {{name}}",
+    "level": "You reached Level {{level}}",
+    "absentMember": "{{name}} has not checked in for {{days}} days (last visit {{date}})",
+    "shift": "Shift change on {{day}}: Evening 16:00–22:00. Will also come on WhatsApp once connected."
   }
 }

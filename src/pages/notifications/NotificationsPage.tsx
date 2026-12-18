@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -16,6 +17,8 @@ import {
   Users,
 } from 'lucide-react';
 import { Loading } from '../../components/Loading';
+import { previewEnabled } from '../../preview/flag';
+import { previewLazy } from '../../preview/previewLazy';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
 import { api } from '../../lib/api';
@@ -25,6 +28,12 @@ import { useShiftName } from '../../lib/shiftCatalog';
 import { UNREAD_KEY } from '../../lib/notifications';
 import styles from './Notifications.module.css';
 import { PushOptIn } from './PushOptIn';
+
+// Sample alerts for what is coming (preview). The test is inline so a production build drops the chunk.
+const SampleAlerts =
+  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1'
+    ? previewLazy(() => import('./sample/SampleAlerts'))
+    : null;
 
 const LIST_KEY = ['notifications', 'list'] as const;
 
@@ -247,6 +256,11 @@ export function NotificationsPage() {
             </Button>
           )}
         </>
+      )}
+      {SampleAlerts && previewEnabled() && (
+        <Suspense fallback={null}>
+          <SampleAlerts />
+        </Suspense>
       )}
     </Page>
   );
