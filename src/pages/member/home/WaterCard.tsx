@@ -1,7 +1,9 @@
 import { useState, type CSSProperties } from 'react';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Droplets } from 'lucide-react';
 import { todayIst } from '../../../lib/dates';
+import { previewEnabled } from '../../../preview/flag';
 import type { DemoHome } from './demoData';
 import { loadWater, toggleWater } from './waterLocal';
 import styles from './Home.module.css';
@@ -72,6 +74,11 @@ export function WaterCard({ water }: { water: DemoHome['water'] }) {
       </div>
 
       <p className={styles.hint}>{t('home.water.hint', { ml: water.glassMl })}</p>
+      {previewEnabled() && (
+        <Link to="/member/water" className={styles.waterLink}>
+          {t('preview.link.waterLog')}
+        </Link>
+      )}
     </section>
   );
 }

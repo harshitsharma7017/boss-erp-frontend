@@ -261,5 +261,26 @@
       "you": "You",
       "footnote": "Members who turned off gym ranking in Profile are not listed."
     }
+  },
+  "water": {
+    "title": "Water",
+    "today": "Today",
+    "total": "{{value}} L / {{target}} L",
+    "of": "{{value}} of {{target}} litres",
+    "left": "{{value}} L left",
+    "goalMet": "Goal reached",
+    "todayBar": "Water today",
+    "drops": "Water drops",
+    "drop": "Drop {{n}} of {{total}}",
+    "add": "+{{ml}} ml",
+    "undo": "Undo",
+    "local": "Saved on this phone only.",
+    "week": "Last 7 days",
+    "goalTitle": "Goal and reminders",
+    "goal": "Daily goal",
+    "goalValue": "{{value}} L",
+    "reminders": "Reminders",
+    "remindersValue": "Every {{hours}} hours, {{from}} to {{to}}",
+    "soon": "Reminders come with the water feature. Nothing is set on your phone."
   }
 }

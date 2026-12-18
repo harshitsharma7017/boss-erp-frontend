@@ -18,6 +18,10 @@ function member(): RouteObject[] {
       path: 'levels',
       lazy: () => previewRoute(() => import('../pages/member/levels/LevelsPage')),
     },
+    {
+      path: 'water',
+      lazy: () => previewRoute(() => import('../pages/member/water/WaterPage')),
+    },
   ];
 }
 function trainer(): RouteObject[] {

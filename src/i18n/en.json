@@ -17,7 +17,8 @@
       "team": "Team",
       "work": "My work",
       "progress": "Progress",
-      "levels": "Levels"
+      "levels": "Levels",
+      "water": "Water"
     },
     "badges": {
       "names": {
@@ -28,6 +29,9 @@
         "tracker_4w": "4-week tracker",
         "down_2kg": "2 kg down"
       }
+    },
+    "link": {
+      "waterLog": "Water log"
     }
   },
   "app": {

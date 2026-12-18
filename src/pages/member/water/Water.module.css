@@ -1,0 +1,115 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  max-width: 720px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+}
+
+.h2 {
+  margin: 0;
+  font-size: var(--text-16);
+  font-weight: 600;
+}
+
+.big {
+  margin: 0;
+  font-size: var(--fs-headline-lg);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub,
+.note {
+  margin: 0;
+  color: var(--text-2);
+  font-size: var(--text-13);
+}
+
+.done {
+  color: var(--water);
+  font-size: var(--text-13);
+  font-weight: 600;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+/* The water colour is used on this page only for the bars and drops. */
+.bars [role='progressbar'] {
+  background: var(--water-border);
+}
+
+.bars [role='progressbar'] span {
+  background: var(--water);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dayRow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.dayHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  font-size: var(--text-14);
+}
+
+.dayValue {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.fact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-3);
+}
+
+.fact dt {
+  color: var(--text-2);
+}
+
+.fact dd {
+  margin: 0;
+  font-weight: 600;
+}

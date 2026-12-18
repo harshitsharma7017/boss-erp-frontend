@@ -300,6 +300,27 @@ describe('Home v2 sections (water is demo data from demoData.ts)', () => {
     void first;
   });
 
+  it('water card links to the Water log', async () => {
+    setup(dash());
+    renderApp('/member/home');
+    await progress();
+    const water = screen.getByRole('region', { name: 'Water' });
+    expect(within(water).getByRole('link', { name: 'Water log' })).toHaveAttribute(
+      'href',
+      '/member/water',
+    );
+  });
+
+  it('water card has no Water log link when the preview flag is off', async () => {
+    vi.stubEnv('DEV', false);
+    setup(dash());
+    renderApp('/member/home');
+    await progress();
+    const water = screen.getByRole('region', { name: 'Water' });
+    expect(within(water).queryByRole('link', { name: 'Water log' })).not.toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
   it('water tracker announces goal reached when all drops are logged', async () => {
     localStorage.setItem(
       `boss-erp.water.${todayIst()}`,

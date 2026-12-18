@@ -1,4 +1,4 @@
-import { ListChecks, Star, TrendingUp, UsersRound } from 'lucide-react';
+import { Droplets, ListChecks, Star, TrendingUp, UsersRound } from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
@@ -15,12 +15,13 @@ const TEAM = item('/admin/team', 'team', UsersRound);
 const WORK = item('/trainer/work', 'work', ListChecks);
 const PROGRESS = item('/member/progress', 'progress', TrendingUp);
 const LEVELS = item('/member/levels', 'levels', Star);
+const WATER = item('/member/water', 'water', Droplets);
 
 const ITEMS: Record<Role, NavItem[]> = {
   owner: [TEAM],
   admin: [TEAM],
   trainer: [WORK],
-  member: [PROGRESS, LEVELS],
+  member: [PROGRESS, LEVELS, WATER],
 };
 
 /** The "Coming soon" drawer and sidebar section for a role: last in the list, absent when the flag is off or it has no items. */
