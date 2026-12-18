@@ -35,7 +35,12 @@ function ownerOnly(): ReactElement[] {
   return [];
 }
 function outsideShell(): ReactElement[] {
-  return [];
+  return [
+    page(
+      'staff-code-preview',
+      previewLazy(() => import('../admin/staffcode/StaffCodePreviewPage')),
+    ),
+  ];
 }
 
 export const adminPreviewRoutes = (): ReactElement[] =>

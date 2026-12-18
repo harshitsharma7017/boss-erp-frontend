@@ -33,7 +33,9 @@
       }
     },
     "link": {
-      "waterLog": "Water log"
+      "waterLog": "Water log",
+      "entryPass": "My entry pass (preview)",
+      "staffCode": "Preview rotating staff code"
     }
   },
   "app": {

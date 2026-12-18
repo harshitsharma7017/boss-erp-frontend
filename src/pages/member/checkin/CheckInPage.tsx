@@ -1,4 +1,5 @@
 import { useCallback, useRef, useState } from 'react';
+import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { ScanLine } from 'lucide-react';
 import { CameraProblemAlert, QrViewport } from '../../../components/qr/QrViewport';
@@ -7,6 +8,7 @@ import { Page } from '../../../components/ui/Page';
 import { Button } from '../../../components/ui/ui';
 import { ApiError } from '../../../lib/api';
 import { useOnline } from '../../../lib/useOnline';
+import { previewEnabled } from '../../../preview/flag';
 import { useCheckIn } from './checkInQueries';
 import styles from './CheckIn.module.css';
 
@@ -88,6 +90,11 @@ export default function CheckInPage() {
           >
             {phase === 'result' ? t('checkIn.again') : t('checkIn.start')}
           </Button>
+        )}
+        {previewEnabled() && (
+          <Link to="/member/pass" className={styles.passLink}>
+            {t('preview.link.entryPass')}
+          </Link>
         )}
       </div>
     </Page>

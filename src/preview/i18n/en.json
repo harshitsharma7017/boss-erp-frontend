@@ -433,5 +433,25 @@
     "backOn_other": "Back on {{date}} after {{count}} days",
     "footnote": "Meera has no active membership, so she is not tracked.",
     "renewalsLink": "See Renewals"
+  },
+  "staffCode": {
+    "title": "Staff check-in (preview)",
+    "hint": "Trainers keep scanning the wall QR until this is live.",
+    "panel": "When a member shows their pass",
+    "sample": {
+      "plan": "Gym, 3 months",
+      "activeUntil": "Active until {{date}}"
+    },
+    "allow": "Allow entry",
+    "allowWhat": "record the member's entry",
+    "scan": "Scan member pass",
+    "scanWhat": "open the camera and record the member's entry",
+    "exit": "Exit to Attendance"
+  },
+  "pass": {
+    "title": "My entry pass",
+    "tip": "Turn up your screen brightness at the desk.",
+    "sample": "Sample: the desk cannot scan this yet. Use Check in to scan the desk screen.",
+    "toCheckIn": "Go to Check in"
   }
 }

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router';
+import { Link, useSearchParams } from 'react-router';
 import { QrCode, ScanLine } from 'lucide-react';
 import type { AttendanceSegment, BoardStatus } from '@contract';
 import { Loading } from '../../components/Loading';
@@ -22,6 +22,7 @@ import { lateByText, rowStatus } from '../../lib/attendanceStatus';
 import { useAuth } from '../../lib/auth';
 import { formatTime, todayIst } from '../../lib/dates';
 import { useMediaQuery } from '../../lib/useMediaQuery';
+import { previewEnabled } from '../../preview/flag';
 import { GymQrSheet } from './GymQrSheet';
 import { MemberCheckIns } from './MemberCheckIns';
 import { useBoard } from './attendanceQueries';
@@ -108,6 +109,11 @@ export function AttendanceBoard() {
       />
       <div role="tabpanel" id="attendance-panel" aria-labelledby={`attendance-tab-${tab}`}>
         {tab === 'members' && <MemberCheckIns date={date} />}
+        {tab === 'trainers' && previewEnabled() && (
+          <Link to="/admin/staff-code-preview" className={styles.previewLink}>
+            {t('preview.link.staffCode')}
+          </Link>
+        )}
         {tab === 'trainers' && query.isPending && <Loading />}
         {tab === 'trainers' && query.isError && <p role="alert">{t('attendance.loadError')}</p>}
         {tab === 'trainers' && query.data && (

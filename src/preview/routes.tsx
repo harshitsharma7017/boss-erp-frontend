@@ -26,6 +26,10 @@ function member(): RouteObject[] {
       path: 'plan',
       lazy: () => previewRoute(() => import('../pages/member/plan/PlanPage')),
     },
+    {
+      path: 'pass',
+      lazy: () => previewRoute(() => import('../pages/member/pass/PassPage')),
+    },
   ];
 }
 function trainer(): RouteObject[] {

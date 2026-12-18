@@ -32,3 +32,13 @@
 .start {
   align-self: flex-start;
 }
+
+/* Link to the sample entry pass (preview) */
+.passLink {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  min-height: var(--touch-target);
+  color: var(--text-2);
+  font-size: var(--text-14);
+}
