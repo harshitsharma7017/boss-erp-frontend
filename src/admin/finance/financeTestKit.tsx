@@ -23,6 +23,7 @@ import { MembersPage } from './MembersPage';
 import { PaymentsPage } from './PaymentsPage';
 import { RenewalsPage } from './RenewalsPage';
 import { ReceiptPage } from './ReceiptPage';
+import { ReportsPage } from '../reports/ReportsPage';
 import { TrainerClientsPage } from './TrainerClientsPage';
 import { TrainerLoadPage } from './TrainerLoadPage';
 
@@ -264,6 +265,7 @@ export function renderFinance(path: string) {
             <Route path="/admin/members/:id" element={<MemberDetailPage />} />
             <Route path="/admin/renewals" element={<RenewalsPage />} />
             <Route path="/admin/expenses" element={<ExpensesPage />} />
+            <Route path="/admin/reports" element={<ReportsPage />} />
             <Route path="/admin/payments" element={<PaymentsPage />} />
             <Route path="/admin/payments/:id/receipt" element={<ReceiptPage />} />
             <Route path="/admin/trainers" element={<TrainerLoadPage />} />

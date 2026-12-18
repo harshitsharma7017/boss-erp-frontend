@@ -1,4 +1,6 @@
+import { lazy, Suspense } from 'react';
 import { Navigate, Outlet, Route, Routes } from 'react-router';
+import { Loading } from '../components/Loading';
 import { RequireRole } from '../components/RequireRole';
 import { AttendanceBoard } from './attendance/AttendanceBoard';
 import { CheckInDisplayPage } from './checkin/CheckInDisplayPage';
@@ -23,6 +25,11 @@ import { RosterPage } from './roster/RosterPage';
 import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
 import { AppShell } from '../shell/AppShell';
 import { Users } from './Users';
+
+// Charts and the report tables load only when the owner opens Reports.
+const ReportsPage = lazy(() =>
+  import('./reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
+);
 import { Profile } from '../pages/Profile';
 
 /**
@@ -65,6 +72,14 @@ export function Component() {
           <Route path="requests" element={<RequestsPage />} />
           <Route path="shift-settings" element={<ShiftSettingsPage />} />
           <Route path="expenses" element={<ExpensesPage />} />
+          <Route
+            path="reports"
+            element={
+              <Suspense fallback={<Loading />}>
+                <ReportsPage />
+              </Suspense>
+            }
+          />
         </Route>
         <Route path="*" element={<Navigate to="/admin/overview" replace />} />
       </Route>

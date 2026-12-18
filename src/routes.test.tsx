@@ -68,6 +68,7 @@ describe('route guards', () => {
       'Plans and offers',
       'Trainer load',
       'Expenses',
+      'Reports',
       'Community',
       'Events',
       'Moderation',
@@ -118,6 +119,7 @@ describe('finance routes (X-01 UI)', () => {
     ['admin', '/admin/catalog'],
     ['owner', '/admin/trainers'],
     ['owner', '/admin/expenses'],
+    ['owner', '/admin/reports'],
   ] as const)('%s can reach %s', async (role, path) => {
     mockFetch({
       ...asRole(role),
@@ -145,17 +147,19 @@ describe('finance routes (X-01 UI)', () => {
     },
   );
 
-  it('sends the admin, trainer and member away from the owner-only Expenses page', async () => {
+  it('sends the admin, trainer and member away from the owner-only Expenses and Reports pages', async () => {
     for (const [role, home] of [
       ['admin', '/admin/overview'],
       ['trainer', '/trainer/overview'],
       ['member', '/member/home'],
     ] as const) {
       mockFetch(asRole(role));
-      const router = renderApp('/admin/expenses');
-      await waitFor(() => expect(router.state.location.pathname).toBe(home));
-      expect(screen.queryByRole('link', { name: 'Expenses' })).toBeNull();
-      cleanup();
+      for (const path of ['/admin/expenses', '/admin/reports']) {
+        const router = renderApp(path);
+        await waitFor(() => expect(router.state.location.pathname).toBe(home));
+        expect(screen.queryByRole('link', { name: /^(Expenses|Reports)$/ })).toBeNull();
+        cleanup();
+      }
     }
   });
 
@@ -369,6 +373,7 @@ describe('navigation', () => {
       'Plans and offers',
       'Trainer load',
       'Expenses',
+      'Reports',
       'Community',
       'Events',
       'Moderation',

@@ -1,0 +1,25 @@
+/* Reports: tokens only. */
+.range {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.totalRow th,
+.totalRow td {
+  border-top: 2px solid var(--border-strong);
+  font-weight: 700;
+}

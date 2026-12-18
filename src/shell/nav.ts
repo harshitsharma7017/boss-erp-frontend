@@ -5,6 +5,7 @@ import {
   CalendarCheck,
   CalendarDays,
   CalendarHeart,
+  ChartColumn,
   ClipboardList,
   Clock,
   Gauge,
@@ -113,9 +114,23 @@ const EXPENSES: NavItem = {
   shortKey: 'nav.expensesShort',
   icon: HandCoins,
 };
+/** Owner only: income, expenses, profit and dues by month. */
+const REPORTS: NavItem = {
+  to: '/admin/reports',
+  labelKey: 'nav.reports',
+  shortKey: 'nav.reportsShort',
+  icon: ChartColumn,
+};
 const business = (owner: boolean): NavSection => ({
   labelKey: 'nav.sectionBusiness',
-  items: [MEMBERS, RENEWALS, PAYMENTS, CATALOG, TRAINER_LOAD, ...(owner ? [EXPENSES] : [])],
+  items: [
+    MEMBERS,
+    RENEWALS,
+    PAYMENTS,
+    CATALOG,
+    TRAINER_LOAD,
+    ...(owner ? [EXPENSES, REPORTS] : []),
+  ],
 });
 const ROSTER: NavItem = {
   to: '/admin/roster',

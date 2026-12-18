@@ -73,8 +73,9 @@ export function BarChart({
   labelLast?: boolean;
   /** A visible table elsewhere on the page that carries the same figures. */
   tableId?: string;
-  tableCaption: string;
-  firstHeader: string;
+  /** The hidden table's caption and first column header; not needed with `tableId`. */
+  tableCaption?: string;
+  firstHeader?: string;
 }) {
   const hatchId = useId();
   const all = series.flatMap((s) => s.values);
@@ -212,8 +213,8 @@ export function BarChart({
       )}
       {!tableId && (
         <ChartTable
-          caption={tableCaption}
-          firstHeader={firstHeader}
+          caption={tableCaption ?? label}
+          firstHeader={firstHeader ?? ''}
           headers={series.map((s) => s.name)}
           rows={categories.map((c, i) => ({
             key: c.key,

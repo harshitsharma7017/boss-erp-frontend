@@ -111,21 +111,25 @@ describe('navFor', () => {
         '/admin/payments',
         '/admin/catalog',
         '/admin/trainers',
-        ...(role === 'owner' ? ['/admin/expenses'] : []),
+        ...(role === 'owner' ? ['/admin/expenses', '/admin/reports'] : []),
       ]);
       const tabs = navFor(role).tabs.map((t) => t.to);
       for (const to of all[1]?.[1] ?? []) expect(tabs).not.toContain(to);
     }
   });
 
-  it('lists Expenses for the owner only, in the drawer and sidebar and never in the bottom bar', () => {
+  it('lists Expenses and Reports for the owner only, in the drawer and sidebar and never in the bottom bar', () => {
     const owner = sections('owner').flatMap(([, to]) => to);
-    expect(owner).toContain('/admin/expenses');
+    expect(owner).toEqual(expect.arrayContaining(['/admin/expenses', '/admin/reports']));
     for (const role of ['admin', 'trainer', 'member'] as const) {
-      expect(sections(role).flatMap(([, to]) => to)).not.toContain('/admin/expenses');
+      const all = sections(role).flatMap(([, to]) => to);
+      expect(all).not.toContain('/admin/expenses');
+      expect(all).not.toContain('/admin/reports');
     }
     for (const role of ['owner', 'admin', 'trainer', 'member'] as const) {
-      expect(navFor(role).tabs.map((x) => x.to)).not.toContain('/admin/expenses');
+      const tabs = navFor(role).tabs.map((x) => x.to);
+      expect(tabs).not.toContain('/admin/expenses');
+      expect(tabs).not.toContain('/admin/reports');
     }
   });
 

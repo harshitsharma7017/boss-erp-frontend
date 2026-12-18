@@ -365,10 +365,21 @@ export function EmptyState({
 }
 
 /** Wide tables scroll inside this wrapper, never the page. */
-export function Table({ children, label }: { children: ReactNode; label: string }) {
+export function Table({
+  children,
+  label,
+  id,
+}: {
+  children: ReactNode;
+  label: string;
+  /** On the table itself, so a chart can point at it (aria-describedby). */
+  id?: string;
+}) {
   return (
     <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}>
-      <table className={styles.table}>{children}</table>
+      <table id={id} className={styles.table}>
+        {children}
+      </table>
     </div>
   );
 }
