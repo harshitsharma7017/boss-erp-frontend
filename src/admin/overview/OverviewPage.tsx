@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, ArrowRight, CalendarDays, CheckCircle2, QrCode } from 'lucide-react';
@@ -32,7 +32,15 @@ import { DecisionSheet } from '../requests/DecisionSheet';
 import { usePendingRequests } from '../requests/requestsQueries';
 import { useFlagText } from '../roster/flagText';
 import { useRosterWeek } from '../roster/rosterQueries';
+import { previewEnabled } from '../../preview/flag';
+import { previewLazy } from '../../preview/previewLazy';
 import styles from './Overview.module.css';
+
+// Sample "This month vs target" tiles (task 17). The test is inline so a production build drops the chunk.
+const KpiTiles =
+  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1'
+    ? previewLazy(() => import('./KpiTiles'))
+    : null;
 
 /** Counting only: every figure below is a count of fields the API returned. */
 function attendanceCounts(board: AttendanceBoard) {
@@ -212,6 +220,12 @@ export function OverviewPage() {
       <p role="status" className={styles.message}>
         {message}
       </p>
+
+      {isOwner && KpiTiles && previewEnabled() && (
+        <Suspense fallback={null}>
+          <KpiTiles />
+        </Suspense>
+      )}
 
       <section aria-label={t('overview.kpis')} className={styles.kpis}>
         <StatCard

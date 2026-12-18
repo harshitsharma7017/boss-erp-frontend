@@ -127,5 +127,18 @@
       "percentMax": "{{name}} can be at most 100.",
       "note": "Overview tiles use fixed sample figures in this preview."
     }
+  },
+  "kpiTiles": {
+    "title": "This month vs target · {{month}} so far",
+    "elapsed": "{{percent}}% of {{month}} has passed",
+    "of": "of {{target}}",
+    "setTargets": "Set targets",
+    "status": {
+      "on_track": "On track",
+      "behind": "Behind",
+      "no_target": "No target",
+      "no_data": "No data"
+    },
+    "perDay": "{{value}} / day"
   }
 }
