@@ -140,5 +140,12 @@
       "no_data": "No data"
     },
     "perDay": "{{value}} / day"
+  },
+  "work": {
+    "title": "My work",
+    "targets": "Targets this month",
+    "noTargets": "You have no targets this month.",
+    "tasks": "My tasks",
+    "noTasks": "You have no tasks."
   }
 }

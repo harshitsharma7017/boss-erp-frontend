@@ -1,4 +1,4 @@
-import { UsersRound } from 'lucide-react';
+import { ListChecks, UsersRound } from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
@@ -12,11 +12,12 @@ const item = (to: string, key: string, icon: NavItem['icon']): NavItem => ({
   icon,
 });
 const TEAM = item('/admin/team', 'team', UsersRound);
+const WORK = item('/trainer/work', 'work', ListChecks);
 
 const ITEMS: Record<Role, NavItem[]> = {
   owner: [TEAM],
   admin: [TEAM],
-  trainer: [],
+  trainer: [WORK],
   member: [],
 };
 

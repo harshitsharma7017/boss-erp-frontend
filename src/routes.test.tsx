@@ -218,6 +218,7 @@ describe('navigation', () => {
   const links = (nav: HTMLElement) => [...nav.querySelectorAll('a')].map((a) => a.textContent);
 
   it('trainer sidebar lists only screens that exist; the tab bar has at most five items', async () => {
+    withoutPreview();
     mockFetch(asRole('trainer'));
     renderApp('/trainer/roster');
     const nav = await screen.findByRole('navigation', { name: 'Primary' });

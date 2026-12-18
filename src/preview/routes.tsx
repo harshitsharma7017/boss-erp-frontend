@@ -1,4 +1,5 @@
 import type { RouteObject } from 'react-router';
+import { previewRoute } from './previewLazy';
 
 // Preview pages for the member and trainer shells and the public site. Each page adds one entry to its list
 // (`lazy: () => previewRoute(() => import('...'))`). With the flag off nothing is registered, so the paths
@@ -11,7 +12,12 @@ function member(): RouteObject[] {
   return [];
 }
 function trainer(): RouteObject[] {
-  return [];
+  return [
+    {
+      path: 'work',
+      lazy: () => previewRoute(() => import('../pages/trainer/work/MyWorkPage')),
+    },
+  ];
 }
 function site(): RouteObject[] {
   return [];
