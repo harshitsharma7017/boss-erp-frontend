@@ -243,6 +243,50 @@ describe('Inquiry detail', () => {
     ]);
   });
 
+  it('shows the campaign of a Meta ads lead, and edit sends it, or null when cleared (ANA-07 UI)', async () => {
+    const meta = inquiry({
+      id: 'i8',
+      name: 'Ritika Test',
+      source: 'meta_ads',
+      campaign: 'New Year Transformation',
+    });
+    const f = mockFetch(
+      base('owner', meta, { 'PATCH /api/admin/inquiries/i8': () => ({ body: { inquiry: meta } }) }),
+    );
+    renderInquiries('/admin/inquiries/i8');
+    const summary = await screen.findByRole('region', { name: 'Ritika Test' });
+    expect(within(summary).getByText('Meta ads')).toBeInTheDocument();
+    expect(within(summary).getByText('New Year Transformation')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Edit inquiry details' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Edit inquiry' });
+    const field = within(dialog).getByLabelText('Campaign (optional)');
+    expect(field).toHaveValue('New Year Transformation');
+    await userEvent.clear(field);
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+    await screen.findByText('Details saved');
+    expect(sent(f, 'PATCH', '/api/admin/inquiries/i8')).toEqual([{ campaign: null }]);
+  });
+
+  it('moving a lead off Meta ads hides Campaign and does not send one', async () => {
+    const meta = inquiry({
+      id: 'i8',
+      name: 'Ritika Test',
+      source: 'meta_ads',
+      campaign: 'Pilates Launch',
+    });
+    const f = mockFetch(
+      base('owner', meta, { 'PATCH /api/admin/inquiries/i8': () => ({ body: { inquiry: meta } }) }),
+    );
+    renderInquiries('/admin/inquiries/i8');
+    await userEvent.click(await screen.findByRole('button', { name: 'Edit inquiry details' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Edit inquiry' });
+    await userEvent.selectOptions(within(dialog).getByLabelText('Source'), 'referral');
+    expect(within(dialog).queryByLabelText('Campaign (optional)')).not.toBeInTheDocument();
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save changes' }));
+    await screen.findByText('Details saved');
+    expect(sent(f, 'PATCH', '/api/admin/inquiries/i8')).toEqual([{ source: 'referral' }]);
+  });
+
   it('says so when the inquiry no longer exists', async () => {
     mockFetch({
       ...base('owner'),

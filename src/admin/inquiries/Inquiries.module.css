@@ -352,3 +352,12 @@ textarea.input {
 .detail > .notice:empty {
   margin-bottom: calc(var(--space-4) * -1);
 }
+
+/* The list's status line takes no room until an import has said something. */
+.noticeEmpty {
+  margin: 0;
+}
+
+.noticeEmpty:empty {
+  display: none;
+}

@@ -57,6 +57,19 @@ describe('Inquiries list', () => {
     );
   });
 
+  it('shows the campaign under Meta ads in the table', async () => {
+    mockFetch(
+      base({
+        'GET /api/admin/inquiries?view=due': () =>
+          page([listItem({ source: 'meta_ads', campaign: 'New Year Transformation' })]),
+      }),
+    );
+    renderInquiries('/admin/inquiries');
+    const row = (await screen.findByRole('link', { name: 'Ananya Rao' })).closest('tr')!;
+    expect(within(row).getByText('Meta ads')).toBeInTheDocument();
+    expect(within(row).getByText('New Year Transformation')).toBeInTheDocument();
+  });
+
   it('on a phone shows cards with the same words and links', async () => {
     vi.stubGlobal('matchMedia', (q: string) => ({
       matches: q.includes('max-width: 767px'),
@@ -244,6 +257,54 @@ describe('New inquiry sheet', () => {
     expect(first).not.toHaveProperty('email');
     expect(first.clientId).toMatch(/^[0-9a-f-]{36}$/);
     expect(second.clientId).toBe(first.clientId);
+  });
+
+  it('offers Campaign only for Meta ads, and sends it with the lead (ANA-07 UI)', async () => {
+    const f = mockFetch(
+      base({
+        'POST /api/admin/inquiries': () => ({
+          status: 201,
+          body: {
+            inquiry: inquiry({ id: 'new2', source: 'meta_ads', campaign: 'Pilates Launch' }),
+          },
+        }),
+      }),
+    );
+    const { dialog, fill } = await openSheet();
+    await fill(); // source: referral
+    expect(within(dialog).queryByLabelText('Campaign (optional)')).not.toBeInTheDocument();
+    await userEvent.selectOptions(within(dialog).getByLabelText('Source'), 'meta_ads');
+    expect(within(dialog).getByRole('option', { name: 'Meta ads' })).toBeInTheDocument();
+    const campaign = within(dialog).getByLabelText('Campaign (optional)');
+    expect(campaign).toHaveAccessibleDescription('The Meta ads campaign this lead came from.');
+    await userEvent.type(campaign, '  Pilates Launch ');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save inquiry' }));
+    await waitFor(() =>
+      expect(screen.getByTestId('where')).toHaveTextContent('/admin/inquiries/new2'),
+    );
+    expect(sent(f, 'POST', '/api/admin/inquiries')[0]).toMatchObject({
+      source: 'meta_ads',
+      campaign: 'Pilates Launch',
+    });
+  });
+
+  it('a campaign typed and then abandoned for another source is not sent', async () => {
+    const f = mockFetch(
+      base({
+        'POST /api/admin/inquiries': () => ({
+          status: 201,
+          body: { inquiry: inquiry({ id: 'new3' }) },
+        }),
+      }),
+    );
+    const { dialog, fill } = await openSheet();
+    await fill();
+    await userEvent.selectOptions(within(dialog).getByLabelText('Source'), 'meta_ads');
+    await userEvent.type(within(dialog).getByLabelText('Campaign (optional)'), 'Old');
+    await userEvent.selectOptions(within(dialog).getByLabelText('Source'), 'walk_in');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Save inquiry' }));
+    await waitFor(() => expect(sent(f, 'POST', '/api/admin/inquiries')).toHaveLength(1));
+    expect(sent(f, 'POST', '/api/admin/inquiries')[0]).not.toHaveProperty('campaign');
   });
 
   it('links to the existing inquiry on inquiry_exists (INQ-02)', async () => {

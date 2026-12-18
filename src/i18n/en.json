@@ -1960,8 +1960,10 @@
         "missing_file": "Choose a file first.",
         "rate_limited": "Too many imports this hour. Try again later.",
         "forbidden": "You can't import leads.",
-        "generic": "The file could not be imported. Try again."
-      }
+        "generic": "The file could not be imported. Try again.",
+        "missing_columns": "The file is missing a required column. Export the leads from Meta again."
+      },
+      "previewSummary": "File checked. {{created}} new leads can be added. {{skipped}} rows will be skipped."
     }
   },
   "money": {

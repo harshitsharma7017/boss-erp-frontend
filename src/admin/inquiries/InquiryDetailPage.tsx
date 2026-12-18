@@ -48,6 +48,7 @@ function Summary({ inquiry, onEdit }: { inquiry: Inquiry; onEdit: () => void }) 
         ]
       : null,
     [label('source'), t(`inquiries.source.${inquiry.source}`)],
+    inquiry.campaign ? [label('campaign'), inquiry.campaign] : null,
     inquiry.goal ? [label('goal'), t(`inquiries.goal.${inquiry.goal}`)] : null,
     inquiry.preferredTime ? [label('time'), t(`inquiries.time.${inquiry.preferredTime}`)] : null,
     inquiry.gender ? [label('gender'), t(`buddy.gender.${inquiry.gender}`)] : null,

@@ -3,6 +3,7 @@ import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import {
   INQUIRY_GENDERS,
+  INQUIRY_CAMPAIGN_MAX,
   INQUIRY_GOALS,
   INQUIRY_NAME_MAX,
   INQUIRY_NOTES_MAX,
@@ -28,6 +29,7 @@ type Fields = {
   phone: string;
   email: string;
   source: string;
+  campaign: string;
   goal: string;
   preferredTime: string;
   gender: string;
@@ -41,6 +43,7 @@ const fieldsOf = (i: Inquiry): Fields => ({
   phone: phoneDigits(i.phone),
   email: i.email ?? '',
   source: i.source,
+  campaign: i.campaign ?? '',
   goal: i.goal ?? '',
   preferredTime: i.preferredTime ?? '',
   gender: i.gender ?? '',
@@ -75,6 +78,7 @@ export function InquiryFormSheet({
     phone: '',
     email: '',
     source: '',
+    campaign: '',
     goal: '',
     preferredTime: '',
     gender: '',
@@ -111,6 +115,10 @@ export function InquiryFormSheet({
         if (f.name.trim() !== before.name) body.name = f.name.trim();
         if (f.phone !== before.phone) body.phone = `+91${f.phone}`;
         if (f.source !== before.source) body.source = f.source as Inquiry['source'];
+        // A campaign belongs to Meta ads only: leaving that source clears it on the server.
+        if (f.source === 'meta_ads' && f.campaign.trim() !== before.campaign) {
+          body.campaign = f.campaign.trim() === '' ? null : f.campaign.trim();
+        }
         if (f.notes.trim() !== before.notes) body.notes = f.notes.trim();
         if (f.followUpOn !== before.followUpOn) body.followUpOn = f.followUpOn;
         for (const k of CLEARABLE) {
@@ -126,6 +134,7 @@ export function InquiryFormSheet({
           name: f.name.trim(),
           phone: `+91${f.phone}`,
           source: f.source as Inquiry['source'],
+          ...(f.source === 'meta_ads' && f.campaign.trim() && { campaign: f.campaign.trim() }),
           notes: f.notes.trim(),
           followUpOn: f.followUpOn,
           ...(f.email.trim() && { email: f.email.trim() }),
@@ -208,6 +217,23 @@ export function InquiryFormSheet({
             ))}
           </select>
         </Field>
+        {f.source === 'meta_ads' && (
+          <Field
+            id="inq-campaign"
+            label={t('inquiries.form.campaign')}
+            hint={t('inquiries.form.campaignHint')}
+          >
+            <input
+              id="inq-campaign"
+              className={styles.input}
+              autoComplete="off"
+              maxLength={INQUIRY_CAMPAIGN_MAX}
+              aria-describedby="inq-campaign-hint"
+              value={f.campaign}
+              onChange={set('campaign')}
+            />
+          </Field>
+        )}
         <Field id="inq-goal" label={t('inquiries.form.goal')}>
           <select id="inq-goal" className={styles.input} value={f.goal} onChange={set('goal')}>
             <option value="">{t('inquiries.form.notGiven')}</option>
