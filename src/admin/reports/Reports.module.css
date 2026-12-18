@@ -51,9 +51,11 @@
     white-space: normal;
   }
 
+  /* A campaign or offer name may be one long word: it wraps inside the column, never under the next one. */
   .tableCard th:first-child {
-    min-width: 76px;
-    max-width: 96px;
+    min-width: 96px;
+    max-width: 136px;
+    overflow-wrap: break-word;
   }
 }
 
