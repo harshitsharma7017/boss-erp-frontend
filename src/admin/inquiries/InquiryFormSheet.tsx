@@ -55,6 +55,9 @@ const fieldsOf = (i: Inquiry): Fields => ({
 /** Optional text fields the API lets staff clear (null). */
 const CLEARABLE = ['email', 'gender', 'dateOfBirth', 'goal', 'preferredTime'] as const;
 
+/** Sources only the website form and the AI receptionist create; staff cannot pick them for a new inquiry. */
+const SYSTEM_SOURCES: readonly string[] = ['website', 'ai_call'];
+
 /**
  * Create or edit an inquiry. A retry reuses the clientId, so a lost response never makes two rows.
  * The page mounts it with a fresh `key` per opening.
@@ -210,7 +213,9 @@ export function InquiryFormSheet({
             onChange={set('source')}
           >
             <option value="">{t('inquiries.form.sourcePick')}</option>
-            {INQUIRY_SOURCES.map((s) => (
+            {INQUIRY_SOURCES.filter(
+              (s) => !SYSTEM_SOURCES.includes(s) || s === inquiry?.source,
+            ).map((s) => (
               <option key={s} value={s}>
                 {t(`inquiries.source.${s}`)}
               </option>

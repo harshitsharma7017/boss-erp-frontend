@@ -212,3 +212,31 @@ describe('Renewal reminders (FIN-13)', () => {
     ).toBe(true);
   });
 });
+
+describe('XP and absence alerts (RB-29, RB-33)', () => {
+  it('renders level-up and absence alerts from i18n, with the first name only for a trainer', async () => {
+    mockFetch({
+      ...asRole('member'),
+      ...list(
+        [
+          item('21', 'level_up', { level: 7 }),
+          item('22', 'absence_member', { daysAway: 3, lastVisit: '2026-12-15' }),
+          item('23', 'absence_client', {
+            daysAway: 4,
+            lastVisit: '2026-12-14',
+            memberId: 'm1',
+            firstName: 'Kabir',
+          }),
+        ],
+        3,
+      ),
+    });
+    renderApp('/member/notifications');
+    expect(await screen.findByText('You reached Level 7. Keep it up!')).toBeInTheDocument();
+    expect(
+      screen.getByText('We missed you: 3 days since your last visit. See you today?'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Kabir has not checked in for 4 days.')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/notifications\.|\+91/);
+  });
+});

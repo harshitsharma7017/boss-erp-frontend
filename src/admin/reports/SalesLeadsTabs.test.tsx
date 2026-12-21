@@ -93,6 +93,8 @@ const bySource = (o: Partial<LeadsReport['months'][number]['bySource']> = {}) =>
   social: 0,
   other: 0,
   meta_ads: 0,
+  website: 0,
+  ai_call: 0,
   ...o,
 });
 function leads(over: Partial<LeadsReport> = {}): LeadsReport {
@@ -490,13 +492,15 @@ describe('Leads tab (ANA-09 UI)', () => {
       'Social media',
       'Other',
       'Meta ads',
+      'Website',
+      'AI receptionist',
     ]);
     const dec = within(table).getByRole('row', { name: /^December 2026/ });
     expect(
       within(dec)
         .getAllByRole('cell')
         .map((c) => c.textContent),
-    ).toEqual(['5', '2', '1', '1', '0', '0', '1']);
+    ).toEqual(['5', '2', '1', '1', '0', '0', '1', '0', '0']);
     const chart = screen.getByRole('img', { name: /^Leads by month, July 2026 to December 2026/ });
     expect(chart).toHaveAccessibleName(/10 leads in all, 4 from Meta ads\./);
     expect(chart).toHaveAttribute('aria-describedby', 'leads-source-months');

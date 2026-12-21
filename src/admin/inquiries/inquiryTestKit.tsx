@@ -16,6 +16,7 @@ export const listItem = (over: Partial<InquiryListItem> = {}): InquiryListItem =
   phone: '+919000100001',
   email: null,
   source: 'walk_in',
+  origin: 'staff',
   campaign: null,
   goal: 'fat_loss',
   preferredTime: 'evening',
@@ -38,6 +39,7 @@ export const inquiry = (over: Partial<Inquiry> = {}): Inquiry => ({
   followUps: [],
   member: null,
   match: null,
+  consent: null,
   updatedAt: '2026-12-15T10:00:00.000Z',
   ...over,
 });

@@ -92,6 +92,18 @@ function renderText(
       date: formatDate(n.payload.endDate, lang),
     });
   }
+  if (n.type === 'level_up') {
+    return t('notifications.level_up', { level: n.payload.level });
+  }
+  if (n.type === 'absence_member') {
+    return t('notifications.absence_member', { count: n.payload.daysAway });
+  }
+  if (n.type === 'absence_client') {
+    return t('notifications.absence_client', {
+      name: n.payload.firstName,
+      count: n.payload.daysAway,
+    });
+  }
   return t('notifications.other');
 }
 

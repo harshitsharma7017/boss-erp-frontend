@@ -575,6 +575,9 @@
     "renewal_reminder_d3": "Your {{plan}} membership ends in 3 days, on {{date}}. Renew at the front desk.",
     "renewal_reminder_d0": "Your {{plan}} membership ends today ({{date}}). Renew at the front desk.",
     "renewal_reminder_overdue": "Your {{plan}} membership ended on {{date}}. Renew at the front desk.",
+    "level_up": "You reached Level {{level}}. Keep it up!",
+    "absence_member": "We missed you: {{count}} days since your last visit. See you today?",
+    "absence_client": "{{name}} has not checked in for {{count}} days.",
     "groupMembership": "Membership"
   },
   "push": {
@@ -1794,7 +1797,9 @@
       "referral": "Referral",
       "social": "Social media",
       "other": "Other",
-      "meta_ads": "Meta ads"
+      "meta_ads": "Meta ads",
+      "website": "Website",
+      "ai_call": "AI receptionist"
     },
     "goal": {
       "fat_loss": "Fat loss",

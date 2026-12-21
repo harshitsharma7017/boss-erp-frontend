@@ -76,5 +76,14 @@ export const AUDIT_ACTIONS = [
   'renewal.contact',
   'expense.create',
   'expense.void',
+  'kpi_target.update',
+  'staff_target.set',
+  'staff_target.delete',
+  'task.create',
+  'task.update',
+  'task.delete',
+  'club_settings.update',
+  'absence.contact',
+  'call_settings.update',
 ] as const;
 export type AuditAction = (typeof AUDIT_ACTIONS)[number];
