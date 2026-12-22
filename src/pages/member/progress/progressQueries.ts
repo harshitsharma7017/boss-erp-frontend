@@ -5,7 +5,7 @@ import {
   type ReadResult,
   type WriteResult,
 } from '../../../preview/queries';
-import type { InsightSet, Measurement, Progress } from '../../../preview/types/progress';
+import type { InsightSet, Measurement, Progress } from '@contract';
 import { demoInsights, demoProgress } from './demoData';
 
 // shortcut: sample hooks, no progress API yet; replace each body with useQuery/useMutation on api()

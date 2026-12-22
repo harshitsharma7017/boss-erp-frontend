@@ -2,7 +2,7 @@
 // Everything on the member Levels page and the Profile level card comes from here and nowhere else. The XP
 // rules, the recent entries and the leaderboard order are stored values, not calculated by the app.
 import { addDays, todayIst } from '../../../lib/dates';
-import type { BadgeId } from '../../../preview/types/progress';
+import type { BadgeId } from '@contract';
 
 export interface XpRule {
   id: 'check_in' | 'streak_day' | 'meal' | 'measurement' | 'badge' | 'challenge';

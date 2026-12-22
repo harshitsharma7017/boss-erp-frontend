@@ -4,7 +4,7 @@ import { Card, IconButton } from '../../components/ui/ui';
 import { addMonths, formatMonth } from '../../lib/dates';
 import styles from './Team.module.css';
 
-/** A month switcher between `min` and `max` ("YYYY-MM"): the months that have sample data. */
+/** A month switcher between `min` and `max` ("YYYY-MM"). */
 export function MonthBar({
   month,
   min,

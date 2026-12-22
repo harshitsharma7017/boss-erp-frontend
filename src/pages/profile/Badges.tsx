@@ -3,7 +3,7 @@ import { Check } from 'lucide-react';
 import { Card } from '../../components/ui/ui';
 import { BADGE_META, badgeName } from '../../preview/data/badges';
 import { previewEnabled } from '../../preview/flag';
-import { BADGE_IDS } from '../../preview/types/progress';
+import { BADGE_IDS } from '@contract';
 import { SampleTag } from '../../preview/ui/SampleTag';
 import { STREAK_BADGE_DAYS } from './profileDemo';
 import styles from './MemberProfile.module.css';

@@ -1,6 +1,6 @@
 import type { TFunction } from 'i18next';
 import { formatInr } from '../../lib/money';
-import type { StaffTarget } from '../../preview/types/team';
+import type { StaffTarget } from '@contract';
 
 /** "Memberships sold", or the person's own name for a custom target. */
 export const targetName = (t: TFunction, row: Pick<StaffTarget, 'metric' | 'label'>) =>

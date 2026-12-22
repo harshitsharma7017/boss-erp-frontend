@@ -3,25 +3,21 @@ import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
 import { Badge, Button, Card, SelectField } from '../../../components/ui/ui';
-import { useAuth } from '../../../lib/auth';
 import { formatDate, todayIst } from '../../../lib/dates';
-import { Field, ProgressBar, StatusNote } from '../../../preview/ui/forms';
+import { Field, ProgressBar } from '../../../preview/ui/forms';
+import { useOutcome, type Outcome } from '../../../preview/ui/outcome';
 import form from '../../../preview/ui/Preview.module.css';
-import { SampleTag } from '../../../preview/ui/SampleTag';
-import {
-  TASK_STATUSES,
-  type StaffTarget,
-  type Task,
-  type TaskStatus,
-} from '../../../preview/types/team';
-import { useMoveMyTask, useMyCustomProgress, useMyWork } from './workQueries';
+import { TASK_STATUSES, type StaffTarget, type Task, type TaskStatus } from '@contract';
+import { useCustomProgress, useMoveMyTask, useMyWork } from './workQueries';
 import styles from './Work.module.css';
 
 const nf = (lang: string) => new Intl.NumberFormat(lang);
 
-function TargetItem({ row, onSaved }: { row: StaffTarget; onSaved: () => void }) {
+type Report = (kind: Outcome) => { onSuccess: () => void; onError: (err: Error) => void };
+
+function TargetItem({ row, report }: { row: StaffTarget; report: Report }) {
   const { t, i18n } = useTranslation('preview');
-  const progress = useMyCustomProgress();
+  const progress = useCustomProgress();
   const [value, setValue] = useState(String(row.actual));
   const [error, setError] = useState(false);
   const name =
@@ -53,8 +49,7 @@ function TargetItem({ row, onSaved }: { row: StaffTarget; onSaved: () => void })
             e.preventDefault();
             if (!/^\d{1,9}$/.test(value.trim())) return setError(true);
             setError(false);
-            progress.mutate({ id: row.id, actual: Number(value) });
-            onSaved();
+            progress.mutate({ id: row.id, actual: Number(value) }, report('saved'));
           }}
         >
           <Field id={id} label={`${t('team.mine.progress')}: ${name}`}>
@@ -129,19 +124,25 @@ function TaskItem({ task, onMove }: { task: Task; onMove: (status: TaskStatus) =
 /** Trainer: this month's targets (no money) and the tasks given to them, with Move to… and custom progress. */
 export default function MyWorkPage() {
   const { t } = useTranslation('preview');
-  const { user } = useAuth();
-  const me = user ?? { id: 'me', firstName: '', role: 'trainer' as const };
-  const work = useMyWork(me).data;
+  const query = useMyWork();
   const move = useMoveMyTask();
-  const [note, setNote] = useState<string | null>(null);
-  if (!work) return null;
+  const outcome = useOutcome();
+  const work = query.data;
+  if (!work) {
+    return (
+      <Page title={t('work.title')}>
+        {query.isError ? (
+          <p role="alert">{t('common.loadError')}</p>
+        ) : (
+          <p className={styles.empty}>{t('common.loading')}</p>
+        )}
+      </Page>
+    );
+  }
   return (
     <Page title={t('work.title')}>
       <div className={styles.page}>
-        <div>
-          <SampleTag />
-        </div>
-        {note && <StatusNote>{note}</StatusNote>}
+        {outcome.view}
         <Card as="section" className={styles.section} aria-labelledby="work-targets">
           <h2 id="work-targets" className={styles.h2}>
             {t('work.targets')}
@@ -151,11 +152,7 @@ export default function MyWorkPage() {
           ) : (
             <ul className={styles.list}>
               {work.targets.map((row) => (
-                <TargetItem
-                  key={row.id}
-                  row={row}
-                  onSaved={() => setNote(t('common.changedNotSaved'))}
-                />
+                <TargetItem key={row.id} row={row} report={outcome.report} />
               ))}
             </ul>
           )}
@@ -178,10 +175,9 @@ export default function MyWorkPage() {
                     <TaskItem
                       key={task.id}
                       task={task}
-                      onMove={(next) => {
-                        move.mutate({ id: task.id, status: next });
-                        setNote(t('common.changedNotSaved'));
-                      }}
+                      onMove={(next) =>
+                        move.mutate({ id: task.id, status: next }, outcome.report('saved'))
+                      }
                     />
                   ))}
                 </ul>

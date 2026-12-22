@@ -144,7 +144,11 @@
     "expenses": "खर्च",
     "expensesShort": "खर्च",
     "reports": "रिपोर्ट",
-    "reportsShort": "रिपोर्ट"
+    "reportsShort": "रिपोर्ट",
+    "team": "टीम",
+    "teamShort": "टीम",
+    "myWork": "मेरा काम",
+    "myWorkShort": "काम"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",

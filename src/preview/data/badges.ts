@@ -15,7 +15,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import type { TFunction } from 'i18next';
-import { BADGE_IDS, type BadgeId } from '../types/progress';
+import { BADGE_IDS, type BadgeId } from '@contract';
 
 export type BadgeTone = 'gold' | 'copper' | 'bronze' | 'sand';
 

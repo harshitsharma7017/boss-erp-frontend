@@ -32,15 +32,11 @@ import { DecisionSheet } from '../requests/DecisionSheet';
 import { usePendingRequests } from '../requests/requestsQueries';
 import { useFlagText } from '../roster/flagText';
 import { useRosterWeek } from '../roster/rosterQueries';
-import { previewEnabled } from '../../preview/flag';
 import { previewLazy } from '../../preview/previewLazy';
 import styles from './Overview.module.css';
 
-// Sample "This month vs target" tiles (task 17). The test is inline so a production build drops the chunk.
-const KpiTiles =
-  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1'
-    ? previewLazy(() => import('./KpiTiles'))
-    : null;
+// "This month vs target" tiles (task 17), owner only: its own chunk, loaded with its strings.
+const KpiTiles = previewLazy(() => import('./KpiTiles'));
 
 /** Counting only: every figure below is a count of fields the API returned. */
 function attendanceCounts(board: AttendanceBoard) {
@@ -221,7 +217,7 @@ export function OverviewPage() {
         {message}
       </p>
 
-      {isOwner && KpiTiles && previewEnabled() && (
+      {isOwner && (
         <Suspense fallback={null}>
           <KpiTiles />
         </Suspense>

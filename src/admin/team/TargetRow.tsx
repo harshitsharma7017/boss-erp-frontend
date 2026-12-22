@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next';
 import { ProgressBar } from '../../preview/ui/forms';
-import type { StaffTarget } from '../../preview/types/team';
+import type { StaffTarget } from '@contract';
 import { percentOf, targetFigure, targetName } from './targetFormat';
 import styles from './Team.module.css';
 

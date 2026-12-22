@@ -3,7 +3,7 @@ import { Check, Lock } from 'lucide-react';
 import { Card } from '../../../components/ui/ui';
 import { formatDate } from '../../../lib/dates';
 import { BADGE_META, badgeName } from '../../../preview/data/badges';
-import type { Progress } from '../../../preview/types/progress';
+import type { Progress } from '@contract';
 import styles from './Progress.module.css';
 
 /** The ten badges: a tile, the name, the rule in plain words and whether it is earned (words and an icon). */

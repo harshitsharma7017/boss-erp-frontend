@@ -1,16 +1,22 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button, Card } from '../../components/ui/ui';
-import { Field, StatusNote } from '../../preview/ui/forms';
+import { Field } from '../../preview/ui/forms';
+import { useOutcome, type Outcome } from '../../preview/ui/outcome';
 import form from '../../preview/ui/Preview.module.css';
-import type { StaffTarget } from '../../preview/types/team';
-import { PRIYA, sampleMonths } from './demoData';
+import type { StaffTarget } from '@contract';
 import { TargetRow } from './TargetRow';
 import { targetName } from './targetFormat';
-import { useCustomProgress, useStaffTargets } from './teamQueries';
+import { useCustomProgress, useMyWork } from './teamQueries';
 import styles from './Team.module.css';
 
-function ProgressForm({ row, onSaved }: { row: StaffTarget; onSaved: () => void }) {
+export function ProgressForm({
+  row,
+  report,
+}: {
+  row: StaffTarget;
+  report: (kind: Outcome) => { onSuccess: () => void; onError: (err: Error) => void };
+}) {
   const { t } = useTranslation('preview');
   const progress = useCustomProgress();
   const [value, setValue] = useState(String(row.actual));
@@ -24,8 +30,7 @@ function ProgressForm({ row, onSaved }: { row: StaffTarget; onSaved: () => void 
         e.preventDefault();
         if (!/^\d{1,9}$/.test(value.trim())) return setError(true);
         setError(false);
-        progress.mutate({ id: row.id, actual: Number(value) });
-        onSaved();
+        progress.mutate({ id: row.id, actual: Number(value) }, report('saved'));
       }}
     >
       <Field id={id} label={`${t('team.mine.progress')}: ${targetName(t, row)}`}>
@@ -50,16 +55,17 @@ function ProgressForm({ row, onSaved }: { row: StaffTarget; onSaved: () => void 
   );
 }
 
-/** Admin: the signed-in admin's own targets, read-only; a custom target takes a progress figure. */
+/** Admin: the signed-in admin's own targets this month, read-only; a custom target takes a progress figure. */
 export function MyTargetsTab() {
   const { t } = useTranslation('preview');
-  const rows = (useStaffTargets(sampleMonths().current).data ?? []).filter(
-    (r) => r.staff.id === PRIYA.id,
-  );
-  const [note, setNote] = useState<string | null>(null);
+  const work = useMyWork();
+  const rows = work.data?.targets ?? [];
+  const outcome = useOutcome();
+  if (work.isPending) return <p className={styles.empty}>{t('common.loading')}</p>;
+  if (work.isError) return <p role="alert">{t('common.loadError')}</p>;
   return (
     <>
-      {note && <StatusNote>{note}</StatusNote>}
+      {outcome.view}
       <Card as="section" className={styles.person} aria-labelledby="mine-title">
         <h2 id="mine-title" className={styles.personName}>
           {t('team.mine.title')}
@@ -70,9 +76,7 @@ export function MyTargetsTab() {
           <ul className={styles.list}>
             {rows.map((row) => (
               <TargetRow key={row.id} row={row}>
-                {row.metric === 'custom' && (
-                  <ProgressForm row={row} onSaved={() => setNote(t('common.changedNotSaved'))} />
-                )}
+                {row.metric === 'custom' && <ProgressForm row={row} report={outcome.report} />}
               </TargetRow>
             ))}
           </ul>

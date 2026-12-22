@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Sparkles } from 'lucide-react';
 import { Button, Card } from '../../../components/ui/ui';
 import { FormSheet } from '../../../preview/ui/forms';
-import type { Progress } from '../../../preview/types/progress';
+import type { Progress } from '@contract';
 import { PROGRESS_AI_CONSENT_VERSION } from './demoData';
 import { useGiveConsent, useSampleInsights } from './progressQueries';
 import styles from './Progress.module.css';

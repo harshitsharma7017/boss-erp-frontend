@@ -1,47 +1,48 @@
-import { createPreviewStore, usePreviewStore } from '../../../preview/store';
-import {
-  ready,
-  usePreviewMutation,
-  type ReadResult,
-  type WriteResult,
-} from '../../../preview/queries';
-import type { MyWork, TaskStatus } from '../../../preview/types/team';
-import type { PublicUser } from '@contract';
-import { demoMyWork } from './demoData';
+// Imports only `api` and the contract. The signed-in admin's or trainer's own targets and tasks (task 9).
+// Writes refresh the whole ['team'] tree, so the owner's and admin's Team page agrees on the same device.
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { MyWork, StaffTargetResponse, TaskResponse, TaskStatus } from '@contract';
+import { api } from '../../../lib/api';
 
-// shortcut: sample hooks, no team API yet; replace each body with useQuery/useMutation on api()
-const work = createPreviewStore(() => demoMyWork());
+function useRefresh() {
+  const queryClient = useQueryClient();
+  return () => queryClient.invalidateQueries({ queryKey: ['team'] });
+}
 
-/** The signed-in trainer's targets and tasks (the API will scope them to the session; here `me` is put in). */
-export function useMyWork(me: PublicUser): ReadResult<MyWork> {
-  const [data] = usePreviewStore(work);
-  return ready({
-    ...data,
-    targets: data.targets.map((t) => ({ ...t, staff: me })),
-    tasks: data.tasks.map((t) => ({ ...t, assignee: me })),
+/** The signed-in admin's or trainer's own targets (with actuals) and tasks. */
+export const useMyWork = () =>
+  useQuery({
+    queryKey: ['team', 'mine'],
+    queryFn: () => api<MyWork>('/staff/me/work'),
+    retry: false,
+  });
+
+/** A person reports progress on their own custom target. Other metrics are counted by the server. */
+export function useCustomProgress() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: async ({ id, actual }: { id: string; actual: number }) =>
+      (
+        await api<StaffTargetResponse>(`/staff/me/targets/${id}/progress`, {
+          method: 'PATCH',
+          body: { manualProgress: actual },
+        })
+      ).target,
+    onSuccess: refresh,
   });
 }
 
-/** Done sets `doneAt` to now and any other status clears it. `overdue` stays as stored. */
-export function useMoveMyTask(): WriteResult<{ id: string; status: TaskStatus }, void> {
-  return usePreviewMutation(({ id, status }: { id: string; status: TaskStatus }) =>
-    work.set((prev) => ({
-      ...prev,
-      tasks: prev.tasks.map((t) =>
-        t.id === id
-          ? { ...t, status, doneAt: status === 'done' ? new Date().toISOString() : null }
-          : t,
-      ),
-    })),
-  );
-}
-
-/** A trainer reports progress on a custom target; the other metrics are counted by the system. */
-export function useMyCustomProgress(): WriteResult<{ id: string; actual: number }, void> {
-  return usePreviewMutation(({ id, actual }: { id: string; actual: number }) =>
-    work.set((prev) => ({
-      ...prev,
-      targets: prev.targets.map((t) => (t.id === id ? { ...t, actual } : t)),
-    })),
-  );
+/** An admin or trainer moves one of their own tasks. */
+export function useMoveMyTask() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: TaskStatus }) =>
+      (
+        await api<TaskResponse>(`/staff/me/tasks/${id}/status`, {
+          method: 'POST',
+          body: { status },
+        })
+      ).task,
+    onSuccess: refresh,
+  });
 }

@@ -22,10 +22,6 @@ const page = (path: string, Lazy: ComponentType) => (
 function inShell(): ReactElement[] {
   return [
     page(
-      'team',
-      previewLazy(() => import('../admin/team/TeamPage')),
-    ),
-    page(
       'absences',
       previewLazy(() => import('../admin/absences/AbsencesPage')),
     ),

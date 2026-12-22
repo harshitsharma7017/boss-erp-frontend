@@ -1,14 +1,10 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { Task } from '../../preview/types/team';
-import { TASK_TITLE_MAX } from '../../preview/types/team';
+import { TASK_NOTE_MAX, TASK_TITLE_MAX, type PublicUser, type Task } from '@contract';
 import { Field, FormSheet } from '../../preview/ui/forms';
 import form from '../../preview/ui/Preview.module.css';
 import { todayIst } from '../../lib/dates';
-import type { PublicUser } from '@contract';
 import type { TaskInput } from './teamQueries';
-
-const NOTE_MAX = 500;
 
 /** Add or edit a task: title (120), note (500), who it is for and an optional due date. */
 export function TaskSheet({
@@ -60,13 +56,13 @@ export function TaskSheet({
       <Field
         id="task-note"
         label={t('team.tasks.sheet.note')}
-        hint={t('team.tasks.sheet.noteHint', { max: NOTE_MAX })}
+        hint={t('team.tasks.sheet.noteHint', { max: TASK_NOTE_MAX })}
       >
         <textarea
           id="task-note"
           className={form.input}
           rows={3}
-          maxLength={NOTE_MAX}
+          maxLength={TASK_NOTE_MAX}
           aria-describedby="task-note-hint"
           value={note}
           onChange={(e) => setNote(e.target.value)}

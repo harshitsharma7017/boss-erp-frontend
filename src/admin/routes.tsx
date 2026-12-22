@@ -26,11 +26,15 @@ import { ShiftSettingsPage } from './shift-settings/ShiftSettingsPage';
 import { AppShell } from '../shell/AppShell';
 import { Users } from './Users';
 
+// Pages whose strings are in the lazily loaded `preview` namespace load with them.
+const TeamPage = previewLazy(() => import('./team/TeamPage'));
+
 // Charts and the report tables load only when the owner opens Reports.
 const ReportsPage = lazy(() =>
   import('./reports/ReportsPage').then((m) => ({ default: m.ReportsPage })),
 );
 import { Profile } from '../pages/Profile';
+import { previewLazy } from '../preview/previewLazy';
 import {
   adminKioskPreviewRoutes,
   adminOwnerPreviewRoutes,
@@ -67,6 +71,14 @@ export function Component() {
         <Route path="inquiries" element={<InquiriesPage />} />
         <Route path="inquiries/:id" element={<InquiryDetailPage />} />
         <Route path="profile" element={<Profile />} />
+        <Route
+          path="team"
+          element={
+            <Suspense fallback={<Loading />}>
+              <TeamPage />
+            </Suspense>
+          }
+        />
         {adminPreviewRoutes()}
         {/* Owner only (decision 5) */}
         <Route

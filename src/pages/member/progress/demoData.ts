@@ -3,12 +3,7 @@
 // visit counts, the badge awards and the insight text are stored values, not calculated by the app.
 import { addDays, todayIst } from '../../../lib/dates';
 import { BADGE_META } from '../../../preview/data/badges';
-import {
-  BADGE_IDS,
-  type InsightSet,
-  type Measurement,
-  type Progress,
-} from '../../../preview/types/progress';
+import { BADGE_IDS, type InsightSet, type Measurement, type Progress } from '@contract';
 
 export const PROGRESS_AI_CONSENT_VERSION = 'progress-ai-v1';
 

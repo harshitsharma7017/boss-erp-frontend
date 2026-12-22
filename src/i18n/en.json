@@ -144,7 +144,11 @@
     "expenses": "Expenses",
     "expensesShort": "Expenses",
     "reports": "Reports",
-    "reportsShort": "Reports"
+    "reportsShort": "Reports",
+    "team": "Team",
+    "teamShort": "Team",
+    "myWork": "My work",
+    "myWorkShort": "Work"
   },
   "pwa": {
     "install": "Install BOSS Fitness",

@@ -3,11 +3,12 @@ import { useTranslation } from 'react-i18next';
 import { Button, Card } from '../../components/ui/ui';
 import { addMonths } from '../../lib/dates';
 import { parseRupees, rupeesText } from '../../lib/money';
-import { Field, StatusNote } from '../../preview/ui/forms';
+import { Field } from '../../preview/ui/forms';
+import { useOutcome } from '../../preview/ui/outcome';
 import form from '../../preview/ui/Preview.module.css';
-import { KPI_KEYS, type KpiKey, type KpiTargets } from '../../preview/types/analytics';
-import { sampleMonths } from './demoData';
+import { KPI_KEYS, type KpiKey, type KpiTargets } from '@contract';
 import { MonthBar } from './MonthBar';
+import { targetMonths } from './targetMonths';
 import { useKpiTargets, usePutKpiTargets } from './teamQueries';
 import styles from './Team.module.css';
 
@@ -31,7 +32,7 @@ function KpiForm({ month }: { month: string }) {
   const put = usePutKpiTargets();
   const [inputs, setInputs] = useState<Inputs>(() => asInputs(saved?.targets ?? {}));
   const [message, setMessage] = useState<string | null>(null);
-  const [done, setDone] = useState(false);
+  const outcome = useOutcome();
   const hasLast = Object.values(last?.targets ?? {}).some((v) => v != null);
 
   function save() {
@@ -50,8 +51,7 @@ function KpiForm({ month }: { month: string }) {
       targets[k] = value;
     }
     setMessage(null);
-    put.mutate({ month, targets });
-    setDone(true);
+    put.mutate({ month, targets }, outcome.report('saved'));
   }
 
   return (
@@ -91,7 +91,7 @@ function KpiForm({ month }: { month: string }) {
                     autoComplete="off"
                     value={inputs[k]}
                     onChange={(e) => {
-                      setDone(false);
+                      outcome.clear();
                       setInputs({ ...inputs, [k]: e.target.value });
                     }}
                   />
@@ -110,14 +110,14 @@ function KpiForm({ month }: { month: string }) {
             {message}
           </p>
         )}
-        {done && <StatusNote>{t('common.changedNotSaved')}</StatusNote>}
+        {outcome.view}
         <p className={styles.note}>{t('team.kpi.note')}</p>
         <div className={form.actions}>
           <Button
             disabled={!hasLast}
             title={hasLast ? undefined : t('team.kpi.copyNone')}
             onClick={() => {
-              setDone(false);
+              outcome.clear();
               setInputs(asInputs(last?.targets ?? {}));
             }}
           >
@@ -132,14 +132,18 @@ function KpiForm({ month }: { month: string }) {
   );
 }
 
-/** Owner: the month's seven KPI targets. Save goes to the sample store only. */
+/** Owner: the month's seven KPI targets. The form waits for the month's saved targets before it shows. */
 export function KpiTargetsTab() {
-  const { current, previous } = sampleMonths();
+  const { t } = useTranslation('preview');
+  const { current, min, max } = targetMonths();
   const [month, setMonth] = useState(current);
+  const saved = useKpiTargets(month);
   return (
     <>
-      <MonthBar month={month} min={previous} max={current} onChange={setMonth} />
-      <KpiForm key={month} month={month} />
+      <MonthBar month={month} min={min} max={max} onChange={setMonth} />
+      {saved.isPending && <p className={styles.note}>{t('common.loading')}</p>}
+      {saved.isError && <p role="alert">{t('common.loadError')}</p>}
+      {saved.isSuccess && <KpiForm key={month} month={month} />}
     </>
   );
 }

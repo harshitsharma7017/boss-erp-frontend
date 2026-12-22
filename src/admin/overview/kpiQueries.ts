@@ -1,8 +1,13 @@
-import { ready, type ReadResult } from '../../preview/queries';
-import type { Kpis } from '../../preview/types/analytics';
-import { demoKpis } from './kpiDemoData';
+import { useQuery } from '@tanstack/react-query';
+import type { Kpis } from '@contract';
+import { api } from '../../lib/api';
 
-// shortcut: sample hook, no KPI API yet; replace the body with useQuery(GET /analytics/kpis)
-export function useKpis(): ReadResult<Kpis> {
-  return ready(demoKpis());
-}
+export const KPIS_KEY = ['kpis'] as const;
+
+/** Owner: this month's seven KPI tiles (actuals from the server, against the targets). */
+export const useKpis = () =>
+  useQuery({
+    queryKey: KPIS_KEY,
+    queryFn: () => api<Kpis>('/admin/analytics/kpis'),
+    retry: false,
+  });

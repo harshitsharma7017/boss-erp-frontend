@@ -1,11 +1,11 @@
-import { screen, within } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { thisWeekStart, todayIst } from '../../lib/dates';
-import { expectNoOutreach, renderPreview } from '../../preview/testing';
+import { calls, expectNoOutsideLinks, renderPreview } from '../../preview/testing';
 import { asRole, mockFetch, renderApp } from '../../test/render';
 import { rosterWeek } from '../../test/rosterFixtures';
+import { teamApi, teamKpis } from '../../test/teamApi';
 import KpiTiles from './KpiTiles';
-import { demoKpis } from './kpiDemoData';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -15,12 +15,13 @@ afterEach(() => {
 const tile = (name: string) => within(screen.getByText(name).closest('li')!);
 
 describe('KpiTiles', () => {
-  it('shows each main figure against its target, with a status in words', async () => {
-    await renderPreview(<KpiTiles />);
+  it('shows each main figure from the API against its target, with a status in words', async () => {
+    const { fetchMock } = await renderPreview(<KpiTiles />, { api: teamApi().api });
     expect(
-      screen.getByRole('heading', { level: 2, name: /^This month vs target · .+ so far$/ }),
+      await screen.findByRole('heading', { level: 2, name: /^This month vs target · .+ so far$/ }),
     ).toBeInTheDocument();
-    expect(screen.getByText('Sample data')).toBeInTheDocument();
+    expect(calls(fetchMock)).toEqual(['GET /admin/analytics/kpis']);
+    expect(screen.queryByText('Sample data')).not.toBeInTheDocument();
     expect(screen.getByText(/^58% of .+ has passed$/)).toBeInTheDocument();
     expect(screen.getAllByRole('listitem')).toHaveLength(7);
 
@@ -44,12 +45,20 @@ describe('KpiTiles', () => {
   });
 
   it('links to the KPI targets tab, without any outside link', async () => {
-    const { fetchMock } = await renderPreview(<KpiTiles />);
-    expect(screen.getByRole('link', { name: 'Set targets' })).toHaveAttribute(
+    await renderPreview(<KpiTiles />, { api: teamApi().api });
+    expect(await screen.findByRole('link', { name: 'Set targets' })).toHaveAttribute(
       'href',
       '/admin/team?tab=kpi',
     );
-    expectNoOutreach(fetchMock);
+    expectNoOutsideLinks();
+  });
+
+  it('shows nothing (and no error over the Overview) when the figures cannot be loaded', async () => {
+    const { fetchMock } = await renderPreview(<KpiTiles />, {
+      api: () => ({ status: 500, body: {} }),
+    });
+    await waitFor(() => expect(calls(fetchMock)).toEqual(['GET /admin/analytics/kpis']));
+    expect(screen.queryByText(/This month vs target/)).not.toBeInTheDocument();
   });
 });
 
@@ -59,6 +68,7 @@ describe('Overview integration', () => {
     [`GET /api/roster?week=${WEEK}`]: () => ({ body: { ...rosterWeek(), weekStart: WEEK } }),
     [`GET /api/attendance?date=${todayIst()}`]: () => ({ body: { date: todayIst(), rows: [] } }),
     'GET /api/requests?status=pending': () => ({ body: { requests: [] } }),
+    'GET /api/admin/analytics/kpis': () => ({ body: teamKpis() }),
   };
 
   it('the owner Overview starts with the section; the admin Overview is unchanged', async () => {
@@ -77,27 +87,13 @@ describe('Overview integration', () => {
     expect(screen.queryByText(/This month vs target/)).not.toBeInTheDocument();
   });
 
-  it('shows nothing when the preview flag is off', async () => {
+  it('shows the tiles with the preview flag off (they are real now)', async () => {
     vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_PREVIEW_PAGES', '');
     mockFetch({ ...asRole('owner'), ...data });
     renderApp('/admin/overview');
-    await screen.findByRole('region', { name: 'Attention required' });
-    expect(screen.queryByText(/This month vs target/)).not.toBeInTheDocument();
-  });
-});
-
-describe('demo fixture', () => {
-  it('has the seven tiles of the plan, in the planned order', () => {
-    const k = demoKpis('2026-12-18');
-    expect(k.month).toBe('2026-12');
-    expect(k.tiles.map((x) => [x.kpi, x.actual, x.target, x.status])).toEqual([
-      ['revenue', 36_240_000, 60_000_000, 'on_track'],
-      ['new_members', 14, 30, 'behind'],
-      ['renewal_rate', 64, 70, 'behind'],
-      ['active_members', 231, 220, 'on_track'],
-      ['avg_daily_checkins', 126.4, 120, 'on_track'],
-      ['lead_conversion', 18, null, 'no_target'],
-      ['collection_rate', 86, 90, 'behind'],
-    ]);
+    expect(
+      await screen.findByRole('region', { name: /^This month vs target/ }),
+    ).toBeInTheDocument();
   });
 });

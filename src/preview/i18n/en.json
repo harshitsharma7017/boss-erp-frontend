@@ -3,8 +3,12 @@
     "addedNotSaved": "Added to this preview (not saved)",
     "changedNotSaved": "Changed in this preview (not saved)",
     "removedNotSaved": "Removed from this preview (not saved)",
-    "loading": "Loading the sample…",
-    "loadError": "Could not load the sample. Try again."
+    "loading": "Loading…",
+    "loadError": "Could not load this. Try again.",
+    "saved": "Saved",
+    "added": "Added",
+    "removed": "Removed",
+    "saveError": "Could not save. Check your connection and try again."
   },
   "team": {
     "title": "Team",
@@ -52,7 +56,7 @@
       },
       "confirm": {
         "title": "Delete this task?",
-        "body": "“{{title}}” will be removed from this preview.",
+        "body": "“{{title}}” will be deleted.",
         "yes": "Delete task"
       }
     },
@@ -78,7 +82,7 @@
       "editLabel": "Edit {{label}} for {{name}}",
       "delete": "Delete",
       "deleteLabel": "Delete {{label}} for {{name}}",
-      "newNote": "A new target starts at 0. Actual figures come from the system when this is live.",
+      "newNote": "The system counts memberships, renewals, leads, collections and clients. The staff member updates a custom target.",
       "sheet": {
         "addTitle": "Add target",
         "editTitle": "Edit target",
@@ -96,7 +100,7 @@
       },
       "confirm": {
         "title": "Delete this target?",
-        "body": "“{{label}}” for {{name}} will be removed from this preview.",
+        "body": "“{{label}}” for {{name}} will be deleted.",
         "yes": "Delete target"
       }
     },
@@ -125,7 +129,7 @@
       "save": "Save targets",
       "invalid": "Enter a number of 0 or more for {{name}}.",
       "percentMax": "{{name}} can be at most 100.",
-      "note": "Overview tiles use fixed sample figures in this preview."
+      "note": "The Overview tiles compare this month's figures with these targets."
     }
   },
   "kpiTiles": {

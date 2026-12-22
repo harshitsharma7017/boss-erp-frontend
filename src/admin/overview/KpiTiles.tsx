@@ -4,8 +4,7 @@ import { AlertTriangle, CheckCircle2, CircleSlash } from 'lucide-react';
 import { Badge, StatCard } from '../../components/ui/ui';
 import { formatMonth } from '../../lib/dates';
 import { formatInr } from '../../lib/money';
-import type { KpiTile } from '../../preview/types/analytics';
-import { SampleTag } from '../../preview/ui/SampleTag';
+import type { KpiTile } from '@contract';
 import { useKpis } from './kpiQueries';
 import styles from './KpiTiles.module.css';
 
@@ -27,6 +26,7 @@ function figure(tile: KpiTile, value: number, lang: string, perDay: (n: string) 
 export default function KpiTiles() {
   const { t, i18n } = useTranslation('preview');
   const kpis = useKpis().data;
+  // A failed or slow load leaves the rest of the Overview as it is: the tiles simply appear when ready.
   if (!kpis) return null;
   const lang = i18n.language;
   const perDay = (n: string) => t('kpiTiles.perDay', { value: n });
@@ -41,7 +41,6 @@ export default function KpiTiles() {
           </h2>
           <p className={styles.sub}>{t('kpiTiles.elapsed', { percent: elapsed, month })}</p>
         </div>
-        <SampleTag />
       </div>
       <ul className={styles.grid}>
         {kpis.tiles.map((tile) => (

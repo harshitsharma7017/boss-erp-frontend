@@ -81,7 +81,7 @@ export function FormSheet({
   );
 }
 
-/** A confirmation after a local change, for example "Added to this preview (not saved)". */
+/** A confirmation after a saved change, for example "Saved". */
 export function StatusNote({ children }: { children: ReactNode }) {
   return (
     <p role="status" className={styles.status}>

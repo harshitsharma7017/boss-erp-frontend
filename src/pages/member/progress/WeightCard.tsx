@@ -5,7 +5,7 @@ import { Button, Card } from '../../../components/ui/ui';
 import { LineChart } from '../../../components/charts/LineChart';
 import { formatDate } from '../../../lib/dates';
 import { StatusNote } from '../../../preview/ui/forms';
-import type { Progress } from '../../../preview/types/progress';
+import type { Progress } from '@contract';
 import { MeasurementSheet } from './MeasurementSheet';
 import { useAddMeasurement, useDeleteMeasurement } from './progressQueries';
 import styles from './Progress.module.css';

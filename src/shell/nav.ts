@@ -17,6 +17,7 @@ import {
   Tags,
   UsersRound,
   LayoutDashboard,
+  ListChecks,
   MessageSquare,
   MessagesSquare,
   QrCode,
@@ -122,6 +123,12 @@ const REPORTS: NavItem = {
   shortKey: 'nav.reportsShort',
   icon: ChartColumn,
 };
+const TEAM: NavItem = {
+  to: '/admin/team',
+  labelKey: 'nav.team',
+  shortKey: 'nav.teamShort',
+  icon: UsersRound,
+};
 const business = (owner: boolean): NavSection => ({
   labelKey: 'nav.sectionBusiness',
   items: [
@@ -131,6 +138,7 @@ const business = (owner: boolean): NavSection => ({
     CATALOG,
     TRAINER_LOAD,
     ...(owner ? [EXPENSES, REPORTS] : []),
+    TEAM,
   ],
 });
 const ROSTER: NavItem = {
@@ -204,6 +212,12 @@ const T_CLIENTS: NavItem = {
   labelKey: 'nav.clients',
   shortKey: 'nav.clientsShort',
   icon: UsersRound,
+};
+const T_WORK: NavItem = {
+  to: '/trainer/work',
+  labelKey: 'nav.myWork',
+  shortKey: 'nav.myWorkShort',
+  icon: ListChecks,
 };
 const T_REQUESTS: NavItem = {
   to: '/trainer/requests',
@@ -332,7 +346,15 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionTrainer',
-            items: [T_OVERVIEW, T_ROSTER, T_CLIENTS, T_REQUESTS, T_SCAN, NOTIFICATIONS('/trainer')],
+            items: [
+              T_OVERVIEW,
+              T_ROSTER,
+              T_CLIENTS,
+              T_WORK,
+              T_REQUESTS,
+              T_SCAN,
+              NOTIFICATIONS('/trainer'),
+            ],
           },
           ...previewSections('trainer'),
         ],

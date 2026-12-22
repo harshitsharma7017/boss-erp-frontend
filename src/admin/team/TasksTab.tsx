@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle } from 'lucide-react';
-import type { PublicUser } from '@contract';
 import { Badge, Button, Card, SelectField, Tabs, type TabItem } from '../../components/ui/ui';
 import { formatDate, todayIst } from '../../lib/dates';
 import { useMediaQuery } from '../../lib/useMediaQuery';
-import { StatusNote } from '../../preview/ui/forms';
-import { TASK_STATUSES, type Task, type TaskStatus } from '../../preview/types/team';
+import { useOutcome } from '../../preview/ui/outcome';
+import { TASK_STATUSES, type PublicUser, type Task, type TaskStatus } from '@contract';
 import { DeleteTaskSheet, TaskSheet } from './TaskSheets';
 import {
   useCreateTask,
@@ -111,15 +110,16 @@ export function TasksTab({
 }) {
   const { t } = useTranslation('preview');
   const wide = useMediaQuery('(min-width: 768px)');
-  const tasks = useTeamTasks().data ?? [];
-  const create = useCreateTask(viewer.id);
+  const query = useTeamTasks();
+  const tasks = query.data ?? [];
+  const create = useCreateTask();
   const update = useUpdateTask();
   const move = useMoveTask();
   const remove = useDeleteTask();
   const [status, setStatus] = useState<TaskStatus>('plan');
   const [editing, setEditing] = useState<Task | null>(null);
   const [deleting, setDeleting] = useState<Task | null>(null);
-  const [note, setNote] = useState<string | null>(null);
+  const outcome = useOutcome();
 
   const by = (s: TaskStatus) => tasks.filter((x) => x.status === s);
   const list = (s: TaskStatus) =>
@@ -131,11 +131,8 @@ export function TasksTab({
           <TaskCard
             key={task.id}
             task={task}
-            mine={task.createdBy.id === viewer.id}
-            onMove={(next) => {
-              move.mutate({ id: task.id, status: next });
-              setNote(t('common.changedNotSaved'));
-            }}
+            mine={viewer.role === 'owner' || task.createdBy.id === viewer.id}
+            onMove={(next) => move.mutate({ id: task.id, status: next }, outcome.report('saved'))}
             onEdit={() => setEditing(task)}
             onDelete={() => setDeleting(task)}
           />
@@ -150,8 +147,10 @@ export function TasksTab({
 
   return (
     <>
-      {note && <StatusNote>{note}</StatusNote>}
-      {wide ? (
+      {outcome.view}
+      {query.isPending && <p className={styles.empty}>{t('common.loading')}</p>}
+      {query.isError && <p role="alert">{t('common.loadError')}</p>}
+      {!query.isSuccess ? null : wide ? (
         <div className={styles.board}>
           {TASK_STATUSES.map((s) => (
             <section key={s} className={styles.column} aria-labelledby={`col-${s}`}>
@@ -182,8 +181,7 @@ export function TasksTab({
           people={people}
           onClose={onAddClose}
           onSave={(input) => {
-            create.mutate(input);
-            setNote(t('common.addedNotSaved'));
+            create.mutate(input, outcome.report('added'));
             onAddClose();
           }}
         />
@@ -194,8 +192,7 @@ export function TasksTab({
           people={people}
           onClose={() => setEditing(null)}
           onSave={(input) => {
-            update.mutate({ id: editing.id, ...input });
-            setNote(t('common.changedNotSaved'));
+            update.mutate({ id: editing.id, ...input }, outcome.report('saved'));
             setEditing(null);
           }}
         />
@@ -205,8 +202,7 @@ export function TasksTab({
           task={deleting}
           onClose={() => setDeleting(null)}
           onConfirm={() => {
-            remove.mutate(deleting.id);
-            setNote(t('common.removedNotSaved'));
+            remove.mutate(deleting.id, outcome.report('removed'));
             setDeleting(null);
           }}
         />

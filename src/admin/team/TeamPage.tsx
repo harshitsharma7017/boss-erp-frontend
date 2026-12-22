@@ -1,29 +1,27 @@
 import { useState } from 'react';
 import { useSearchParams } from 'react-router';
 import { useTranslation } from 'react-i18next';
+import type { PublicUser } from '@contract';
 import { Plus } from 'lucide-react';
 import { Page } from '../../components/ui/Page';
 import { Button, Tabs, type TabItem } from '../../components/ui/ui';
 import { useAuth } from '../../lib/auth';
-import { SampleTag } from '../../preview/ui/SampleTag';
-import { STAFF, TASK_PEOPLE, sampleViewer } from './demoData';
 import { KpiTargetsTab } from './KpiTargetsTab';
 import { MyTargetsTab } from './MyTargetsTab';
 import { StaffTargetsTab } from './StaffTargetsTab';
 import { TasksTab } from './TasksTab';
+import { useStaffPeople } from './teamQueries';
 import styles from './Team.module.css';
 
 type TabId = 'tasks' | 'targets' | 'kpi' | 'mine';
 
-/**
- * Owner and admin: the team's tasks (and, with the next commits, staff targets, KPI targets and "my targets").
- * Sample data in this preview; the tab is `?tab=`.
- */
+/** Owner and admin: the team's tasks, and staff and KPI targets (owner) or "my targets" (admin). Tab is `?tab=`. */
 export default function TeamPage() {
   const { t } = useTranslation('preview');
   const { user } = useAuth();
   const role = user?.role === 'owner' ? 'owner' : 'admin';
-  const viewer = sampleViewer(role);
+  const viewer: PublicUser = { id: user?.id ?? '', firstName: user?.firstName ?? '', role };
+  const staff = useStaffPeople().data ?? [];
   const [params, setParams] = useSearchParams();
   // Owner: Tasks, Staff targets, KPI targets. Admin: Tasks, My targets.
   const tabs: TabId[] = role === 'owner' ? ['tasks', 'targets', 'kpi'] : ['tasks', 'mine'];
@@ -32,7 +30,9 @@ export default function TeamPage() {
   const [adding, setAdding] = useState<'task' | 'target' | null>(null);
   // An admin can give tasks to themself and the trainers only; the owner to anyone.
   const people =
-    role === 'owner' ? TASK_PEOPLE : [STAFF[0]!, ...STAFF.filter((p) => p.role === 'trainer')];
+    role === 'owner'
+      ? staff
+      : [viewer, ...staff.filter((p) => p.role === 'trainer' && p.id !== viewer.id)];
   const items: TabItem<TabId>[] = tabs.map((id) => ({ id, label: t(`team.tabs.${id}`) }));
 
   return (
@@ -51,9 +51,6 @@ export default function TeamPage() {
       }
     >
       <div className={styles.page}>
-        <div>
-          <SampleTag />
-        </div>
         <Tabs
           items={items}
           value={tab}
@@ -76,7 +73,11 @@ export default function TeamPage() {
             />
           )}
           {tab === 'targets' && (
-            <StaffTargetsTab adding={adding === 'target'} onAddClose={() => setAdding(null)} />
+            <StaffTargetsTab
+              staff={staff.filter((p) => p.role === 'admin' || p.role === 'trainer')}
+              adding={adding === 'target'}
+              onAddClose={() => setAdding(null)}
+            />
           )}
           {tab === 'kpi' && <KpiTargetsTab />}
           {tab === 'mine' && <MyTargetsTab />}

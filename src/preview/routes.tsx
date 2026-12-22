@@ -33,12 +33,7 @@ function member(): RouteObject[] {
   ];
 }
 function trainer(): RouteObject[] {
-  return [
-    {
-      path: 'work',
-      lazy: () => previewRoute(() => import('../pages/trainer/work/MyWorkPage')),
-    },
-  ];
+  return [];
 }
 function site(): RouteObject[] {
   return [{ path: '/site', lazy: () => previewRoute(() => import('../site/SitePage')) }];

@@ -1,20 +1,50 @@
-import { createPreviewStore, usePreviewStore } from '../../preview/store';
-import {
-  ready,
-  usePreviewMutation,
-  type ReadResult,
-  type WriteResult,
-} from '../../preview/queries';
-import type { KpiTargets } from '../../preview/types/analytics';
-import type { StaffMetric, StaffTarget, Task, TaskStatus } from '../../preview/types/team';
-import { BOSS, TASK_PEOPLE, demoKpiTargets, demoStaffTargets, demoTasks } from './demoData';
+// Imports only `api` and the contract. Team tasks, staff targets and KPI targets (task 9 and 17).
+// Every write refreshes the whole TEAM_KEY tree (and the KPI tiles), so the board, targets and tiles agree.
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type {
+  KpiTargets,
+  PublicUser,
+  PutKpiTargets,
+  PutStaffTarget,
+  StaffMetric,
+  StaffTargetResponse,
+  StaffTargets,
+  Task,
+  TaskResponse,
+  TaskStatus,
+  TasksResponse,
+  UserListItem,
+} from '@contract';
+import { api } from '../../lib/api';
+import { KPIS_KEY } from '../overview/kpiQueries';
 
-// shortcut: sample hooks, no team API yet; replace each body with useQuery/useMutation on api()
-const tasks = createPreviewStore(() => demoTasks());
-const targets = createPreviewStore(() => demoStaffTargets());
-const kpi = createPreviewStore(() => demoKpiTargets());
+// An admin's own targets (the My targets tab) use the same hooks as the trainer's My work page.
+export { useCustomProgress, useMyWork } from '../../pages/trainer/work/workQueries';
 
-const person = (id: string) => TASK_PEOPLE.find((p) => p.id === id) ?? BOSS;
+export const TEAM_KEY = ['team'] as const;
+
+function useRefresh() {
+  const queryClient = useQueryClient();
+  return () =>
+    Promise.all([
+      queryClient.invalidateQueries({ queryKey: TEAM_KEY }),
+      queryClient.invalidateQueries({ queryKey: KPIS_KEY }),
+    ]);
+}
+
+/**
+ * Who a task or target can belong to: the owner gives tasks to anyone on staff, an admin to themself and
+ * the trainers. Targets go to admins and trainers. Shares the Staff Directory's cached list.
+ */
+export const useStaffPeople = () =>
+  useQuery({
+    queryKey: ['users'],
+    queryFn: () => api<{ users: UserListItem[] }>('/users'),
+    select: (d): PublicUser[] =>
+      d.users
+        .filter((u) => u.role !== 'member' && u.status === 'active')
+        .map(({ id, firstName, role }) => ({ id, firstName, role })),
+  });
 
 export interface TaskInput {
   title: string;
@@ -23,69 +53,68 @@ export interface TaskInput {
   dueOn: string | null;
 }
 
-export function useTeamTasks(): ReadResult<Task[]> {
-  return ready(usePreviewStore(tasks)[0]);
-}
+export const useTeamTasks = () =>
+  useQuery({
+    queryKey: [...TEAM_KEY, 'tasks'],
+    queryFn: () => api<TasksResponse>('/admin/tasks'),
+    select: (d): Task[] => d.tasks,
+    retry: false,
+  });
 
-export function useCreateTask(viewerId: string): WriteResult<TaskInput, Task> {
-  return usePreviewMutation((input: TaskInput) => {
-    const created: Task = {
-      id: `task-new-${Date.now()}-${tasks.get().length}`,
-      title: input.title,
-      note: input.note,
-      assignee: person(input.assigneeId),
-      createdBy: person(viewerId),
-      dueOn: input.dueOn,
-      status: 'plan',
-      doneAt: null,
-      overdue: false,
-    };
-    tasks.set((prev) => [created, ...prev]);
-    return created;
+export function useCreateTask() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: async (input: TaskInput) =>
+      (
+        await api<TaskResponse>('/admin/tasks', {
+          method: 'POST',
+          body: { ...input, clientId: crypto.randomUUID() },
+        })
+      ).task,
+    onSuccess: refresh,
   });
 }
 
-export function useUpdateTask(): WriteResult<TaskInput & { id: string }, void> {
-  return usePreviewMutation(({ id, ...input }: TaskInput & { id: string }) => {
-    tasks.set((prev) =>
-      prev.map((t) =>
-        t.id === id
-          ? {
-              ...t,
-              title: input.title,
-              note: input.note,
-              assignee: person(input.assigneeId),
-              dueOn: input.dueOn,
-            }
-          : t,
-      ),
-    );
+export function useUpdateTask() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: async ({ id, ...input }: TaskInput & { id: string }) =>
+      (await api<TaskResponse>(`/admin/tasks/${id}`, { method: 'PATCH', body: input })).task,
+    onSuccess: refresh,
   });
 }
 
-/** Done sets `doneAt` to now and any other status clears it. `overdue` stays as stored (the API owns it). */
-export function useMoveTask(): WriteResult<{ id: string; status: TaskStatus }, void> {
-  return usePreviewMutation(({ id, status }: { id: string; status: TaskStatus }) => {
-    tasks.set((prev) =>
-      prev.map((t) =>
-        t.id === id
-          ? { ...t, status, doneAt: status === 'done' ? new Date().toISOString() : null }
-          : t,
-      ),
-    );
+/** Done sets `doneAt` on the server and any other status clears it. */
+export function useMoveTask() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: async ({ id, status }: { id: string; status: TaskStatus }) =>
+      (await api<TaskResponse>(`/admin/tasks/${id}`, { method: 'PATCH', body: { status } })).task,
+    onSuccess: refresh,
   });
 }
 
-export function useDeleteTask(): WriteResult<string, void> {
-  return usePreviewMutation((id: string) => tasks.set((prev) => prev.filter((t) => t.id !== id)));
+export function useDeleteTask() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: (id: string) => api<null>(`/admin/tasks/${id}`, { method: 'DELETE' }),
+    onSuccess: refresh,
+  });
 }
 
-export function useStaffTargets(month: string): ReadResult<StaffTarget[]> {
-  return ready(usePreviewStore(targets)[0].filter((t) => t.month === month));
-}
+export const useStaffTargets = (month: string) =>
+  useQuery({
+    queryKey: [...TEAM_KEY, 'targets', month],
+    queryFn: () => api<StaffTargets>(`/admin/staff-targets?month=${month}`),
+    select: (d) => d.targets,
+    retry: false,
+  });
 
 export interface TargetInput {
+  /** The target being edited, if any. */
   id?: string;
+  /** What it was before, so a change of metric or name replaces it instead of adding a second one. */
+  previous?: { metric: StaffMetric; label: string | null };
   staffId: string;
   month: string;
   metric: StaffMetric;
@@ -93,54 +122,53 @@ export interface TargetInput {
   target: number;
 }
 
-/** A new target starts at 0 actual: the figure comes from the API when this is live. */
-export function usePutStaffTarget(): WriteResult<TargetInput, void> {
-  return usePreviewMutation((input: TargetInput) => {
-    targets.set((prev) => {
-      const unit = input.metric === 'collections' ? 'paise' : 'count';
-      if (input.id) {
-        return prev.map((t) =>
-          t.id === input.id
-            ? { ...t, metric: input.metric, label: input.label, target: input.target, unit }
-            : t,
-        );
+/**
+ * The server keeps one target per staff member, month, metric and (custom) name, so a PUT with the same
+ * four replaces it. Editing to another metric or name adds the new one, then deletes the old one.
+ */
+export function usePutStaffTarget() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: async ({ id, previous, ...input }: TargetInput) => {
+      const body: PutStaffTarget = {
+        ...input,
+        label: input.metric === 'custom' ? input.label : null,
+      };
+      const { target } = await api<StaffTargetResponse>('/admin/staff-targets', {
+        method: 'PUT',
+        body,
+      });
+      const moved =
+        id && previous && (previous.metric !== input.metric || previous.label !== body.label);
+      if (moved && target.id !== id) {
+        await api<null>(`/admin/staff-targets/${id}`, { method: 'DELETE' });
       }
-      const staff = person(input.staffId);
-      return [
-        ...prev,
-        {
-          id: `st-new-${Date.now()}-${prev.length}`,
-          staff,
-          month: input.month,
-          metric: input.metric,
-          label: input.label,
-          target: input.target,
-          actual: 0,
-          unit,
-        },
-      ];
-    });
+      return target;
+    },
+    onSettled: refresh,
   });
 }
 
-export function useDeleteStaffTarget(): WriteResult<string, void> {
-  return usePreviewMutation((id: string) => targets.set((prev) => prev.filter((t) => t.id !== id)));
+export function useDeleteStaffTarget() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: (id: string) => api<null>(`/admin/staff-targets/${id}`, { method: 'DELETE' }),
+    onSuccess: refresh,
+  });
 }
 
-/** A person reports progress on a custom target. Other metrics are counted by the API. */
-export function useCustomProgress(): WriteResult<{ id: string; actual: number }, void> {
-  return usePreviewMutation(({ id, actual }: { id: string; actual: number }) =>
-    targets.set((prev) => prev.map((t) => (t.id === id ? { ...t, actual } : t))),
-  );
-}
+export const useKpiTargets = (month: string) =>
+  useQuery({
+    queryKey: [...TEAM_KEY, 'kpi', month],
+    queryFn: () => api<KpiTargets>(`/admin/kpi-targets?month=${month}`),
+    retry: false,
+  });
 
-export function useKpiTargets(month: string): ReadResult<KpiTargets> {
-  const [all] = usePreviewStore(kpi);
-  return ready(all.find((k) => k.month === month) ?? { month, targets: {} });
-}
-
-export function usePutKpiTargets(): WriteResult<KpiTargets, void> {
-  return usePreviewMutation((next: KpiTargets) =>
-    kpi.set((prev) => [...prev.filter((k) => k.month !== next.month), next]),
-  );
+export function usePutKpiTargets() {
+  const refresh = useRefresh();
+  return useMutation({
+    mutationFn: (body: PutKpiTargets) =>
+      api<KpiTargets>('/admin/kpi-targets', { method: 'PUT', body }),
+    onSuccess: refresh,
+  });
 }

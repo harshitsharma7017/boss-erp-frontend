@@ -115,6 +115,7 @@ describe('navFor', () => {
         '/admin/catalog',
         '/admin/trainers',
         ...(role === 'owner' ? ['/admin/expenses', '/admin/reports'] : []),
+        '/admin/team',
       ]);
       const tabs = navFor(role).tabs.map((t) => t.to);
       for (const to of all[1]?.[1] ?? []) expect(tabs).not.toContain(to);

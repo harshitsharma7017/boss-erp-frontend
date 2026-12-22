@@ -1,19 +1,22 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { PublicUser } from '@contract';
+import {
+  STAFF_LABEL_MAX,
+  STAFF_METRICS_BY_ROLE,
+  type PublicUser,
+  type StaffMetric,
+  type StaffTarget,
+} from '@contract';
 import { formatMonth } from '../../lib/dates';
 import { parseRupees, rupeesText } from '../../lib/money';
 import { Field, FormSheet } from '../../preview/ui/forms';
 import form from '../../preview/ui/Preview.module.css';
-import { STAFF_METRICS, type StaffMetric, type StaffTarget } from '../../preview/types/team';
 import { targetName } from './targetFormat';
 import type { TargetInput } from './teamQueries';
 
-const LABEL_MAX = 40;
-
 /**
- * Add or edit a staff target. "Active clients" is offered for trainers only (a field filter, not a business
- * rule: the system validates it when this is live). Collections are typed in rupees.
+ * Add or edit a staff target. The metric list follows the person's role (the contract's
+ * STAFF_METRICS_BY_ROLE; the server refuses any other). Collections are typed in rupees.
  */
 export function TargetSheet({
   row,
@@ -37,8 +40,9 @@ export function TargetSheet({
   );
   const [message, setMessage] = useState<string | null>(null);
   const person = staff.find((s) => s.id === staffId);
-  const metrics = STAFF_METRICS.filter((m) => m !== 'active_clients' || person?.role === 'trainer');
-  const shownMetric = metrics.includes(metric) ? metric : 'memberships_sold';
+  const metrics: readonly StaffMetric[] =
+    STAFF_METRICS_BY_ROLE[person?.role === 'trainer' ? 'trainer' : 'admin'];
+  const shownMetric = metrics.includes(metric) ? metric : metrics[0]!;
   const money = shownMetric === 'collections';
 
   function submit() {
@@ -51,7 +55,7 @@ export function TargetSheet({
         : null;
     if (value === null || value < 1) return setMessage(t('team.targets.sheet.targetInvalid'));
     onSave({
-      ...(row ? { id: row.id } : {}),
+      ...(row ? { id: row.id, previous: { metric: row.metric, label: row.label } } : {}),
       staffId,
       month,
       metric: shownMetric,
@@ -108,7 +112,7 @@ export function TargetSheet({
           <input
             id="target-label"
             className={form.input}
-            maxLength={LABEL_MAX}
+            maxLength={STAFF_LABEL_MAX}
             aria-describedby="target-label-hint"
             value={label}
             onChange={(e) => setLabel(e.target.value)}

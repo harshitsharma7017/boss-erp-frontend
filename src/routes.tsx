@@ -22,6 +22,7 @@ import { Scan } from './pages/trainer/Scan';
 import { MyRoster } from './pages/trainer/MyRoster';
 import { TrainerOverview } from './pages/trainer/Overview';
 import { memberPreviewRoutes, publicPreviewRoutes, trainerPreviewRoutes } from './preview/routes';
+import { previewRoute } from './preview/previewLazy';
 
 export const routes: RouteObject[] = [
   { path: '/', element: <RootRedirect /> },
@@ -54,6 +55,10 @@ export const routes: RouteObject[] = [
         path: 'clients',
         lazy: () =>
           import('./pages/trainer/clients/ClientsPage').then((m) => ({ Component: m.default })),
+      },
+      {
+        path: 'work',
+        lazy: () => previewRoute(() => import('./pages/trainer/work/MyWorkPage')),
       },
       { path: 'notifications', element: <NotificationsPage /> },
       { path: 'profile', element: <Profile /> },
