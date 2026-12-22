@@ -28,6 +28,9 @@ import { Users } from './Users';
 
 // Pages whose strings are in the lazily loaded `preview` namespace load with them.
 const TeamPage = previewLazy(() => import('./team/TeamPage'));
+const AbsencesPage = previewLazy(() => import('./absences/AbsencesPage'));
+const AiCallsPage = previewLazy(() => import('./ai-calls/AiCallsPage'));
+const StaffCheckInPage = previewLazy(() => import('./staffcode/StaffCheckInPage'));
 
 // Charts and the report tables load only when the owner opens Reports.
 const ReportsPage = lazy(() =>
@@ -35,11 +38,7 @@ const ReportsPage = lazy(() =>
 );
 import { Profile } from '../pages/Profile';
 import { previewLazy } from '../preview/previewLazy';
-import {
-  adminKioskPreviewRoutes,
-  adminOwnerPreviewRoutes,
-  adminPreviewRoutes,
-} from '../preview/adminRoutes';
+import { adminOwnerPreviewRoutes } from '../preview/adminRoutes';
 
 /**
  * All owner/admin screens live behind this module, which the router loads with `lazy`,
@@ -50,7 +49,14 @@ export function Component() {
     <Routes>
       {/* The desk kiosk: full screen, outside the app shell. */}
       <Route path="check-in-display" element={<CheckInDisplayPage />} />
-      {adminKioskPreviewRoutes()}
+      <Route
+        path="staff-check-in"
+        element={
+          <Suspense fallback={<Loading />}>
+            <StaffCheckInPage />
+          </Suspense>
+        }
+      />
       <Route element={<AppShell />}>
         <Route path="overview" element={<OverviewPage />} />
         <Route path="roster" element={<RosterPage />} />
@@ -79,7 +85,22 @@ export function Component() {
             </Suspense>
           }
         />
-        {adminPreviewRoutes()}
+        <Route
+          path="absences"
+          element={
+            <Suspense fallback={<Loading />}>
+              <AbsencesPage />
+            </Suspense>
+          }
+        />
+        <Route
+          path="ai-calls"
+          element={
+            <Suspense fallback={<Loading />}>
+              <AiCallsPage />
+            </Suspense>
+          }
+        />
         {/* Owner only (decision 5) */}
         <Route
           element={

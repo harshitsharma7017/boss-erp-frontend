@@ -26,7 +26,9 @@ import {
   ScanLine,
   ArrowLeftRight,
   UserPlus,
+  PhoneCall,
   Trophy,
+  UserX,
   Droplets,
   Star,
   TrendingUp,
@@ -125,6 +127,18 @@ const REPORTS: NavItem = {
   labelKey: 'nav.reports',
   shortKey: 'nav.reportsShort',
   icon: ChartColumn,
+};
+const AI_CALLS: NavItem = {
+  to: '/admin/ai-calls',
+  labelKey: 'nav.aiCalls',
+  shortKey: 'nav.aiCallsShort',
+  icon: PhoneCall,
+};
+const ABSENCES: NavItem = {
+  to: '/admin/absences',
+  labelKey: 'nav.absences',
+  shortKey: 'nav.absencesShort',
+  icon: UserX,
 };
 const TEAM: NavItem = {
   to: '/admin/team',
@@ -347,7 +361,17 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, SHIFTS, ATTENDANCE, REQUESTS],
+            items: [
+              OVERVIEW,
+              STAFF,
+              INQUIRIES,
+              AI_CALLS,
+              ROSTER,
+              SHIFTS,
+              ATTENDANCE,
+              ABSENCES,
+              REQUESTS,
+            ],
           },
           business(true),
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },
@@ -360,7 +384,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
         sections: [
           {
             labelKey: 'nav.sectionOperations',
-            items: [OVERVIEW, STAFF, INQUIRIES, ROSTER, ATTENDANCE],
+            items: [OVERVIEW, STAFF, INQUIRIES, AI_CALLS, ROSTER, ATTENDANCE, ABSENCES],
           },
           business(false),
           { labelKey: 'nav.sectionCommunity', items: [A_COMMUNITY, A_EVENTS, MODERATION] },

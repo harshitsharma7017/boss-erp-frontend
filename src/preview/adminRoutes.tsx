@@ -19,18 +19,6 @@ const page = (path: string, Lazy: ComponentType) => (
   />
 );
 
-function inShell(): ReactElement[] {
-  return [
-    page(
-      'absences',
-      previewLazy(() => import('../admin/absences/AbsencesPage')),
-    ),
-    page(
-      'ai-calls',
-      previewLazy(() => import('../admin/ai-calls/AiCallsPage')),
-    ),
-  ];
-}
 function ownerOnly(): ReactElement[] {
   return [
     page(
@@ -39,19 +27,6 @@ function ownerOnly(): ReactElement[] {
     ),
   ];
 }
-function outsideShell(): ReactElement[] {
-  return [
-    page(
-      'staff-code-preview',
-      previewLazy(() => import('../admin/staffcode/StaffCodePreviewPage')),
-    ),
-  ];
-}
 
-export const adminPreviewRoutes = (): ReactElement[] =>
-  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1' ? inShell() : [];
 export const adminOwnerPreviewRoutes = (): ReactElement[] =>
   import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1' ? ownerOnly() : [];
-/** Full-screen pages next to the desk kiosk. */
-export const adminKioskPreviewRoutes = (): ReactElement[] =>
-  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1' ? outsideShell() : [];

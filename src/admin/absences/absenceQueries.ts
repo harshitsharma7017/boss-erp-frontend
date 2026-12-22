@@ -1,28 +1,28 @@
-import { createPreviewStore, usePreviewStore } from '../../preview/store';
-import {
-  ready,
-  usePreviewMutation,
-  type ReadResult,
-  type WriteResult,
-} from '../../preview/queries';
-import { demoAbsences, type Absences } from './demoData';
+// Imports only `api` and the contract. Members who stopped coming (task 18): the server decides who is
+// away and sends the alerts; staff mark who they have contacted.
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { Absences, AwayRow } from '@contract';
+import { api } from '../../lib/api';
 
-// shortcut: sample hooks, no absences API yet; replace each body with useQuery/useMutation on api()
-const absences = createPreviewStore(() => demoAbsences());
-/** Ids marked as contacted, in memory only. */
-const contacted = createPreviewStore<string[]>([]);
+const KEY = ['absences'] as const;
 
-export function useAbsences(): ReadResult<Absences> {
-  return ready(usePreviewStore(absences)[0]);
-}
+export const useAbsences = () =>
+  useQuery({ queryKey: KEY, queryFn: () => api<Absences>('/admin/absences'), retry: false });
 
-export function useContacted(): string[] {
-  return usePreviewStore(contacted)[0];
-}
-
-/** Marks a member as contacted, or takes it back. Local only: nobody is told. */
-export function useToggleContacted(): WriteResult<string, void> {
-  return usePreviewMutation((id: string) =>
-    contacted.set((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id])),
-  );
+/** Marks a member as contacted, or takes it back. The row comes back with who and when. */
+export function useSetContacted() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ memberId, contacted }: { memberId: string; contacted: boolean }) =>
+      api<{ row: AwayRow }>(`/admin/absences/${memberId}/contacted`, {
+        method: 'PUT',
+        body: { contacted },
+      }),
+    onSuccess: ({ row }) =>
+      queryClient.setQueryData<Absences>(KEY, (old) =>
+        old
+          ? { ...old, away: old.away.map((a) => (a.member.id === row.member.id ? row : a)) }
+          : old,
+      ),
+  });
 }

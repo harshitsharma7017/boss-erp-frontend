@@ -1,136 +1,260 @@
 import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { resetPreviewStores } from '../../preview/store';
-import { expectNoOutreach, renderPreview } from '../../preview/testing';
+import type { CallRow, CallSettings, CallStatus } from '@contract';
+import { CALL_SETTINGS_DEFAULT } from '@contract';
+import { todayIst } from '../../lib/dates';
+import { calls, expectNoOutsideLinks, renderPreview, type FakeApi } from '../../preview/testing';
 import { asRole, mockFetch, renderApp } from '../../test/render';
 import AiCallsPage from './AiCallsPage';
-import { DEMO_TRANSCRIPT, demoCalls } from './demoData';
 
 afterEach(() => {
-  resetPreviewStores();
   vi.unstubAllGlobals();
 });
 
-const card = (text: string | RegExp) => within(screen.getByText(text).closest('li')!);
+const at = (time: string) => `${todayIst()}T${time}:00+05:30`;
+const row = (id: string, over: Partial<CallRow>): CallRow => ({
+  id,
+  at: at('10:00'),
+  durationSec: 125,
+  callerMasked: '+91 ••••• •1031',
+  language: 'en',
+  outcome: 'not_lead',
+  lead: null,
+  leadStatus: 'none',
+  inquiryId: null,
+  existingMember: null,
+  summary: null,
+  hasTranscript: false,
+  ...over,
+});
+
+const LEAD = row('c1', {
+  at: at('18:05'),
+  language: 'hi',
+  outcome: 'lead',
+  lead: { name: 'Sunita', goal: 'fat_loss', preferredTime: 'evening' },
+  leadStatus: 'created',
+  inquiryId: 'inq-1',
+  hasTranscript: true,
+});
+const MEMBER = row('c2', {
+  at: at('12:30'),
+  outcome: 'existing_member',
+  existingMember: { firstName: 'Kabir' },
+});
+const SPAM = row('c3', { at: at('09:15'), summary: 'A loan offer.', durationSec: 40 });
+const OLDER = row('c4', { at: at('07:00'), outcome: 'voicemail', durationSec: null });
+
+function aiApi(status: Partial<CallStatus> = {}) {
+  const state = {
+    settings: { ...CALL_SETTINGS_DEFAULT } as CallSettings,
+    status: { provider: 'generic', configured: true, enabled: false, live: false, ...status },
+    patches: [] as unknown[],
+  };
+  const api: FakeApi = (method, url, body) => {
+    const [path, query = ''] = url.split('?');
+    const q = new URLSearchParams(query);
+    if (method === 'GET' && path === '/admin/ai-calls') {
+      const view = q.get('view');
+      if (view === 'leads') return { body: { calls: [LEAD], nextCursor: null } };
+      if (view === 'not_leads') return { body: { calls: [MEMBER, SPAM], nextCursor: null } };
+      return q.get('cursor') === 'p2'
+        ? { body: { calls: [OLDER], nextCursor: null } }
+        : { body: { calls: [LEAD, MEMBER, SPAM], nextCursor: 'p2' } };
+    }
+    if (method === 'GET' && path === '/admin/ai-calls/status') return { body: state.status };
+    if (method === 'GET' && path === '/admin/ai-calls/settings') return { body: state.settings };
+    if (method === 'PATCH' && path === '/admin/ai-calls/settings') {
+      state.patches.push(body);
+      state.settings = { ...state.settings, ...(body as Partial<CallSettings>) };
+      state.status = {
+        ...state.status,
+        enabled: state.settings.enabled,
+        live: state.settings.enabled,
+      };
+      return { body: state.settings };
+    }
+    if (method === 'GET' && path === '/admin/ai-calls/c1/transcript')
+      return {
+        body: {
+          lines: [
+            {
+              from: 'assistant',
+              text: 'Hello, this is the BOSS Fitness assistant, an AI. This call is recorded.',
+            },
+            { from: 'caller', text: 'I want to lose weight, evenings.' },
+          ],
+        },
+      };
+    return undefined;
+  };
+  return { api, state };
+}
+
+const card = (time: string) =>
+  within(screen.getByRole('heading', { name: `Today ${time}` }).closest('li')!);
 
 describe('AI calls: Calls', () => {
-  it('lists the five sample calls with masked numbers and the outcome in words', async () => {
-    const { fetchMock } = await renderPreview(<AiCallsPage />, { role: 'admin' });
-    expect(screen.getByRole('heading', { level: 1, name: 'AI calls' })).toBeInTheDocument();
-    expect(screen.getByText('Sample data')).toBeInTheDocument();
-    const panel = within(screen.getByRole('tabpanel'));
-    expect(panel.getAllByRole('listitem').filter((li) => li.querySelector('h3'))).toHaveLength(5);
-    const first = card('Would be saved as a lead: Ananya, Pilates, evenings');
-    expect(first.getByText('Today 10:42')).toBeInTheDocument();
-    expect(first.getByText('Length 2:35')).toBeInTheDocument();
-    expect(first.getByText('Caller +91 ••••• •1031')).toBeInTheDocument();
-    expect(first.getByText('Genuine')).toBeInTheDocument();
-    expect(card('Not a lead: a loan offer').getByText('Length 0:48')).toBeInTheDocument();
+  it('lists the calls from the API with masked numbers and the outcome in words', async () => {
+    const { api } = aiApi();
+    const { fetchMock } = await renderPreview(<AiCallsPage />, { role: 'admin', api });
+    await screen.findByRole('heading', { name: 'Today 18:05' });
+    expect(screen.queryByText('Sample data')).not.toBeInTheDocument();
+    expect(calls(fetchMock)).toEqual(
+      expect.arrayContaining(['GET /admin/ai-calls?view=all', 'GET /admin/ai-calls/status']),
+    );
+    const lead = card('18:05');
+    expect(lead.getByText('Lead: Sunita, Fat loss, Evening')).toBeInTheDocument();
+    expect(lead.getByText('Saved as a new inquiry')).toBeInTheDocument();
+    expect(lead.getByText('Caller +91 ••••• •1031')).toBeInTheDocument();
+    expect(lead.getByText('Language: Hindi')).toBeInTheDocument();
+    expect(lead.getByText('Length 2:05')).toBeInTheDocument();
+    expect(lead.getByRole('link', { name: 'Open inquiry' })).toHaveAttribute(
+      'href',
+      '/admin/inquiries/inq-1',
+    );
     expect(
-      card('Existing member (Kabir), renewal question, passed to the front desk').getByText(
-        'Yesterday 19:05',
-      ),
+      card('12:30').getByText('Existing member (Kabir), passed to the front desk'),
     ).toBeInTheDocument();
-    expect(
-      card('Would be saved as a lead: Vivek, weight loss, mornings').getByText('Language: Hindi'),
-    ).toBeInTheDocument();
-    expect(card('Voicemail, callback requested').getByText('After hours')).toBeInTheDocument();
-    // No row links anywhere, least of all to Inquiries.
-    expect(within(panel.getAllByRole('list')[0]!).queryAllByRole('link')).toHaveLength(0);
-    expectNoOutreach(fetchMock);
+    expect(card('09:15').getByText('A loan offer.')).toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/\d{5} ?\d{5}|\d{10}/);
+    expectNoOutsideLinks();
   });
 
-  it('filters into Leads and Not leads with counts', async () => {
+  it('loads the next page and filters on the server', async () => {
     const user = userEvent.setup();
-    await renderPreview(<AiCallsPage />, { role: 'owner' });
-    const tabs = within(screen.getByRole('tablist', { name: 'Calls shown' }));
-    expect(tabs.getAllByRole('tab').map((t) => t.textContent)).toEqual([
-      'All 5',
-      'Leads 2',
-      'Not leads 3',
-    ]);
-    await user.click(tabs.getByRole('tab', { name: /^Leads/ }));
-    expect(screen.getAllByText('Genuine')).toHaveLength(2);
-    expect(screen.queryByText('Not a lead: a loan offer')).not.toBeInTheDocument();
-    await user.click(tabs.getByRole('tab', { name: /^Not leads/ }));
-    expect(screen.queryByText('Genuine')).not.toBeInTheDocument();
-    expect(screen.getByText('Not a lead: a loan offer')).toBeInTheDocument();
+    const { api } = aiApi();
+    const { fetchMock } = await renderPreview(<AiCallsPage />, { role: 'admin', api });
+    await user.click(await screen.findByRole('button', { name: 'Show more' }));
+    expect(await screen.findByText('Voicemail')).toBeInTheDocument();
+    expect(card('07:00').getByText('After hours')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Show more' })).not.toBeInTheDocument();
+    expect(calls(fetchMock)).toContain('GET /admin/ai-calls?view=all&cursor=p2');
+
+    await user.click(screen.getByRole('tab', { name: 'Leads' }));
+    expect(await screen.findByText('Lead: Sunita, Fat loss, Evening')).toBeInTheDocument();
+    expect(screen.queryByText(/Existing member/)).not.toBeInTheDocument();
+    expect(calls(fetchMock)).toContain('GET /admin/ai-calls?view=leads');
   });
 
-  it('opens the transcript of the first call: eight lines, the assistant says it is an AI and recorded', async () => {
+  it('opens the transcript: the assistant says it is an AI and the call is recorded', async () => {
     const user = userEvent.setup();
-    await renderPreview(<AiCallsPage />, { role: 'owner' });
-    await user.click(screen.getByRole('button', { name: 'View transcript' }));
-    const dialog = within(screen.getByRole('dialog', { name: 'Call transcript' }));
-    expect(dialog.getAllByRole('listitem')).toHaveLength(8);
+    const { api } = aiApi();
+    const { fetchMock } = await renderPreview(<AiCallsPage />, { role: 'owner', api });
+    await screen.findByRole('heading', { name: 'Today 18:05' });
     expect(
-      dialog.getByText(
-        /This is the BOSS Fitness AI assistant|this is the BOSS Fitness AI assistant/,
-      ),
-    ).toBeInTheDocument();
-    expect(dialog.getByText(/This call is recorded/)).toBeInTheDocument();
-    await user.click(dialog.getByRole('button', { name: 'Close' }));
-    expect(screen.queryByRole('dialog', { name: 'Call transcript' })).not.toBeInTheDocument();
+      card('12:30').queryByRole('button', { name: 'View transcript' }),
+    ).not.toBeInTheDocument();
+    await user.click(card('18:05').getByRole('button', { name: 'View transcript' }));
+    const dialog = within(await screen.findByRole('dialog', { name: 'Call transcript' }));
+    expect(await dialog.findByText(/an AI\. This call is recorded\./)).toBeInTheDocument();
+    expect(dialog.getByText('I want to lose weight, evenings.')).toHaveAttribute('lang', 'hi');
+    expect(calls(fetchMock)).toContain('GET /admin/ai-calls/c1/transcript');
   });
 
-  it('keeps full numbers out of the sample', () => {
-    const all = JSON.stringify([demoCalls(), DEMO_TRANSCRIPT]);
-    expect(all).not.toMatch(/\d{6,}|\+91/);
+  it('says when no provider is connected', async () => {
+    const { api } = aiApi({ provider: null, configured: false });
+    await renderPreview(<AiCallsPage />, { role: 'admin', api });
+    expect(
+      await screen.findByText('No call provider is connected yet, so no calls are stored.'),
+    ).toBeInTheDocument();
+  });
+
+  it('says so when the calls cannot be loaded', async () => {
+    await renderPreview(<AiCallsPage />, { role: 'admin', api: () => ({ status: 500 }) });
+    expect(await screen.findByRole('alert')).toHaveTextContent('Could not load this. Try again.');
   });
 });
 
 describe('AI calls: Settings', () => {
-  it('is for the owner only: the admin sees no Settings tab', async () => {
-    await renderPreview(<AiCallsPage />, { role: 'admin', path: '/?tab=settings' });
+  it('is for the owner only: the admin sees no Settings tab and loads no settings', async () => {
+    const { api } = aiApi();
+    const { fetchMock } = await renderPreview(<AiCallsPage />, {
+      role: 'admin',
+      path: '/admin/ai-calls?tab=settings',
+      api,
+    });
+    await screen.findByRole('heading', { name: 'Today 18:05' });
     expect(screen.queryByRole('tab', { name: 'Settings' })).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole('heading', { name: 'Receptionist settings' }),
-    ).not.toBeInTheDocument();
+    expect(calls(fetchMock)).not.toContain('GET /admin/ai-calls/settings');
   });
 
-  it('shows the receptionist on, the rule and the hand-off, and saves hours and greeting locally', async () => {
+  it('switches the receptionist on and saves hours, languages and greeting', async () => {
     const user = userEvent.setup();
-    const { fetchMock } = await renderPreview(<AiCallsPage />, {
+    const { api, state } = aiApi();
+    await renderPreview(<AiCallsPage />, {
       role: 'owner',
-      path: '/?tab=settings',
+      path: '/admin/ai-calls?tab=settings',
+      api,
     });
-    expect(screen.getByText('Never quote fees; offer a trial and a callback')).toBeInTheDocument();
-    expect(screen.getByText('Front desk (sample)')).toBeInTheDocument();
-    expect(screen.getByText('English, Hindi')).toBeInTheDocument();
-    const from = screen.getByLabelText('Answers from');
-    expect(from).toHaveValue('06:00');
-    expect(screen.getByLabelText('Answers until')).toHaveValue('22:00');
-    await user.clear(screen.getByLabelText('Answers until'));
+    expect(
+      await screen.findByText(
+        'The receptionist is connected but switched off. No calls are stored.',
+      ),
+    ).toBeInTheDocument();
+    const on = await screen.findByRole('checkbox', {
+      name: 'Answer calls with the AI receptionist',
+    });
+    expect(on).not.toBeChecked();
+    expect(
+      screen.getByRole('checkbox', { name: 'Never quote fees; offer a trial and a callback' }),
+    ).toBeChecked();
+    await user.click(on);
+    await user.clear(screen.getByLabelText('Answers from'));
+    await user.type(screen.getByLabelText('Answers from'), '07:00');
+    await user.click(screen.getByRole('checkbox', { name: 'Hindi' }));
+    await user.click(screen.getByRole('button', { name: 'Save settings' }));
+    expect(await screen.findByRole('status')).toHaveTextContent('Saved');
+    expect(state.patches).toEqual([
+      expect.objectContaining({ enabled: true, hoursFrom: '07:00', languages: ['en'] }),
+    ]);
+    expect(state.patches[0]).not.toHaveProperty('handoff');
+    expect(await screen.findByText('The receptionist is answering calls.')).toBeInTheDocument();
+  });
+
+  it('checks the hours, languages and greeting before sending', async () => {
+    const user = userEvent.setup();
+    const { api, state } = aiApi();
+    await renderPreview(<AiCallsPage />, {
+      role: 'owner',
+      path: '/admin/ai-calls?tab=settings',
+      api,
+    });
+    await user.clear(await screen.findByLabelText('Answers until'));
     await user.type(screen.getByLabelText('Answers until'), '05:00');
     await user.click(screen.getByRole('button', { name: 'Save settings' }));
     expect(screen.getByRole('alert')).toHaveTextContent('Enter a start time before the end time.');
     await user.clear(screen.getByLabelText('Answers until'));
-    await user.type(screen.getByLabelText('Answers until'), '21:00');
+    await user.type(screen.getByLabelText('Answers until'), '22:00');
+    await user.click(screen.getByRole('checkbox', { name: 'English' }));
+    await user.click(screen.getByRole('checkbox', { name: 'Hindi' }));
     await user.click(screen.getByRole('button', { name: 'Save settings' }));
-    expect(screen.getByRole('status')).toHaveTextContent('Changed in this preview (not saved)');
-    expectNoOutreach(fetchMock);
-  });
-
-  it('opens the Not sent sheet for Place a test call', async () => {
-    const user = userEvent.setup();
-    const { fetchMock } = await renderPreview(<AiCallsPage />, {
-      role: 'owner',
-      path: '/?tab=settings',
-    });
-    await user.click(screen.getByRole('button', { name: 'Place a test call' }));
-    const dialog = within(screen.getByRole('dialog', { name: 'Not sent' }));
-    expect(dialog.getByText(/place a test call to the receptionist/)).toBeInTheDocument();
-    expectNoOutreach(fetchMock);
+    expect(screen.getByRole('alert')).toHaveTextContent('Pick at least one language.');
+    await user.click(screen.getByRole('checkbox', { name: 'Hindi' }));
+    await user.clear(screen.getByLabelText('Greeting'));
+    await user.click(screen.getByRole('button', { name: 'Save settings' }));
+    expect(screen.getByRole('alert')).toHaveTextContent('Enter a greeting.');
+    expect(state.patches).toEqual([]);
+    expect(screen.queryByRole('button', { name: /test call/ })).not.toBeInTheDocument();
   });
 });
 
 describe('AI calls route', () => {
-  it.each(['owner', 'admin'] as const)('opens for the %s', async (role) => {
-    mockFetch(asRole(role));
-    renderApp('/admin/ai-calls');
-    expect(await screen.findByRole('heading', { level: 1, name: 'AI calls' })).toBeInTheDocument();
-  });
+  it.each(['owner', 'admin'] as const)(
+    'opens for the %s with the preview flag off',
+    async (role) => {
+      vi.stubEnv('DEV', false);
+      vi.stubEnv('VITE_PREVIEW_PAGES', '');
+      mockFetch(asRole(role));
+      renderApp('/admin/ai-calls');
+      expect(
+        await screen.findByRole('heading', { level: 1, name: 'AI calls' }),
+      ).toBeInTheDocument();
+      expect(screen.getAllByRole('link', { name: 'AI calls' }).length).toBeGreaterThan(0);
+      vi.unstubAllEnvs();
+    },
+  );
 
   it.each(['trainer', 'member'] as const)('sends a %s back to their own home', async (role) => {
     mockFetch(asRole(role));

@@ -1,8 +1,6 @@
 {
   "common": {
     "addedNotSaved": "Added to this preview (not saved)",
-    "changedNotSaved": "Changed in this preview (not saved)",
-    "removedNotSaved": "Removed from this preview (not saved)",
     "loading": "Loading…",
     "loadError": "Could not load this. Try again.",
     "saved": "Saved",
@@ -429,29 +427,45 @@
     "sent": "sent {{when}}",
     "sentTo": "sent {{when}}, to {{to}}",
     "today": "today",
-    "and": "and",
-    "remind": "Remind on WhatsApp",
-    "whatsappWhat": "send {{name}} a WhatsApp reminder",
     "markContacted": "Mark contacted",
     "undoContacted": "Undo contacted",
     "contacted": "Contacted",
     "backOn_one": "Back on {{date}} after {{count}} day",
     "backOn_other": "Back on {{date}} after {{count}} days",
-    "footnote": "Meera has no active membership, so she is not tracked.",
-    "renewalsLink": "See Renewals"
+    "footnote": "Members without an active membership are not tracked.",
+    "renewalsLink": "See Renewals",
+    "alertPending": "waiting, sent between 09:00 and 21:00",
+    "alertSkipped": "not sent",
+    "toBoth": "the member and their trainer",
+    "toMember": "the member",
+    "noTrainer": "No trainer",
+    "contactedBy": "Contacted by {{name}}",
+    "emptyAway": "No one is away right now.",
+    "emptyBack": "No one came back this week."
   },
   "staffCode": {
-    "title": "Staff check-in (preview)",
-    "hint": "Trainers keep scanning the wall QR until this is live.",
-    "panel": "When a member shows their pass",
-    "sample": {
-      "plan": "Gym, 3 months",
-      "activeUntil": "Active until {{date}}"
-    },
-    "allow": "Allow entry",
-    "allowWhat": "record the member's entry",
+    "title": "Staff check-in",
+    "hint": "Trainers scan this code with the BOSS app to check in.",
+    "qrAlt": "Trainer check-in code",
+    "reconnecting": "Reconnecting…",
+    "keepOn": "Keep this screen on",
+    "panel": "Member pass",
+    "panelHint": "Scan the entry pass on a member's phone to let them in.",
     "scan": "Scan member pass",
-    "scanWhat": "open the camera and record the member's entry",
+    "scanAgain": "Scan next pass",
+    "scanning": "Point the camera at the member's pass",
+    "stop": "Stop",
+    "allowed": "{{name}} can come in",
+    "denied": "{{name}} cannot come in",
+    "reason": {
+      "no_active_membership": "No active membership",
+      "suspended": "Membership paused"
+    },
+    "plan": "{{plan}}, {{mode}}",
+    "activeUntil": "Active until {{date}}",
+    "checkedIn": "Checked in at {{time}}",
+    "already": "Already checked in today",
+    "scanError": "Could not check that pass. Try again.",
     "exit": "Exit to Attendance"
   },
   "pass": {
@@ -516,7 +530,7 @@
   },
   "aiCalls": {
     "title": "AI calls",
-    "intro": "What the AI receptionist would do with calls to the gym. Callers' numbers are always masked.",
+    "intro": "Calls to the gym answered by the AI receptionist. Callers' numbers are always masked.",
     "tabsLabel": "AI calls sections",
     "tabs": {
       "calls": "Calls",
@@ -530,8 +544,6 @@
     },
     "today": "Today",
     "yesterday": "Yesterday",
-    "genuine": "Genuine",
-    "notLead": "Not a lead",
     "length": "Length {{time}}",
     "afterHours": "After hours",
     "caller": "Caller {{number}}",
@@ -540,45 +552,55 @@
       "en": "English",
       "hi": "Hindi"
     },
-    "topic": {
-      "pilates": "Pilates",
-      "weightLoss": "weight loss"
+    "status": {
+      "live": "The receptionist is answering calls.",
+      "off": "The receptionist is connected but switched off. No calls are stored.",
+      "notConfigured": "No call provider is connected yet, so no calls are stored."
     },
-    "timeOfDay": {
-      "evenings": "evenings",
-      "mornings": "mornings"
-    },
+    "empty": "No calls here yet.",
+    "more": "Show more",
     "outcome": {
-      "lead": "Would be saved as a lead: {{name}}, {{topic}}, {{when}}",
-      "not_lead": "Not a lead: a loan offer",
-      "existing": "Existing member ({{name}}), renewal question, passed to the front desk",
-      "voicemail": "Voicemail, callback requested"
+      "lead": "Lead: {{name}}",
+      "lead_details": "Lead: {{name}}, {{goal}}, {{time}}",
+      "not_lead": "Not a lead",
+      "existing_member": "Existing member ({{name}}), passed to the front desk",
+      "existing_member_anon": "Existing member, passed to the front desk",
+      "voicemail": "Voicemail",
+      "unknown": "Not clear"
     },
+    "leadStatus": {
+      "created": "Saved as a new inquiry",
+      "open_inquiry": "Added to their open inquiry",
+      "member": "The caller is already a member",
+      "suppressed": "Not saved: the caller asked not to be contacted",
+      "invalid": "Not saved: the details were incomplete"
+    },
+    "openInquiry": "Open inquiry",
     "transcript": {
       "open": "View transcript",
       "title": "Call transcript",
-      "note": "A sample call. The assistant says it is an AI and that the call is recorded.",
+      "note": "The assistant says it is an AI and that the call is recorded.",
       "assistant": "Assistant (AI)",
       "caller": "Caller",
-      "close": "Close"
+      "close": "Close",
+      "empty": "There is no transcript for this call."
     },
     "settings": {
       "title": "Receptionist settings",
-      "receptionist": "AI receptionist",
-      "on": "On",
+      "enabled": "Answer calls with the AI receptionist",
       "languages": "Languages",
-      "rule": "Rule",
-      "ruleValue": "Never quote fees; offer a trial and a callback",
+      "neverQuoteFees": "Never quote fees; offer a trial and a callback",
       "handoff": "Hand-off to",
-      "handoffValue": "Front desk (sample)",
+      "handoffValue": "Front desk",
       "from": "Answers from",
       "to": "Answers until",
       "greeting": "Greeting",
+      "greetingHint": "Say that it is an AI and that the call is recorded.",
       "hoursError": "Enter a start time before the end time.",
       "greetingError": "Enter a greeting.",
+      "languagesError": "Pick at least one language.",
       "save": "Save settings",
-      "test": "Place a test call",
-      "testWhat": "place a test call to the receptionist"
+      "viewOnly": "Only the owner can change these."
     }
   },
   "site": {

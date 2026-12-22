@@ -1,4 +1,4 @@
-import { Globe, MessageSquareText, PhoneCall, UserX } from 'lucide-react';
+import { Globe, MessageSquareText } from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
@@ -11,14 +11,12 @@ const item = (to: string, key: string, icon: NavItem['icon']): NavItem => ({
   shortKey: `preview.nav.${key}`,
   icon,
 });
-const ABSENCES = item('/admin/absences', 'absences', UserX);
 const MESSAGING = item('/admin/messaging', 'messaging', MessageSquareText);
-const AI_CALLS = item('/admin/ai-calls', 'aiCalls', PhoneCall);
 const SITE = item('/site', 'site', Globe);
 
 const ITEMS: Record<Role, NavItem[]> = {
-  owner: [ABSENCES, AI_CALLS, MESSAGING, SITE],
-  admin: [ABSENCES, AI_CALLS, SITE],
+  owner: [MESSAGING, SITE],
+  admin: [SITE],
   trainer: [],
   member: [],
 };

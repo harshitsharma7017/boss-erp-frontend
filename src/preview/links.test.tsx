@@ -15,31 +15,24 @@ const attendance = (role: 'owner' | 'admin') => ({
   }),
 });
 
-describe('one-line preview links on real pages', () => {
-  it('Attendance Trainers tab links to the staff code preview', async () => {
+describe('one-line links on real pages', () => {
+  it('Attendance Trainers tab links to the staff check-in screen, also with the flag off', async () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_PREVIEW_PAGES', '');
     mockFetch(attendance('owner'));
     renderApp('/admin/attendance');
-    expect(
-      await screen.findByRole('link', { name: 'Preview rotating staff code' }),
-    ).toHaveAttribute('href', '/admin/staff-code-preview');
+    expect(await screen.findByRole('link', { name: 'Open staff check-in screen' })).toHaveAttribute(
+      'href',
+      '/admin/staff-check-in',
+    );
   });
 
-  it('Attendance has no such link on the Members tab or with the flag off', async () => {
+  it('Attendance has no such link on the Members tab', async () => {
     mockFetch(attendance('admin'));
     renderApp('/admin/attendance?tab=members');
     await screen.findByRole('tab', { name: /Members/ });
     expect(
-      screen.queryByRole('link', { name: 'Preview rotating staff code' }),
-    ).not.toBeInTheDocument();
-  });
-
-  it('Attendance has no link when the preview flag is off', async () => {
-    vi.stubEnv('DEV', false);
-    mockFetch(attendance('owner'));
-    renderApp('/admin/attendance');
-    await screen.findByRole('tab', { name: /Trainers/ });
-    expect(
-      screen.queryByRole('link', { name: 'Preview rotating staff code' }),
+      screen.queryByRole('link', { name: 'Open staff check-in screen' }),
     ).not.toBeInTheDocument();
   });
 

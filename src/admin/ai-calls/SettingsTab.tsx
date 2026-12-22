@@ -1,31 +1,42 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Phone } from 'lucide-react';
+import { CALL_GREETING_MAX, CALL_LANGS, type CallSettings } from '@contract';
 import { Button, Card } from '../../components/ui/ui';
-import { Field, StatusNote } from '../../preview/ui/forms';
+import { Field } from '../../preview/ui/forms';
 import form from '../../preview/ui/Preview.module.css';
-import { PreviewActionButton } from '../../preview/ui/PreviewActionSheet';
+import { useOutcome } from '../../preview/ui/outcome';
 import { useCallSettings, useSaveCallSettings } from './aiCallQueries';
 import styles from './AiCalls.module.css';
 
-/** Owner only: how the receptionist answers. Hours and greeting can be changed here (in memory only). */
+/** Owner only: whether and how the receptionist answers. */
 export function SettingsTab() {
   const { t } = useTranslation('preview');
-  const settings = useCallSettings().data;
+  const query = useCallSettings();
+  if (query.isError) return <p role="alert">{t('common.loadError')}</p>;
+  if (!query.data) return <p className={styles.sub}>{t('common.loading')}</p>;
+  return <SettingsForm initial={query.data} />;
+}
+
+function SettingsForm({ initial }: { initial: CallSettings }) {
+  const { t } = useTranslation('preview');
   const save = useSaveCallSettings();
-  const [from, setFrom] = useState(settings?.from ?? '');
-  const [to, setTo] = useState(settings?.to ?? '');
-  const [greeting, setGreeting] = useState(settings?.greeting ?? '');
-  const [done, setDone] = useState(false);
+  const outcome = useOutcome();
+  const [s, setS] = useState(initial);
   const [error, setError] = useState<string | null>(null);
-  if (!settings) return null;
+  const set = <K extends keyof CallSettings>(key: K, value: CallSettings[K]) => {
+    setS((prev) => ({ ...prev, [key]: value }));
+    outcome.clear();
+  };
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    if (!from || !to || to <= from) return setError(t('aiCalls.settings.hoursError'));
-    if (!greeting.trim()) return setError(t('aiCalls.settings.greetingError'));
+    if (!s.hoursFrom || !s.hoursTo || s.hoursTo <= s.hoursFrom)
+      return setError(t('aiCalls.settings.hoursError'));
+    if (s.languages.length === 0) return setError(t('aiCalls.settings.languagesError'));
+    if (!s.greeting.trim()) return setError(t('aiCalls.settings.greetingError'));
     setError(null);
-    save.mutate({ from, to, greeting: greeting.trim() }, { onSuccess: () => setDone(true) });
+    const { handoff: _handoff, ...patch } = { ...s, greeting: s.greeting.trim() };
+    save.mutate(patch, outcome.report('saved'));
   };
 
   return (
@@ -33,33 +44,23 @@ export function SettingsTab() {
       <h2 id="settings-title" className={styles.h2}>
         {t('aiCalls.settings.title')}
       </h2>
-      <dl className={styles.facts}>
-        <div className={styles.fact}>
-          <dt>{t('aiCalls.settings.receptionist')}</dt>
-          <dd>{t('aiCalls.settings.on')}</dd>
-        </div>
-        <div className={styles.fact}>
-          <dt>{t('aiCalls.settings.languages')}</dt>
-          <dd>{settings.languages.map((l) => t(`aiCalls.languages.${l}`)).join(', ')}</dd>
-        </div>
-        <div className={styles.fact}>
-          <dt>{t('aiCalls.settings.rule')}</dt>
-          <dd>{t('aiCalls.settings.ruleValue')}</dd>
-        </div>
-        <div className={styles.fact}>
-          <dt>{t('aiCalls.settings.handoff')}</dt>
-          <dd>{t('aiCalls.settings.handoffValue')}</dd>
-        </div>
-      </dl>
       <form onSubmit={submit} className={styles.form} noValidate>
+        <label className={form.check}>
+          <input
+            type="checkbox"
+            checked={s.enabled}
+            onChange={(e) => set('enabled', e.target.checked)}
+          />
+          {t('aiCalls.settings.enabled')}
+        </label>
         <div className={form.twoCols}>
           <Field id="calls-from" label={t('aiCalls.settings.from')}>
             <input
               id="calls-from"
               type="time"
               className={form.input}
-              value={from}
-              onChange={(e) => (setFrom(e.target.value), setDone(false))}
+              value={s.hoursFrom}
+              onChange={(e) => set('hoursFrom', e.target.value)}
             />
           </Field>
           <Field id="calls-to" label={t('aiCalls.settings.to')}>
@@ -67,33 +68,70 @@ export function SettingsTab() {
               id="calls-to"
               type="time"
               className={form.input}
-              value={to}
-              onChange={(e) => (setTo(e.target.value), setDone(false))}
+              value={s.hoursTo}
+              onChange={(e) => set('hoursTo', e.target.value)}
             />
           </Field>
         </div>
-        <Field id="calls-greeting" label={t('aiCalls.settings.greeting')}>
+        <fieldset className={form.field}>
+          <legend className={form.legend}>{t('aiCalls.settings.languages')}</legend>
+          {CALL_LANGS.map((l) => (
+            <label key={l} className={form.check}>
+              <input
+                type="checkbox"
+                checked={s.languages.includes(l)}
+                onChange={(e) =>
+                  set(
+                    'languages',
+                    e.target.checked
+                      ? CALL_LANGS.filter((x) => x === l || s.languages.includes(x))
+                      : s.languages.filter((x) => x !== l),
+                  )
+                }
+              />
+              {t(`aiCalls.languages.${l}`)}
+            </label>
+          ))}
+        </fieldset>
+        <Field
+          id="calls-greeting"
+          label={t('aiCalls.settings.greeting')}
+          hint={t('aiCalls.settings.greetingHint')}
+        >
           <textarea
             id="calls-greeting"
             className={form.input}
             rows={3}
-            value={greeting}
-            onChange={(e) => (setGreeting(e.target.value), setDone(false))}
+            maxLength={CALL_GREETING_MAX}
+            aria-describedby="calls-greeting-hint"
+            value={s.greeting}
+            onChange={(e) => set('greeting', e.target.value)}
           />
         </Field>
+        <label className={form.check}>
+          <input
+            type="checkbox"
+            checked={s.neverQuoteFees}
+            onChange={(e) => set('neverQuoteFees', e.target.checked)}
+          />
+          {t('aiCalls.settings.neverQuoteFees')}
+        </label>
+        <dl className={styles.facts}>
+          <div className={styles.fact}>
+            <dt>{t('aiCalls.settings.handoff')}</dt>
+            <dd>{t('aiCalls.settings.handoffValue')}</dd>
+          </div>
+        </dl>
         {error && (
           <p role="alert" className={form.error}>
             {error}
           </p>
         )}
-        {done && <StatusNote>{t('common.changedNotSaved')}</StatusNote>}
+        {outcome.view}
         <div className={styles.buttons}>
-          <Button type="submit" variant="primary">
+          <Button type="submit" variant="primary" disabled={save.isPending}>
             {t('aiCalls.settings.save')}
           </Button>
-          <PreviewActionButton icon={Phone} what={t('aiCalls.settings.testWhat')}>
-            {t('aiCalls.settings.test')}
-          </PreviewActionButton>
         </div>
       </form>
     </Card>

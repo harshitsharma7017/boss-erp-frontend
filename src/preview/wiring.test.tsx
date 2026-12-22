@@ -1,11 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ROLES } from '@contract';
 import { navFor } from '../shell/nav';
-import {
-  adminKioskPreviewRoutes,
-  adminOwnerPreviewRoutes,
-  adminPreviewRoutes,
-} from './adminRoutes';
+import { adminOwnerPreviewRoutes } from './adminRoutes';
 import { memberPreviewRoutes, publicPreviewRoutes, trainerPreviewRoutes } from './routes';
 
 const SECTION = 'preview.nav.section';
@@ -43,9 +39,7 @@ describe('preview wiring', () => {
       memberPreviewRoutes(),
       trainerPreviewRoutes(),
       publicPreviewRoutes(),
-      adminPreviewRoutes(),
       adminOwnerPreviewRoutes(),
-      adminKioskPreviewRoutes(),
     ]) {
       expect(list).toEqual([]);
     }

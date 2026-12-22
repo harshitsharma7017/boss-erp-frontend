@@ -1,39 +1,61 @@
-import { createPreviewStore, usePreviewStore } from '../../preview/store';
-import {
-  ready,
-  usePreviewMutation,
-  type ReadResult,
-  type WriteResult,
-} from '../../preview/queries';
-import {
-  DEMO_SETTINGS,
-  DEMO_TRANSCRIPT,
-  demoCalls,
-  type Call,
-  type Settings,
-  type TranscriptLine,
-} from './demoData';
+// Imports only `api` and the contract. The AI receptionist's log and settings (task 17): calls arrive
+// from the provider's webhook; staff read them, the owner changes the settings.
+import { useInfiniteQuery, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import type { CallRow, CallSettings, CallStatus, UpdateCallSettings } from '@contract';
+import { CALL_VIEWS } from '@contract';
+import { api } from '../../lib/api';
 
-// shortcut: sample hooks, no AI calls API yet; replace each body with useQuery/useMutation on api()
-const settings = createPreviewStore<Settings>(() => ({ ...DEMO_SETTINGS }));
+export type CallView = (typeof CALL_VIEWS)[number];
+const KEY = ['ai-calls'] as const;
 
-export function useCalls(): ReadResult<Call[]> {
-  return ready(demoCalls());
-}
+export const useCalls = (view: CallView) =>
+  useInfiniteQuery({
+    queryKey: [...KEY, 'list', view],
+    initialPageParam: null as string | null,
+    queryFn: ({ pageParam }) => {
+      const q = new URLSearchParams({ view });
+      if (pageParam) q.set('cursor', pageParam);
+      return api<{ calls: CallRow[]; nextCursor: string | null }>(`/admin/ai-calls?${q}`);
+    },
+    getNextPageParam: (last) => last.nextCursor,
+    retry: false,
+  });
 
-export function useTranscript(callId: string): ReadResult<TranscriptLine[]> {
-  return ready(callId === 'c1' ? DEMO_TRANSCRIPT : []);
-}
+export const useCallStatus = () =>
+  useQuery({
+    queryKey: [...KEY, 'status'],
+    queryFn: () => api<CallStatus>('/admin/ai-calls/status'),
+    retry: false,
+  });
 
-export function useCallSettings(): ReadResult<Settings> {
-  return ready(usePreviewStore(settings)[0]);
-}
+/** No cache: a transcript is fetched each time it is opened and dropped when it closes. */
+export const useTranscript = (callId: string) =>
+  useQuery({
+    queryKey: [...KEY, 'transcript', callId],
+    queryFn: () =>
+      api<{ lines: { from: 'assistant' | 'caller'; text: string }[] }>(
+        `/admin/ai-calls/${callId}/transcript`,
+      ),
+    gcTime: 0,
+    retry: false,
+  });
 
-export type SettingsInput = Pick<Settings, 'from' | 'to' | 'greeting'>;
+export const useCallSettings = () =>
+  useQuery({
+    queryKey: [...KEY, 'settings'],
+    queryFn: () => api<CallSettings>('/admin/ai-calls/settings'),
+    retry: false,
+  });
 
-/** Saves the hours and the greeting in memory only: no call is changed. */
-export function useSaveCallSettings(): WriteResult<SettingsInput, void> {
-  return usePreviewMutation((input: SettingsInput) =>
-    settings.set((prev) => ({ ...prev, ...input })),
-  );
+/** Owner only. Switching on or off changes the status too. */
+export function useSaveCallSettings() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (patch: UpdateCallSettings) =>
+      api<CallSettings>('/admin/ai-calls/settings', { method: 'PATCH', body: patch }),
+    onSuccess: (saved) => {
+      queryClient.setQueryData([...KEY, 'settings'], saved);
+      void queryClient.invalidateQueries({ queryKey: [...KEY, 'status'] });
+    },
+  });
 }

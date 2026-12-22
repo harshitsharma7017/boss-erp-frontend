@@ -22,7 +22,6 @@ import { lateByText, rowStatus } from '../../lib/attendanceStatus';
 import { useAuth } from '../../lib/auth';
 import { formatTime, todayIst } from '../../lib/dates';
 import { useMediaQuery } from '../../lib/useMediaQuery';
-import { previewEnabled } from '../../preview/flag';
 import { GymQrSheet } from './GymQrSheet';
 import { MemberCheckIns } from './MemberCheckIns';
 import { useBoard } from './attendanceQueries';
@@ -109,9 +108,9 @@ export function AttendanceBoard() {
       />
       <div role="tabpanel" id="attendance-panel" aria-labelledby={`attendance-tab-${tab}`}>
         {tab === 'members' && <MemberCheckIns date={date} />}
-        {tab === 'trainers' && previewEnabled() && (
-          <Link to="/admin/staff-code-preview" className={styles.previewLink}>
-            {t('preview.link.staffCode')}
+        {tab === 'trainers' && (
+          <Link to="/admin/staff-check-in" className={styles.previewLink}>
+            {t('attendance.staffCheckInLink')}
           </Link>
         )}
         {tab === 'trainers' && query.isPending && <Loading />}

@@ -32,12 +32,7 @@ export const BADGE_META: Record<BadgeId, { icon: LucideIcon; tone: BadgeTone }> 
   down_2kg: { icon: TrendingDown, tone: 'copper' },
 };
 
-/** The four names the Profile already had are in `profile.badges.names`; the six new ones are in `preview.badges.names`. */
-const OLD = new Set<BadgeId>(['streak21', 'protein', 'early', 'hundred']);
-
 export const badgeName = (t: TFunction, id: BadgeId) =>
-  t(OLD.has(id) ? `profile.badges.names.${id}` : `preview.badges.names.${id}`, {
-    ns: 'translation',
-  });
+  t(`profile.badges.names.${id}`, { ns: 'translation' });
 
 export const ALL_BADGES = BADGE_IDS;

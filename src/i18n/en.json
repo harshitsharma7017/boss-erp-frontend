@@ -1,44 +1,19 @@
 {
   "preview": {
     "sampleTag": "Sample data",
-    "notice": "Preview: the figures on this page are examples, not your data. Nothing here is saved or sent.",
     "action": {
       "title": "Not sent",
       "body": "This is a preview. Nothing was sent and no call was made. When this is live, this button will {{what}}.",
       "close": "Close"
     },
-    "code": {
-      "alt": "Sample code, not valid for entry",
-      "sample": "Sample",
-      "newIn": "New code in {{n}} s"
-    },
     "nav": {
       "section": "Coming soon",
-      "team": "Team",
-      "work": "My work",
-      "progress": "Progress",
-      "levels": "Levels",
-      "water": "Water",
-      "plan": "My plan",
-      "absences": "Absences",
       "messaging": "Messaging",
-      "aiCalls": "AI calls",
       "site": "Public website"
-    },
-    "badges": {
-      "names": {
-        "first_visit": "First visit",
-        "visits_10": "10 visits",
-        "visits_50": "50 visits",
-        "diet_week": "Diet week",
-        "tracker_4w": "4-week tracker",
-        "down_2kg": "2 kg down"
-      }
     },
     "link": {
       "waterLog": "Water log",
-      "entryPass": "My entry pass",
-      "staffCode": "Preview rotating staff code"
+      "entryPass": "My entry pass"
     }
   },
   "app": {
@@ -156,7 +131,11 @@
     "water": "Water",
     "waterShort": "Water",
     "plan": "My plan",
-    "planShort": "Plan"
+    "planShort": "Plan",
+    "absences": "Absences",
+    "absencesShort": "Absences",
+    "aiCalls": "AI calls",
+    "aiCallsShort": "AI calls"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -520,7 +499,8 @@
       "openDisplay": "Open check-in screen",
       "empty": "No member check-ins on this day.",
       "loadError": "Could not load member check-ins."
-    }
+    },
+    "staffCheckInLink": "Open staff check-in screen"
   },
   "scan": {
     "title": "Check in",
@@ -724,7 +704,13 @@
         "streak21": "21-day streak",
         "protein": "Protein pro",
         "early": "Early bird",
-        "hundred": "100 check-ins"
+        "hundred": "100 check-ins",
+        "first_visit": "First visit",
+        "visits_10": "10 visits",
+        "visits_50": "50 visits",
+        "diet_week": "Diet week",
+        "tracker_4w": "4-week tracker",
+        "down_2kg": "2 kg down"
       }
     },
     "checkins": {
