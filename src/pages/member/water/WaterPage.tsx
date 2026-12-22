@@ -1,38 +1,46 @@
-import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Minus, Plus } from 'lucide-react';
+import { WATER_DAY_MAX_ML, WATER_GOAL } from '@contract';
 import { Button, Card } from '../../../components/ui/ui';
 import { Page } from '../../../components/ui/Page';
-import { formatDate, todayIst } from '../../../lib/dates';
-import { ProgressBar } from '../../../preview/ui/forms';
-import { PreviewNotice } from '../../../preview/ui/PreviewNotice';
+import { formatDate } from '../../../lib/dates';
+import { ProgressBar, StatusNote } from '../../../preview/ui/forms';
+import form from '../../../preview/ui/Preview.module.css';
 import home from '../home/Home.module.css';
-import { loadWater, toggleWater } from '../home/waterLocal';
-import { useWaterPlan } from './waterQueries';
+import { useSetWaterGoal, useWaterToday } from './waterQueries';
 import styles from './Water.module.css';
 
 const DROP = 'M12 2.5C12 2.5 5.5 9.4 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 9.4 12 2.5 12 2.5Z';
+const GOALS = Array.from(
+  { length: (WATER_GOAL.max - WATER_GOAL.min) / WATER_GOAL.step + 1 },
+  (_, i) => WATER_GOAL.min + i * WATER_GOAL.step,
+);
 
-/** Water through the day against a goal. Today's drops are real (this phone only); the rest is sample data. */
+/** Water through the day against the member's goal, the seven days before, and the goal itself. */
 export default function WaterPage() {
   const { t, i18n } = useTranslation('preview');
-  const plan = useWaterPlan().data;
-  const [day] = useState(() => todayIst());
-  const glasses = plan ? Math.round(plan.goalMl / plan.dropMl) : 0;
-  const [filled, setFilled] = useState(() => loadWater(day, glasses));
-  if (!plan) return null;
+  const { query, today, error } = useWaterToday();
+  const goal = useSetWaterGoal();
+  if (!today || !query.data) {
+    return (
+      <Page title={t('water.title')}>
+        {query.isError ? (
+          <p role="alert">{t('common.loadError')}</p>
+        ) : (
+          <p className={styles.note}>{t('common.loading')}</p>
+        )}
+      </Page>
+    );
+  }
   const nf = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 });
-  const count = filled.filter(Boolean).length;
-  const litres = (count * plan.dropMl) / 1000;
-  const goalLitres = plan.goalMl / 1000;
+  const litres = today.ml / 1000;
+  const goalLitres = today.goalMl / 1000;
   const left = Math.max(0, goalLitres - litres);
-  const first = filled.indexOf(false);
-  const last = filled.lastIndexOf(true);
+  const before = query.data.days.filter((d) => d.date !== today.date).slice(-7);
 
   return (
     <Page title={t('water.title')}>
       <div className={styles.page}>
-        <PreviewNotice />
         <Card as="section" className={styles.section} aria-labelledby="today-title">
           <h2 id="today-title" className={styles.h2}>
             {t('water.today')}
@@ -48,20 +56,20 @@ export default function WaterPage() {
           <div className={styles.bars}>
             <ProgressBar
               label={t('water.todayBar')}
-              value={count * plan.dropMl}
-              max={plan.goalMl}
+              value={today.ml}
+              max={today.goalMl}
               text={t('water.of', { value: nf.format(litres), target: nf.format(goalLitres) })}
             />
           </div>
           <div className={home.drops} role="group" aria-label={t('water.drops')}>
-            {filled.map((on, i) => (
+            {today.filled.map((on, i) => (
               <button
                 key={i}
                 type="button"
                 className={home.dropBtn}
                 aria-pressed={on}
-                aria-label={t('water.drop', { n: i + 1, total: glasses })}
-                onClick={() => setFilled(toggleWater(day, filled, i))}
+                aria-label={t('water.drop', { n: i + 1, total: today.glasses })}
+                onClick={() => today.tap(i)}
               >
                 <svg className={home.drop} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
                   <path d={DROP} />
@@ -73,20 +81,20 @@ export default function WaterPage() {
             <Button
               variant="primary"
               icon={Plus}
-              disabled={first < 0}
-              onClick={() => setFilled(toggleWater(day, filled, first))}
+              disabled={today.ml >= WATER_DAY_MAX_ML}
+              onClick={today.add}
             >
-              {t('water.add', { ml: plan.dropMl })}
+              {t('water.add', { ml: today.dropMl })}
             </Button>
-            <Button
-              icon={Minus}
-              disabled={last < 0}
-              onClick={() => setFilled(toggleWater(day, filled, last))}
-            >
+            <Button icon={Minus} disabled={today.ml === 0} onClick={today.undo}>
               {t('water.undo')}
             </Button>
           </div>
-          <p className={styles.note}>{t('water.local')}</p>
+          {error && (
+            <p role="alert" className={form.error}>
+              {t('common.saveError')}
+            </p>
+          )}
         </Card>
 
         <Card as="section" className={styles.section} aria-labelledby="week-title">
@@ -94,8 +102,8 @@ export default function WaterPage() {
             {t('water.week')}
           </h2>
           <ul className={`${styles.rows} ${styles.bars}`}>
-            {plan.last7.map((d) => {
-              const value = nf.format(d.litres);
+            {before.map((d) => {
+              const value = nf.format(d.ml / 1000);
               const goal = nf.format(goalLitres);
               return (
                 <li key={d.date} className={styles.dayRow}>
@@ -107,8 +115,8 @@ export default function WaterPage() {
                   </span>
                   <ProgressBar
                     label={formatDate(d.date, i18n.language)}
-                    value={d.litres * 1000}
-                    max={plan.goalMl}
+                    value={d.ml}
+                    max={today.goalMl}
                     text={t('water.of', { value, target: goal })}
                   />
                 </li>
@@ -121,23 +129,35 @@ export default function WaterPage() {
           <h2 id="goal-title" className={styles.h2}>
             {t('water.goalTitle')}
           </h2>
-          <dl className={styles.facts}>
-            <div className={styles.fact}>
-              <dt>{t('water.goal')}</dt>
-              <dd>{t('water.goalValue', { value: nf.format(goalLitres) })}</dd>
-            </div>
-            <div className={styles.fact}>
-              <dt>{t('water.reminders')}</dt>
-              <dd>
-                {t('water.remindersValue', {
-                  hours: plan.reminders.everyHours,
-                  from: plan.reminders.from,
-                  to: plan.reminders.to,
-                })}
-              </dd>
-            </div>
-          </dl>
-          <p className={styles.note}>{t('water.soon')}</p>
+          <div className={form.field}>
+            <label htmlFor="water-goal">{t('water.goal')}</label>
+            <select
+              id="water-goal"
+              className={form.input}
+              aria-describedby="water-goal-hint"
+              value={today.goalMl}
+              disabled={goal.isPending}
+              onChange={(e) => goal.mutate(Number(e.target.value))}
+            >
+              {GOALS.map((ml) => (
+                <option key={ml} value={ml}>
+                  {t('water.goalValue', { value: nf.format(ml / 1000) })}
+                </option>
+              ))}
+            </select>
+            <p id="water-goal-hint" className={form.hint}>
+              {t('water.goalHint', {
+                min: nf.format(WATER_GOAL.min / 1000),
+                max: nf.format(WATER_GOAL.max / 1000),
+              })}
+            </p>
+          </div>
+          {goal.isSuccess && <StatusNote>{t('water.goalSaved')}</StatusNote>}
+          {goal.isError && (
+            <p role="alert" className={form.error}>
+              {t('common.saveError')}
+            </p>
+          )}
         </Card>
       </div>
     </Page>

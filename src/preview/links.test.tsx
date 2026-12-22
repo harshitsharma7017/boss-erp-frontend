@@ -43,20 +43,14 @@ describe('one-line preview links on real pages', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('member Check in links to the entry pass, and not with the flag off', async () => {
+  it('member Check in links to the entry pass, also with the preview flag off', async () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_PREVIEW_PAGES', '');
     mockFetch(asRole('member'));
     renderApp('/member/check-in');
-    expect(await screen.findByRole('link', { name: 'My entry pass (preview)' })).toHaveAttribute(
+    expect(await screen.findByRole('link', { name: 'My entry pass' })).toHaveAttribute(
       'href',
       '/member/pass',
     );
-  });
-
-  it('member Check in has no entry pass link when the preview flag is off', async () => {
-    vi.stubEnv('DEV', false);
-    mockFetch(asRole('member'));
-    renderApp('/member/check-in');
-    await screen.findByRole('button', { name: 'Scan the code' });
-    expect(screen.queryByRole('link', { name: 'My entry pass (preview)' })).not.toBeInTheDocument();
   });
 });

@@ -27,6 +27,7 @@ import {
   ArrowLeftRight,
   UserPlus,
   Trophy,
+  Droplets,
   Star,
   TrendingUp,
   Users,
@@ -275,6 +276,18 @@ const M_LEVELS: NavItem = {
   shortKey: 'nav.levelsShort',
   icon: Star,
 };
+const M_WATER: NavItem = {
+  to: '/member/water',
+  labelKey: 'nav.water',
+  shortKey: 'nav.waterShort',
+  icon: Droplets,
+};
+const M_PLAN: NavItem = {
+  to: '/member/plan',
+  labelKey: 'nav.plan',
+  shortKey: 'nav.planShort',
+  icon: ClipboardList,
+};
 const M_EVENTS: NavItem = {
   to: '/member/events',
   labelKey: 'nav.events',
@@ -382,8 +395,10 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             items: [
               M_HOME,
               M_DIET,
+              M_WATER,
               M_PROGRESS,
               M_LEVELS,
+              M_PLAN,
               M_MEMBERSHIP,
               M_FEED,
               M_BUDDY,

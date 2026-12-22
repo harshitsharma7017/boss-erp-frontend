@@ -110,12 +110,24 @@ export const routes: RouteObject[] = [
         lazy: () => import('./pages/member/diet/DietPage').then((m) => ({ Component: m.default })),
       },
       {
+        path: 'water',
+        lazy: () => previewRoute(() => import('./pages/member/water/WaterPage')),
+      },
+      {
         path: 'progress',
         lazy: () => previewRoute(() => import('./pages/member/progress/ProgressPage')),
       },
       {
         path: 'levels',
         lazy: () => previewRoute(() => import('./pages/member/levels/LevelsPage')),
+      },
+      {
+        path: 'plan',
+        lazy: () => previewRoute(() => import('./pages/member/plan/PlanPage')),
+      },
+      {
+        path: 'pass',
+        lazy: () => previewRoute(() => import('./pages/member/pass/PassPage')),
       },
       {
         path: 'membership',

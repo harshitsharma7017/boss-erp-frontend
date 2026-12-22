@@ -1,4 +1,4 @@
-import { ClipboardList, Globe, Droplets, MessageSquareText, PhoneCall, UserX } from 'lucide-react';
+import { Globe, MessageSquareText, PhoneCall, UserX } from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
@@ -15,14 +15,12 @@ const ABSENCES = item('/admin/absences', 'absences', UserX);
 const MESSAGING = item('/admin/messaging', 'messaging', MessageSquareText);
 const AI_CALLS = item('/admin/ai-calls', 'aiCalls', PhoneCall);
 const SITE = item('/site', 'site', Globe);
-const WATER = item('/member/water', 'water', Droplets);
-const PLAN = item('/member/plan', 'plan', ClipboardList);
 
 const ITEMS: Record<Role, NavItem[]> = {
   owner: [ABSENCES, AI_CALLS, MESSAGING, SITE],
   admin: [ABSENCES, AI_CALLS, SITE],
   trainer: [],
-  member: [WATER, PLAN],
+  member: [],
 };
 
 /** The "Coming soon" drawer and sidebar section for a role: last in the list, absent when the flag is off or it has no items. */

@@ -9,7 +9,6 @@ import { QuickActions } from './QuickActions';
 import { StreakCard } from './StreakCard';
 import { UpcomingEventsCard } from './UpcomingEventsCard';
 import { WaterCard } from './WaterCard';
-import { DEMO_HOME } from './demoData';
 import { useDashboard } from './homeQueries';
 import { prefetchFeedWhenIdle } from './prefetchFeed';
 import styles from './Home.module.css';
@@ -17,7 +16,7 @@ import styles from './Home.module.css';
 /**
  * Member Home: the landing page for every member, including those Community is closed to.
  * Streak, rank, events and the Community preview come from GET /members/me/dashboard; nothing is made
- * up while it loads. Nutrition is the member's saved meals (Diet). Only the water target is demo data (demoData.ts).
+ * up while it loads. Nutrition is the member's saved meals (Diet). Water is the member's own daily total and goal (GET /members/me/water).
  */
 export function HomePage() {
   const { t } = useTranslation();
@@ -34,7 +33,7 @@ export function HomePage() {
         <div className={styles.stack}>
           <NutritionCard summary={d?.nutrition} error={dash.isError} />
           <div className={styles.pair}>
-            <WaterCard water={DEMO_HOME.water} />
+            <WaterCard />
             {d ? (
               <StreakCard streak={d.streak} rank={d.rank} />
             ) : dash.isError ? (

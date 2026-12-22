@@ -1,30 +1,26 @@
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
 import { Droplets } from 'lucide-react';
-import { todayIst } from '../../../lib/dates';
-import { previewEnabled } from '../../../preview/flag';
-import type { DemoHome } from './demoData';
-import { loadWater, toggleWater } from './waterLocal';
+import { useWaterToday } from '../water/waterQueries';
 import styles from './Home.module.css';
 
 /** A water drop: pointed top, round belly. Filled solid when logged, outline only when empty. */
 const DROP = 'M12 2.5C12 2.5 5.5 9.4 5.5 14.6a6.5 6.5 0 0 0 13 0C18.5 9.4 12 2.5 12 2.5Z';
 
-/** Water tracker: tappable water drops (250 ml each) persisting per Asia/Kolkata day. */
-export function WaterCard({ water }: { water: DemoHome['water'] }) {
+/** Water tracker: tappable drops (one per 250 ml) against the member's goal, saved on the server per IST day. */
+export function WaterCard() {
   const { t, i18n } = useTranslation();
-  const glasses = Math.round(water.targetMl / water.glassMl);
-  const [day] = useState(() => todayIst());
-  const [filled, setFilled] = useState(() => loadWater(day, glasses));
+  const { today, error } = useWaterToday();
+  if (!today) return null;
+  const { filled, glasses } = today;
   const nf = new Intl.NumberFormat(i18n.language, { maximumFractionDigits: 2 });
-  const filledCount = filled.filter(Boolean).length;
-  const litres = (filledCount * water.glassMl) / 1000;
-  const targetLitres = water.targetMl / 1000;
+  const filledCount = today.count;
+  const litres = today.ml / 1000;
+  const targetLitres = today.goalMl / 1000;
   const remainingLitres = Math.max(0, targetLitres - litres);
-  const ratio = glasses > 0 ? Math.min(1, filledCount / glasses) : 0;
-
-  const toggle = (i: number) => setFilled(toggleWater(day, filled, i));
+  const ratio = today.goalMl > 0 ? Math.min(1, today.ml / today.goalMl) : 0;
+  const toggle = today.tap;
 
   return (
     <section className={styles.water} aria-labelledby="water-title">
@@ -73,12 +69,11 @@ export function WaterCard({ water }: { water: DemoHome['water'] }) {
         ))}
       </div>
 
-      <p className={styles.hint}>{t('home.water.hint', { ml: water.glassMl })}</p>
-      {previewEnabled() && (
-        <Link to="/member/water" className={styles.waterLink}>
-          {t('preview.link.waterLog')}
-        </Link>
-      )}
+      <p className={styles.hint}>{t('home.water.hint', { ml: today.dropMl })}</p>
+      {error && <p role="alert">{t('home.water.saveError')}</p>}
+      <Link to="/member/water" className={styles.waterLink}>
+        {t('preview.link.waterLog')}
+      </Link>
     </section>
   );
 }

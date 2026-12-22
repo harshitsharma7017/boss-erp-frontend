@@ -245,8 +245,10 @@ describe('navigation', () => {
     expect(links(nav)).toEqual([
       'Home',
       'Diet',
+      'Water',
       'My progress',
       'Levels',
+      'My plan',
       'Membership',
       'Community Feed',
       'Partner Matching',

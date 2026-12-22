@@ -1,27 +1,19 @@
 import { useState, type FormEvent } from 'react';
+import {
+  PLAN_DAYS,
+  PLAN_FOODS,
+  PLAN_GOALS,
+  PLAN_LEVELS,
+  PLAN_MODES,
+  type MemberPlan,
+  type PlanInput,
+} from '@contract';
 import { useTranslation } from 'react-i18next';
 import { Card, Button } from '../../../components/ui/ui';
 import { Page } from '../../../components/ui/Page';
 import form from '../../../preview/ui/Preview.module.css';
 import { Field, StatusNote } from '../../../preview/ui/forms';
-import { PreviewActionButton } from '../../../preview/ui/PreviewActionSheet';
-import { PreviewNotice } from '../../../preview/ui/PreviewNotice';
-import {
-  DAYS,
-  DEFAULT_INPUT,
-  FOODS,
-  GOALS,
-  LEVELS,
-  MODES,
-  type DaysPerWeek,
-  type Food,
-  type Goal,
-  type Level,
-  type Mode,
-  type PlanInput,
-  type SamplePlan,
-} from './demoData';
-import { useMakePlan } from './planQueries';
+import { useClearPlan, useMyPlan, useSavePlan } from './planQueries';
 import styles from './Plan.module.css';
 
 /** 2024-01-01 was a Monday: the weekday names come from the app language, not from strings. */
@@ -30,17 +22,44 @@ const weekdayName = (weekday: number, lang: string) =>
     new Date(Date.UTC(2024, 0, 1 + weekday)),
   );
 
-/** Answers a few questions, then shows a fixed sample workout week and food day. Nothing is saved or sent. */
+const DEFAULT_INPUT: PlanInput = {
+  goal: 'build_muscle',
+  days: 4,
+  level: 'beginner',
+  mode: 'gym',
+  food: 'veg',
+};
+
+/** The member's saved answers and the week and food day the server looks up from them. */
 export default function PlanPage() {
+  const { t } = useTranslation('preview');
+  const query = useMyPlan();
+  if (!query.data) {
+    return (
+      <Page title={t('plan.title')}>
+        {query.isError ? (
+          <p role="alert">{t('common.loadError')}</p>
+        ) : (
+          <p className={styles.sub}>{t('common.loading')}</p>
+        )}
+      </Page>
+    );
+  }
+  const { plan } = query.data;
+  return <PlanForm initial={plan?.input ?? DEFAULT_INPUT} plan={plan} />;
+}
+
+function PlanForm({ initial, plan }: { initial: PlanInput; plan: MemberPlan | null }) {
   const { t, i18n } = useTranslation('preview');
-  const make = useMakePlan();
-  const [input, setInput] = useState<PlanInput>(DEFAULT_INPUT);
-  const [plan, setPlan] = useState<SamplePlan | null>(null);
+  const save = useSavePlan();
+  const clear = useClearPlan();
+  const [input, setInput] = useState<PlanInput>(initial);
   const nf = new Intl.NumberFormat(i18n.language);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    make.mutate(input, { onSuccess: setPlan });
+    clear.reset();
+    save.mutate(input);
   };
   const select = <K extends keyof PlanInput>(
     key: K,
@@ -70,37 +89,46 @@ export default function PlanPage() {
   return (
     <Page title={t('plan.title')}>
       <div className={styles.page}>
-        <PreviewNotice />
         <Card as="section" className={styles.section} aria-labelledby="plan-form-title">
           <h2 id="plan-form-title" className={styles.h2}>
             {t('plan.formTitle')}
           </h2>
           <form onSubmit={submit} className={styles.form}>
             <div className={form.twoCols}>
-              {select('goal', t('plan.field.goal'), GOALS as readonly Goal[], (v) =>
-                t(`plan.goal.${v}`),
-              )}
-              {select('days', t('plan.field.days'), DAYS as readonly DaysPerWeek[], (v) =>
+              {select('goal', t('plan.field.goal'), PLAN_GOALS, (v) => t(`plan.goal.${v}`))}
+              {select('days', t('plan.field.days'), PLAN_DAYS, (v) =>
                 t('plan.daysValue', { n: v }),
               )}
             </div>
             <div className={form.twoCols}>
-              {select('level', t('plan.field.level'), LEVELS as readonly Level[], (v) =>
-                t(`plan.level.${v}`),
-              )}
-              {select('mode', t('plan.field.mode'), MODES as readonly Mode[], (v) =>
-                t(`plan.mode.${v}`),
-              )}
+              {select('level', t('plan.field.level'), PLAN_LEVELS, (v) => t(`plan.level.${v}`))}
+              {select('mode', t('plan.field.mode'), PLAN_MODES, (v) => t(`plan.mode.${v}`))}
             </div>
-            {select('food', t('plan.field.food'), FOODS as readonly Food[], (v) =>
-              t(`plan.food.${v}`),
-            )}
+            {select('food', t('plan.field.food'), PLAN_FOODS, (v) => t(`plan.food.${v}`))}
             <div className={styles.buttons}>
-              <Button type="submit" variant="primary">
+              <Button type="submit" variant="primary" disabled={save.isPending}>
                 {t('plan.make')}
               </Button>
+              {plan && (
+                <Button
+                  disabled={clear.isPending}
+                  onClick={() => {
+                    save.reset();
+                    clear.mutate();
+                  }}
+                >
+                  {t('plan.clear')}
+                </Button>
+              )}
             </div>
           </form>
+          {save.isSuccess && <StatusNote>{t('plan.saved')}</StatusNote>}
+          {clear.isSuccess && <StatusNote>{t('plan.cleared')}</StatusNote>}
+          {(save.isError || clear.isError) && (
+            <p role="alert" className={form.error}>
+              {t('common.saveError')}
+            </p>
+          )}
           <p className={styles.disclaimer}>{t('plan.disclaimer')}</p>
         </Card>
 
@@ -110,7 +138,6 @@ export default function PlanPage() {
               <h2 id="plan-result-title" className={styles.h2}>
                 {t('plan.resultTitle')}
               </h2>
-              <StatusNote>{t('plan.notSaved')}</StatusNote>
               <p className={styles.sub}>
                 {[
                   t(`plan.goal.${plan.input.goal}`),
@@ -121,11 +148,6 @@ export default function PlanPage() {
                 ].join(' · ')}
               </p>
               <p className={styles.sub}>{t(`plan.levelNote.${plan.input.level}`)}</p>
-              <div className={styles.buttons}>
-                <PreviewActionButton what={t('plan.shareWhat')}>
-                  {t('plan.share')}
-                </PreviewActionButton>
-              </div>
             </Card>
 
             <Card as="section" className={styles.section} aria-labelledby="plan-workout-title">
@@ -157,7 +179,9 @@ export default function PlanPage() {
                 {t('plan.dietTitle')}
               </h2>
               <p className={styles.sub}>
-                {t('plan.goalKcal', { kcal: nf.format(plan.diet.goalKcal) })}
+                {plan.diet.goalKcal === null
+                  ? t('plan.noKcal')
+                  : t('plan.goalKcal', { kcal: nf.format(plan.diet.goalKcal) })}
               </p>
               <ul className={styles.lines}>
                 {plan.diet.meals.map((m) => (

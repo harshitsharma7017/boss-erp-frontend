@@ -1,7 +1,8 @@
-import { act, fireEvent, screen, within } from '@testing-library/react';
+import { act, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { DietSummary, MemberDashboard } from '@contract';
 import { asRole, mockFetch, renderApp } from '../../../test/render';
+import { waterApi } from '../../../test/waterApi';
 import { todayIst } from '../../../lib/dates';
 
 const event = {
@@ -72,9 +73,11 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllGlobals());
 
-function setup(body: MemberDashboard | null, status = 200) {
+function setup(body: MemberDashboard | null, status = 200, water = waterApi()) {
   return mockFetch({
     ...asRole('member'),
+    'GET /api/auth/csrf': () => ({ body: { csrfToken: 'x' } }),
+    ...water.handlers,
     'GET /api/members/me/dashboard': () => ({ status, body: body ?? {} }),
     'GET /api/feed?limit=3': () => ({ body: { posts: [post], nextCursor: null } }),
   });
@@ -217,9 +220,7 @@ describe('member Home', () => {
   });
 });
 
-describe('Home v2 sections (water is demo data from demoData.ts)', () => {
-  beforeEach(() => localStorage.clear());
-
+describe('Home v2 sections', () => {
   it('shows the header, nutrition, water and streak in that order, with no Today at BOSS section', async () => {
     setup(dash());
     renderApp('/member/home');
@@ -272,84 +273,72 @@ describe('Home v2 sections (water is demo data from demoData.ts)', () => {
     });
   });
 
-  it('water drops toggle, keep a live total and persist per IST day', async () => {
-    localStorage.setItem('boss-erp.water.2000-01-01', '[1]'); // an old day is dropped
-    setup(dash());
-    const first = renderApp('/member/home');
+  it('water drops fill up to the one tapped, keep a live total and save the day total on the server', async () => {
+    const water = waterApi();
+    setup(dash(), 200, water);
+    renderApp('/member/home');
     await progress();
-    const water = screen.getByRole('region', { name: 'Water' });
-    const glasses = within(water).getAllByRole('button');
+    const card = screen.getByRole('region', { name: 'Water' });
+    const glasses = await within(card).findAllByRole('button');
     expect(glasses).toHaveLength(12);
     expect(glasses.every((g) => g.getAttribute('aria-pressed') === 'false')).toBe(true);
-    expect(water).toHaveTextContent('0 L / 3 L');
-    expect(water).toHaveTextContent('0/12');
-    expect(water).toHaveTextContent('3 L left');
+    expect(card).toHaveTextContent('0 L / 3 L');
+    expect(card).toHaveTextContent('0/12');
+    expect(card).toHaveTextContent('3 L left');
 
-    fireEvent.click(glasses[0]!);
-    fireEvent.click(glasses[4]!);
-    expect(glasses[0]).toHaveAttribute('aria-pressed', 'true');
-    expect(water).toHaveTextContent('0.5 L / 3 L');
-    expect(water).toHaveTextContent('2/12');
-    expect(water).toHaveTextContent('2.5 L left');
-    fireEvent.click(glasses[4]!);
-    expect(glasses[4]).toHaveAttribute('aria-pressed', 'false');
-    expect(water).toHaveTextContent('0.25 L / 3 L');
-
-    expect(localStorage.getItem(`boss-erp.water.${todayIst()}`)).toBe('[0]');
-    expect(localStorage.getItem('boss-erp.water.2000-01-01')).toBeNull();
-    void first;
+    // Tapping the second drop fills two; tapping the second again empties it.
+    fireEvent.click(glasses[1]!);
+    await waitFor(() => expect(card).toHaveTextContent('0.5 L / 3 L'));
+    expect(card).toHaveTextContent('2/12');
+    expect(card).toHaveTextContent('2.5 L left');
+    fireEvent.click(within(card).getAllByRole('button')[1]!);
+    await waitFor(() => expect(card).toHaveTextContent('0.25 L / 3 L'));
+    await waitFor(() => expect(water.puts).toHaveLength(2));
+    expect(water.puts.map((p) => p.body)).toEqual([{ ml: 500 }, { ml: 250 }]);
+    expect(water.puts[0]!.path).toBe(`/members/me/water/days/${todayIst()}`);
   });
 
-  it('water card links to the Water log', async () => {
+  it('water card links to the Water log, also with the preview flag off', async () => {
+    vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_PREVIEW_PAGES', '');
     setup(dash());
     renderApp('/member/home');
     await progress();
-    const water = screen.getByRole('region', { name: 'Water' });
-    expect(within(water).getByRole('link', { name: 'Water log' })).toHaveAttribute(
+    const card = screen.getByRole('region', { name: 'Water' });
+    expect(await within(card).findByRole('link', { name: 'Water log' })).toHaveAttribute(
       'href',
       '/member/water',
     );
-  });
-
-  it('water card has no Water log link when the preview flag is off', async () => {
-    vi.stubEnv('DEV', false);
-    setup(dash());
-    renderApp('/member/home');
-    await progress();
-    const water = screen.getByRole('region', { name: 'Water' });
-    expect(within(water).queryByRole('link', { name: 'Water log' })).not.toBeInTheDocument();
     vi.unstubAllEnvs();
   });
 
-  it('water tracker announces goal reached when all drops are logged', async () => {
-    localStorage.setItem(
-      `boss-erp.water.${todayIst()}`,
-      JSON.stringify(Array.from({ length: 12 }, (_, i) => i)),
-    );
-    setup(dash());
+  it('water tracker announces goal reached when the day total meets the goal', async () => {
+    setup(dash(), 200, waterApi({ todayMl: 3000 }));
     renderApp('/member/home');
     await progress();
-    const water = screen.getByRole('region', { name: 'Water' });
-    expect(water).toHaveTextContent('3 L / 3 L');
-    expect(water).toHaveTextContent('12/12');
-    expect(water).toHaveTextContent('Goal reached');
+    const card = screen.getByRole('region', { name: 'Water' });
+    await waitFor(() => expect(card).toHaveTextContent('3 L / 3 L'));
+    expect(card).toHaveTextContent('12/12');
+    expect(card).toHaveTextContent('Goal reached');
   });
 
-  it('water drops start from what this device saved today', async () => {
-    localStorage.setItem(`boss-erp.water.${todayIst()}`, '[0,1,2,3,4]');
-    setup(dash());
+  it('water drops start from the day total the server has, on any phone', async () => {
+    setup(dash(), 200, waterApi({ todayMl: 1250, goalMl: 2000 }));
     renderApp('/member/home');
     await progress();
-    const water = screen.getByRole('region', { name: 'Water' });
-    expect(water).toHaveTextContent('1.25 L / 3 L');
-    expect(within(water).getAllByRole('button', { pressed: true })).toHaveLength(5);
+    const card = screen.getByRole('region', { name: 'Water' });
+    await waitFor(() => expect(card).toHaveTextContent('1.25 L / 2 L'));
+    expect(within(card).getAllByRole('button', { pressed: true })).toHaveLength(5);
+    expect(within(card).getAllByRole('button')).toHaveLength(8);
   });
 
   it('water drops are solid blue when filled and outline-only when empty', async () => {
     setup(dash());
     renderApp('/member/home');
     await progress();
-    const drops = within(screen.getByRole('region', { name: 'Water' })).getAllByRole('button');
+    const drops = await within(screen.getByRole('region', { name: 'Water' })).findAllByRole(
+      'button',
+    );
     expect(drops).toHaveLength(12);
     for (const d of drops) {
       expect(d.querySelector('svg path')).not.toBeNull();
@@ -357,7 +346,7 @@ describe('Home v2 sections (water is demo data from demoData.ts)', () => {
     }
     expect(drops[0]).toHaveAccessibleName('Drop 1 of 12');
     fireEvent.click(drops[0]!);
-    expect(drops[0]).toHaveAttribute('aria-pressed', 'true');
+    await waitFor(() => expect(drops[0]).toHaveAttribute('aria-pressed', 'true'));
     expect(drops[1]).toHaveAttribute('aria-pressed', 'false');
   });
 });
