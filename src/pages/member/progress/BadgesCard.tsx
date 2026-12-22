@@ -1,8 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Check, Lock } from 'lucide-react';
 import { Card } from '../../../components/ui/ui';
-import { formatDate } from '../../../lib/dates';
-import { BADGE_META, badgeName } from '../../../preview/data/badges';
+import { formatDate, todayIst } from '../../../lib/dates';
+import { BADGE_META, badgeName } from '../../../lib/badges';
 import type { Progress } from '@contract';
 import styles from './Progress.module.css';
 
@@ -36,7 +36,7 @@ export function BadgesCard({ progress }: { progress: Progress }) {
                 )}
                 {b.earned && b.awardedAt
                   ? t('progress.badges.earnedOn', {
-                      date: formatDate(b.awardedAt.slice(0, 10), i18n.language),
+                      date: formatDate(todayIst(new Date(b.awardedAt)), i18n.language),
                     })
                   : t('progress.badges.locked')}
               </span>

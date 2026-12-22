@@ -15,15 +15,11 @@ import { Badges } from './Badges';
 import { CheckInHeatmap } from './CheckInHeatmap';
 import { DetailsCard } from './DetailsCard';
 import { PasswordCard, RankingSwitch } from './shared';
-import { previewEnabled } from '../../preview/flag';
 import { previewLazy } from '../../preview/previewLazy';
 import styles from './MemberProfile.module.css';
 
-// Sample level card linking to the Levels page (task 12). The test is inline so a production build drops the chunk.
-const XpLinkCard =
-  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1'
-    ? previewLazy(() => import('../member/levels/XpLinkCard'))
-    : null;
+// The level card linking to the Levels page (task 12): its own chunk, loaded with its strings.
+const XpLinkCard = previewLazy(() => import('../member/levels/XpLinkCard'));
 
 /** Member profile: header, XP, badges, check-in heatmap, details, password, then preferences and log out. */
 export function MemberProfile() {
@@ -69,12 +65,12 @@ export function MemberProfile() {
           </AvatarMenu>
         </header>
 
-        {XpLinkCard && previewEnabled() && (
+        {
           <Suspense fallback={null}>
             <XpLinkCard />
           </Suspense>
-        )}
-        <Badges bestStreak={checkIns.data?.streak.best} />
+        }
+        <Badges />
         {checkIns.data ? (
           <CheckInHeatmap today={checkIns.data.today} dates={checkIns.data.dates} />
         ) : (

@@ -1,54 +1,52 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { BADGE_IDS, type BadgeId } from '@contract';
 import { Avatar, Badge, Card, Tabs, type TabItem } from '../../../components/ui/ui';
 import { Page } from '../../../components/ui/Page';
-import { useAuth } from '../../../lib/auth';
 import { formatDate, todayIst } from '../../../lib/dates';
-import { badgeName } from '../../../preview/data/badges';
+import { badgeName } from '../../../lib/badges';
 import { ProgressBar } from '../../../preview/ui/forms';
-import { PreviewNotice } from '../../../preview/ui/PreviewNotice';
-import { eventDate, type BoardEntry } from './demoData';
+import { levelProgress } from './levelProgress';
 import { useLevels } from './levelsQueries';
 import styles from './Levels.module.css';
 
-type Board = 'month' | 'allTime';
+const isBadge = (id: string | null): id is BadgeId => BADGE_IDS.includes(id as BadgeId);
 
-/** Level and XP, how XP is earned (sample rules), recent XP and a first-name leaderboard. Sample data. */
+type Period = 'month' | 'allTime';
+
+/** Level and XP, how XP is earned, recent XP and a first-name leaderboard, from GET /members/me/levels. */
 export default function LevelsPage() {
   const { t, i18n } = useTranslation('preview');
-  const { user } = useAuth();
-  const data = useLevels().data;
-  const [board, setBoard] = useState<Board>('month');
-  if (!data) return null;
+  const { t: tMain } = useTranslation();
+  const query = useLevels();
+  const data = query.data;
+  const [period, setPeriod] = useState<Period>('month');
+  if (!data) {
+    return (
+      <Page title={t('levels.title')}>
+        {query.isError ? (
+          <p role="alert">{t('common.loadError')}</p>
+        ) : (
+          <p className={styles.muted}>{t('common.loading')}</p>
+        )}
+      </Page>
+    );
+  }
   const nf = new Intl.NumberFormat(i18n.language);
   const lang = i18n.language;
   const today = todayIst();
-
-  // The signed-in member's row is marked "You"; when their first name is not on the board, they go in at rank 2.
-  const entries: (BoardEntry & { me?: boolean })[] = data.leaderboard[board].map((e) => ({ ...e }));
-  const own = entries.find((e) => e.name.toLowerCase() === (user?.firstName ?? '').toLowerCase());
-  if (own) own.me = true;
-  else if (user)
-    entries.splice(1, 0, {
-      name: user.firstName,
-      xp: board === 'month' ? data.you.month : data.you.allTime,
-      ...(board === 'allTime' ? { level: data.you.level } : {}),
-      me: true,
-    });
-
-  const items: TabItem<Board>[] = [
+  const board = data.leaderboard[period];
+  // The caller's own row is in `entries` when in the top ten, else in `you` (shown after the list).
+  const rows = [...board.entries, ...(board.you ? [board.you] : [])];
+  const items: TabItem<Period>[] = [
     { id: 'month', label: t('levels.board.month') },
     { id: 'allTime', label: t('levels.board.allTime') },
   ];
-  const next = t('levels.toNext', {
-    xp: nf.format(data.nextLevelXp - data.xp),
-    level: data.level + 1,
-  });
+  const bar = levelProgress(data, t, nf);
 
   return (
     <Page title={t('levels.title')}>
       <div className={styles.page}>
-        <PreviewNotice />
         <section className={styles.levelCard} aria-labelledby="level-name">
           <h2 id="level-name" className={styles.levelName}>
             {t('levels.level', { level: data.level })}
@@ -56,11 +54,11 @@ export default function LevelsPage() {
           <p className={styles.xpTotal}>{t('levels.xp', { xp: nf.format(data.xp) })}</p>
           <ProgressBar
             label={t('levels.progress')}
-            value={data.xp}
-            max={data.nextLevelXp}
-            text={next}
+            value={bar.value}
+            max={bar.max}
+            text={bar.text}
           />
-          <p className={styles.xpNext}>{next}</p>
+          <p className={styles.xpNext}>{bar.text}</p>
         </section>
 
         <Card as="section" className={styles.section} aria-labelledby="rules-title">
@@ -70,12 +68,16 @@ export default function LevelsPage() {
           <ul className={styles.rows}>
             {data.rules.map((r) => (
               <li key={r.id} className={styles.row}>
-                <span>{t(`levels.rules.${r.id}`, { n: r.perDay })}</span>
+                <span>
+                  {t(`levels.rules.${r.id}`, { n: r.perDay ?? r.perWeek })}
+                  {!r.available && (
+                    <span className={styles.muted}> · {t('levels.rules.unavailable')}</span>
+                  )}
+                </span>
                 <span className={styles.plus}>+{r.xp}</span>
               </li>
             ))}
           </ul>
-          <p className={styles.foot}>{t('levels.rules.sample')}</p>
         </Card>
 
         <Card as="section" className={styles.section} aria-labelledby="recent-title">
@@ -87,14 +89,16 @@ export default function LevelsPage() {
               <li key={e.id} className={styles.row}>
                 <span className={styles.rowText}>
                   <span>
-                    {e.reason === 'badge' && e.badge
-                      ? t('levels.recent.badge', { name: badgeName(t, e.badge) })
-                      : t(`levels.recent.${e.reason}`)}
+                    {e.source === 'badge' && isBadge(e.badgeId)
+                      ? t('levels.recent.badge', { name: badgeName(t, e.badgeId) })
+                      : e.source === 'meal'
+                        ? t('levels.recent.meal', {
+                            slot: tMain(`diet.slots.${e.mealSlot ?? 'custom'}`),
+                          })
+                        : t(`levels.recent.${e.source}`)}
                   </span>
                   <span className={styles.muted}>
-                    {e.daysAgo === 0
-                      ? t('levels.recent.today')
-                      : formatDate(eventDate(e, today), lang)}
+                    {e.date === today ? t('levels.recent.today') : formatDate(e.date, lang)}
                   </span>
                 </span>
                 <span className={styles.plus}>+{e.xp} XP</span>
@@ -109,39 +113,55 @@ export default function LevelsPage() {
           </h2>
           <Tabs
             items={items}
-            value={board}
-            onChange={setBoard}
+            value={period}
+            onChange={setPeriod}
             label={t('levels.board.tabsLabel')}
             idPrefix="board"
           />
-          <div role="tabpanel" id="board-panel" aria-labelledby={`board-tab-${board}`}>
-            <ol className={styles.rows}>
-              {entries.map((e, i) => (
-                <li key={e.name + i} className={`${styles.row} ${e.me ? styles.me : ''}`}>
-                  <span className={styles.who}>
-                    <span className={styles.rank}>{i + 1}</span>
-                    <Avatar name={e.name} />
-                    <span className={styles.rowText}>
-                      <span>
-                        {e.name}
-                        {e.me && (
-                          <span className={styles.you}>
-                            <Badge tone="dark">{t('levels.board.you')}</Badge>
+          <div role="tabpanel" id="board-panel" aria-labelledby={`board-tab-${period}`}>
+            {rows.length === 0 ? (
+              <p className={styles.muted}>{t('levels.board.empty')}</p>
+            ) : (
+              <ol className={styles.rows}>
+                {rows.map((e) => {
+                  const name = e.firstName ?? t('levels.board.hidden');
+                  return (
+                    <li
+                      key={`${e.rank}-${e.you}`}
+                      className={`${styles.row} ${e.you ? styles.me : ''}`}
+                    >
+                      <span className={styles.who}>
+                        <span className={styles.rank}>{e.rank}</span>
+                        <Avatar name={name} />
+                        <span className={styles.rowText}>
+                          <span>
+                            {name}
+                            {e.you && (
+                              <span className={styles.you}>
+                                <Badge tone="dark">{t('levels.board.you')}</Badge>
+                              </span>
+                            )}
                           </span>
-                        )}
-                      </span>
-                      {e.level !== undefined && (
-                        <span className={styles.muted}>
-                          {t('levels.level', { level: e.level })}
+                          {period === 'allTime' && (
+                            <span className={styles.muted}>
+                              {t('levels.level', { level: e.level })}
+                            </span>
+                          )}
                         </span>
-                      )}
-                    </span>
-                  </span>
-                  <span className={styles.plus}>{t('levels.xp', { xp: nf.format(e.xp) })}</span>
-                </li>
-              ))}
-            </ol>
+                      </span>
+                      <span className={styles.plus}>{t('levels.xp', { xp: nf.format(e.xp) })}</span>
+                    </li>
+                  );
+                })}
+              </ol>
+            )}
           </div>
+          {data.ranking === 'opted_out' && (
+            <p className={styles.foot}>{t('levels.board.optedOut')}</p>
+          )}
+          {data.ranking === 'unranked' && (
+            <p className={styles.foot}>{t('levels.board.unranked')}</p>
+          )}
           <p className={styles.foot}>{t('levels.board.footnote')}</p>
         </Card>
       </div>

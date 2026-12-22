@@ -1,6 +1,8 @@
 import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { myLevels } from '../../test/levelsApi';
+import { badges } from '../../test/progressApi';
 import { asRole, mockFetch, renderApp } from '../../test/render';
 
 vi.mock('../../lib/media/prepareImage', async (importOriginal) => ({
@@ -65,6 +67,8 @@ const handlers = (best = 9, extra: Record<string, never | (() => { body: unknown
   'GET /api/check-ins/me?days=84': () => ({
     body: { today: TODAY, dates: VISITS, streak: streak(best) },
   }),
+  'GET /api/members/me/badges': () => ({ body: badges() }),
+  'GET /api/members/me/levels': () => ({ body: myLevels() }),
   ...extra,
 });
 
@@ -79,6 +83,7 @@ describe('Member profile', () => {
   it('renders the sections in order, with Log out last', async () => {
     await open();
     await screen.findByRole('heading', { name: 'Check-ins' });
+    await screen.findByRole('heading', { name: 'Badges' });
     expect(screen.getAllByText('Test').length).toBeGreaterThan(0); // the big name
     const titles = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(titles).toEqual([
@@ -202,13 +207,14 @@ describe('Member profile', () => {
     expect(card).toHaveTextContent('5 visits in the last 12 weeks.');
   });
 
-  it('shows the ten planned badges as sample data, with the streak badge earned only from the real best streak', async () => {
-    await open(21);
-    const badges = screen.getByRole('region', { name: /Badges/ });
-    await within(badges).findByText('8 of 10');
-    expect(within(badges).getByText('Sample data')).toBeInTheDocument();
+  it('shows the ten badges from the API, earned or locked in words, with no sample tag', async () => {
+    const { fetchMock } = await open();
+    const badges = await screen.findByRole('region', { name: /Badges/ });
+    await within(badges).findByText('7 of 10');
+    expect(within(badges).queryByText('Sample data')).not.toBeInTheDocument();
+    expect(fetchMock.mock.calls.map(([u]) => String(u))).toContain('/api/members/me/badges');
     const item = (name: string) => within(badges).getByText(name).closest('li')!;
-    expect(item('21-day streak')).toHaveTextContent('earned');
+    expect(item('21-day streak')).toHaveTextContent('locked');
     expect(item('Protein pro')).toHaveTextContent('earned');
     expect(item('First visit')).toHaveTextContent('earned');
     expect(item('100 check-ins')).toHaveTextContent('locked');
@@ -218,28 +224,26 @@ describe('Member profile', () => {
     expect(within(badges).getAllByRole('listitem')).toHaveLength(10);
   });
 
-  it('shows the sample level card as a link to the Levels page', async () => {
+  it('shows the level card from the API as a link to the Levels page', async () => {
     await open();
     const link = await screen.findByRole('link', { name: /Level 7 · 2,340 XP/ });
     expect(link).toHaveAttribute('href', '/member/levels');
     expect(link).toHaveTextContent('660 XP to Level 8');
-    expect(within(link).getByText('Sample data')).toBeInTheDocument();
+    expect(within(link).queryByText('Sample data')).not.toBeInTheDocument();
   });
 
-  it('locks the streak badge below 21 days', async () => {
-    await open(9);
-    const badges = screen.getByRole('region', { name: /Badges/ });
-    await within(badges).findByText('7 of 10');
-    expect(within(badges).getByText('21-day streak').closest('li')).toHaveTextContent('locked');
-  });
-
-  it('hides the badges card when the preview flag is off', async () => {
+  it('shows the badges card with the preview flag off (it is real now)', async () => {
     vi.stubEnv('DEV', false);
+    vi.stubEnv('VITE_PREVIEW_PAGES', '');
     await open(9);
+    expect(await screen.findByRole('region', { name: /Badges/ })).toBeInTheDocument();
+    vi.unstubAllEnvs();
+  });
+
+  it('leaves the badges card out when they cannot be loaded', async () => {
+    await open(9, { 'GET /api/members/me/badges': () => ({ status: 500, body: {} }) as never });
     await screen.findByRole('heading', { name: 'Check-ins' });
     expect(screen.queryByRole('region', { name: /Badges/ })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /XP/ })).not.toBeInTheDocument();
-    vi.unstubAllEnvs();
   });
 });
 

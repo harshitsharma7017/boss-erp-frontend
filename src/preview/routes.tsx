@@ -11,14 +11,6 @@ import { previewRoute } from './previewLazy';
 function member(): RouteObject[] {
   return [
     {
-      path: 'progress',
-      lazy: () => previewRoute(() => import('../pages/member/progress/ProgressPage')),
-    },
-    {
-      path: 'levels',
-      lazy: () => previewRoute(() => import('../pages/member/levels/LevelsPage')),
-    },
-    {
       path: 'water',
       lazy: () => previewRoute(() => import('../pages/member/water/WaterPage')),
     },

@@ -1,4 +1,3 @@
-import { Suspense } from 'react';
 import { useInfiniteQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useNavigate } from 'react-router';
 import { useTranslation } from 'react-i18next';
@@ -13,12 +12,12 @@ import {
   MessageCircle,
   ShieldAlert,
   ChevronRight,
+  Trophy,
   UserPlus,
   Users,
 } from 'lucide-react';
 import { Loading } from '../../components/Loading';
-import { previewEnabled } from '../../preview/flag';
-import { previewLazy } from '../../preview/previewLazy';
+import { badgeName } from '../../lib/badges';
 import { Page } from '../../components/ui/Page';
 import { Button, Card, EmptyState } from '../../components/ui/ui';
 import { api } from '../../lib/api';
@@ -28,12 +27,6 @@ import { useShiftName } from '../../lib/shiftCatalog';
 import { UNREAD_KEY } from '../../lib/notifications';
 import styles from './Notifications.module.css';
 import { PushOptIn } from './PushOptIn';
-
-// Sample alerts for what is coming (preview). The test is inline so a production build drops the chunk.
-const SampleAlerts =
-  import.meta.env.DEV || import.meta.env.VITE_PREVIEW_PAGES === '1'
-    ? previewLazy(() => import('./sample/SampleAlerts'))
-    : null;
 
 const LIST_KEY = ['notifications', 'list'] as const;
 
@@ -95,6 +88,9 @@ function renderText(
   if (n.type === 'level_up') {
     return t('notifications.level_up', { level: n.payload.level });
   }
+  if (n.type === 'badge_earned') {
+    return t('notifications.badge_earned', { name: badgeName(t, n.payload.badgeId) });
+  }
   if (n.type === 'absence_member') {
     return t('notifications.absence_member', { count: n.payload.daysAway });
   }
@@ -122,9 +118,12 @@ function communityLink(n: NotificationDto): string | null {
   return `/member/feed/posts/${postId}?comments=1&focus=${commentId}`;
 }
 
-/** A renewal reminder opens the member's Membership page. */
+/** A renewal reminder opens the member's Membership page; a badge their Progress, a new level their Levels. */
 function membershipLink(n: NotificationDto): string | null {
-  return n.type === 'renewal_reminder' ? '/member/membership' : null;
+  if (n.type === 'renewal_reminder') return '/member/membership';
+  if (n.type === 'badge_earned') return '/member/progress';
+  if (n.type === 'level_up') return '/member/levels';
+  return null;
 }
 
 const isCommunity = (n: NotificationDto) =>
@@ -213,7 +212,9 @@ export function NotificationsPage() {
                             ? ShieldAlert
                             : n.type === 'renewal_reminder'
                               ? IdCard
-                              : ArrowLeftRight;
+                              : n.type === 'badge_earned' || n.type === 'level_up'
+                                ? Trophy
+                                : ArrowLeftRight;
               const link = buddyLink(n) ?? communityLink(n) ?? membershipLink(n);
               return (
                 <li key={n.id}>
@@ -240,7 +241,7 @@ export function NotificationsPage() {
                       ) : n.type === 'renewal_reminder' ? (
                         <span className={styles.group}>{t('notifications.groupMembership')}</span>
                       ) : (
-                        link && (
+                        buddyLink(n) && (
                           <span className={styles.group}>{t('notifications.groupBuddy')}</span>
                         )
                       )}
@@ -268,11 +269,6 @@ export function NotificationsPage() {
             </Button>
           )}
         </>
-      )}
-      {SampleAlerts && previewEnabled() && (
-        <Suspense fallback={null}>
-          <SampleAlerts />
-        </Suspense>
       )}
     </Page>
   );

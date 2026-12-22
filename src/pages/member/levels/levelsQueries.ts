@@ -1,7 +1,11 @@
-import { ready, type ReadResult } from '../../../preview/queries';
-import { DEMO_LEVELS, type LevelsData } from './demoData';
+import { useQuery } from '@tanstack/react-query';
+import type { MyLevels } from '@contract';
+import { api } from '../../../lib/api';
 
-// shortcut: sample hook, no points or leaderboard API yet; replace the body with useQuery(GET /members/me/levels)
-export function useLevels(): ReadResult<LevelsData> {
-  return ready(DEMO_LEVELS);
-}
+/** The member's level, XP rules, recent XP and both leaderboards. Check-ins, meals and badges refresh it. */
+export const useLevels = () =>
+  useQuery({
+    queryKey: ['levels'],
+    queryFn: () => api<MyLevels>('/members/me/levels'),
+    retry: false,
+  });

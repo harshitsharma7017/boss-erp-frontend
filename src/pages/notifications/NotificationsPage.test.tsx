@@ -220,6 +220,7 @@ describe('XP and absence alerts (RB-29, RB-33)', () => {
       ...list(
         [
           item('21', 'level_up', { level: 7 }),
+          item('24', 'badge_earned', { badgeId: 'down_2kg' }),
           item('22', 'absence_member', { daysAway: 3, lastVisit: '2026-12-15' }),
           item('23', 'absence_client', {
             daysAway: 4,
@@ -228,15 +229,21 @@ describe('XP and absence alerts (RB-29, RB-33)', () => {
             firstName: 'Kabir',
           }),
         ],
-        3,
+        4,
       ),
     });
-    renderApp('/member/notifications');
+    const router = renderApp('/member/notifications');
     expect(await screen.findByText('You reached Level 7. Keep it up!')).toBeInTheDocument();
+    expect(screen.getByText('You earned a badge: 2 kg down')).toBeInTheDocument();
     expect(
       screen.getByText('We missed you: 3 days since your last visit. See you today?'),
     ).toBeInTheDocument();
     expect(screen.getByText('Kabir has not checked in for 4 days.')).toBeInTheDocument();
     expect(document.body.textContent).not.toMatch(/notifications\.|\+91/);
+    // A badge opens Progress; it is not labelled as a Gym Buddy item.
+    const badge = screen.getByText('You earned a badge: 2 kg down').closest('button')!;
+    expect(badge).not.toHaveTextContent('Gym Buddy');
+    await userEvent.setup().click(badge);
+    await waitFor(() => expect(router.state.location.pathname).toBe('/member/progress'));
   });
 });

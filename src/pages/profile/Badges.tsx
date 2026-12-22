@@ -1,30 +1,20 @@
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
 import { Card } from '../../components/ui/ui';
-import { BADGE_META, badgeName } from '../../preview/data/badges';
-import { previewEnabled } from '../../preview/flag';
-import { BADGE_IDS } from '@contract';
-import { SampleTag } from '../../preview/ui/SampleTag';
-import { STREAK_BADGE_DAYS } from './profileDemo';
+import { BADGE_META, badgeName } from '../../lib/badges';
+import { useBadges } from '../member/progress/progressQueries';
 import styles from './MemberProfile.module.css';
 
 /** Pointy-top hexagon in a 52 x 60 box. */
 const HEX = '26,2 49,15 49,45 26,58 3,45 3,15';
 
-/**
- * The ten planned badges (sample data, marked as such). The 21-day streak badge is real: earned once the
- * member's best streak (GET /check-ins/me, streak.best) reaches 21. `bestStreak` is undefined while loading.
- * With the preview flag off the card is not shown.
- */
-export function Badges({ bestStreak }: { bestStreak: number | undefined }) {
+/** The member's ten badges from GET /members/me/badges. Nothing is shown until they load (or if they fail). */
+export function Badges() {
   const { t } = useTranslation();
-  if (!previewEnabled()) return null;
-  const items = BADGE_IDS.map((id) => ({
-    id,
-    ...BADGE_META[id],
-    earned: id === 'streak21' ? (bestStreak ?? 0) >= STREAK_BADGE_DAYS : BADGE_META[id].earned,
-  }));
-  const earned = items.filter((b) => b.earned).length;
+  const data = useBadges().data;
+  if (!data) return null;
+  const items = data.badges.map((b) => ({ ...b, ...BADGE_META[b.id] }));
+  const { earned } = data;
   return (
     <Card pad as="section" aria-labelledby="badges-title">
       <div className={styles.cardHead}>
@@ -33,9 +23,8 @@ export function Badges({ bestStreak }: { bestStreak: number | undefined }) {
         </h2>
         <span className={styles.headEnd}>
           <span className={styles.meta}>
-            {t('profile.badges.count', { earned, total: items.length })}
+            {t('profile.badges.count', { earned, total: data.total })}
           </span>
-          <SampleTag />
         </span>
       </div>
       <ul className={styles.badges}>

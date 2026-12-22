@@ -148,7 +148,11 @@
     "team": "Team",
     "teamShort": "Team",
     "myWork": "My work",
-    "myWorkShort": "Work"
+    "myWorkShort": "Work",
+    "progress": "My progress",
+    "progressShort": "Progress",
+    "levels": "Levels",
+    "levelsShort": "Levels"
   },
   "pwa": {
     "install": "Install BOSS Fitness",
@@ -582,7 +586,8 @@
     "level_up": "You reached Level {{level}}. Keep it up!",
     "absence_member": "We missed you: {{count}} days since your last visit. See you today?",
     "absence_client": "{{name}} has not checked in for {{count}} days.",
-    "groupMembership": "Membership"
+    "groupMembership": "Membership",
+    "badge_earned": "You earned a badge: {{name}}"
   },
   "push": {
     "title": "Notifications on this phone",

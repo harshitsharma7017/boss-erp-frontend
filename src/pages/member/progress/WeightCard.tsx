@@ -4,7 +4,7 @@ import { Plus } from 'lucide-react';
 import { Button, Card } from '../../../components/ui/ui';
 import { LineChart } from '../../../components/charts/LineChart';
 import { formatDate } from '../../../lib/dates';
-import { StatusNote } from '../../../preview/ui/forms';
+import { useOutcome } from '../../../preview/ui/outcome';
 import type { Progress } from '@contract';
 import { MeasurementSheet } from './MeasurementSheet';
 import { useAddMeasurement, useDeleteMeasurement } from './progressQueries';
@@ -25,7 +25,7 @@ export function WeightCard({ progress }: { progress: Progress }) {
   const add = useAddMeasurement();
   const remove = useDeleteMeasurement();
   const [adding, setAdding] = useState(false);
-  const [note, setNote] = useState<string | null>(null);
+  const outcome = useOutcome();
   const rows = progress.measurements;
   const first = rows[0];
   const last = rows[rows.length - 1];
@@ -42,7 +42,7 @@ export function WeightCard({ progress }: { progress: Progress }) {
           {t('progress.weight.add')}
         </Button>
       </div>
-      {note && <StatusNote>{note}</StatusNote>}
+      {outcome.view}
       {last && first ? (
         <>
           <p className={styles.big}>
@@ -108,10 +108,8 @@ export function WeightCard({ progress }: { progress: Progress }) {
                     aria-label={t('progress.weight.deleteLabel', {
                       date: formatDate(m.date, lang),
                     })}
-                    onClick={() => {
-                      remove.mutate(m.id);
-                      setNote(t('common.removedNotSaved'));
-                    }}
+                    disabled={remove.isPending}
+                    onClick={() => remove.mutate(m.id, outcome.report('removed'))}
                   >
                     {t('progress.weight.delete')}
                   </Button>
@@ -125,8 +123,7 @@ export function WeightCard({ progress }: { progress: Progress }) {
         <MeasurementSheet
           onClose={() => setAdding(false)}
           onSave={(input) => {
-            add.mutate(input);
-            setNote(`${t('common.addedNotSaved')}. ${t('progress.weight.addNote')}`);
+            add.mutate(input, outcome.report('added'));
             setAdding(false);
           }}
         />

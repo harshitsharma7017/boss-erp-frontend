@@ -148,7 +148,11 @@
     "team": "टीम",
     "teamShort": "टीम",
     "myWork": "मेरा काम",
-    "myWorkShort": "काम"
+    "myWorkShort": "काम",
+    "progress": "मेरी प्रगति",
+    "progressShort": "प्रगति",
+    "levels": "लेवल",
+    "levelsShort": "लेवल"
   },
   "pwa": {
     "install": "BOSS Fitness इंस्टॉल करें",
@@ -582,7 +586,8 @@
     "level_up": "आप लेवल {{level}} पर पहुँच गए। ऐसे ही जारी रखें!",
     "absence_member": "हमें आपकी कमी खली: आपकी पिछली विज़िट को {{count}} दिन हो गए। आज मिलते हैं?",
     "absence_client": "{{name}} ने {{count}} दिन से चेक-इन नहीं किया है।",
-    "groupMembership": "सदस्यता"
+    "groupMembership": "सदस्यता",
+    "badge_earned": "आपने एक बैज जीता: {{name}}"
   },
   "push": {
     "title": "इस फ़ोन पर सूचनाएं",

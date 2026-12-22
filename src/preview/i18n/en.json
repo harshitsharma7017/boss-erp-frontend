@@ -170,22 +170,21 @@
       "waist": "Waist {{n}} cm",
       "byStaff": "Recorded by staff",
       "delete": "Delete",
-      "deleteLabel": "Delete the measurement of {{date}}",
-      "addNote": "Summary figures and badges update when this is live."
+      "deleteLabel": "Delete the measurement of {{date}}"
     },
     "sheet": {
       "title": "Add measurement",
       "date": "Date",
-      "dateHint": "Any day in the last 30 days.",
+      "dateHint": "Any day in the last 30 days. A second entry on the same day replaces the first.",
       "weight": "Weight (kg)",
       "weightHint": "Weigh at the same time of day.",
       "bodyFat": "Body fat % (optional)",
       "waist": "Waist in cm (optional)",
       "save": "Save measurement",
       "dateInvalid": "Pick a date in the last 30 days.",
-      "weightInvalid": "Enter a weight from 20 to 300 kg.",
-      "bodyFatInvalid": "Body fat must be between 3 and 60.",
-      "waistInvalid": "Waist must be between 30 and 250 cm."
+      "weightInvalid": "Enter a weight from {{min}} to {{max}} kg.",
+      "bodyFatInvalid": "Body fat must be between {{min}} and {{max}}.",
+      "waistInvalid": "Waist must be between {{min}} and {{max}} cm."
     },
     "attendance": {
       "title": "Attendance",
@@ -201,16 +200,22 @@
     "insights": {
       "title": "AI suggestions",
       "intro": "Short suggestions from your visits, meals and measurements.",
-      "show": "Show sample insights",
+      "show": "Get today's suggestions",
       "hide": "Hide",
       "disclaimer": "AI suggestions, not medical advice. Check with your trainer or doctor before big changes.",
-      "sampleNote": "These are sample suggestions, not made for you.",
       "nextStep": "Next step",
       "consentTitle": "Before the suggestions",
-      "consentBody": "To make suggestions, an AI service reads your visit counts, meal logs and body measurements. It does not get your name or phone number. You can take your agreement back at any time in Profile.",
+      "consentBody": "To make suggestions, an AI service reads your visit counts, meal logs and body measurements. It does not get your name or phone number. You can take your agreement back here at any time.",
       "consentVersion": "Agreement text: {{version}}",
-      "consentNote": "Your agreement is not recorded in this preview.",
-      "agree": "Agree"
+      "agree": "Agree",
+      "off": "AI suggestions are switched off for now.",
+      "under18": "AI suggestions are for members aged 18 and over.",
+      "ageUnknown": "Ask the front desk to add your date of birth to use AI suggestions.",
+      "loading": "Making your suggestions…",
+      "failed": "The suggestions could not be made just now. Try again later.",
+      "stop": "Stop AI suggestions",
+      "stopped": "AI suggestions stopped. Your saved suggestions were deleted.",
+      "dailyNote": "New suggestions once a day."
     },
     "badges": {
       "title": "Badges",
@@ -223,9 +228,9 @@
         "visits_50": "Check in 50 times.",
         "hundred": "Check in 100 times.",
         "streak21": "Keep a 21-day check-in streak.",
-        "early": "Check in before 7 am, 5 times.",
+        "early": "Check in before 7 am, 10 times.",
         "diet_week": "Log your meals 7 days in a row.",
-        "protein": "Meet your protein goal on 5 days.",
+        "protein": "Meet your protein goal on 7 days in a month.",
         "tracker_4w": "Add a measurement in 4 different weeks.",
         "down_2kg": "Be 2 kg lighter than your first weight."
       }
@@ -243,19 +248,20 @@
       "check_in": "Check in",
       "streak_day": "Each day of your streak",
       "meal": "Each meal logged (up to {{n}} a day)",
-      "measurement": "A measurement each week",
+      "measurement": "A measurement (up to {{n}} a week)",
       "badge": "Earning a badge",
       "challenge": "Completing a challenge",
-      "sample": "These rules are examples and may change."
+      "unavailable": "Coming later"
     },
     "recent": {
       "title": "Recent XP",
       "today": "Today",
       "check_in": "Check-in",
       "streak_day": "Streak day",
-      "meal_dinner": "Dinner logged",
       "measurement": "Measurement added",
-      "badge": "Badge: {{name}}"
+      "badge": "Badge: {{name}}",
+      "meal": "{{slot}} logged",
+      "challenge": "Challenge completed"
     },
     "board": {
       "title": "Leaderboard",
@@ -263,8 +269,13 @@
       "month": "This month",
       "allTime": "All time",
       "you": "You",
-      "footnote": "Members who turned off gym ranking in Profile are not listed."
-    }
+      "footnote": "Members who turned off gym ranking in Profile are not listed.",
+      "hidden": "A member",
+      "optedOut": "You turned off gym ranking in Profile, so you are not listed.",
+      "unranked": "Earn XP to appear on the board.",
+      "empty": "No one is ranked yet."
+    },
+    "maxLevel": "Top level reached"
   },
   "water": {
     "title": "Water",
@@ -398,14 +409,6 @@
       "nonvegLunch": "2 roti, dal, chicken curry (150 g), salad",
       "nonvegDinner": "Grilled chicken, rice, stir-fried vegetables"
     }
-  },
-  "alerts": {
-    "summary": "Coming soon: sample alerts",
-    "missed": "We missed you, {{name}}: {{days}} days since your last visit. See you today?",
-    "badge": "You earned {{name}}",
-    "level": "You reached Level {{level}}",
-    "absentMember": "{{name}} has not checked in for {{days}} days (last visit {{date}})",
-    "shift": "Shift change on {{day}}: Evening 16:00–22:00. Will also come on WhatsApp once connected."
   },
   "absences": {
     "title": "Absences",

@@ -27,6 +27,8 @@ import {
   ArrowLeftRight,
   UserPlus,
   Trophy,
+  Star,
+  TrendingUp,
   Users,
   type LucideIcon,
 } from 'lucide-react';
@@ -261,6 +263,18 @@ const M_DIET: NavItem = {
   shortKey: 'nav.diet',
   icon: Salad,
 };
+const M_PROGRESS: NavItem = {
+  to: '/member/progress',
+  labelKey: 'nav.progress',
+  shortKey: 'nav.progressShort',
+  icon: TrendingUp,
+};
+const M_LEVELS: NavItem = {
+  to: '/member/levels',
+  labelKey: 'nav.levels',
+  shortKey: 'nav.levelsShort',
+  icon: Star,
+};
 const M_EVENTS: NavItem = {
   to: '/member/events',
   labelKey: 'nav.events',
@@ -368,6 +382,8 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             items: [
               M_HOME,
               M_DIET,
+              M_PROGRESS,
+              M_LEVELS,
               M_MEMBERSHIP,
               M_FEED,
               M_BUDDY,

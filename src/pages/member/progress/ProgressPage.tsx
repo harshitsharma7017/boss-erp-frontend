@@ -1,23 +1,32 @@
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../../components/ui/ui';
 import { Page } from '../../../components/ui/Page';
-import { PreviewNotice } from '../../../preview/ui/PreviewNotice';
 import { BadgesCard } from './BadgesCard';
 import { InsightsCard } from './InsightsCard';
 import { useProgress } from './progressQueries';
 import { WeightCard } from './WeightCard';
 import styles from './Progress.module.css';
 
-/** Member progress: weight, attendance, diet, AI suggestions and badges. Sample data in this preview. */
+/** Member progress: weight, attendance, diet, AI suggestions and badges, all from GET /members/me/progress. */
 export default function ProgressPage() {
   const { t } = useTranslation('preview');
-  const progress = useProgress().data;
-  if (!progress) return null;
+  const query = useProgress();
+  const progress = query.data;
+  if (!progress) {
+    return (
+      <Page title={t('progress.title')}>
+        {query.isError ? (
+          <p role="alert">{t('common.loadError')}</p>
+        ) : (
+          <p className={styles.sub}>{t('common.loading')}</p>
+        )}
+      </Page>
+    );
+  }
   const { attendance, diet } = progress;
   return (
     <Page title={t('progress.title')}>
       <div className={styles.page}>
-        <PreviewNotice />
         <WeightCard progress={progress} />
         <Card as="section" className={styles.section} aria-labelledby="att-title">
           <h2 id="att-title" className={styles.h2}>
