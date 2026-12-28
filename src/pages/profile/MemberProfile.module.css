@@ -69,6 +69,7 @@
 }
 
 .statsList {
+  composes: stagger from '../../styles/motion.module.css';
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   margin: 0;
@@ -190,6 +191,7 @@
 
 /* Badges: 3 x 2 hexagons */
 .badges {
+  composes: staggerPop from '../../styles/motion.module.css';
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: var(--space-4) var(--space-2);

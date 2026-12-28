@@ -1,5 +1,6 @@
 /* Community feed (Stitch v3). The liked heart is critical red, saved bookmark gold text. */
 .card {
+  composes: reveal from '../../../styles/motion.module.css';
   display: flex;
   flex-direction: column;
   gap: var(--space-3);

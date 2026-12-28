@@ -8,6 +8,7 @@
 }
 
 .list {
+  composes: stagger from '../../../styles/motion.module.css';
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
@@ -80,4 +81,17 @@
   color: var(--text-2);
   font-size: var(--text-13);
   font-variant-numeric: tabular-nums;
+}
+
+/* The bar fills from empty when the card appears (`scale` multiplies the ratio transform). */
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    animation: fillGrow 800ms var(--ease) 200ms backwards;
+  }
+}
+
+@keyframes fillGrow {
+  from {
+    scale: 0 1;
+  }
 }

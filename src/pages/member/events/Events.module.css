@@ -1,5 +1,6 @@
 /* Mood board event cards: photo left, title, time and place, a chevron on the right. */
 .list {
+  composes: stagger from '../../../styles/motion.module.css';
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);

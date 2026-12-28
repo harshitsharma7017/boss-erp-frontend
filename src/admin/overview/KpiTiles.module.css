@@ -31,6 +31,7 @@
 }
 
 .grid {
+  composes: stagger from '../../styles/motion.module.css';
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-3);

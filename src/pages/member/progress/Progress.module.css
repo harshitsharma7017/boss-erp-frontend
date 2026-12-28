@@ -193,6 +193,7 @@
 }
 
 .snapshotTiles {
+  composes: stagger from '../../../styles/motion.module.css';
   display: grid;
   margin: 0;
   padding: 0;

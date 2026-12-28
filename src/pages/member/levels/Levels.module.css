@@ -52,6 +52,7 @@
 }
 
 .rows {
+  composes: stagger from '../../../styles/motion.module.css';
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -139,6 +140,7 @@
 
 /* Mood board podium: second, first (raised, crowned), third; the DOM keeps rank order. */
 .podium {
+  composes: staggerPop from '../../../styles/motion.module.css';
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: end;
@@ -226,4 +228,31 @@
   color: var(--text-2);
   font-size: var(--text-12);
   font-variant-numeric: tabular-nums;
+}
+
+/* Podium entrance: second and third pop in, then first, then the crown drops onto it. */
+@media (prefers-reduced-motion: no-preference) {
+  .podium .place[data-place='2'] {
+    animation-delay: 60ms;
+  }
+
+  .podium .place[data-place='3'] {
+    animation-delay: 140ms;
+  }
+
+  .podium .place[data-place='1'] {
+    animation-delay: 240ms;
+  }
+
+  .crown {
+    animation: crownDrop 520ms var(--ease-pop) 600ms backwards;
+  }
+}
+
+@keyframes crownDrop {
+  from {
+    opacity: 0;
+    translate: 0 -14px;
+    scale: 0.4;
+  }
 }

@@ -4,6 +4,7 @@
 }
 
 .list {
+  composes: staggerPop from '../../../styles/motion.module.css';
   display: flex;
   gap: var(--space-4);
   height: 100%;
@@ -110,6 +111,31 @@
 .viewer[open] {
   display: flex;
   flex-direction: column;
+}
+
+/* Opening zooms the viewer in from the story bubble's scale; closing fades it out. */
+.viewer {
+  opacity: 0;
+  scale: 0.92;
+  transition:
+    opacity var(--t-exit) var(--ease-exit),
+    scale var(--t-exit) var(--ease-exit),
+    overlay var(--t-exit) allow-discrete,
+    display var(--t-exit) allow-discrete;
+}
+
+.viewer[open] {
+  opacity: 1;
+  scale: 1;
+  transition-duration: var(--t-pop);
+  transition-timing-function: var(--ease-pop);
+}
+
+@starting-style {
+  .viewer[open] {
+    opacity: 0;
+    scale: 0.92;
+  }
 }
 
 .viewer::backdrop {
@@ -226,6 +252,20 @@
   color: var(--on-media);
   font: inherit;
   cursor: pointer;
+}
+
+/* Each story's photo settles in from a slight zoom (the img is keyed by story). */
+@media (prefers-reduced-motion: no-preference) {
+  .stage img {
+    animation: storyIn 420ms var(--ease) backwards;
+  }
+}
+
+@keyframes storyIn {
+  from {
+    opacity: 0.4;
+    scale: 1.06;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

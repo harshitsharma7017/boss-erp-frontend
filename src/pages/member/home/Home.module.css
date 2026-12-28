@@ -417,6 +417,7 @@
    ========================================================= */
 /* Mood board quick actions: a gold-edged icon square with its label underneath, no box around both. */
 .tiles {
+  composes: staggerPop from '../../../styles/motion.module.css';
   display: grid;
   grid-auto-columns: minmax(64px, 1fr);
   grid-auto-flow: column;
@@ -498,6 +499,7 @@
 }
 
 .posts {
+  composes: stagger from '../../../styles/motion.module.css';
   display: flex;
   flex-direction: column;
   gap: var(--sp-2);

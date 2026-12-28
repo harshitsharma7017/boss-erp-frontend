@@ -216,6 +216,10 @@
   --t-exit: 150ms;
   --t-nav: 220ms; /* tab indicator slide and icon lift */
   --t-ring: 550ms;
+  /* Pop-in motion (src/styles/motion.module.css): a short spring that overshoots slightly. */
+  --ease-pop: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --t-pop: 380ms;
+  --stagger-step: 45ms;
 
   /* Touch target: 32px on fine-pointer desktop; 44px on phones and touch (media block below) */
   --touch-target: 32px;

@@ -135,6 +135,20 @@ textarea.input {
   height: 100%;
   background: var(--primary);
   border-radius: var(--radius-chip);
+  transform-origin: left center;
+}
+
+/* Bars fill from empty when they appear (XP, challenges). */
+@media (prefers-reduced-motion: no-preference) {
+  .fill {
+    animation: fillGrow 700ms var(--ease) 150ms backwards;
+  }
+}
+
+@keyframes fillGrow {
+  from {
+    scale: 0 1;
+  }
 }
 
 .num {
