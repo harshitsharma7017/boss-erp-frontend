@@ -317,6 +317,8 @@
     "title": "Gyms",
     "switcher": "Gym",
     "all": "All gyms",
+    "allNote": "Showing all gyms. Pick one gym to add or change anything.",
+    "pick": "Pick a gym",
     "new": "Add a gym",
     "name": "Name",
     "code": "Short code",

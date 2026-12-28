@@ -12,11 +12,13 @@ import { useOpenReportCount } from '../admin/moderation/moderationQueries';
 import { useMediaQuery } from '../lib/useMediaQuery';
 import { useUploadQueueBoot } from '../lib/uploads/useUploads';
 import { useInviteCount } from '../pages/member/buddy/buddyQueries';
+import { Loading } from '../components/Loading';
 import { Sheet } from '../components/Sheet';
 import { Avatar } from '../components/ui/ui';
 import { ThemeToggle } from '../components/ui/ThemeToggle';
 import { navFor, type NavItem } from './nav';
-import { GymSwitcher } from './GymSwitcher';
+import { AllGymsNote, GymSwitcher } from './GymSwitcher';
+import { useGymSettled } from './useGymSettled';
 import styles from './AppShell.module.css';
 
 /**
@@ -59,9 +61,11 @@ export function AppShell() {
   const [appBarSlot, setAppBarSlot] = useState<HTMLElement | null>(null);
   const [toolbarSlot, setToolbarSlot] = useState<HTMLElement | null>(null);
   const unread = useUnreadCount();
-  const pending = usePendingCount(user?.role === 'owner');
+  // An owner with several gyms waits for the switcher's choice before anything gym-scoped loads.
+  const settled = useGymSettled(user?.role === 'owner');
+  const pending = usePendingCount(user?.role === 'owner' && settled);
   const invites = useInviteCount(user?.role === 'member');
-  const staff = user?.role === 'owner' || user?.role === 'admin';
+  const staff = (user?.role === 'owner' || user?.role === 'admin') && settled;
   const reports = useOpenReportCount(staff).data ?? 0;
   const followUps = useDueInquiryCount(staff).data ?? 0;
   const renewals = useRenewalCount(staff).data ?? 0;
@@ -202,7 +206,12 @@ export function AppShell() {
 
       <main id="main" className={styles.main} tabIndex={-1}>
         <div ref={setToolbarSlot} className={styles.toolbar} />
-        <Outlet context={{ appBarSlot, toolbarSlot, claimAppBar } satisfies ShellContext} />
+        {user.role === 'owner' && <AllGymsNote />}
+        {settled ? (
+          <Outlet context={{ appBarSlot, toolbarSlot, claimAppBar } satisfies ShellContext} />
+        ) : (
+          <Loading />
+        )}
       </main>
 
       <nav aria-label={t('nav.tabBar')} className={styles.bottom}>

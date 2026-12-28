@@ -144,3 +144,70 @@ describe('owner gym switcher (MG-12)', () => {
     expect(screen.queryByRole('combobox', { name: 'Gym' })).not.toBeInTheDocument();
   });
 });
+
+describe('first load with several gyms (MG-12)', () => {
+  it('waits for the switcher choice, so no gym-scoped request goes out without a gym', async () => {
+    const fetchMock = mockFetch({
+      ...asRole('owner'),
+      'GET /api/gyms': () => ({
+        body: { gyms: [gym('g1', 'Main', 'MAIN'), gym('g2', 'Vadavalli', 'VDV')] },
+      }),
+      'GET /api/users': () => ({ body: { users: [] } }),
+    });
+    renderApp('/admin/users');
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([u]) => String(u).includes('/api/users'))).toBe(true),
+    );
+    expect(localStorage.getItem('boss.gym')).toBe('g1');
+    const scoped = fetchMock.mock.calls.filter(
+      ([u]) => !/\/api\/(auth|gyms|notifications)/.test(String(u)),
+    );
+    for (const [u, init] of scoped) {
+      expect((init?.headers as Record<string, string> | undefined)?.['X-Boss-Gym'], String(u)).toBe(
+        'g1',
+      );
+    }
+  });
+});
+
+describe('All gyms note (MG-04)', () => {
+  it('says writes need one gym, and picking one switches to it', async () => {
+    localStorage.setItem('boss.gym', 'all');
+    const fetchMock = mockFetch({
+      ...asRole('owner'),
+      'GET /api/gyms': () => ({
+        body: { gyms: [gym('g1', 'Main', 'MAIN'), gym('g2', 'Vadavalli', 'VDV')] },
+      }),
+      'GET /api/users': () => ({ body: { users: [] } }),
+    });
+    renderApp('/admin/users');
+    const note = await screen.findByRole('note');
+    expect(note).toHaveTextContent('Pick one gym to add or change anything');
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.some(
+          ([u, i]) =>
+            String(u).includes('/api/users') &&
+            (i?.headers as Record<string, string>)['X-Boss-Gym'] === 'all',
+        ),
+      ).toBe(true),
+    );
+    await userEvent.selectOptions(within(note).getByLabelText('Pick a gym'), 'g2');
+    expect(localStorage.getItem('boss.gym')).toBe('g2');
+    await waitFor(() => expect(screen.queryByRole('note')).toBeNull());
+  });
+
+  it('is not shown in one gym', async () => {
+    localStorage.setItem('boss.gym', 'g1');
+    mockFetch({
+      ...asRole('owner'),
+      'GET /api/gyms': () => ({
+        body: { gyms: [gym('g1', 'Main', 'MAIN'), gym('g2', 'Vadavalli', 'VDV')] },
+      }),
+      'GET /api/users': () => ({ body: { users: [] } }),
+    });
+    renderApp('/admin/users');
+    await screen.findByRole('button', { name: 'Add user' });
+    expect(screen.queryByRole('note')).toBeNull();
+  });
+});
