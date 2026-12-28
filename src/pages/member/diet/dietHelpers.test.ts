@@ -94,6 +94,7 @@ class FakeXhr {
 describe('postMealPhoto', () => {
   afterEach(() => vi.unstubAllGlobals());
   const stub = () => {
+    FakeXhr.last = undefined as unknown as FakeXhr; // each test waits for its own request
     vi.stubGlobal('XMLHttpRequest', FakeXhr);
     document.cookie = 'csrf=tok123';
   };
@@ -108,7 +109,7 @@ describe('postMealPhoto', () => {
     stub();
     const progress = vi.fn();
     const p = postMealPhoto({ ...args, customLabel: 'ignored' }, progress);
-    await vi.waitFor(() => expect(FakeXhr.last?.body).not.toBeNull());
+    await vi.waitFor(() => expect(FakeXhr.last?.body).toBeInstanceOf(FormData));
     const x = FakeXhr.last;
     expect([x.method, x.url]).toEqual(['POST', '/api/diet/analyze']);
     expect(x.headers['X-CSRF-Token']).toBe('tok123');
@@ -128,7 +129,7 @@ describe('postMealPhoto', () => {
   it('sends the custom label for an Other meal', async () => {
     stub();
     const p = postMealPhoto({ ...args, slot: 'custom', customLabel: 'Shake' }, () => {});
-    await vi.waitFor(() => expect(FakeXhr.last?.body).not.toBeNull());
+    await vi.waitFor(() => expect(FakeXhr.last?.body).toBeInstanceOf(FormData));
     expect(FakeXhr.last.body!.get('customLabel')).toBe('Shake');
     FakeXhr.last.reply(201, { meal: { id: 'm1' } });
     await p;
@@ -137,13 +138,14 @@ describe('postMealPhoto', () => {
   it('rejects with the API error code, and aborts through the signal', async () => {
     stub();
     const p = postMealPhoto(args, () => {});
-    await vi.waitFor(() => expect(FakeXhr.last?.body).not.toBeNull());
+    await vi.waitFor(() => expect(FakeXhr.last?.body).toBeInstanceOf(FormData));
     FakeXhr.last.reply(422, { error: { code: 'not_food', message: 'No food' } });
     await expect(p).rejects.toMatchObject({ status: 422, code: 'not_food' });
 
     const ctrl = new AbortController();
+    FakeXhr.last = undefined as unknown as FakeXhr;
     const q = postMealPhoto(args, () => {}, ctrl.signal);
-    await vi.waitFor(() => expect(FakeXhr.last?.body).not.toBeNull());
+    await vi.waitFor(() => expect(FakeXhr.last?.body).toBeInstanceOf(FormData));
     ctrl.abort();
     await expect(q).rejects.toMatchObject({ name: 'AbortError' });
   });

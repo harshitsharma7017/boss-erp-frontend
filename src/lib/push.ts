@@ -40,6 +40,9 @@ export async function enablePush(publicKey: string): Promise<NotificationPermiss
 
 /** On sign-out: tell the API to forget this device, then drop the browser subscription. Never throws. */
 export async function unsubscribePush(): Promise<void> {
+  // Inline flag (not NATIVE) so the web build drops the native chunk.
+  if (import.meta.env.VITE_NATIVE === '1')
+    return (await import('../native/push')).disableNativePush();
   try {
     if (!isPushSupported()) return;
     const registration = await navigator.serviceWorker.getRegistration();

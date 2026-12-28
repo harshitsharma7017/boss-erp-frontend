@@ -1,5 +1,6 @@
 import type { MealResponse, MealSlot } from '@contract';
-import { API_BASE, ApiError, csrfToken } from '../../../lib/api';
+import { API_BASE, ApiError, CREDENTIALS, authHeaders } from '../../../lib/api';
+import { withMediaToken } from '../../../lib/nativeSession';
 
 export interface MealPhotoArgs {
   blob: Blob;
@@ -21,13 +22,13 @@ export async function postMealPhoto(
   onProgress: (percent: number) => void,
   signal?: AbortSignal,
 ): Promise<MealResponse> {
-  const token = await csrfToken();
+  const auth = await authHeaders('POST');
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_BASE}/diet/analyze`);
-    xhr.withCredentials = true;
+    xhr.withCredentials = CREDENTIALS === 'include';
     xhr.timeout = MEAL_UPLOAD_TIMEOUT_MS;
-    xhr.setRequestHeader('X-CSRF-Token', token);
+    for (const [k, v] of Object.entries(auth)) xhr.setRequestHeader(k, v);
     xhr.setRequestHeader('Accept', 'application/json');
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) onProgress(Math.round((e.loaded / e.total) * 100));
@@ -42,7 +43,9 @@ export async function postMealPhoto(
       } catch {
         body = null;
       }
-      if (xhr.status >= 200 && xhr.status < 300 && body?.meal) return resolve(body as MealResponse);
+      if (xhr.status >= 200 && xhr.status < 300 && body?.meal) {
+        return void withMediaToken(body as MealResponse).then(resolve);
+      }
       reject(
         new ApiError(
           xhr.status,

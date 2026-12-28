@@ -67,6 +67,15 @@ export function useQrScanner(onCode: (payload: string) => Promise<void>) {
 
   async function start() {
     setProblem(null);
+    // Inline flag (not NATIVE) so the web build drops the native chunk.
+    if (import.meta.env.VITE_NATIVE === '1') {
+      // The native scanner opens its own full-screen view and returns one code.
+      const { scanNative } = await import('../../native/scanner');
+      const result = await scanNative();
+      if (result.problem) setProblem(result.problem);
+      else if (result.code) await detected(result.code);
+      return;
+    }
     const found = await checkCamera();
     if (found) {
       setProblem(found);

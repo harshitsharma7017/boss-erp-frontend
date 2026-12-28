@@ -1,4 +1,4 @@
-import { API_BASE, ApiError, csrfToken } from '../api';
+import { API_BASE, ApiError, CREDENTIALS, authHeaders } from '../api';
 import type { Kind } from '../media/prepareImage';
 import { uploadForm } from './runJob';
 
@@ -16,12 +16,12 @@ export async function xhrUpload(args: {
   path?: string;
   onProgress: (percent: number) => void;
 }): Promise<{ mediaId: string }> {
-  const token = await csrfToken();
+  const auth = await authHeaders('POST');
   return new Promise((resolve, reject) => {
     const xhr = new XMLHttpRequest();
     xhr.open('POST', `${API_BASE}${args.path ?? '/media/upload'}`);
-    xhr.withCredentials = true;
-    xhr.setRequestHeader('X-CSRF-Token', token);
+    xhr.withCredentials = CREDENTIALS === 'include';
+    for (const [k, v] of Object.entries(auth)) xhr.setRequestHeader(k, v);
     xhr.setRequestHeader('Accept', 'application/json');
     xhr.upload.onprogress = (e) => {
       if (e.lengthComputable) args.onProgress(Math.round((e.loaded / e.total) * 100));

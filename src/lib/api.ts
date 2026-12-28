@@ -1,9 +1,12 @@
 import { API_BASE } from './apiBase';
 import { ApiError } from './apiError';
+import { NATIVE, nativeHeaders, setSessionToken, withMediaToken } from './nativeSession';
 
 export { API_BASE, ApiError };
 
 const SAFE_METHODS = new Set(['GET', 'HEAD', 'OPTIONS']);
+/** The only replies whose `token` is a new session (native apps). */
+const SESSION_PATHS = new Set(['/auth/login', '/auth/change-password']);
 
 export function readCookie(name: string): string | undefined {
   const match = document.cookie.split('; ').find((part) => part.startsWith(`${name}=`));
@@ -26,27 +29,51 @@ export async function csrfToken(): Promise<string> {
   return token;
 }
 
+/**
+ * The credential headers for one request. The web app relies on its cookies plus the double-submit
+ * CSRF header on writes; the native apps send a bearer token and never use cookies or CSRF.
+ */
+export async function authHeaders(method: string): Promise<Record<string, string>> {
+  if (NATIVE) return nativeHeaders();
+  return SAFE_METHODS.has(method.toUpperCase()) ? {} : { 'X-CSRF-Token': await csrfToken() };
+}
+
+/** Cookies only for the web app; the native apps' requests carry none. */
+export const CREDENTIALS: RequestCredentials = NATIVE ? 'omit' : 'include';
+
 export interface ApiOptions {
   method?: string;
   body?: unknown;
 }
 
-/** Fetch wrapper: JSON in and out, cookies included, X-CSRF-Token from the csrf cookie on writes. `path` is relative to the API base (e.g. "/auth/me"). */
+/**
+ * Fetch wrapper: JSON in and out. `path` is relative to the API base (e.g. "/auth/me"). On the web it
+ * sends cookies and X-CSRF-Token on writes; in the native apps it sends the bearer session, keeps a
+ * new session token from sign-in or a password change, and points image URLs at the API.
+ */
 export async function api<T>(path: string, { method = 'GET', body }: ApiOptions = {}): Promise<T> {
-  const headers: Record<string, string> = { Accept: 'application/json' };
+  const headers: Record<string, string> = {
+    Accept: 'application/json',
+    ...(await authHeaders(method)),
+  };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
-  if (!SAFE_METHODS.has(method.toUpperCase())) headers['X-CSRF-Token'] = await csrfToken();
 
   const res = await fetch(`${API_BASE}${path}`, {
     method,
     headers,
-    credentials: 'include',
+    credentials: CREDENTIALS,
     ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
   });
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = (data as { error?: { message?: string; code?: string } } | null)?.error;
+    if (NATIVE && res.status === 401) await setSessionToken(null); // expired or revoked
     throw new ApiError(res.status, err?.message ?? res.statusText, err?.code, err);
+  }
+  if (NATIVE) {
+    const token = (data as { token?: unknown } | null)?.token;
+    if (typeof token === 'string' && SESSION_PATHS.has(path)) await setSessionToken(token);
+    return (await withMediaToken(data)) as T;
   }
   return data as T;
 }

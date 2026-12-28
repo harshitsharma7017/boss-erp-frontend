@@ -2,6 +2,7 @@ import { createContext, useContext, type ReactNode } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { AuthSession } from '@contract';
 import { ApiError, api } from './api';
+import { NATIVE, setSessionToken } from './nativeSession';
 import { unsubscribePush } from './push';
 import { uploadQueue } from './uploads/uploadQueue';
 
@@ -71,6 +72,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     logout: async () => {
       await unsubscribePush(); // needs the session, so before sign-out
       await api('/auth/logout', { method: 'POST' });
+      if (NATIVE) await setSessionToken(null); // forget the bearer kept in secure storage
       await uploadQueue.clear(); // queued photos belong to this sign-in (shared phones)
       if (typeof caches !== 'undefined') await caches.delete('boss-media'); // private photos
       // Drop cached private data, but keep the mounted 'me' query so observers see the sign-out.

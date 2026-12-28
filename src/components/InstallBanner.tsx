@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { NATIVE } from '../lib/nativeSession';
 import { useInstallPrompt } from '../lib/useInstallPrompt';
 import styles from './Banner.module.css';
 
@@ -10,7 +11,7 @@ export function InstallBanner() {
   const { installed, canPrompt, showIosSteps, promptInstall } = useInstallPrompt();
   const [dismissed, setDismissed] = useState(() => localStorage.getItem(DISMISS_KEY) === '1');
 
-  if (installed || dismissed || (!canPrompt && !showIosSteps)) return null;
+  if (NATIVE || installed || dismissed || (!canPrompt && !showIosSteps)) return null;
 
   const dismiss = () => {
     localStorage.setItem(DISMISS_KEY, '1');

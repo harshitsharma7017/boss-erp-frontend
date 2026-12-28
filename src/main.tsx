@@ -17,8 +17,15 @@ const languageReady = setLanguage(savedLanguage()).catch(() => {});
 
 // Show the boot splash first; mount the ERP only after it has been visible
 // for 3 seconds so the splash is not hidden behind an early React paint.
+// The native apps restore their saved session (secure storage) before the first request.
+const nativeReady =
+  import.meta.env.VITE_NATIVE === '1'
+    ? import('./native/boot').then((m) => m.bootNative())
+    : Promise.resolve();
+
 setTimeout(async () => {
   await languageReady;
+  await nativeReady.catch(() => {});
   root.render(
     <StrictMode>
       <App />

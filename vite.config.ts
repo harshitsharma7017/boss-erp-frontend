@@ -5,6 +5,8 @@ import { defineConfig } from 'vitest/config';
 
 // API_PROXY_TARGET points the dev proxy at another API (e.g. a separate e2e stack on its own database).
 const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:4000';
+// The Capacitor build (npm run build:native) ships its files inside the app: no service worker, no manifest.
+const native = process.env.VITE_NATIVE === '1';
 
 export default defineConfig({
   resolve: {
@@ -12,37 +14,38 @@ export default defineConfig({
   },
   plugins: [
     react(),
-    VitePWA({
-      // The service worker is our own (src/sw.ts) so it can handle push.
-      strategies: 'injectManifest',
-      srcDir: 'src',
-      filename: 'sw.ts',
-      registerType: 'autoUpdate',
-      includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
-      manifest: {
-        name: 'BOSS Fitness',
-        short_name: 'BOSS Fitness',
-        description: 'BOSS Fitness gym app for owners, trainers and members.',
-        theme_color: '#0B0A09',
-        background_color: '#12100E',
-        display: 'standalone',
-        start_url: '/',
-        scope: '/',
-        icons: [
-          { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
-          { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
-          {
-            src: 'maskable-icon-512x512.png',
-            sizes: '512x512',
-            type: 'image/png',
-            purpose: 'maskable',
-          },
-        ],
-      },
-      injectManifest: {
-        globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
-      },
-    }),
+    !native &&
+      VitePWA({
+        // The service worker is our own (src/sw.ts) so it can handle push.
+        strategies: 'injectManifest',
+        srcDir: 'src',
+        filename: 'sw.ts',
+        registerType: 'autoUpdate',
+        includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
+        manifest: {
+          name: 'BOSS Fitness',
+          short_name: 'BOSS Fitness',
+          description: 'BOSS Fitness gym app for owners, trainers and members.',
+          theme_color: '#0B0A09',
+          background_color: '#12100E',
+          display: 'standalone',
+          start_url: '/',
+          scope: '/',
+          icons: [
+            { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
+            { src: 'pwa-512x512.png', sizes: '512x512', type: 'image/png' },
+            {
+              src: 'maskable-icon-512x512.png',
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'maskable',
+            },
+          ],
+        },
+        injectManifest: {
+          globPatterns: ['**/*.{js,css,html,svg,png,ico,woff,woff2}'],
+        },
+      }),
   ],
   server: {
     port: 5173,

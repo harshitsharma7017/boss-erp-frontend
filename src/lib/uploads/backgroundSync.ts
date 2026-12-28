@@ -1,4 +1,5 @@
 import { csrfToken, onCsrfToken } from '../api';
+import { NATIVE } from '../nativeSession';
 import { JobStore } from './idb';
 import { SYNC_TAG } from './runJob';
 
@@ -8,6 +9,7 @@ interface SyncRegistration extends ServiceWorkerRegistration {
 
 /** Chrome (Android and desktop) only; iOS and Firefox keep retrying while the app is open. */
 export const backgroundSyncSupported = (): boolean =>
+  !NATIVE && // the native apps have no service worker
   typeof navigator !== 'undefined' &&
   'serviceWorker' in navigator &&
   typeof window !== 'undefined' &&
