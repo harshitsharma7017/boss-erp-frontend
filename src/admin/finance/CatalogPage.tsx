@@ -140,7 +140,7 @@ export function CatalogPage() {
         )}
         {data && tab === 'plans' && data.plans.length > 0 && (
           <Card>
-            <Table label={t('catalog.tabs.plans')}>
+            <Table label={t('catalog.tabs.plans')} stack>
               {ownerHead(['name', 'mode', 'duration', 'fee', 'status'])}
               <tbody>
                 {data.plans.map((p) => (
@@ -161,7 +161,7 @@ export function CatalogPage() {
         )}
         {data && tab === 'modes' && data.modes.length > 0 && (
           <Card>
-            <Table label={t('catalog.tabs.modes')}>
+            <Table label={t('catalog.tabs.modes')} stack>
               {ownerHead(['name', 'defaultPlan', 'defaultBatch', 'fee', 'status'])}
               <tbody>
                 {data.modes.map((m) => (
@@ -184,7 +184,7 @@ export function CatalogPage() {
         )}
         {data && tab === 'batches' && data.batches.length > 0 && (
           <Card>
-            <Table label={t('catalog.tabs.batches')}>
+            <Table label={t('catalog.tabs.batches')} stack>
               {ownerHead(['name', 'mode', 'schedule', 'trainer', 'enrolled', 'status'])}
               <tbody>
                 {data.batches.map((b) => (
@@ -210,7 +210,7 @@ export function CatalogPage() {
         )}
         {data && tab === 'offers' && data.offers.length > 0 && (
           <Card>
-            <Table label={t('catalog.tabs.offers')}>
+            <Table label={t('catalog.tabs.offers')} stack>
               {ownerHead(['name', 'discount', 'window', 'plans', 'status'])}
               <tbody>
                 {data.offers.map((o) => (

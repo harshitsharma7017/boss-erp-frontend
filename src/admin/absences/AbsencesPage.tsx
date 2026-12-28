@@ -53,12 +53,11 @@ export default function AbsencesPage() {
     <Page title={t('absences.title')}>
       <div className={styles.page}>
         {outcome.view}
-        <Card as="section" className={styles.rule} aria-labelledby="rule-title">
-          <h2 id="rule-title" className={styles.h2}>
-            {t('absences.rule.title')}
-          </h2>
+        {/* The rule is reference text: a quiet disclosure, so the lists come first on a phone. */}
+        <details className={styles.rule}>
+          <summary className={styles.ruleSummary}>{t('absences.rule.title')}</summary>
           <p className={styles.sub}>{t('absences.rule.body')}</p>
-        </Card>
+        </details>
         <Tabs
           items={items}
           value={tab}

@@ -242,3 +242,13 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+/* Row delete: muted until hovered or focused */
+.rowDelete {
+  flex: none;
+  color: var(--text-2);
+}
+
+.rowDelete:hover:not(:disabled) {
+  color: var(--critical-text);
+}

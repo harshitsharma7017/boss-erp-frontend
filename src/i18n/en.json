@@ -539,6 +539,8 @@
   },
   "scan": {
     "title": "Check in",
+    "heroTitle": "Check in for your shift",
+    "heroHint": "Scan the code on the gym wall or the front-desk screen. You can check in from 60 minutes before your shift.",
     "start": "Start scan",
     "stop": "Stop",
     "scanning": "Point the camera at the gym QR code.",

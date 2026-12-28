@@ -76,6 +76,18 @@
   background: transparent;
 }
 
+/* A small destructive button sits in a list row and opens a confirmation: quiet, so the rows do not
+   turn red. The solid danger button stays for the confirming step. */
+.danger.sm {
+  border-color: color-mix(in srgb, var(--critical) 55%, transparent);
+  background: var(--critical-container);
+  color: var(--on-critical-container);
+}
+
+.danger.sm:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--critical) 22%, var(--critical-container));
+}
+
 .sm {
   min-height: 28px;
   padding: 0 var(--space-3);
@@ -320,10 +332,20 @@ a.card:hover {
   overflow-x: auto;
   overscroll-behavior-x: contain;
   scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: var(--space-4);
+}
+
+/* More tabs than fit: the last one fades out instead of being cut mid-word. */
+@media (max-width: 767px) {
+  .tabsScroll {
+    mask-image: linear-gradient(to right, var(--bg) calc(100% - 28px), transparent);
+  }
 }
 
 .tabsScroll .tab {
   flex: none;
+  scroll-snap-align: start;
 }
 
 .tabCount {
@@ -507,4 +529,61 @@ a.card:hover {
 
 .table tbody tr:hover {
   background: color-mix(in srgb, var(--surface-2) 60%, transparent);
+}
+
+/* Phones: a stacking table shows each row as a short block (the row name, then label and value
+   pairs in two columns) instead of a strip that scrolls sideways. Labels come from the header. */
+@media (max-width: 767px) {
+  .stack thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .stack tbody tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2) var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stack tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .stack tbody th,
+  .stack tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+    white-space: normal;
+  }
+
+  .stack tbody th {
+    grid-column: 1 / -1;
+    font-size: var(--text-15);
+    font-weight: 600;
+  }
+
+  .stack tbody td::before {
+    content: attr(data-label);
+    color: var(--text-2);
+    font-size: var(--text-12);
+    font-weight: 500;
+  }
+
+  .stack tbody td[data-label=''] {
+    grid-column: 1 / -1;
+    flex-direction: row;
+  }
+
+  .stack tbody td[data-label='']::before {
+    display: none;
+  }
 }

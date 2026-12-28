@@ -1,0 +1,82 @@
+/* Idle state (mood board style): a gold scan frame over the title and hint */
+.hero {
+  composes: popIn from '../../styles/motion.module.css';
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: var(--sp-6) var(--sp-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  text-align: center;
+}
+
+.frame {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 128px;
+  height: 128px;
+  margin-bottom: var(--sp-3);
+  border-radius: 24px;
+  background: var(--gold-tint);
+  color: var(--primary-text);
+}
+
+/* Four gold corner brackets (the mask only reads opacity, so any opaque token works) */
+.frame::before {
+  position: absolute;
+  inset: -6px;
+  border: 3px solid var(--primary-edge);
+  border-radius: 28px;
+  content: '';
+  mask:
+    linear-gradient(var(--bg) 0 0) top left / 34px 34px no-repeat,
+    linear-gradient(var(--bg) 0 0) top right / 34px 34px no-repeat,
+    linear-gradient(var(--bg) 0 0) bottom left / 34px 34px no-repeat,
+    linear-gradient(var(--bg) 0 0) bottom right / 34px 34px no-repeat;
+}
+
+.heroTitle {
+  font-size: var(--text-20);
+  font-weight: 700;
+  line-height: var(--lh-20);
+}
+
+.heroHint {
+  max-width: 32ch;
+  color: var(--text-2);
+  font-size: var(--text-14);
+}
+
+/* A gold line sweeps the scan frame while waiting (decorative; off under reduced motion). */
+@media (prefers-reduced-motion: no-preference) {
+  .frame::after {
+    position: absolute;
+    inset: 14px 18px auto;
+    height: 2px;
+    border-radius: 1px;
+    background: var(--primary-edge);
+    box-shadow: 0 0 12px var(--primary);
+    content: '';
+    animation: sweep 2.4s var(--ease) 600ms infinite;
+  }
+}
+
+@keyframes sweep {
+  0%,
+  100% {
+    opacity: 0;
+    translate: 0 0;
+  }
+
+  15%,
+  85% {
+    opacity: 0.9;
+  }
+
+  50% {
+    translate: 0 96px;
+  }
+}

@@ -26,6 +26,11 @@
   padding: var(--space-3);
 }
 
+/* A row action (Void) keeps its own width instead of spanning the card like a primary button. */
+.card > button {
+  align-self: flex-start;
+}
+
 .cardTop,
 .cardLine {
   display: flex;

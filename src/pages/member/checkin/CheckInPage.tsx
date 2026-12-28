@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { QrCode, ScanLine } from 'lucide-react';
+import { ScanLine } from 'lucide-react';
 import { CameraProblemAlert, QrViewport } from '../../../components/qr/QrViewport';
 import { useQrScanner } from '../../../components/qr/useQrScanner';
 import { Page } from '../../../components/ui/Page';
@@ -10,6 +10,7 @@ import { ApiError } from '../../../lib/api';
 import { useOnline } from '../../../lib/useOnline';
 import { useCheckIn } from './checkInQueries';
 import styles from './CheckIn.module.css';
+import { ScanHero } from '../../../components/qr/ScanHero';
 
 const clock12 = (iso: string, lang: string) =>
   new Intl.DateTimeFormat(lang, {
@@ -48,15 +49,7 @@ export default function CheckInPage() {
       <div className={styles.stack}>
         {!online && <p role="status">{t('checkIn.offline')}</p>}
         {!camera.scanning && phase !== 'result' && (
-          <section className={styles.hero} aria-labelledby="checkin-hero">
-            <span className={styles.frame} aria-hidden="true">
-              <QrCode size={56} strokeWidth={1.5} />
-            </span>
-            <h2 id="checkin-hero" className={styles.heroTitle}>
-              {t('checkIn.heroTitle')}
-            </h2>
-            <p className={styles.heroHint}>{t('checkIn.heroHint')}</p>
-          </section>
+          <ScanHero id="checkin-hero" title={t('checkIn.heroTitle')} hint={t('checkIn.heroHint')} />
         )}
         <QrViewport
           videoRef={camera.videoRef}

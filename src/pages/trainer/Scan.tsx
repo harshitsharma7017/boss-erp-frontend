@@ -12,6 +12,7 @@ import { formatSegments } from '../../lib/dates';
 import { useShiftName } from '../../lib/shiftCatalog';
 import { useOnline } from '../../lib/useOnline';
 import styles from './Scan.module.css';
+import { ScanHero } from '../../components/qr/ScanHero';
 
 type Phase = 'idle' | 'submitting' | 'result';
 
@@ -58,6 +59,9 @@ export function Scan() {
   return (
     <Page title={t('scan.title')}>
       {!online && <p role="status">{t('scan.offline')}</p>}
+      {!camera.scanning && phase === 'idle' && (
+        <ScanHero id="scan-hero" title={t('scan.heroTitle')} hint={t('scan.heroHint')} />
+      )}
 
       <QrViewport
         videoRef={camera.videoRef}

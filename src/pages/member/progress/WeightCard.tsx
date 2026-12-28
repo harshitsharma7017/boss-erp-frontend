@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Plus } from 'lucide-react';
-import { Button, Card } from '../../../components/ui/ui';
+import { Plus, Trash2 } from 'lucide-react';
+import { Button, Card, IconButton } from '../../../components/ui/ui';
 import { LineChart } from '../../../components/charts/LineChart';
 import { formatDate } from '../../../lib/dates';
 import { useOutcome } from '../../../preview/ui/outcome';
@@ -103,16 +103,14 @@ export function WeightCard({ progress }: { progress: Progress }) {
                   </span>
                 </span>
                 {m.recordedByRole === 'member' && (
-                  <Button
-                    size="sm"
-                    aria-label={t('progress.weight.deleteLabel', {
-                      date: formatDate(m.date, lang),
-                    })}
+                  // A quiet icon: a Delete button on every row outweighed the measurements.
+                  <IconButton
+                    icon={Trash2}
+                    className={styles.rowDelete}
+                    label={t('progress.weight.deleteLabel', { date: formatDate(m.date, lang) })}
                     disabled={remove.isPending}
                     onClick={() => remove.mutate(m.id, outcome.report('removed'))}
-                  >
-                    {t('progress.weight.delete')}
-                  </Button>
+                  />
                 )}
               </li>
             ))}

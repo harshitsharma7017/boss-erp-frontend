@@ -36,6 +36,15 @@ html {
 
 a {
   color: inherit;
+  /* A quiet underline: links stay recognisable without striping every list row. */
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+  transition: text-decoration-color var(--t-fast) var(--ease);
+}
+
+a:hover {
+  text-decoration-color: currentColor;
 }
 
 button,

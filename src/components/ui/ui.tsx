@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useLayoutEffect, useRef, useState } from 'react';
 import type {
   AnchorHTMLAttributes,
   ButtonHTMLAttributes,
@@ -369,15 +369,32 @@ export function Table({
   children,
   label,
   id,
+  stack,
 }: {
   children: ReactNode;
   label: string;
   /** On the table itself, so a chart can point at it (aria-describedby). */
   id?: string;
+  /** Phones: show each row as a block with labelled values instead of scrolling sideways. */
+  stack?: boolean;
 }) {
+  const ref = useRef<HTMLTableElement>(null);
+  useLayoutEffect(() => {
+    const table = ref.current;
+    if (!stack || !table?.tHead?.rows[0]) return;
+    // Each cell carries its column's name, for the stacked layout's labels.
+    const names = [...table.tHead.rows[0].cells].map((c) => c.textContent?.trim() ?? '');
+    for (const body of table.tBodies) {
+      for (const row of body.rows) {
+        [...row.cells].forEach((cell, i) => {
+          if (cell.tagName === 'TD') cell.dataset.label = names[i] ?? '';
+        });
+      }
+    }
+  });
   return (
     <div className={styles.tableWrap} role="region" aria-label={label} tabIndex={0}>
-      <table id={id} className={styles.table}>
+      <table id={id} ref={ref} className={cx(styles.table, stack && styles.stack)}>
         {children}
       </table>
     </div>

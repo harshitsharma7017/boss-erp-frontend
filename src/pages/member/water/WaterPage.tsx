@@ -130,7 +130,10 @@ export default function WaterPage() {
             {t('water.goalTitle')}
           </h2>
           <div className={form.field}>
-            <label htmlFor="water-goal">{t('water.goal')}</label>
+            {/* The card heading already says Daily goal; the label stays for screen readers. */}
+            <label htmlFor="water-goal" className="sr-only">
+              {t('water.goal')}
+            </label>
             <select
               id="water-goal"
               className={form.input}

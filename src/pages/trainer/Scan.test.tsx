@@ -109,6 +109,20 @@ describe('T4 scan', () => {
     expect(screen.getByRole('button', { name: 'Start scan' })).toBeDisabled();
   });
 
+  it('says what to do before the camera opens, and hides the hint while scanning', async () => {
+    Object.defineProperty(navigator, 'onLine', { configurable: true, value: true });
+    stubCamera(async () => stream);
+    mockFetch(handlers(scanResult()));
+    renderApp('/trainer/scan');
+    expect(
+      await screen.findByRole('heading', { name: 'Check in for your shift' }),
+    ).toBeInTheDocument();
+    await startScan();
+    await waitFor(() =>
+      expect(screen.queryByRole('heading', { name: 'Check in for your shift' })).toBeNull(),
+    );
+  });
+
   it('R-12: a scan on time shows the result and the shift line', async () => {
     stubCamera(async () => stream);
     mockFetch(handlers(scanResult()));
