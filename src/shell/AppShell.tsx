@@ -112,7 +112,7 @@ export function AppShell() {
       <>
         <div className={styles.brand}>
           <span className={styles.logo}>
-            <img src="/Boss-icon.png" alt="" width="16" height="16" />
+            <img src="/boss-mark.png" alt="" width="16" height="16" />
           </span>
           <span>
             <span className={styles.brandName}>{t('app.name')}</span>
@@ -190,7 +190,7 @@ export function AppShell() {
         </button>
         <div className={styles.appBrand}>
           <span className={styles.appLogo}>
-            <img src="/Boss-icon.png" alt="" width="14" height="14" />
+            <img src="/boss-mark.png" alt="" width="14" height="14" />
           </span>
           <span className={styles.appName}>{t('app.name')}</span>
         </div>
