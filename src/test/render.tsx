@@ -50,6 +50,7 @@ export const asRole = (
         phone: '+919000000004',
         avatarUrl: null,
         role,
+        gym: role === 'owner' ? null : { id: 'g1', name: 'Saibaba Colony', code: 'SBC' },
       },
       mustChangePassword,
     },

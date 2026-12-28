@@ -611,3 +611,30 @@
     display: none;
   }
 }
+
+/* Owner gym switcher, under the brand (docs/multi-gym-plan.md) */
+.gymSwitcher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.gymLabel {
+  color: var(--sidebar-text);
+  font-size: var(--text-12);
+  font-weight: 600;
+}
+
+.gymSelect {
+  width: 100%;
+  min-height: var(--touch-target);
+  padding: var(--space-1) var(--space-3);
+  color: var(--sidebar-active-text);
+  background: var(--surface-2);
+  border: 1px solid var(--sidebar-border);
+  border-radius: var(--radius);
+  font: inherit;
+  font-weight: 600;
+}

@@ -5,6 +5,7 @@ import { ApiError, api } from './api';
 import { NATIVE, setSessionToken } from './nativeSession';
 import { unsubscribePush } from './push';
 import { uploadQueue } from './uploads/uploadQueue';
+import { setGymChoice } from './gymChoice';
 
 interface AuthContextValue {
   user: AuthSession['user'] | null;
@@ -47,6 +48,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         method: 'POST',
         body: { email, password },
       });
+      // Only the owner chooses a gym; a choice left by an earlier owner sign-in would be refused.
+      if (session.user.role !== 'owner') setGymChoice(null);
       queryClient.setQueryData(['me'], session);
       return session;
     },
@@ -78,6 +81,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       // Drop cached private data, but keep the mounted 'me' query so observers see the sign-out.
       queryClient.removeQueries({ predicate: (q) => q.queryKey[0] !== 'me' });
       queryClient.setQueryData(['me'], null);
+      setGymChoice(null);
     },
   };
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

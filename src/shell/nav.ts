@@ -2,6 +2,7 @@ import {
   Activity,
   Bell,
   Bookmark,
+  Building2,
   CalendarCheck,
   CalendarDays,
   CalendarHeart,
@@ -158,6 +159,13 @@ const business = (owner: boolean): NavSection => ({
     TEAM,
   ],
 });
+/** Owner only: the gyms (branches) of the business. */
+const GYMS: NavItem = {
+  to: '/admin/gyms',
+  labelKey: 'nav.gyms',
+  shortKey: 'nav.gymsShort',
+  icon: Building2,
+};
 const ROSTER: NavItem = {
   to: '/admin/roster',
   labelKey: 'nav.weeklyRoster',
@@ -363,6 +371,7 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
             labelKey: 'nav.sectionOperations',
             items: [
               OVERVIEW,
+              GYMS,
               STAFF,
               INQUIRIES,
               AI_CALLS,

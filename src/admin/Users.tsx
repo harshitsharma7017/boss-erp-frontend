@@ -4,6 +4,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useTranslation } from 'react-i18next';
 import { UserPlus, Users as UsersIcon } from 'lucide-react';
 import {
+  ALL_GYMS,
   phoneSchema,
   type CreateMemberResponse,
   type CreateMemberWithMembership,
@@ -37,6 +38,9 @@ import { NewMemberMembership, type NewMembershipHandle } from './finance/NewMemb
 import { MemberDetailsSheet } from './users/MemberDetailsSheet';
 import { TempPasswordReveal } from './users/TempPasswordReveal';
 import styles from './Users.module.css';
+import { MoveGymSheet } from './gyms/MoveGymSheet';
+import { useGyms } from './gyms/gymQueries';
+import { gymChoice } from '../lib/gymChoice';
 
 // Mirrors the API rules (the API enforces them): who the viewer may create or manage.
 const MANAGES: Partial<Record<Role, Role[]>> = {
@@ -103,6 +107,13 @@ export function Users() {
   const [gender, setGender] = useState('');
   const [dob, setDob] = useState('');
   const [detailsId, setDetailsId] = useState<string | null>(null);
+  const [moveId, setMoveId] = useState<string | null>(null);
+  // Owner, several gyms, one gym chosen in the switcher: people can be moved between gyms.
+  const gyms = useGyms(viewer?.role === 'owner');
+  const canMove =
+    viewer?.role === 'owner' &&
+    (gyms.data?.gyms.filter((g) => g.active).length ?? 0) > 1 &&
+    gymChoice() !== ALL_GYMS;
   const [error, setError] = useState<string | null>(null);
   // The temporary password lives only in this state: shown once, gone on dismiss or reload.
   const [reveal, setReveal] = useState<Reveal | null>(null);
@@ -302,6 +313,15 @@ export function Users() {
         <Button size="sm" onClick={() => reset.mutate(u)}>
           {t('users.reset')}
         </Button>
+        {canMove && u.role !== 'owner' && (
+          <Button
+            size="sm"
+            aria-label={t('gyms.moveTitle', { name: u.firstName })}
+            onClick={() => setMoveId(u.id)}
+          >
+            {t('gyms.move')}
+          </Button>
+        )}
         <Button
           size="sm"
           className={u.status === 'active' ? styles.suspend : undefined}
@@ -462,6 +482,11 @@ export function Users() {
       <MemberDetailsSheet
         user={users.find((u) => u.id === detailsId) ?? null}
         onClose={() => setDetailsId(null)}
+      />
+      <MoveGymSheet
+        user={users.find((u) => u.id === moveId) ?? null}
+        onClose={() => setMoveId(null)}
+        onMoved={() => void refresh()}
       />
       {error && !addOpen && (
         <p role="alert" className={styles.error}>

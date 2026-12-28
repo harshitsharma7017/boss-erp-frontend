@@ -63,6 +63,7 @@ describe('route guards', () => {
     const nav = await screen.findByRole('navigation', { name: 'Primary' });
     expect([...nav.querySelectorAll('a')].map((a) => a.textContent)).toEqual([
       'Overview',
+      'Gyms',
       'Staff Directory',
       'Inquiries',
       'AI calls',
@@ -356,14 +357,14 @@ describe('navigation', () => {
     await waitFor(() => expect(indicator).toHaveAttribute('data-hidden'));
   });
 
-  it('the brand subtitle says Operations ERP for staff and Community for members', async () => {
+  it('the brand subtitle names the home gym; the owner, who has none, sees Operations ERP', async () => {
     mockFetch(asRole('member'));
     renderApp('/member/feed');
     await screen.findByRole('navigation', { name: 'Primary' });
     expect(screen.queryByText('Operations ERP')).not.toBeInTheDocument();
     expect(
       within(screen.getByRole('complementary')).getByText('BOSS Fitness').nextElementSibling,
-    ).toHaveTextContent('Community');
+    ).toHaveTextContent('Saibaba Colony');
   });
 
   it('the header Menu opens a drawer with every item, the theme toggle and sign out; a link closes it', async () => {
@@ -383,6 +384,7 @@ describe('navigation', () => {
         .map((a) => a.textContent),
     ).toEqual([
       'Overview',
+      'Gyms',
       'Staff Directory',
       'Inquiries',
       'AI calls',

@@ -16,6 +16,7 @@ import { Sheet } from '../components/Sheet';
 import { Avatar } from '../components/ui/ui';
 import { ThemeToggle } from '../components/ui/ThemeToggle';
 import { navFor, type NavItem } from './nav';
+import { GymSwitcher } from './GymSwitcher';
 import styles from './AppShell.module.css';
 
 /**
@@ -112,10 +113,11 @@ export function AppShell() {
           <span>
             <span className={styles.brandName}>{t('app.name')}</span>
             <span className={styles.brandSub}>
-              {user.role === 'member' ? t('nav.community') : t('app.tagline')}
+              {user.gym?.name ?? (user.role === 'member' ? t('nav.community') : t('app.tagline'))}
             </span>
           </span>
         </div>
+        {user.role === 'owner' && <GymSwitcher />}
         <nav aria-label={drawer ? t('nav.menu') : t('nav.primary')} className={styles.nav}>
           {sections.map((section) => (
             <div key={section.labelKey} className={styles.section}>

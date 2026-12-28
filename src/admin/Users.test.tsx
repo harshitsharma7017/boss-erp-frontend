@@ -530,3 +530,49 @@ describe('Add member with a membership (FIN-03 UI)', () => {
     expect(within(rahul).queryByRole('link', { name: /Membership of/ })).toBeNull();
   });
 });
+
+describe('moving people between gyms (MG-09)', () => {
+  const gym = (id: string, name: string) => ({
+    id,
+    name,
+    code: id.toUpperCase(),
+    city: '',
+    address: '',
+    active: true,
+    createdAt: '2026-12-01T00:00:00.000Z',
+  });
+
+  it('the owner moves a trainer to another gym from the switcher gym', async () => {
+    localStorage.setItem('boss.gym', 'g1');
+    const fetchMock = mockFetch({
+      ...asRole('owner'),
+      'GET /api/users': () => ({ body: { users } }),
+      'GET /api/gyms': () => ({ body: { gyms: [gym('g1', 'Main'), gym('g2', 'Vadavalli')] } }),
+      'POST /api/users/3/move-gym': () => ({ status: 204, body: null }),
+    });
+    renderApp('/admin/users');
+    await userEvent.click(
+      (await screen.findAllByRole('button', { name: 'Move Rahul to another gym' }))[0]!,
+    );
+    const dialog = await screen.findByRole('dialog', { name: 'Move Rahul to another gym' });
+    expect(within(dialog).getByLabelText('New gym')).toHaveValue('g2');
+    await userEvent.click(within(dialog).getByRole('button', { name: 'Move to gym' }));
+    await waitFor(() =>
+      expect(
+        fetchMock.mock.calls.some(
+          ([u, i]) => String(u).endsWith('/users/3/move-gym') && i?.method === 'POST',
+        ),
+      ).toBe(true),
+    );
+    const call = fetchMock.mock.calls.find(([u]) => String(u).endsWith('/move-gym'))!;
+    expect(JSON.parse(String(call[1]!.body))).toEqual({ gymId: 'g2' });
+    localStorage.clear();
+  });
+
+  it('admins never see Move', async () => {
+    mockFetch({ ...asRole('admin'), 'GET /api/users': () => ({ body: { users } }) });
+    renderApp('/admin/users');
+    await screen.findByText('Rahul');
+    expect(screen.queryByRole('button', { name: /to another gym/ })).toBeNull();
+  });
+});

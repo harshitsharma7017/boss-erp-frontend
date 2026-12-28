@@ -28,6 +28,7 @@ import { Users } from './Users';
 
 // Pages whose strings are in the lazily loaded `preview` namespace load with them.
 const TeamPage = previewLazy(() => import('./team/TeamPage'));
+const GymsPage = lazy(() => import('./gyms/GymsPage'));
 const AbsencesPage = previewLazy(() => import('./absences/AbsencesPage'));
 const AiCallsPage = previewLazy(() => import('./ai-calls/AiCallsPage'));
 const StaffCheckInPage = previewLazy(() => import('./staffcode/StaffCheckInPage'));
@@ -110,6 +111,14 @@ export function Component() {
           }
         >
           <Route path="requests" element={<RequestsPage />} />
+          <Route
+            path="gyms"
+            element={
+              <Suspense fallback={<Loading />}>
+                <GymsPage />
+              </Suspense>
+            }
+          />
           <Route path="shift-settings" element={<ShiftSettingsPage />} />
           <Route path="expenses" element={<ExpensesPage />} />
           {adminOwnerPreviewRoutes()}

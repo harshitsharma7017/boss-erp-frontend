@@ -1,5 +1,6 @@
 import { API_BASE } from './apiBase';
 import { ApiError } from './apiError';
+import { gymHeaders } from './gymChoice';
 import { NATIVE, nativeHeaders, setSessionToken, withMediaToken } from './nativeSession';
 
 export { API_BASE, ApiError };
@@ -34,8 +35,11 @@ export async function csrfToken(): Promise<string> {
  * CSRF header on writes; the native apps send a bearer token and never use cookies or CSRF.
  */
 export async function authHeaders(method: string): Promise<Record<string, string>> {
-  if (NATIVE) return nativeHeaders();
-  return SAFE_METHODS.has(method.toUpperCase()) ? {} : { 'X-CSRF-Token': await csrfToken() };
+  // The owner's gym switcher choice rides on every request (none for staff and members).
+  if (NATIVE) return { ...nativeHeaders(), ...gymHeaders() };
+  return SAFE_METHODS.has(method.toUpperCase())
+    ? gymHeaders()
+    : { 'X-CSRF-Token': await csrfToken(), ...gymHeaders() };
 }
 
 /** Cookies only for the web app; the native apps' requests carry none. */
