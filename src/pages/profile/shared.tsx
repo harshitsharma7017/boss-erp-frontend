@@ -1,10 +1,10 @@
 import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Eye, EyeOff } from 'lucide-react';
 import { phoneSchema, passwordSchema } from '@contract';
 import { ApiError } from '../../lib/api';
 import { useAuth } from '../../lib/auth';
-import { Button, Card, IconButton } from '../../components/ui/ui';
+import { Button, Card } from '../../components/ui/ui';
+import { PasswordInput } from '../../components/ui/PasswordInput';
 import { useRankingPreference } from '../member/home/homeQueries';
 import styles from '../Profile.module.css';
 
@@ -28,8 +28,6 @@ function PasswordField({
   onChange: (v: string) => void;
   error?: string | null;
 }) {
-  const { t } = useTranslation();
-  const [shown, setShown] = useState(false);
   const describedBy = [hint && `${id}-hint`, error && `${id}-error`].filter(Boolean).join(' ');
   return (
     <div className={styles.field}>
@@ -39,26 +37,17 @@ function PasswordField({
           {hint}
         </span>
       )}
-      <div className={styles.inputRow}>
-        <input
-          id={id}
-          className={styles.input}
-          type={shown ? 'text' : 'password'}
-          autoComplete={autoComplete}
-          required
-          value={value}
-          aria-invalid={error ? true : undefined}
-          aria-describedby={describedBy || undefined}
-          onChange={(e) => onChange(e.target.value)}
-        />
-        <IconButton
-          className={styles.toggle}
-          icon={shown ? EyeOff : Eye}
-          label={t(shown ? 'profile.hide' : 'profile.show', { field: label })}
-          aria-pressed={shown}
-          onClick={() => setShown((s) => !s)}
-        />
-      </div>
+      <PasswordInput
+        id={id}
+        className={styles.input}
+        fieldLabel={label}
+        autoComplete={autoComplete}
+        required
+        value={value}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={describedBy || undefined}
+        onChange={(e) => onChange(e.target.value)}
+      />
       <p id={`${id}-error`} className={styles.error} aria-live="polite">
         {error}
       </p>

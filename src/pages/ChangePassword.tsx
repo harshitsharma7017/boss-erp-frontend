@@ -7,6 +7,7 @@ import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
 import { Loading } from '../components/Loading';
 import { AuthBrand } from './Login';
+import { PasswordInput } from '../components/ui/PasswordInput';
 import styles from './Login.module.css';
 
 /** Shown before anything else when staff issued a temporary password. */
@@ -49,30 +50,30 @@ export function ChangePassword() {
         <p className={styles.intro}>{t('changePassword.intro')}</p>
         <form onSubmit={(e) => void onSubmit(e)} className={styles.form}>
           <label htmlFor="current">{t('changePassword.current')}</label>
-          <input
+          <PasswordInput
             id="current"
             className={styles.input}
-            type="password"
+            fieldLabel={t('changePassword.current')}
             autoComplete="current-password"
             required
             value={current}
             onChange={(e) => setCurrent(e.target.value)}
           />
           <label htmlFor="new">{t('changePassword.new')}</label>
-          <input
+          <PasswordInput
             id="new"
             className={styles.input}
-            type="password"
+            fieldLabel={t('changePassword.new')}
             autoComplete="new-password"
             required
             value={next}
             onChange={(e) => setNext(e.target.value)}
           />
           <label htmlFor="confirm">{t('changePassword.confirm')}</label>
-          <input
+          <PasswordInput
             id="confirm"
             className={styles.input}
-            type="password"
+            fieldLabel={t('changePassword.confirm')}
             autoComplete="new-password"
             required
             value={confirm}

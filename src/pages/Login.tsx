@@ -5,6 +5,7 @@ import { Dumbbell } from 'lucide-react';
 import { ApiError } from '../lib/api';
 import { useAuth } from '../lib/auth';
 import { homePathFor } from '../lib/home';
+import { PasswordInput } from '../components/ui/PasswordInput';
 import styles from './Login.module.css';
 
 export function Login() {
@@ -60,10 +61,10 @@ export function Login() {
             onChange={(e) => setEmail(e.target.value)}
           />
           <label htmlFor="password">{t('login.password')}</label>
-          <input
+          <PasswordInput
             id="password"
             className={styles.input}
-            type="password"
+            fieldLabel={t('login.password')}
             autoComplete="current-password"
             required
             value={password}

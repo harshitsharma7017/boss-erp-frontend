@@ -468,6 +468,32 @@ describe('login', () => {
     });
   });
 
+  it('shows and hides the typed password with the eye button, and still signs in', async () => {
+    const fetchMock = mockFetch({
+      ...signedOut,
+      'POST /api/auth/login': () => session('trainer'),
+    });
+    const user = userEvent.setup();
+    renderApp('/login');
+    await user.type(await screen.findByLabelText('Email'), 'rahul@boss.local');
+    const password = screen.getByLabelText('Password');
+    await user.type(password, 'BossFitness#2026');
+    expect(password).toHaveAttribute('type', 'password');
+    const eye = screen.getByRole('button', { name: 'Show Password' });
+    expect(eye).toHaveAttribute('aria-pressed', 'false');
+    await user.click(eye);
+    expect(password).toHaveAttribute('type', 'text');
+    expect(password).toHaveValue('BossFitness#2026');
+    const hide = screen.getByRole('button', { name: 'Hide Password' });
+    expect(hide).toHaveAttribute('aria-pressed', 'true');
+    await user.click(hide);
+    expect(password).toHaveAttribute('type', 'password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([u]) => String(u).endsWith('/auth/login'))).toBe(true),
+    );
+  });
+
   it.each([
     [401, 'Invalid email or password'],
     [429, 'Too many attempts'],
@@ -503,6 +529,14 @@ describe('login', () => {
 
     const newPw = screen.getByLabelText('New password');
     expect(newPw).toHaveAttribute('autocomplete', 'new-password');
+    // Each of the three fields has its own eye button.
+    for (const field of ['Current (temporary) password', 'New password', 'Confirm new password']) {
+      const input = screen.getByLabelText(field);
+      await user.click(screen.getByRole('button', { name: `Show ${field}` }));
+      expect(input).toHaveAttribute('type', 'text');
+      await user.click(screen.getByRole('button', { name: `Hide ${field}` }));
+      expect(input).toHaveAttribute('type', 'password');
+    }
     await user.type(screen.getByLabelText('Current (temporary) password'), 'TempPass123456');
     await user.type(newPw, 'a-brand-new-passphrase');
     await user.type(screen.getByLabelText('Confirm new password'), 'different-passphrase');
