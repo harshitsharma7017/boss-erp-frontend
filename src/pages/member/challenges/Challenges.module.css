@@ -32,11 +32,11 @@
   flex: none;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--gold-hairline);
-  border-radius: var(--radius);
-  background: var(--gold-tint);
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--highlight-border);
+  border-radius: 14px;
+  background: var(--gold-tint-strong);
   color: var(--primary-text);
 }
 

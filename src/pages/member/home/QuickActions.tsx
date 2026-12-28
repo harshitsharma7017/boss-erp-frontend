@@ -17,7 +17,7 @@ function Tile({ to, icon: Icon, label }: { to: string; icon: LucideIcon; label: 
     <li>
       <Link to={to} className={styles.tile}>
         <span className={styles.tileIcon}>
-          <Icon size={20} aria-hidden="true" />
+          <Icon size={22} aria-hidden="true" />
         </span>
         {label}
       </Link>
@@ -51,7 +51,7 @@ export function QuickActions({
           <li>
             <span className={styles.tile} aria-disabled="true" aria-label={t('home.tiles.offline')}>
               <span className={styles.tileIcon}>
-                <ScanLine size={20} aria-hidden="true" />
+                <ScanLine size={22} aria-hidden="true" />
               </span>
               {t('home.tiles.checkIn')}
             </span>

@@ -51,6 +51,28 @@ describe('Member levels', () => {
     expectNoOutsideLinks();
   });
 
+  it('puts the top three on a podium (first in the middle, crowned) and lists the rest from 4', async () => {
+    await open();
+    const [podium, rest] = board().getAllByRole('list');
+    const places = within(podium!).getAllByRole('listitem');
+    // Rank order in the DOM for screen readers; CSS moves first place to the middle.
+    expect(places.map((p) => p.dataset.place)).toEqual(['1', '2', '3']);
+    expect(places[0]).toHaveTextContent('Kabir');
+    expect(places[0]).toHaveTextContent('1,180 XP');
+    expect(places[0]!.querySelector('svg')).not.toBeNull(); // the crown
+    expect(places[1]).toHaveTextContent('Aarav');
+    expect(rest).toHaveAttribute('start', '4');
+    expect(within(rest!).getAllByRole('listitem')).toHaveLength(1);
+  });
+
+  it('shows no podium with fewer than three ranked members', async () => {
+    const data = myLevels();
+    data.leaderboard.month.entries = data.leaderboard.month.entries.slice(0, 2);
+    await open(data);
+    expect(board().getAllByRole('list')).toHaveLength(1);
+    expect(board().getAllByRole('listitem')).toHaveLength(2);
+  });
+
   it('marks the member in words, hides names the club hides, and shows their own row after the top ten', async () => {
     const user = userEvent.setup();
     await open();

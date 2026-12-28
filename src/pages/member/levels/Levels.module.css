@@ -136,3 +136,94 @@
   justify-content: space-between;
   gap: var(--space-3);
 }
+
+/* Mood board podium: second, first (raised, crowned), third; the DOM keeps rank order. */
+.podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: var(--sp-2);
+  margin: 0;
+  padding: var(--sp-4) 0 var(--sp-2);
+  list-style: none;
+}
+
+.place {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-1);
+  min-width: 0;
+  text-align: center;
+}
+
+.place[data-place='1'] {
+  order: 2;
+  padding-bottom: var(--sp-4);
+}
+
+.place[data-place='2'] {
+  order: 1;
+}
+
+.place[data-place='3'] {
+  order: 3;
+}
+
+.placeAvatar {
+  position: relative;
+  display: inline-flex;
+  padding: 3px;
+  border: 2px solid var(--border-strong);
+  border-radius: 50%;
+}
+
+.place[data-place='1'] .placeAvatar {
+  border-color: var(--primary-edge);
+}
+
+.crown {
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  color: var(--primary-text);
+  transform: translateX(-50%);
+}
+
+.placeRank {
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 4px;
+  border: 2px solid var(--surface);
+  border-radius: var(--radius-chip);
+  background: var(--secondary);
+  color: var(--on-secondary);
+  font-size: var(--text-12);
+  font-weight: 700;
+  transform: translateX(-50%);
+}
+
+.place[data-place='1'] .placeRank {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.placeName {
+  max-width: 100%;
+  margin-top: var(--sp-2);
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.placeXp {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}

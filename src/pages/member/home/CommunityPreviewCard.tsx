@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
 import type { MemberDashboard } from '@contract';
-import { Button, Card, LinkButton } from '../../../components/ui/ui';
+import { Avatar, Button, LinkButton } from '../../../components/ui/ui';
 import { formatRelative } from '../../../lib/dates';
 import { blurhashToDataUrl } from '../../../lib/media/blurhash';
 import { useFeedPreview } from './homeQueries';
@@ -30,7 +30,7 @@ export function CommunityPreviewCard({ community }: { community: MemberDashboard
   const posts = feed.data?.posts ?? [];
 
   return (
-    <Card pad as="section" aria-labelledby="community-title" className={styles.section}>
+    <section aria-labelledby="community-title" className={styles.section}>
       <span ref={ref} aria-hidden="true" />
       <div className={styles.cardHead}>
         <h2 id="community-title" className={styles.heading}>
@@ -63,8 +63,39 @@ export function CommunityPreviewCard({ community }: { community: MemberDashboard
       )}
       {posts.length > 0 && (
         <ul className={styles.posts}>
-          {posts.map((p) => {
+          {posts.map((p, i) => {
             const m = p.media[0];
+            const alt = t('home.community.photo', { name: p.author.firstName });
+            const when = formatRelative(p.createdAt, i18n.language);
+            // Mood board: the newest post is a large card (author, time, wide photo, caption).
+            if (i === 0 && m) {
+              return (
+                <li key={p.id}>
+                  <Link to={`/member/feed/posts/${p.id}`} className={styles.featured}>
+                    <span className={styles.featuredHead}>
+                      <Avatar name={p.author.firstName} />
+                      <span className={styles.postText}>
+                        <strong>{p.author.firstName}</strong>
+                        <span className={styles.sub}>{when}</span>
+                      </span>
+                    </span>
+                    <img
+                      className={styles.featuredImg}
+                      src={m.variants.medium.url}
+                      alt={alt}
+                      width={m.variants.medium.width}
+                      height={m.variants.medium.height}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ backgroundImage: `url(${blurhashToDataUrl(m.blurhash) ?? ''})` }}
+                    />
+                    {p.caption && (
+                      <span className={styles.featuredCaption}>{p.caption.slice(0, 140)}</span>
+                    )}
+                  </Link>
+                </li>
+              );
+            }
             return (
               <li key={p.id}>
                 <Link to={`/member/feed/posts/${p.id}`} className={styles.post}>
@@ -72,7 +103,7 @@ export function CommunityPreviewCard({ community }: { community: MemberDashboard
                     <img
                       className={styles.postThumb}
                       src={m.variants.thumb.url}
-                      alt={t('home.community.photo', { name: p.author.firstName })}
+                      alt={alt}
                       width={56}
                       height={56}
                       loading="lazy"
@@ -83,7 +114,7 @@ export function CommunityPreviewCard({ community }: { community: MemberDashboard
                   <span className={styles.postText}>
                     <strong>{p.author.firstName}</strong>
                     {p.caption && <span>{p.caption.slice(0, 80)}</span>}
-                    <span className={styles.sub}>{formatRelative(p.createdAt, i18n.language)}</span>
+                    <span className={styles.sub}>{when}</span>
                   </span>
                 </Link>
               </li>
@@ -91,6 +122,6 @@ export function CommunityPreviewCard({ community }: { community: MemberDashboard
           })}
         </ul>
       )}
-    </Card>
+    </section>
   );
 }

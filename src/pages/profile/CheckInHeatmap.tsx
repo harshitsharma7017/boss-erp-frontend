@@ -1,15 +1,8 @@
 import { useTranslation } from 'react-i18next';
 import { Card } from '../../components/ui/ui';
-import { addDays, formatDate, mondayOf } from '../../lib/dates';
+import { formatDate } from '../../lib/dates';
+import { heatmapDays, heatmapVisits } from './heatmap';
 import styles from './MemberProfile.module.css';
-
-const WEEKS = 12;
-
-/** The 12 week columns (Monday first, Monday to Sunday down each) ending with the current week. */
-function heatmapDays(today: string): string[] {
-  const start = addDays(mondayOf(today), -(WEEKS - 1) * 7);
-  return Array.from({ length: WEEKS * 7 }, (_, i) => addDays(start, i));
-}
 
 /**
  * Check-ins of the last 12 weeks, from GET /check-ins/me?days=84 (a day is visited or not). Each
@@ -19,7 +12,7 @@ export function CheckInHeatmap({ today, dates }: { today: string; dates: string[
   const { t, i18n } = useTranslation();
   const visited = new Set(dates);
   const days = heatmapDays(today);
-  const visits = days.filter((d) => d <= today && visited.has(d)).length;
+  const visits = heatmapVisits(today, dates);
   return (
     <Card pad as="section" aria-labelledby="heat-title">
       <div className={styles.cardHead}>

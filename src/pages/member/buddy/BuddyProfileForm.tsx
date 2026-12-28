@@ -11,6 +11,7 @@ import {
   type BuddyMe,
   type BuddyProfileInput,
 } from '@contract';
+import { ChevronDown } from 'lucide-react';
 import { Sheet } from '../../../components/Sheet';
 import { Page } from '../../../components/ui/Page';
 import { Button, Card } from '../../../components/ui/ui';
@@ -97,21 +98,26 @@ function Form({ me }: { me: BuddyMe }) {
           {t(editing ? 'buddy.form.titleEdit' : 'buddy.form.titleNew')}
         </h2>
 
-        <label className={styles.field}>
-          {t('buddy.form.goal')}
-          <select className={styles.input} value={goal} onChange={(e) => setGoal(e.target.value)}>
+        <label className={styles.cardField}>
+          <span className={styles.cardLabel}>{t('buddy.form.goal')}</span>
+          <select
+            className={styles.cardSelect}
+            value={goal}
+            onChange={(e) => setGoal(e.target.value)}
+          >
             {BUDDY_GOALS.map((g) => (
               <option key={g} value={g}>
                 {t(`buddy.goal.${g}`)}
               </option>
             ))}
           </select>
+          <ChevronDown className={styles.cardChevron} size={18} aria-hidden="true" />
         </label>
 
-        <label className={styles.field}>
-          {t('buddy.form.usualSlot')}
+        <label className={styles.cardField}>
+          <span className={styles.cardLabel}>{t('buddy.form.usualSlot')}</span>
           <select
-            className={styles.input}
+            className={styles.cardSelect}
             value={usualSlot}
             onChange={(e) => setSlot(e.target.value)}
           >
@@ -121,33 +127,46 @@ function Form({ me }: { me: BuddyMe }) {
               </option>
             ))}
           </select>
+          <ChevronDown className={styles.cardChevron} size={18} aria-hidden="true" />
         </label>
 
-        <label className={styles.field}>
-          {t('buddy.form.workoutType')}
-          <select
-            className={styles.input}
-            value={workoutType}
-            onChange={(e) => setWorkout(e.target.value)}
-          >
+        <fieldset className={styles.chipField}>
+          <legend className={styles.chipLegend}>{t('buddy.form.workoutType')}</legend>
+          <div className={styles.chips}>
             {BUDDY_WORKOUT_TYPES.map((w) => (
-              <option key={w} value={w}>
-                {t(`buddy.workout.${w}`)}
-              </option>
+              <label key={w} className={styles.chip}>
+                <input
+                  type="radio"
+                  name="workoutType"
+                  className={styles.chipInput}
+                  value={w}
+                  checked={workoutType === w}
+                  onChange={() => setWorkout(w)}
+                />
+                <span>{t(`buddy.workout.${w}`)}</span>
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
 
-        <label className={styles.field}>
-          {t('buddy.form.level')}
-          <select className={styles.input} value={level} onChange={(e) => setLevel(e.target.value)}>
+        <fieldset className={styles.chipField}>
+          <legend className={styles.chipLegend}>{t('buddy.form.level')}</legend>
+          <div className={styles.chips}>
             {BUDDY_LEVELS.map((l) => (
-              <option key={l} value={l}>
-                {t(`buddy.level.${l}`)}
-              </option>
+              <label key={l} className={styles.chip}>
+                <input
+                  type="radio"
+                  name="level"
+                  className={styles.chipInput}
+                  value={l}
+                  checked={level === l}
+                  onChange={() => setLevel(l)}
+                />
+                <span>{t(`buddy.level.${l}`)}</span>
+              </label>
             ))}
-          </select>
-        </label>
+          </div>
+        </fieldset>
 
         <label className={styles.field}>
           {t('buddy.form.bio')}

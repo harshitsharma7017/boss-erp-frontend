@@ -13,15 +13,22 @@ import { useMyMembership } from '../member/membership/membershipQueries';
 import { AvatarMenu } from './AvatarMenu';
 import { Badges } from './Badges';
 import { CheckInHeatmap } from './CheckInHeatmap';
+import { heatmapVisits } from './heatmap';
 import { DetailsCard } from './DetailsCard';
+import { StatsRow } from './StatsRow';
 import { PasswordCard, RankingSwitch } from './shared';
 import { previewLazy } from '../../preview/previewLazy';
 import styles from './MemberProfile.module.css';
 
 // The level card linking to the Levels page (task 12): its own chunk, loaded with its strings.
 const XpLinkCard = previewLazy(() => import('../member/levels/XpLinkCard'));
+// Weight and body-fat sparklines linking to Progress (mood board "Progress" row).
+const ProgressSnapshot = previewLazy(() => import('../member/progress/ProgressSnapshot'));
 
-/** Member profile: header, XP, badges, check-in heatmap, details, password, then preferences and log out. */
+/**
+ * Member profile (mood board layout): centred avatar, name and membership, a stats row, XP, badges,
+ * progress, check-in heatmap, details, password, then preferences and log out.
+ */
 export function MemberProfile() {
   const { t, i18n } = useTranslation();
   const { user, logout } = useAuth();
@@ -43,19 +50,7 @@ export function MemberProfile() {
   return (
     <Page title={t('nav.profile')}>
       <div className={styles.stack}>
-        <header className={styles.header}>
-          <div className={styles.headerText}>
-            <p className={styles.membership}>
-              {line === null ? (
-                <span aria-hidden="true">&nbsp;</span>
-              ) : (
-                <Link className={styles.membershipLink} to="/member/membership">
-                  {line}
-                </Link>
-              )}
-            </p>
-            <p className={styles.name}>{user.firstName}</p>
-          </div>
+        <header className={styles.hero}>
           <AvatarMenu className={styles.avatar}>
             {user.avatarUrl ? (
               <img className={styles.avatarImg} src={user.avatarUrl} alt="" />
@@ -63,7 +58,24 @@ export function MemberProfile() {
               <span aria-hidden="true">{initials(user.firstName)}</span>
             )}
           </AvatarMenu>
+          <p className={styles.name}>{user.firstName}</p>
+          <p className={styles.membership}>
+            {line === null ? (
+              <span aria-hidden="true">&nbsp;</span>
+            ) : (
+              <Link className={styles.membershipLink} to="/member/membership">
+                {line}
+              </Link>
+            )}
+          </p>
         </header>
+
+        {checkIns.data && (
+          <StatsRow
+            streak={checkIns.data.streak}
+            visits={heatmapVisits(checkIns.data.today, checkIns.data.dates)}
+          />
+        )}
 
         {
           <Suspense fallback={null}>
@@ -71,6 +83,9 @@ export function MemberProfile() {
           </Suspense>
         }
         <Badges />
+        <Suspense fallback={null}>
+          <ProgressSnapshot />
+        </Suspense>
         {checkIns.data ? (
           <CheckInHeatmap today={checkIns.data.today} dates={checkIns.data.dates} />
         ) : (

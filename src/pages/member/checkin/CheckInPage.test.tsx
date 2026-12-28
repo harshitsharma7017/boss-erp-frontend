@@ -47,6 +47,18 @@ async function scan(payload: string) {
 }
 
 describe('member Check in (C-01)', () => {
+  it('explains what to scan before the camera opens, and hides that card while scanning', async () => {
+    mockFetch(handlers(201, {}));
+    renderApp('/member/check-in');
+    const hero = await screen.findByRole('region', { name: 'Check in at the desk' });
+    expect(hero).toHaveTextContent('Scan the code on the front-desk screen.');
+    stubCamera(() => Promise.resolve({ getTracks: () => [{ stop: vi.fn() }] }));
+    await userEvent.click(screen.getByRole('button', { name: 'Scan the code' }));
+    await vi.waitFor(() =>
+      expect(screen.queryByRole('region', { name: 'Check in at the desk' })).toBeNull(),
+    );
+  });
+
   it('scans the desk code and shows the time and streak', async () => {
     const fetchMock = mockFetch(
       handlers(201, {

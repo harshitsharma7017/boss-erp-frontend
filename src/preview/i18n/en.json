@@ -232,6 +232,15 @@
         "tracker_4w": "Add a measurement in 4 different weeks.",
         "down_2kg": "Be 2 kg lighter than your first weight."
       }
+    },
+    "snapshot": {
+      "title": "Progress",
+      "open": "See all",
+      "weight": "Weight",
+      "bodyFat": "Body fat",
+      "kg": "{{v}} kg",
+      "pct": "{{v}}%",
+      "change": "{{v}} since first"
     }
   },
   "levels": {

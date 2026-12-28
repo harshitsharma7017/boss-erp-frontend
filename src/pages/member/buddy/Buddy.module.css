@@ -149,3 +149,118 @@
     animation: none;
   }
 }
+
+/* Mood board "Find partner" fields: the label sits inside the card above the value, chevron right. */
+.cardField {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-2) var(--sp-3);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-card);
+  background: var(--surface-2);
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.cardField:focus-within {
+  border-color: var(--primary-text);
+}
+
+.cardLabel {
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+.cardSelect {
+  width: 100%;
+  min-height: 28px;
+  padding: 0 28px 0 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  appearance: none;
+  cursor: pointer;
+}
+
+.cardSelect:focus-visible {
+  outline: none;
+}
+
+.cardSelect option {
+  background: var(--surface);
+  color: var(--text);
+}
+
+.cardChevron {
+  position: absolute;
+  top: 50%;
+  right: var(--sp-3);
+  color: var(--text-2);
+  pointer-events: none;
+  transform: translateY(-50%);
+}
+
+/* Chip groups (radio buttons) for workout type and level */
+.chipField {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.chipLegend {
+  padding: 0;
+  margin-bottom: var(--sp-2);
+  font-weight: 600;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.chip {
+  position: relative;
+  display: inline-flex;
+}
+
+.chipInput {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.chip span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 0 var(--sp-4);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-control);
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease);
+}
+
+.chipInput:checked + span {
+  border-color: var(--primary-edge);
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.chipInput:focus-visible + span {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

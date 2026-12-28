@@ -83,7 +83,7 @@ export function Login() {
   );
 }
 
-/** Typographic splash (mood board, no photo): gold logo tile and the app name as a wordmark. */
+/** Mood board splash: gold logo tile, the app name as a wordmark and the tagline, over the gym art. */
 export function AuthBrand() {
   const { t } = useTranslation();
   return (
@@ -92,6 +92,7 @@ export function AuthBrand() {
         <Dumbbell size={22} aria-hidden="true" />
       </span>
       <p className={styles.wordmark}>{t('app.name')}</p>
+      <p className={styles.motto}>{t('login.motto')}</p>
     </div>
   );
 }

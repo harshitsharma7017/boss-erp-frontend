@@ -31,7 +31,7 @@ export default function EventsPage() {
         </Card>
       )}
       {events.length > 0 && (
-        <Card pad className={styles.page}>
+        <div className={styles.page}>
           <ul className={styles.list}>
             {events.map((e) => (
               <li key={e.id}>
@@ -44,7 +44,7 @@ export default function EventsPage() {
               {t('events.more')}
             </Button>
           )}
-        </Card>
+        </div>
       )}
     </Page>
   );

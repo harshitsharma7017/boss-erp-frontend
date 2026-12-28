@@ -1,4 +1,5 @@
-/* Sign-in and change-password: an obsidian splash in both themes, the form on a surface card. */
+/* Sign-in and change-password: an obsidian splash in both themes over the spotlit gym art (mood board
+   splash), fading to obsidian behind the form card. The art is decorative, 8 KB and precached. */
 .page {
   display: flex;
   flex-direction: column;
@@ -7,7 +8,21 @@
   gap: var(--space-6);
   min-height: 100dvh;
   padding: calc(var(--space-6) + env(safe-area-inset-top)) var(--space-4) var(--space-6);
-  background: var(--sidebar-bg);
+  background:
+    linear-gradient(
+      to bottom,
+      color-mix(in srgb, var(--sidebar-bg) 35%, transparent) 0,
+      var(--sidebar-bg) min(78vh, 720px)
+    ),
+    url('/login-hero.webp') top center / min(100%, 780px) auto no-repeat,
+    var(--sidebar-bg);
+}
+
+@media (max-width: 767px) {
+  .page {
+    justify-content: flex-end;
+    padding-bottom: calc(var(--space-6) + env(safe-area-inset-bottom));
+  }
 }
 
 .page :focus-visible {
@@ -38,10 +53,19 @@
 
 .wordmark {
   color: var(--sidebar-active-text);
-  font-size: var(--text-24);
-  font-weight: 700;
+  font-size: var(--text-32);
+  font-weight: 800;
   letter-spacing: 0.2em;
-  line-height: var(--lh-24);
+  line-height: var(--lh-32);
+  text-transform: uppercase;
+}
+
+.motto {
+  margin-top: calc(var(--space-2) * -1);
+  color: var(--primary);
+  font-size: var(--text-12);
+  font-weight: 600;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 

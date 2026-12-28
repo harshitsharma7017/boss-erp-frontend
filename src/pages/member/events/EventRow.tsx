@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
-import { MapPin } from 'lucide-react';
+import { ChevronRight, MapPin } from 'lucide-react';
 import type { GymEvent } from '@contract';
 import { Badge } from '../../../components/ui/ui';
 import { blurhashToDataUrl } from '../../../lib/media/blurhash';
@@ -18,7 +18,7 @@ export function EventStatus({ event }: { event: GymEvent }) {
   return null;
 }
 
-/** One event as a row link: a 72 px photo (or a date block), title, time and place. */
+/** One event as a card link: a 72 px photo (or a date block), title, time, place and a chevron. */
 export function EventRow({ event, today }: { event: GymEvent; today: string }) {
   const { i18n } = useTranslation();
   const when = useEventWhen();
@@ -57,6 +57,7 @@ export function EventRow({ event, today }: { event: GymEvent; today: string }) {
           {event.location}
         </span>
       </span>
+      <ChevronRight className={styles.chevron} size={18} aria-hidden="true" />
     </Link>
   );
 }

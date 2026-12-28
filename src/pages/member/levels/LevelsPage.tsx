@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { Crown } from 'lucide-react';
 import { BADGE_IDS, type BadgeId } from '@contract';
 import { Avatar, Badge, Card, Tabs, type TabItem } from '../../../components/ui/ui';
 import { Page } from '../../../components/ui/Page';
@@ -38,6 +39,9 @@ export default function LevelsPage() {
   const board = data.leaderboard[period];
   // The caller's own row is in `entries` when in the top ten, else in `you` (shown after the list).
   const rows = [...board.entries, ...(board.you ? [board.you] : [])];
+  // Mood board podium: the first three places, when at least three members are ranked.
+  const podium = board.entries.length >= 3 ? board.entries.slice(0, 3) : [];
+  const rest = rows.slice(podium.length);
   const items: TabItem<Period>[] = [
     { id: 'month', label: t('levels.board.month') },
     { id: 'allTime', label: t('levels.board.allTime') },
@@ -60,6 +64,99 @@ export default function LevelsPage() {
           />
           <p className={styles.xpNext}>{bar.text}</p>
         </section>
+
+        <Card as="section" className={styles.section} aria-labelledby="board-title">
+          <h2 id="board-title" className={styles.h2}>
+            {t('levels.board.title')}
+          </h2>
+          <Tabs
+            items={items}
+            value={period}
+            onChange={setPeriod}
+            label={t('levels.board.tabsLabel')}
+            idPrefix="board"
+          />
+          <div role="tabpanel" id="board-panel" aria-labelledby={`board-tab-${period}`}>
+            {rows.length === 0 ? (
+              <p className={styles.muted}>{t('levels.board.empty')}</p>
+            ) : (
+              <>
+                {podium.length > 0 && (
+                  <ol className={styles.podium}>
+                    {podium.map((e, i) => {
+                      const name = e.firstName ?? t('levels.board.hidden');
+                      return (
+                        <li key={`${e.rank}-${e.you}`} className={styles.place} data-place={i + 1}>
+                          <span className={styles.placeAvatar}>
+                            {i === 0 && (
+                              <Crown className={styles.crown} size={22} aria-hidden="true" />
+                            )}
+                            <Avatar name={name} xl={i === 0} large={i !== 0} />
+                            <span className={styles.placeRank}>{e.rank}</span>
+                          </span>
+                          <span className={styles.placeName}>
+                            {name}
+                            {e.you && (
+                              <span className={styles.you}>
+                                <Badge tone="dark">{t('levels.board.you')}</Badge>
+                              </span>
+                            )}
+                          </span>
+                          <span className={styles.placeXp}>
+                            {t('levels.xp', { xp: nf.format(e.xp) })}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+                {rest.length > 0 && (
+                  <ol className={styles.rows} start={podium.length + 1}>
+                    {rest.map((e) => {
+                      const name = e.firstName ?? t('levels.board.hidden');
+                      return (
+                        <li
+                          key={`${e.rank}-${e.you}`}
+                          className={`${styles.row} ${e.you ? styles.me : ''}`}
+                        >
+                          <span className={styles.who}>
+                            <span className={styles.rank}>{e.rank}</span>
+                            <Avatar name={name} />
+                            <span className={styles.rowText}>
+                              <span>
+                                {name}
+                                {e.you && (
+                                  <span className={styles.you}>
+                                    <Badge tone="dark">{t('levels.board.you')}</Badge>
+                                  </span>
+                                )}
+                              </span>
+                              {period === 'allTime' && (
+                                <span className={styles.muted}>
+                                  {t('levels.level', { level: e.level })}
+                                </span>
+                              )}
+                            </span>
+                          </span>
+                          <span className={styles.plus}>
+                            {t('levels.xp', { xp: nf.format(e.xp) })}
+                          </span>
+                        </li>
+                      );
+                    })}
+                  </ol>
+                )}
+              </>
+            )}
+          </div>
+          {data.ranking === 'opted_out' && (
+            <p className={styles.foot}>{t('levels.board.optedOut')}</p>
+          )}
+          {data.ranking === 'unranked' && (
+            <p className={styles.foot}>{t('levels.board.unranked')}</p>
+          )}
+          <p className={styles.foot}>{t('levels.board.footnote')}</p>
+        </Card>
 
         <Card as="section" className={styles.section} aria-labelledby="rules-title">
           <h2 id="rules-title" className={styles.h2}>
@@ -105,64 +202,6 @@ export default function LevelsPage() {
               </li>
             ))}
           </ul>
-        </Card>
-
-        <Card as="section" className={styles.section} aria-labelledby="board-title">
-          <h2 id="board-title" className={styles.h2}>
-            {t('levels.board.title')}
-          </h2>
-          <Tabs
-            items={items}
-            value={period}
-            onChange={setPeriod}
-            label={t('levels.board.tabsLabel')}
-            idPrefix="board"
-          />
-          <div role="tabpanel" id="board-panel" aria-labelledby={`board-tab-${period}`}>
-            {rows.length === 0 ? (
-              <p className={styles.muted}>{t('levels.board.empty')}</p>
-            ) : (
-              <ol className={styles.rows}>
-                {rows.map((e) => {
-                  const name = e.firstName ?? t('levels.board.hidden');
-                  return (
-                    <li
-                      key={`${e.rank}-${e.you}`}
-                      className={`${styles.row} ${e.you ? styles.me : ''}`}
-                    >
-                      <span className={styles.who}>
-                        <span className={styles.rank}>{e.rank}</span>
-                        <Avatar name={name} />
-                        <span className={styles.rowText}>
-                          <span>
-                            {name}
-                            {e.you && (
-                              <span className={styles.you}>
-                                <Badge tone="dark">{t('levels.board.you')}</Badge>
-                              </span>
-                            )}
-                          </span>
-                          {period === 'allTime' && (
-                            <span className={styles.muted}>
-                              {t('levels.level', { level: e.level })}
-                            </span>
-                          )}
-                        </span>
-                      </span>
-                      <span className={styles.plus}>{t('levels.xp', { xp: nf.format(e.xp) })}</span>
-                    </li>
-                  );
-                })}
-              </ol>
-            )}
-          </div>
-          {data.ranking === 'opted_out' && (
-            <p className={styles.foot}>{t('levels.board.optedOut')}</p>
-          )}
-          {data.ranking === 'unranked' && (
-            <p className={styles.foot}>{t('levels.board.unranked')}</p>
-          )}
-          <p className={styles.foot}>{t('levels.board.footnote')}</p>
         </Card>
       </div>
     </Page>

@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState } from 'react';
 import { Link } from 'react-router';
 import { useTranslation } from 'react-i18next';
-import { ScanLine } from 'lucide-react';
+import { QrCode, ScanLine } from 'lucide-react';
 import { CameraProblemAlert, QrViewport } from '../../../components/qr/QrViewport';
 import { useQrScanner } from '../../../components/qr/useQrScanner';
 import { Page } from '../../../components/ui/Page';
@@ -47,6 +47,17 @@ export default function CheckInPage() {
     <Page title={t('checkIn.title')}>
       <div className={styles.stack}>
         {!online && <p role="status">{t('checkIn.offline')}</p>}
+        {!camera.scanning && phase !== 'result' && (
+          <section className={styles.hero} aria-labelledby="checkin-hero">
+            <span className={styles.frame} aria-hidden="true">
+              <QrCode size={56} strokeWidth={1.5} />
+            </span>
+            <h2 id="checkin-hero" className={styles.heroTitle}>
+              {t('checkIn.heroTitle')}
+            </h2>
+            <p className={styles.heroHint}>{t('checkIn.heroHint')}</p>
+          </section>
+        )}
         <QrViewport
           videoRef={camera.videoRef}
           scanning={camera.scanning}

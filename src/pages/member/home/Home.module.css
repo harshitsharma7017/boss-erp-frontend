@@ -415,9 +415,10 @@
 /* =========================================================
    G. Quick Actions
    ========================================================= */
+/* Mood board quick actions: a gold-edged icon square with its label underneath, no box around both. */
 .tiles {
   display: grid;
-  grid-auto-columns: minmax(84px, 1fr);
+  grid-auto-columns: minmax(64px, 1fr);
   grid-auto-flow: column;
   gap: var(--sp-2);
   margin: 0;
@@ -440,47 +441,50 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
   gap: var(--sp-2);
   min-height: 76px;
-  padding: var(--sp-2) var(--sp-2);
-  border: 1px solid var(--border);
+  padding: var(--sp-1) 2px;
   border-radius: var(--radius-card);
-  background: var(--surface);
-  color: var(--text);
+  color: var(--text-2);
   font-size: var(--text-12);
   font-weight: 500;
+  line-height: 14px;
   text-align: center;
   text-decoration: none;
-  white-space: nowrap;
-  transition:
-    border-color var(--t-fast) var(--ease),
-    background var(--t-fast) var(--ease),
-    transform var(--t-fast) var(--ease);
+  transition: color var(--t-fast) var(--ease);
 }
 
 .tile:hover {
-  border-color: var(--highlight-border);
-  background: var(--surface-2);
+  color: var(--text);
 }
 
-.tile:active {
-  transform: scale(0.97);
+.tile:hover .tileIcon {
+  border-color: var(--primary-edge);
+  background: var(--gold-tint-strong);
+}
+
+.tile:active .tileIcon {
+  transform: scale(0.95);
 }
 
 .tile[aria-disabled='true'] {
-  color: var(--text-2);
+  opacity: 0.6;
 }
 
 .tileIcon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius);
-  background: var(--surface-2);
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--highlight-border);
+  border-radius: 14px;
+  background: var(--gold-tint);
   color: var(--primary-text);
+  transition:
+    background var(--t-fast) var(--ease),
+    border-color var(--t-fast) var(--ease),
+    transform var(--t-fast) var(--ease);
 }
 
 /* =========================================================
@@ -507,16 +511,54 @@
   align-items: center;
   gap: var(--sp-3);
   min-height: var(--touch-target);
-  padding: var(--sp-1);
-  margin-inline: calc(-1 * var(--sp-1));
-  border-radius: var(--radius);
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
-  transition: background var(--t-fast) var(--ease);
+  transition: border-color var(--t-fast) var(--ease);
 }
 
-.post:hover {
-  background: var(--surface-2);
+.post:hover,
+.featured:hover {
+  border-color: var(--highlight-border);
+}
+
+/* The newest post as a mood board feed card */
+.featured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease);
+}
+
+.featuredHead {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+.featuredImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  background-color: var(--surface-2);
+  background-size: cover;
+  object-fit: cover;
+}
+
+.featuredCaption {
+  font-size: var(--text-14);
+  line-height: var(--lh-14);
 }
 
 .postThumb {

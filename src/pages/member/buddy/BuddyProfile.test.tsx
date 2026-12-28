@@ -1,4 +1,4 @@
-import { screen, waitFor } from '@testing-library/react';
+import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { asRole, mockFetch, renderApp } from '../../../test/render';
@@ -85,6 +85,34 @@ describe('M2 BuddyProfileForm (AC 9)', () => {
       bio: 'Hello',
       womenOnly: false,
       consent: true,
+    });
+  });
+
+  it('picks workout type and level from chip groups (radio buttons) and sends them', async () => {
+    const fetchMock = mockFetch(
+      base(me({ gender: 'female', womenOnly: { available: false, reason: 'not_verified' } }), {
+        'PUT /api/buddy/profile': () => ({ status: 201, body: { profile: PROFILE } }),
+      }),
+    );
+    const user = userEvent.setup();
+    renderApp('/member/buddy/profile');
+    await screen.findByRole('heading', { name: 'Set up Gym Buddy' });
+    const workout = within(screen.getByRole('group', { name: 'Workout type' }));
+    expect(workout.getByRole('radio', { name: 'Weights' })).toBeChecked();
+    await user.click(workout.getByRole('radio', { name: 'Cardio' }));
+    expect(workout.getByRole('radio', { name: 'Cardio' })).toBeChecked();
+    expect(workout.getByRole('radio', { name: 'Weights' })).not.toBeChecked();
+    const level = within(screen.getByRole('group', { name: 'Level' }));
+    await user.click(level.getByRole('radio', { name: 'Advanced' }));
+    await user.click(screen.getByRole('checkbox', { name: /I agree to share/ }));
+    await user.click(screen.getByRole('button', { name: 'Join Gym Buddy' }));
+    await waitFor(() =>
+      expect(fetchMock.mock.calls.some(([, init]) => init?.method === 'PUT')).toBe(true),
+    );
+    const put = fetchMock.mock.calls.find(([, init]) => init?.method === 'PUT')!;
+    expect(JSON.parse(String(put[1]!.body))).toMatchObject({
+      workoutType: 'cardio',
+      level: 'advanced',
     });
   });
 

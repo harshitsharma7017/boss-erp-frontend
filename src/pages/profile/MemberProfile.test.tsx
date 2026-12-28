@@ -2,7 +2,7 @@ import { screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { myLevels } from '../../test/levelsApi';
-import { badges } from '../../test/progressApi';
+import { badges, measurements } from '../../test/progressApi';
 import { asRole, mockFetch, renderApp } from '../../test/render';
 
 vi.mock('../../lib/media/prepareImage', async (importOriginal) => ({
@@ -99,6 +99,36 @@ describe('Member profile', () => {
     const buttons = screen.getAllByRole('button');
     expect(buttons[buttons.length - 1]).toBe(logout);
     expect(screen.getByRole('switch', { name: 'Include me in gym rankings' })).toBeInTheDocument();
+  });
+
+  it('shows visits, streak and best streak under the header', async () => {
+    await open(9);
+    const stats = within(screen.getByRole('region', { name: 'Your numbers' }));
+    // The same count as the heatmap: the visit before its first column is not counted.
+    expect(stats.getByText('Visits · 12 wk').parentElement).toHaveTextContent('5');
+    expect(stats.getByText('Streak').parentElement).toHaveTextContent('2 days');
+    expect(stats.getByText('Best streak').parentElement).toHaveTextContent('9 days');
+  });
+
+  it('shows the latest weight and body fat with their change, linking to Progress', async () => {
+    await open(9, {
+      'GET /api/members/me/progress': () => ({
+        body: { measurements: measurements(TODAY), weightChangeKg: -3.3 },
+      }),
+    });
+    const snap = within(await screen.findByRole('region', { name: 'Progress' }));
+    expect(snap.getByRole('link', { name: 'See all' })).toHaveAttribute('href', '/member/progress');
+    const [weight, fat] = snap.getAllByRole('listitem');
+    expect(weight).toHaveTextContent('Weight79.1 kg-3.3 kg since first');
+    expect(fat).toHaveTextContent('Body fat22.1%-1.9% since first');
+  });
+
+  it('shows no progress row before the first measurement', async () => {
+    await open(9, {
+      'GET /api/members/me/progress': () => ({ body: { measurements: [], weightChangeKg: null } }),
+    });
+    await screen.findByRole('heading', { name: 'Badges' });
+    expect(screen.queryByRole('region', { name: 'Progress' })).not.toBeInTheDocument();
   });
 
   it('shows initials in the avatar when there is no photo', async () => {

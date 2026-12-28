@@ -35,7 +35,8 @@
     "password": "Password",
     "submit": "Sign in",
     "invalid": "Invalid email or password",
-    "tooMany": "Too many attempts. Try again in a few minutes."
+    "tooMany": "Too many attempts. Try again in a few minutes.",
+    "motto": "Train. Connect. Compete. Grow."
   },
   "nav": {
     "roster": "Roster",
@@ -739,7 +740,15 @@
       "title": "Preferences"
     },
     "membershipNone": "No active membership",
-    "membershipUpcoming": "{{plan}} starts {{date}}"
+    "membershipUpcoming": "{{plan}} starts {{date}}",
+    "stats": {
+      "label": "Your numbers",
+      "visits": "Visits · 12 wk",
+      "streak": "Streak",
+      "best": "Best streak",
+      "days_one": "{{n}} day",
+      "days_other": "{{n}} days"
+    }
   },
   "buddy": {
     "title": "Gym Buddy",
@@ -1507,7 +1516,9 @@
       "use_desk_qr": "That is the staff code. Scan the code on the front-desk screen.",
       "rate_limited": "Too many scans. Try again in a minute.",
       "generic": "Could not check in. Try again."
-    }
+    },
+    "heroTitle": "Check in at the desk",
+    "heroHint": "Scan the code on the front-desk screen. It changes every 30 seconds."
   },
   "events": {
     "title": "Events",

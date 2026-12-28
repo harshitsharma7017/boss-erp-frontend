@@ -21,7 +21,12 @@ export default defineConfig({
         srcDir: 'src',
         filename: 'sw.ts',
         registerType: 'autoUpdate',
-        includeAssets: ['favicon.ico', 'apple-touch-icon-180x180.png', 'logo.svg'],
+        includeAssets: [
+          'favicon.ico',
+          'apple-touch-icon-180x180.png',
+          'logo.svg',
+          'login-hero.webp',
+        ],
         manifest: {
           name: 'BOSS Fitness',
           short_name: 'BOSS Fitness',

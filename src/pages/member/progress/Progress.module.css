@@ -173,3 +173,71 @@
   color: var(--text-2);
   font-size: var(--text-12);
 }
+
+/* Profile "Progress" row (mood board): two tiles with the latest figure, the change and a gold trend line */
+.snapshot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.snapshotLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  min-height: var(--touch-target);
+  color: var(--primary-text);
+  font-size: var(--text-13);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.snapshotTiles {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: var(--sp-3);
+}
+
+.snapshotTile {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--sp-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.snapshotLabel {
+  color: var(--text-2);
+  font-size: var(--text-12);
+}
+
+.snapshotValue {
+  font-size: var(--text-24);
+  font-weight: 700;
+  line-height: var(--lh-24);
+  font-variant-numeric: tabular-nums;
+}
+
+.snapshotChange {
+  color: var(--text-2);
+  font-size: var(--text-12);
+  font-variant-numeric: tabular-nums;
+}
+
+.spark {
+  width: 100%;
+  height: 32px;
+  margin-top: var(--sp-2);
+}
+
+.spark polyline {
+  stroke: var(--primary-edge);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

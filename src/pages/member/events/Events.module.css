@@ -1,13 +1,11 @@
+/* Mood board event cards: photo left, title, time and place, a chevron on the right. */
 .list {
   display: flex;
   flex-direction: column;
+  gap: var(--sp-2);
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.list > li + li {
-  border-top: 1px solid var(--border);
 }
 
 .row {
@@ -15,13 +13,22 @@
   align-items: center;
   gap: var(--space-3);
   min-height: var(--touch-target);
-  padding: var(--space-3) 0;
+  padding: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
   color: var(--text);
   text-decoration: none;
+  transition: border-color var(--t-fast) var(--ease);
 }
 
-.row:hover .rowTitle {
-  text-decoration: underline;
+.row:hover {
+  border-color: var(--highlight-border);
+}
+
+.chevron {
+  flex: none;
+  color: var(--text-2);
 }
 
 .thumb,
@@ -29,7 +36,7 @@
   flex: none;
   width: 72px;
   height: 72px;
-  border-radius: var(--radius);
+  border-radius: 10px;
 }
 
 .thumb {
@@ -90,7 +97,6 @@
   flex-direction: column;
   gap: var(--space-3);
   max-width: 720px;
-  padding-block: 0 var(--space-3);
 }
 
 .detail {
