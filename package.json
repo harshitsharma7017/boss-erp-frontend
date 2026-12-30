@@ -18,6 +18,7 @@
     "test:e2e": "playwright test",
     "lighthouse:feed": "node scripts/lighthouse-auth.mjs",
     "lighthouse:home": "LHCI_CONFIG=lighthouserc.home.json node scripts/lighthouse-auth.mjs",
+    "perf:feed": "node scripts/feed-perf.mjs",
     "sync-contract": "node scripts/sync-contract.mjs",
     "generate-icons": "pwa-assets-generator",
     "icons:nav": "node scripts/build-nav-icons.mjs"
