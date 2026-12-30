@@ -2,32 +2,31 @@ import { Navigate, Outlet, type RouteObject } from 'react-router';
 import { RequireRole } from './components/RequireRole';
 import { RootRedirect } from './components/RootRedirect';
 import { AppShell } from './shell/AppShell';
-import { ChangePassword } from './pages/ChangePassword';
 import { Login } from './pages/Login';
-import { Profile } from './pages/Profile';
 import { HomePage } from './pages/member/home/HomePage';
 import { loadFeedPage } from './pages/member/home/prefetchFeed';
 import { SavedPage } from './pages/member/feed/SavedPage';
 import { PostDetailPage } from './pages/member/feed/PostDetailPage';
-import { BuddyHome } from './pages/member/buddy/BuddyHome';
-import { BlockedList } from './pages/member/buddy/BlockedList';
-import { BookingsPage } from './pages/member/buddy/BookingsPage';
-import { MatchDetail } from './pages/member/buddy/MatchDetail';
-import { BuddyProfileForm } from './pages/member/buddy/BuddyProfileForm';
-import { PrivacyNote } from './pages/member/buddy/PrivacyNote';
 import { NotificationsPage } from './pages/notifications/NotificationsPage';
-import { NewRequest } from './pages/trainer/requests/NewRequest';
-import { RequestsTab } from './pages/trainer/requests/RequestsTab';
-import { Scan } from './pages/trainer/Scan';
-import { MyRoster } from './pages/trainer/MyRoster';
-import { TrainerOverview } from './pages/trainer/Overview';
 import { memberPreviewRoutes, publicPreviewRoutes, trainerPreviewRoutes } from './preview/routes';
 import { previewRoute } from './preview/previewLazy';
 
+const buddyHome =
+  (view: 'discover' | 'invites' | 'matches' = 'discover') =>
+  () =>
+    import('./pages/member/buddy/BuddyHome').then((m) => ({
+      Component: () => <m.BuddyHome view={view} />,
+    }));
+
+// The sign-in and cold-open pages are in the entry chunk; the rest load on first visit (the service
+// worker precaches them all).
 export const routes: RouteObject[] = [
   { path: '/', element: <RootRedirect /> },
   { path: '/login', element: <Login /> },
-  { path: '/change-password', element: <ChangePassword /> },
+  {
+    path: '/change-password',
+    lazy: () => import('./pages/ChangePassword').then((m) => ({ Component: m.ChangePassword })),
+  },
   {
     // Owner and admin screens are one lazily loaded chunk.
     element: (
@@ -46,11 +45,31 @@ export const routes: RouteObject[] = [
     ),
     children: [
       { index: true, element: <Navigate to="overview" replace /> },
-      { path: 'overview', element: <TrainerOverview /> },
-      { path: 'roster', element: <MyRoster /> },
-      { path: 'requests', element: <RequestsTab /> },
-      { path: 'requests/new', element: <NewRequest /> },
-      { path: 'scan', element: <Scan /> },
+      {
+        path: 'overview',
+        lazy: () =>
+          import('./pages/trainer/Overview').then((m) => ({ Component: m.TrainerOverview })),
+      },
+      {
+        path: 'roster',
+        lazy: () => import('./pages/trainer/MyRoster').then((m) => ({ Component: m.MyRoster })),
+      },
+      {
+        path: 'requests',
+        lazy: () =>
+          import('./pages/trainer/requests/RequestsTab').then((m) => ({
+            Component: m.RequestsTab,
+          })),
+      },
+      {
+        path: 'requests/new',
+        lazy: () =>
+          import('./pages/trainer/requests/NewRequest').then((m) => ({ Component: m.NewRequest })),
+      },
+      {
+        path: 'scan',
+        lazy: () => import('./pages/trainer/Scan').then((m) => ({ Component: m.Scan })),
+      },
       {
         path: 'clients',
         lazy: () =>
@@ -61,7 +80,10 @@ export const routes: RouteObject[] = [
         lazy: () => previewRoute(() => import('./pages/trainer/work/MyWorkPage')),
       },
       { path: 'notifications', element: <NotificationsPage /> },
-      { path: 'profile', element: <Profile /> },
+      {
+        path: 'profile',
+        lazy: () => import('./pages/Profile').then((m) => ({ Component: m.Profile })),
+      },
       ...trainerPreviewRoutes(),
     ],
   },
@@ -136,16 +158,41 @@ export const routes: RouteObject[] = [
             Component: m.default,
           })),
       },
-      { path: 'buddy', element: <BuddyHome /> },
-      { path: 'buddy/invites', element: <BuddyHome view="invites" /> },
-      { path: 'buddy/matches', element: <BuddyHome view="matches" /> },
-      { path: 'buddy/matches/:id', element: <MatchDetail /> },
-      { path: 'buddy/profile', element: <BuddyProfileForm /> },
-      { path: 'buddy/privacy', element: <PrivacyNote /> },
-      { path: 'buddy/blocked', element: <BlockedList /> },
-      { path: 'book', element: <BookingsPage /> },
+      { path: 'buddy', lazy: buddyHome() },
+      { path: 'buddy/invites', lazy: buddyHome('invites') },
+      { path: 'buddy/matches', lazy: buddyHome('matches') },
+      {
+        path: 'buddy/matches/:id',
+        lazy: () =>
+          import('./pages/member/buddy/MatchDetail').then((m) => ({ Component: m.MatchDetail })),
+      },
+      {
+        path: 'buddy/profile',
+        lazy: () =>
+          import('./pages/member/buddy/BuddyProfileForm').then((m) => ({
+            Component: m.BuddyProfileForm,
+          })),
+      },
+      {
+        path: 'buddy/privacy',
+        lazy: () =>
+          import('./pages/member/buddy/PrivacyNote').then((m) => ({ Component: m.PrivacyNote })),
+      },
+      {
+        path: 'buddy/blocked',
+        lazy: () =>
+          import('./pages/member/buddy/BlockedList').then((m) => ({ Component: m.BlockedList })),
+      },
+      {
+        path: 'book',
+        lazy: () =>
+          import('./pages/member/buddy/BookingsPage').then((m) => ({ Component: m.BookingsPage })),
+      },
       { path: 'saved', element: <SavedPage /> },
-      { path: 'profile', element: <Profile /> },
+      {
+        path: 'profile',
+        lazy: () => import('./pages/Profile').then((m) => ({ Component: m.Profile })),
+      },
       { path: 'notifications', element: <NotificationsPage /> },
       ...memberPreviewRoutes(),
     ],
