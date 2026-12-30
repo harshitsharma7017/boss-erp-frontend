@@ -9,7 +9,12 @@ import { previewRoute } from './previewLazy';
 // see it is false in a production build and drop every preview chunk: it does not fold a function call.
 // Vitest still switches it at call time with vi.stubEnv.
 function member(): RouteObject[] {
-  return [];
+  return [
+    {
+      path: 'challenges',
+      lazy: () => previewRoute(() => import('../pages/member/challenges/ChallengesPage')),
+    },
+  ];
 }
 function trainer(): RouteObject[] {
   return [];

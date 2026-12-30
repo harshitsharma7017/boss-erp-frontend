@@ -1,4 +1,4 @@
-import { Globe, MessageSquareText } from 'lucide-react';
+import { Globe, MessageSquareText, Trophy } from 'lucide-react';
 import type { Role } from '@contract';
 import type { NavItem, NavSection } from '../shell/nav';
 import { previewEnabled } from './flag';
@@ -13,12 +13,13 @@ const item = (to: string, key: string, icon: NavItem['icon']): NavItem => ({
 });
 const MESSAGING = item('/admin/messaging', 'messaging', MessageSquareText);
 const SITE = item('/site', 'site', Globe);
+const CHALLENGES = item('/member/challenges', 'challenges', Trophy);
 
 const ITEMS: Record<Role, NavItem[]> = {
   owner: [MESSAGING, SITE],
   admin: [SITE],
   trainer: [],
-  member: [],
+  member: [CHALLENGES],
 };
 
 /** The "Coming soon" drawer and sidebar section for a role: last in the list, absent when the flag is off or it has no items. */

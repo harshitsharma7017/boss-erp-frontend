@@ -9,7 +9,8 @@
     "nav": {
       "section": "जल्द आ रहा है",
       "messaging": "संदेश",
-      "site": "सार्वजनिक वेबसाइट"
+      "site": "सार्वजनिक वेबसाइट",
+      "challenges": "चैलेंज"
     },
     "link": {
       "waterLog": "पानी का लॉग",
@@ -91,7 +92,6 @@
     "withReports": "{{label}}, {{count}} खुली",
     "moderationShort": "मॉडरेशन",
     "savedPosts": "सेव की गई पोस्ट",
-    "challenges": "चैलेंज",
     "community": "कम्युनिटी",
     "home": "होम",
     "homeShort": "होम",

@@ -9,7 +9,8 @@
     "nav": {
       "section": "Coming soon",
       "messaging": "Messaging",
-      "site": "Public website"
+      "site": "Public website",
+      "challenges": "Challenges"
     },
     "link": {
       "waterLog": "Water log",
@@ -91,7 +92,6 @@
     "withReports": "{{label}}, {{count}} open",
     "moderationShort": "Moderation",
     "savedPosts": "Saved posts",
-    "challenges": "Challenges",
     "community": "Community",
     "home": "Home",
     "homeShort": "Home",

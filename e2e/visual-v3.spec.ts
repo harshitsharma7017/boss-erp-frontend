@@ -91,7 +91,6 @@ const MEMBER: Shot[] = [
   { name: 'diet', path: '/member/diet' },
   { name: 'check-in', path: '/member/check-in' },
   { name: 'events', path: '/member/events' },
-  { name: 'challenges', path: '/member/challenges' },
   {
     name: 'event-detail',
     path: '/member/events',
@@ -139,6 +138,7 @@ const MEMBER: Shot[] = [
   { name: 'preview-water', path: '/member/water' },
   { name: 'preview-plan', path: '/member/plan' },
   { name: 'preview-pass', path: '/member/pass' },
+  { name: 'preview-challenges', path: '/member/challenges' },
 ];
 
 const ROLES = {

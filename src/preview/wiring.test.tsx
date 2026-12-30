@@ -29,6 +29,28 @@ describe('preview wiring', () => {
     expect(publicPreviewRoutes()[0]).not.toHaveProperty('element');
   });
 
+  it('with the flag on Challenges is a member route under Coming soon', () => {
+    expect(memberPreviewRoutes().map((r) => r.path)).toEqual(['challenges']);
+    expect(
+      navFor('member')
+        .sections.at(-1)
+        ?.items.map((i) => i.to),
+    ).toEqual(['/member/challenges']);
+  });
+
+  // The route table is built when the module loads, so it is imported again with the flag set.
+  it.each([
+    [false, false],
+    [true, true],
+  ])('preview flag %s: the app has the member challenges route: %s', async (on, present) => {
+    vi.stubEnv('DEV', on);
+    vi.stubEnv('VITE_PREVIEW_PAGES', '');
+    vi.resetModules();
+    const { routes } = await import('../routes');
+    const member = routes.find((r) => r.path === '/member')!.children!;
+    expect(member.some((r) => r.path === 'challenges')).toBe(present);
+  });
+
   it('with the flag off there is no section, no nav item and no route', () => {
     vi.stubEnv('DEV', false);
     vi.stubEnv('VITE_PREVIEW_PAGES', '');

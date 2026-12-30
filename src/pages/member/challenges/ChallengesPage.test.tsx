@@ -12,6 +12,7 @@ describe('ChallengesPage', () => {
   it('shows Active first, with a gold progress bar, counts and days left', async () => {
     renderWithProviders(<ChallengesPage />);
     expect(screen.getByRole('heading', { level: 1, name: 'Challenges' })).toBeInTheDocument();
+    expect(screen.getByText('Sample data')).toBeInTheDocument();
     const tabs = screen.getByRole('tablist', { name: 'Challenge status' });
     expect(
       within(tabs)

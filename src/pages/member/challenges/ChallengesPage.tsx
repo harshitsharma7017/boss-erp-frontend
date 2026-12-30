@@ -4,6 +4,7 @@ import { Trophy } from 'lucide-react';
 import { Page } from '../../../components/ui/Page';
 import { Card, EmptyState, Tabs, type TabItem } from '../../../components/ui/ui';
 import { formatDate, todayIst } from '../../../lib/dates';
+import { SampleTag } from '../../../preview/ui/SampleTag';
 import { demoChallenges, type Challenge, type ChallengeStatus } from './demoData';
 import styles from './Challenges.module.css';
 
@@ -72,7 +73,7 @@ function ChallengeCard({ challenge, today }: { challenge: Challenge; today: stri
   );
 }
 
-/** Member challenges: Active, Upcoming and Completed. Demo data for now (demoData.ts); nothing here is actionable. */
+/** Member challenges: Active, Upcoming and Completed. A preview page: demo data (demoData.ts), nothing here is actionable. */
 export default function ChallengesPage({ challenges }: { challenges?: Challenge[] }) {
   const { t } = useTranslation();
   const [tab, setTab] = useState<ChallengeStatus>('active');
@@ -86,6 +87,7 @@ export default function ChallengesPage({ challenges }: { challenges?: Challenge[
   return (
     <Page title={t('challenges.title')}>
       <div className={styles.page}>
+        <SampleTag />
         <Tabs
           items={items}
           value={tab}

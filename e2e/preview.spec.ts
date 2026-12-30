@@ -75,6 +75,7 @@ const ROUTES: Record<keyof typeof USERS, Route[]> = {
     },
   ],
   member: [
+    { path: '/member/challenges', h1: 'Challenges', label: SAMPLE },
     { path: '/member/progress', h1: 'My progress', label: NOTICE },
     { path: '/member/levels', h1: 'Levels', label: NOTICE },
     { path: '/member/water', h1: 'Water', label: NOTICE },

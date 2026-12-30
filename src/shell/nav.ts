@@ -28,7 +28,6 @@ import {
   ArrowLeftRight,
   UserPlus,
   PhoneCall,
-  Trophy,
   UserX,
   Droplets,
   Star,
@@ -316,12 +315,6 @@ const M_EVENTS: NavItem = {
   shortKey: 'nav.events',
   icon: CalendarHeart,
 };
-const M_CHALLENGES: NavItem = {
-  to: '/member/challenges',
-  labelKey: 'nav.challenges',
-  shortKey: 'nav.challenges',
-  icon: Trophy,
-};
 const M_CHECKIN: NavItem = {
   to: '/member/check-in',
   labelKey: 'nav.checkIn',
@@ -437,7 +430,6 @@ export function navFor(role: Role): { sections: NavSection[]; tabs: NavItem[] } 
               M_BUDDY,
               M_BOOK,
               M_EVENTS,
-              M_CHALLENGES,
               M_SAVED,
               NOTIFICATIONS('/member'),
             ],

@@ -259,7 +259,6 @@ describe('navigation', () => {
       'Partner Matching',
       'Joint Booking',
       'Events',
-      'Challenges',
       'Saved posts',
       'Notifications',
     ]);
@@ -278,7 +277,7 @@ describe('navigation', () => {
     ]);
   });
 
-  it('the member drawer lists Challenges after Events; the bottom bar stays at five tabs without it', async () => {
+  it('with the preview flag on the drawer lists Challenges last, under Coming soon, and not in the bottom bar', async () => {
     mockFetch(asRole('member'));
     const user = userEvent.setup();
     renderApp('/member/home');
@@ -287,7 +286,8 @@ describe('navigation', () => {
     const labels = within(dialog.querySelector('nav')!)
       .getAllByRole('link')
       .map((a) => a.textContent);
-    expect(labels.indexOf('Challenges')).toBe(labels.indexOf('Events') + 1);
+    expect(labels.at(-1)).toBe('Challenges');
+    expect(within(dialog).getByText('Coming soon')).toBeInTheDocument();
     expect(labels.indexOf('Diet')).toBe(labels.indexOf('Home') + 1);
     expect(within(dialog).getByRole('link', { name: 'Diet' })).toHaveAttribute(
       'href',
@@ -302,6 +302,17 @@ describe('navigation', () => {
     expect(tabs.querySelectorAll('a, button')).toHaveLength(5);
     expect(within(tabs).queryByRole('link', { name: 'Challenges' })).not.toBeInTheDocument();
     expect(within(tabs).queryByRole('link', { name: 'Diet' })).not.toBeInTheDocument();
+  });
+
+  it('with the preview flag off the member drawer has no Challenges and no Coming soon', async () => {
+    withoutPreview();
+    mockFetch(asRole('member'));
+    const user = userEvent.setup();
+    renderApp('/member/home');
+    await user.click(await screen.findByRole('button', { name: 'Menu' }));
+    const dialog = await screen.findByRole('dialog', { name: 'Menu' });
+    expect(within(dialog).queryByRole('link', { name: 'Challenges' })).not.toBeInTheDocument();
+    expect(within(dialog).queryByText('Coming soon')).not.toBeInTheDocument();
   });
 
   it('the new-post + sits in the app bar on the feed route only, and links to the composer', async () => {

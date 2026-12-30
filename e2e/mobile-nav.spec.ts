@@ -87,7 +87,7 @@ test('the indicator slides to the tapped tab', async ({ page }) => {
   await expect.poll(centre).toBeCloseTo(await tabCentre('Partners'), 0);
 });
 
-test('the member drawer lists Challenges after Events, and the bar still has five tabs', async ({
+test('the member drawer lists Challenges last (a preview page), and the bar still has five tabs', async ({
   page,
 }) => {
   await loginPage(page, 'aarav@boss.local');
@@ -97,7 +97,7 @@ test('the member drawer lists Challenges after Events, and the bar still has fiv
     .getByRole('navigation', { name: 'Menu' })
     .getByRole('link')
     .allTextContents();
-  expect(labels.indexOf('Challenges')).toBe(labels.indexOf('Events') + 1);
+  expect(labels.at(-1)).toBe('Challenges');
   await expect(drawer.getByRole('link', { name: 'Saved posts' })).toBeVisible();
   // Check in is the centre tab of the bar; the drawer does not repeat it.
   await expect(drawer.getByRole('link', { name: 'Check in' })).toHaveCount(0);
