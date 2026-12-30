@@ -83,13 +83,34 @@ describe('app start', () => {
     document.body.innerHTML = '<div id="root"></div><div class="boot"></div>';
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     try {
+      // The timers stay frozen: whatever renders here did not wait for one.
       await import('../main');
-      await act(() => vi.advanceTimersByTimeAsync(3000));
+      await act(async () => {});
     } finally {
       vi.useRealTimers();
     }
     return seen;
   }
+
+  it('renders without waiting for a timer', async () => {
+    const seen = await boot();
+    expect(seen.length).toBeGreaterThan(0);
+    expect(document.querySelector('.boot')).toBeNull();
+  });
+
+  it('still starts when the native boot fails', async () => {
+    vi.stubEnv('VITE_NATIVE', '1');
+    vi.doMock('../native/boot', () => ({
+      bootNative: () => Promise.reject(new Error('no secure storage')),
+    }));
+    try {
+      const seen = await boot();
+      await vi.waitFor(() => expect(seen.length).toBeGreaterThan(0));
+      expect(document.querySelector('.boot')).toBeNull();
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
 
   it('keeps the splash until Hindi is loaded, so a Hindi user never sees English', async () => {
     localStorage.setItem('lang', 'hi');

@@ -108,7 +108,7 @@ test.describe('on a phone', () => {
   test('admin, trainer and member cannot open Reports or Expenses and see no link to them', async ({
     page,
   }) => {
-    // Every page load waits out the 3 s boot splash, and this opens twelve pages and three sessions.
+    // Long: this opens twelve pages and three sessions.
     test.setTimeout(180_000);
     for (const [email, home] of [
       ['admin@boss.local', /\/admin\/overview$/],
