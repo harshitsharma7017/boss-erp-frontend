@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react';
 import type { Media } from '@contract';
 import { blurhashToDataUrl } from '../../../lib/media/blurhash';
-import { wantsLightImages } from '../../../lib/media/network';
+import { photoSources } from './photoSources';
 import styles from './Feed.module.css';
 
 /**
@@ -13,20 +13,26 @@ export function PostMedia({
   alt,
   priority,
   fill,
+  hold,
+  onSettled,
 }: {
   media: Media;
   alt: string;
   priority?: boolean;
   /** Fill the parent slot (snap feed) instead of using the photo's own aspect ratio. */
   fill?: boolean;
+  /** Keep to the placeholder for now, so another photo has the whole connection. */
+  hold?: boolean;
+  /** The photo arrived, or never will. */
+  onSettled?: () => void;
 }) {
-  const { medium, full } = media.variants;
+  const { medium } = media.variants;
   // Keyed by URL so a recycled card never shows the previous photo's loaded state.
   const [loadedUrl, setLoadedUrl] = useState('');
   const [failedUrl, setFailedUrl] = useState('');
   const loaded = loadedUrl === medium.url;
   const failed = failedUrl === medium.url;
-  const light = useMemo(() => wantsLightImages(), []);
+  const sources = useMemo(() => photoSources(media), [media]);
   const placeholder = useMemo(() => blurhashToDataUrl(media.blurhash), [media.blurhash]);
   return (
     <div
@@ -36,14 +42,10 @@ export function PostMedia({
         ...(placeholder ? { backgroundImage: `url(${placeholder})` } : {}),
       }}
     >
-      {!failed && (
+      {!failed && !hold && (
         <img
           className={loaded ? `${styles.img} ${styles.imgLoaded}` : styles.img}
-          src={medium.url}
-          {...(light
-            ? {}
-            : { srcSet: `${medium.url} ${medium.width}w, ${full.url} ${full.width}w` })}
-          sizes="(min-width: 600px) 560px, 100vw"
+          {...sources}
           width={media.width}
           height={media.height}
           alt={alt}
@@ -51,8 +53,14 @@ export function PostMedia({
           decoding="async"
           {...(priority ? { fetchPriority: 'high' as const } : {})}
           draggable={false}
-          onLoad={() => setLoadedUrl(medium.url)}
-          onError={() => setFailedUrl(medium.url)}
+          onLoad={() => {
+            setLoadedUrl(medium.url);
+            onSettled?.();
+          }}
+          onError={() => {
+            setFailedUrl(medium.url);
+            onSettled?.();
+          }}
         />
       )}
     </div>

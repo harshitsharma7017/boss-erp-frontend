@@ -1,8 +1,9 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { observeElementRect, useVirtualizer } from '@tanstack/react-virtual';
 import { useTranslation } from 'react-i18next';
 import type { Post } from '@contract';
 import { PostCard } from './PostCard';
+import { photoSources } from './photoSources';
 import styles from './Feed.module.css';
 
 export const TOP_SLOT_HEIGHT = 104;
@@ -73,13 +74,31 @@ export function FeedScroller({
     if (hasNext && !loadingMore && count > 0 && last >= count - LOAD_MORE_WITHIN) onLoadMore();
   }, [hasNext, loadingMore, count, last, onLoadMore]);
 
+  // On a cold open the first photo has the connection to itself: the others wait until it has
+  // arrived and the page has loaded (an Image() before that would hold the load event back), or
+  // until the member scrolls.
+  const [released, setReleased] = useState(false);
+  const release = useCallback(() => setReleased(true), []);
+  const releaseAfterLoad = useCallback(() => {
+    if (document.readyState === 'complete') release();
+    else window.addEventListener('load', release, { once: true });
+  }, [release]);
+  const othersMayLoad = released || !posts[0]?.media[0];
+
   // Warm the next photos so the swipe never waits on the network.
   useEffect(() => {
+    if (!othersMayLoad) return;
     for (let i = first + 1; i <= first + PREFETCH_AHEAD; i++) {
       const photo = posts[i - offset]?.media[0];
-      if (photo) new Image().src = photo.variants.medium.url;
+      if (!photo) continue;
+      const { sizes, srcSet, src } = photoSources(photo);
+      const image = new Image();
+      // src last, so the browser chooses from the set and does not also fetch src.
+      image.sizes = sizes;
+      if (srcSet) image.srcset = srcSet;
+      image.src = src;
     }
-  }, [first, posts, offset]);
+  }, [first, posts, offset, othersMayLoad]);
 
   return (
     <div
@@ -90,6 +109,7 @@ export function FeedScroller({
       aria-busy={loadingMore}
       aria-label={t('feed.title')}
       tabIndex={0}
+      onScroll={release}
     >
       <div className={styles.scrollerInner} style={{ height: virtualizer.getTotalSize() }}>
         {items.map((item) => {
@@ -109,6 +129,9 @@ export function FeedScroller({
                       post={post}
                       snap
                       priority={item.index - offset === 0}
+                      {...(item.index === offset
+                        ? { onPhotoSettled: releaseAfterLoad }
+                        : { holdPhoto: !othersMayLoad })}
                       position={{ index: item.index - offset + 1, total: posts.length }}
                     />
                   )}

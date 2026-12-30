@@ -19,6 +19,8 @@ export function PostCard({
   position,
   priority,
   snap,
+  holdPhoto,
+  onPhotoSettled,
   onDeleted,
 }: {
   post: Post;
@@ -27,6 +29,8 @@ export function PostCard({
   priority?: boolean;
   /** Fill a full-height snap page. Off on the post detail page. */
   snap?: boolean;
+  holdPhoto?: boolean;
+  onPhotoSettled?: () => void;
   onDeleted?: () => void;
 }) {
   const { t, i18n } = useTranslation();
@@ -91,7 +95,14 @@ export function PostCard({
         <div className={snap ? styles.mediaSlot : styles.mediaSlotFlow}>
           {/* The like button is the keyboard route; the tap target is for pointers only. */}
           <div className={styles.tapZone} onClick={onTap} data-testid="media-tap">
-            <PostMedia media={photo} alt={alt} fill={!!snap} {...(priority ? { priority } : {})} />
+            <PostMedia
+              media={photo}
+              alt={alt}
+              fill={!!snap}
+              {...(priority ? { priority } : {})}
+              {...(holdPhoto ? { hold: true } : {})}
+              {...(onPhotoSettled ? { onSettled: onPhotoSettled } : {})}
+            />
             <HeartBurst burstKey={burst} />
           </div>
         </div>
