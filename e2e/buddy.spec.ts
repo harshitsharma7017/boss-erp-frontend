@@ -115,7 +115,9 @@ test('Aarav blocks Kabir: both Discover screens are empty and the session is gon
   await expect(kabir.getByText('No sessions booked yet.')).toBeVisible();
   // Kabir was not told about the block, and his notifications about Aarav are gone.
   await kabir.goto('/member/notifications');
-  await expect(kabir.getByText('No notifications yet.')).toBeVisible();
+  // (The seed gives him others, so wait for the list before looking.)
+  await expect(kabir.getByRole('main').getByRole('listitem').first()).toBeVisible();
+  await expect(kabir.getByRole('main').getByText(/Aarav/)).toHaveCount(0);
   await kabirCtx.close();
 
   await page.goto('/member/buddy/blocked');

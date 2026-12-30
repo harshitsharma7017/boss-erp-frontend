@@ -55,7 +55,7 @@ test('R-11: a trainer scanning after the start of the shift is checked in as lat
 
     await login(page, 'neha@boss.local');
     await page.getByRole('link', { name: 'Scan' }).click();
-    await expect(page.getByRole('heading', { name: 'Check in' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Check in', exact: true })).toBeVisible();
     await page.waitForFunction(() => window.__bossE2E !== undefined);
     await page.evaluate((qr) => window.__bossE2E!.scan(qr), payload);
     await expect(page.getByText(/Checked in, \d+ minutes? late/)).toBeVisible();

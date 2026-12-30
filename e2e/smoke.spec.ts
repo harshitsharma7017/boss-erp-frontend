@@ -84,9 +84,9 @@ test('owner creates a member who must change the temporary password at first log
   await expect(page).toHaveURL(/\/change-password$/);
 
   const next = `New-Pass-${Date.now()}`;
-  await page.getByLabel('Current (temporary) password').fill(temporary);
+  await page.getByLabel('Current (temporary) password', { exact: true }).fill(temporary);
   await page.getByLabel('New password', { exact: true }).fill(next);
-  await page.getByLabel('Confirm new password').fill(next);
+  await page.getByLabel('Confirm new password', { exact: true }).fill(next);
   await page.getByRole('button', { name: 'Change password' }).click();
   await expect(page).toHaveURL(USERS.member.home);
   await expect(tabs(page).getByRole('link')).toHaveCount(NAV_COUNT.member);

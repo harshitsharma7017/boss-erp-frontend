@@ -27,7 +27,7 @@ test('a member checks in once a day by scanning the desk code', async ({ page, b
       .getByRole('region', { name: 'Quick actions' })
       .getByRole('link', { name: 'Check in' })
       .click();
-    await expect(page.getByRole('heading', { name: 'Check in' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Check in', exact: true })).toBeVisible();
     await page.waitForFunction(() => window.__bossE2E !== undefined);
 
     // The trainer's gym code is refused with a clear message.

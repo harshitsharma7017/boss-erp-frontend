@@ -137,7 +137,9 @@ test.describe('photo estimate (stub estimator only)', () => {
       await page.getByLabel('Password', { exact: true }).fill(created.temporaryPassword);
       await page.getByRole('button', { name: 'Sign in' }).click();
       await expect(page).toHaveURL(/\/change-password$/);
-      await page.getByLabel('Current (temporary) password').fill(created.temporaryPassword);
+      await page
+        .getByLabel('Current (temporary) password', { exact: true })
+        .fill(created.temporaryPassword);
       await page.getByLabel('New password', { exact: true }).fill(password);
       await page.getByLabel('Confirm new password', { exact: true }).fill(password);
       await page.getByRole('button', { name: 'Change password' }).click();
