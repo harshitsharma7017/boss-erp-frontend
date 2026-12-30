@@ -2,6 +2,8 @@ import { fileURLToPath } from 'node:url';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
+import { preloadPlugin } from './scripts/preloadPlugin.ts';
+import { pureContractPlugin } from './scripts/pureContractPlugin.ts';
 
 // API_PROXY_TARGET points the dev proxy at another API (e.g. a separate e2e stack on its own database).
 const apiTarget = process.env.API_PROXY_TARGET ?? 'http://localhost:4000';
@@ -14,6 +16,8 @@ export default defineConfig({
   },
   plugins: [
     react(),
+    preloadPlugin(native),
+    pureContractPlugin(),
     !native &&
       VitePWA({
         // The service worker is our own (src/sw.ts) so it can handle push.

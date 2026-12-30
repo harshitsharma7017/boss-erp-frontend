@@ -18,8 +18,16 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
-    "noEmit": true
+    "noEmit": true,
+    "allowImportingTsExtensions": true
   },
-  "include": ["src", "vite.config.ts", "playwright.config.ts", "e2e"],
+  "include": [
+    "src",
+    "vite.config.ts",
+    "scripts/preloadPlugin.ts",
+    "scripts/pureContractPlugin.ts",
+    "playwright.config.ts",
+    "e2e"
+  ],
   "exclude": ["src/sw.ts"]
 }

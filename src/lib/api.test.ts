@@ -48,3 +48,25 @@ describe('api()', () => {
     await expect(api('/things')).rejects.toBeInstanceOf(ApiError);
   });
 });
+
+describe('a reply the page started before the app (index.html)', () => {
+  const early = globalThis as { __early?: Record<string, Promise<Response | null>> };
+
+  it('is used once, then the path is fetched as usual', async () => {
+    const fetchMock = vi.fn(async () => Response.json({ from: 'fetch' }));
+    vi.stubGlobal('fetch', fetchMock);
+    early.__early = { '/feed': Promise.resolve(Response.json({ from: 'early' })) };
+    expect(await api('/feed')).toEqual({ from: 'early' });
+    expect(fetchMock).not.toHaveBeenCalled();
+    expect(await api('/feed')).toEqual({ from: 'fetch' });
+  });
+
+  it('that failed is fetched again', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ from: 'fetch' })),
+    );
+    early.__early = { '/feed': Promise.resolve(null) };
+    expect(await api('/feed')).toEqual({ from: 'fetch' });
+  });
+});

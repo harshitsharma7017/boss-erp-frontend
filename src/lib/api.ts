@@ -45,6 +45,14 @@ export async function authHeaders(method: string): Promise<Record<string, string
 /** Cookies only for the web app; the native apps' requests carry none. */
 export const CREDENTIALS: RequestCredentials = NATIVE ? 'omit' : 'include';
 
+/** A GET the inline script in index.html already started (scripts/preloadPlugin.ts). Used once. */
+function takeEarly(path: string): Promise<Response | null> | undefined {
+  const { __early } = globalThis as { __early?: Record<string, Promise<Response | null>> };
+  const reply = __early?.[path];
+  if (reply) delete __early[path];
+  return reply;
+}
+
 export interface ApiOptions {
   method?: string;
   body?: unknown;
@@ -62,12 +70,15 @@ export async function api<T>(path: string, { method = 'GET', body }: ApiOptions 
   };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
-  const res = await fetch(`${API_BASE}${path}`, {
-    method,
-    headers,
-    credentials: CREDENTIALS,
-    ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
-  });
+  const early = method === 'GET' ? await takeEarly(path) : null;
+  const res =
+    early ??
+    (await fetch(`${API_BASE}${path}`, {
+      method,
+      headers,
+      credentials: CREDENTIALS,
+      ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
+    }));
   const data: unknown = await res.json().catch(() => null);
   if (!res.ok) {
     const err = (data as { error?: { message?: string; code?: string } } | null)?.error;
